@@ -28,6 +28,7 @@
      ('?getri', DEFAULT_TYPES,    getri),                                   &
      ('?getrs', DEFAULT_TYPES,    getrs),                                   &
      ('?heevr', COMPLEX_TYPES,    heevr),                                   &
+     ('?heevx', COMPLEX_TYPES,    heevx),                                   &
      ('?hetrf', COMPLEX_TYPES,    hetrf),                                   &
      ('?orgqr', REAL_TYPES,       orgqr),                                   &
      ('?orgrq', REAL_TYPES,       orgqr),                                   &

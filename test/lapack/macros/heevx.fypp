@@ -50,36 +50,32 @@ subroutine test_${f77 + suffix}$
 
     ! Test f77 interface for ${f77}$ - workspace query and then actual call
     allocate(work(1))
-    allocate(rwork(1))
+    ! RWORK is not set by the workspace query; heevx requires 7*N
+    allocate(rwork(7*N))
 
     ! Initialize A_in before workspace query
     A_in = A
 
     ! Workspace query
     call ${f77}$('V', 'A', uplo, N, A_in, N, vl, vu, il, iu, abstol, m, W, Z, N, &
-                 work, -1, rwork, -1, iwork, ifail, info)
+                 work, -1, rwork, iwork, ifail, info)
 
     if (info == 0) then
         ! Check that workspace sizes are reasonable before proceeding
         block
-            integer :: query_work_size, query_rwork_size
+            integer :: query_work_size
             query_work_size = int(real(work(1), wp))
-            query_rwork_size = int(real(rwork(1), wp))
 
             if (size(work) < query_work_size .and. query_work_size > 0) then
                 if (allocated(work)) deallocate(work)
                 allocate(work(max(1, query_work_size)))
-            end if
-            if (size(rwork) < query_rwork_size .and. query_rwork_size > 0) then
-                if (allocated(rwork)) deallocate(rwork)
-                allocate(rwork(max(1, query_rwork_size)))
             end if
         end block
 
         ! Reset inputs and run actual computation
         A_in = A
         call ${f77}$('V', 'A', uplo, N, A_in, N, vl, vu, il, iu, abstol, m, W, Z, N, &
-                     work, size(work), rwork, size(rwork), iwork, ifail, info)
+                     work, size(work), rwork, iwork, ifail, info)
         A_rf = A_in
         W_rf = W
         Z_rf = Z
@@ -103,24 +99,22 @@ subroutine test_${f77 + suffix}$
     Z = 0.0_wp
     call ${mfi}$ (A_in, W, uplo=uplo, z=Z, info=info_mfi)
 
-    ! Use only residual checks for validation since direct comparison may be too strict
+    ! Compare eigenvalues against the f77 reference
+    @:assert_close_1d(W, W_rf, 'eigenvalues', ${wp}$)
+
     ! Check eigenvalue equation residual: A*Z ≈ W*Z means A*Z - W*Z ≈ 0
     complex_matrix = matmul(A, Z)
     do i = 1, min(size(Z,2), size(W,1))
         complex_matrix(:,i) = complex_matrix(:,i) - Z(:,i) * W(i)
     end do
-
     eigvec_residual = maxval(abs(complex_matrix))
+    call assert(eigvec_residual < 10.0_wp * sqrt(epsilon(1.0_wp)), &
+                "heevx eigenvector residual too large")
 
     ! Also check that the computed eigenvalues are reasonable
     eigenvalues_reasonable = all(abs(W) < abs(maxval(real(A))) * 10.0_wp)
-
-    ! Final check: info flags match and residuals are small
-    if (info_mfi == info_rf .and. eigvec_residual < 1e-10 .and. eigenvalues_reasonable) then
-        ! Test passes
-    else
-        call assert(.false., "different results for ${mfi}$ with eigenvectors (residual=" // trim(fmt(eigvec_residual)) // ")")
-    end if
+    call assert(eigenvalues_reasonable, "heevx eigenvalues unreasonable")
+    call assert(info_mfi == info_rf, "heevx info mismatch")
 
     ! Cleanup
     deallocate(work, rwork, iwork, ifail, ifail_rf)
