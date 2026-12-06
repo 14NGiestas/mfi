@@ -120,11 +120,42 @@ For feature branches:
 | cpu-only | CPU BLAS/LAPACK | *(default)* | Yes |
 | gpu-modern | CPU BLAS/LAPACK (CUDA env) | `debug` | Yes |
 | gpu-modern-cublas | cuBLAS | `cublas` | Compile only |
-| consumer-cpu | CPU consumer project | *(default)* | Build only |
-| consumer-cublas | GPU consumer project | `cublas` | Build only |
+| gpu-zluda-cublas | ZLUDA (AMD) | `cublas` | Compile only |
+| consumer-* | `ci/consumer/` projects | varies | Build, some run |
 
 > **Note:** gpu-modern uses `--profile debug` (not `release`) to avoid a gfortran -O2
 > optimizer bug that affects LAPACK wrapper tests. Fixed in gfortran 15.2.0; see `BUGS.md`.
+
+### Consumer Compatibility
+
+Downstream projects depend on the deploy branches (`mfi-fpm`, `mfi-cublas`),
+not on `main`. To catch breakage before it reaches them, `ci/consumer/`
+contains standalone fpm projects that depend on MFI by path
+(`mfi = { path = "../../.." }`) and exercise the public API:
+
+| Project | Feature | Exercises | CI mode |
+|---------|---------|-----------|---------|
+| `cpu_basic` | — | CPU dispatch (`mfi_cublas_is_active` is false), `mfi_gemm` | run |
+| `lapack` | — | `mfi_getrf` | run |
+| `extensions` | `cublas` | `mfi_iamax`, `mfi_cublas_finalize` | compile |
+| `gpu_explicit` | `cublas` | `mfi_force_gpu`/`mfi_force_cpu` transitions, `mfi_gemm` | compile |
+| `gpu_lazy` | `cublas` | lazy init from `MFI_USE_CUBLAS=1`, `mfi_gemm` | compile |
+
+The `cublas` consumers are built twice: against CUDA (`gpu-modern`) and
+against ZLUDA (`gpu-zluda`). GPU jobs are compile/link only because the
+runners have no GPU; GPU runtime behaviour is covered manually via
+`gpu_test.ipynb`. CI therefore guarantees that CPU consumers run correctly
+and that every consumer configuration compiles and links.
+
+Deployment is gated on this: `deploy-artifacts` needs both `exhaustive-test`
+and `consumer-test`, and only runs on pushes to `main`/`impl/*` — never on PRs.
+
+To run a consumer locally (after `make`):
+
+```sh
+cd ci/consumer/cpu_basic
+fpm run
+```
 
 ## Conventions
 
@@ -177,8 +208,8 @@ mfi = { git="https://github.com/14NGiestas/mfi.git", branch="mfi-fpm" }
 
 # GPU/cuBLAS (stable)
 mfi = { git="https://github.com/14NGiestas/mfi.git", branch="mfi-cublas", features = ["cublas"] }
-
-# Consuming project must link CUDA when using cublas feature
-[build]
-link = ["cublas", "cudart"]
 ```
+
+With fpm ≥ 0.13.0 the `cublas` feature propagates the `cublas`/`cudart` link
+requirements to the consuming project automatically — no `[build] link` entry
+is needed (see the `cublas` projects under `ci/consumer/`).
