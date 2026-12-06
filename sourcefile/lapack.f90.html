@@ -1793,17 +1793,17 @@
 <a id="ln-1626" name="ln-1626" href="#ln-1626"></a><span class="c">!&gt; See also: [[mfi_orm2r]], [[orm2r]].</span>
 <a id="ln-1627" name="ln-1627" href="#ln-1627"></a><span class="c">!&gt; This routine overwrites the general complex \(M \times N\) matrix \( C \) with</span>
 <a id="ln-1628" name="ln-1628" href="#ln-1628"></a><span class="c">!&gt;```fortran</span>
-<a id="ln-1629" name="ln-1629" href="#ln-1629"></a><span class="c">!&gt;                 SIDE = &#39;L&#39;     SIDE = &#39;R&#39;</span>
-<a id="ln-1630" name="ln-1630" href="#ln-1630"></a><span class="c">!&gt; TRANS = &#39;N&#39;:      Q * C          C * Q</span>
-<a id="ln-1631" name="ln-1631" href="#ln-1631"></a><span class="c">!&gt; TRANS = &#39;C&#39;:      Q**H * C       C * Q**H</span>
+<a id="ln-1629" name="ln-1629" href="#ln-1629"></a><span class="c">!&gt;                 SIDE = 'L'     SIDE = 'R'</span>
+<a id="ln-1630" name="ln-1630" href="#ln-1630"></a><span class="c">!&gt; TRANS = 'N':      Q * C          C * Q</span>
+<a id="ln-1631" name="ln-1631" href="#ln-1631"></a><span class="c">!&gt; TRANS = 'C':      Q**H * C       C * Q**H</span>
 <a id="ln-1632" name="ln-1632" href="#ln-1632"></a><span class="c">!&gt;```</span>
 <a id="ln-1633" name="ln-1633" href="#ln-1633"></a><span class="c">!&gt; where Q is a complex unitary matrix defined as the product of k</span>
 <a id="ln-1634" name="ln-1634" href="#ln-1634"></a><span class="c">!&gt; elementary reflectors</span>
 <a id="ln-1635" name="ln-1635" href="#ln-1635"></a><span class="c">!&gt;</span>
 <a id="ln-1636" name="ln-1636" href="#ln-1636"></a><span class="c">!&gt; \( Q = H(1) H(2) \cdots H(k) \)</span>
 <a id="ln-1637" name="ln-1637" href="#ln-1637"></a><span class="c">!&gt; as returned by [[f77_geqrf:sgeqrf]].</span>
-<a id="ln-1638" name="ln-1638" href="#ln-1638"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = &#39;L&#39;`</span>
-<a id="ln-1639" name="ln-1639" href="#ln-1639"></a><span class="c">!&gt; and of order \( N \) if `SIDE = &#39;R&#39;`.</span>
+<a id="ln-1638" name="ln-1638" href="#ln-1638"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = 'L'`</span>
+<a id="ln-1639" name="ln-1639" href="#ln-1639"></a><span class="c">!&gt; and of order \( N \) if `SIDE = 'R'`.</span>
 <a id="ln-1640" name="ln-1640" href="#ln-1640"></a><span class="k">pure subroutine </span><span class="n">sorm2r</span><span class="p">(</span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="n">trans</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">tau</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ldc</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
 <a id="ln-1641" name="ln-1641" href="#ln-1641"></a><span class="w">    </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">REAL32</span>
 <a id="ln-1642" name="ln-1642" href="#ln-1642"></a><span class="w">    </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">side</span>
@@ -1823,17 +1823,17 @@
 <a id="ln-1656" name="ln-1656" href="#ln-1656"></a><span class="c">!&gt; See also: [[mfi_orm2r]], [[orm2r]].</span>
 <a id="ln-1657" name="ln-1657" href="#ln-1657"></a><span class="c">!&gt; This routine overwrites the general complex \(M \times N\) matrix \( C \) with</span>
 <a id="ln-1658" name="ln-1658" href="#ln-1658"></a><span class="c">!&gt;```fortran</span>
-<a id="ln-1659" name="ln-1659" href="#ln-1659"></a><span class="c">!&gt;                 SIDE = &#39;L&#39;     SIDE = &#39;R&#39;</span>
-<a id="ln-1660" name="ln-1660" href="#ln-1660"></a><span class="c">!&gt; TRANS = &#39;N&#39;:      Q * C          C * Q</span>
-<a id="ln-1661" name="ln-1661" href="#ln-1661"></a><span class="c">!&gt; TRANS = &#39;C&#39;:      Q**H * C       C * Q**H</span>
+<a id="ln-1659" name="ln-1659" href="#ln-1659"></a><span class="c">!&gt;                 SIDE = 'L'     SIDE = 'R'</span>
+<a id="ln-1660" name="ln-1660" href="#ln-1660"></a><span class="c">!&gt; TRANS = 'N':      Q * C          C * Q</span>
+<a id="ln-1661" name="ln-1661" href="#ln-1661"></a><span class="c">!&gt; TRANS = 'C':      Q**H * C       C * Q**H</span>
 <a id="ln-1662" name="ln-1662" href="#ln-1662"></a><span class="c">!&gt;```</span>
 <a id="ln-1663" name="ln-1663" href="#ln-1663"></a><span class="c">!&gt; where Q is a complex unitary matrix defined as the product of k</span>
 <a id="ln-1664" name="ln-1664" href="#ln-1664"></a><span class="c">!&gt; elementary reflectors</span>
 <a id="ln-1665" name="ln-1665" href="#ln-1665"></a><span class="c">!&gt;</span>
 <a id="ln-1666" name="ln-1666" href="#ln-1666"></a><span class="c">!&gt; \( Q = H(1) H(2) \cdots H(k) \)</span>
 <a id="ln-1667" name="ln-1667" href="#ln-1667"></a><span class="c">!&gt; as returned by [[f77_geqrf:dgeqrf]].</span>
-<a id="ln-1668" name="ln-1668" href="#ln-1668"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = &#39;L&#39;`</span>
-<a id="ln-1669" name="ln-1669" href="#ln-1669"></a><span class="c">!&gt; and of order \( N \) if `SIDE = &#39;R&#39;`.</span>
+<a id="ln-1668" name="ln-1668" href="#ln-1668"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = 'L'`</span>
+<a id="ln-1669" name="ln-1669" href="#ln-1669"></a><span class="c">!&gt; and of order \( N \) if `SIDE = 'R'`.</span>
 <a id="ln-1670" name="ln-1670" href="#ln-1670"></a><span class="k">pure subroutine </span><span class="n">dorm2r</span><span class="p">(</span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="n">trans</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">tau</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ldc</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
 <a id="ln-1671" name="ln-1671" href="#ln-1671"></a><span class="w">    </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">REAL64</span>
 <a id="ln-1672" name="ln-1672" href="#ln-1672"></a><span class="w">    </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">side</span>
@@ -1858,17 +1858,17 @@
 <a id="ln-1691" name="ln-1691" href="#ln-1691"></a><span class="c">!&gt; See also: [[mfi_ormr2]], [[ormr2]].</span>
 <a id="ln-1692" name="ln-1692" href="#ln-1692"></a><span class="c">!&gt; This routine overwrites the general complex \(M \times N\) matrix \( C \) with</span>
 <a id="ln-1693" name="ln-1693" href="#ln-1693"></a><span class="c">!&gt;```fortran</span>
-<a id="ln-1694" name="ln-1694" href="#ln-1694"></a><span class="c">!&gt;                 SIDE = &#39;L&#39;     SIDE = &#39;R&#39;</span>
-<a id="ln-1695" name="ln-1695" href="#ln-1695"></a><span class="c">!&gt; TRANS = &#39;N&#39;:      Q * C          C * Q</span>
-<a id="ln-1696" name="ln-1696" href="#ln-1696"></a><span class="c">!&gt; TRANS = &#39;C&#39;:      Q**H * C       C * Q**H</span>
+<a id="ln-1694" name="ln-1694" href="#ln-1694"></a><span class="c">!&gt;                 SIDE = 'L'     SIDE = 'R'</span>
+<a id="ln-1695" name="ln-1695" href="#ln-1695"></a><span class="c">!&gt; TRANS = 'N':      Q * C          C * Q</span>
+<a id="ln-1696" name="ln-1696" href="#ln-1696"></a><span class="c">!&gt; TRANS = 'C':      Q**H * C       C * Q**H</span>
 <a id="ln-1697" name="ln-1697" href="#ln-1697"></a><span class="c">!&gt;```</span>
 <a id="ln-1698" name="ln-1698" href="#ln-1698"></a><span class="c">!&gt; where Q is a complex unitary matrix defined as the product of k</span>
 <a id="ln-1699" name="ln-1699" href="#ln-1699"></a><span class="c">!&gt; elementary reflectors</span>
 <a id="ln-1700" name="ln-1700" href="#ln-1700"></a><span class="c">!&gt;</span>
 <a id="ln-1701" name="ln-1701" href="#ln-1701"></a><span class="c">!&gt; \( Q = H(1)^\dagger H(2)^\dagger \cdots H(k)^\dagger \)</span>
 <a id="ln-1702" name="ln-1702" href="#ln-1702"></a><span class="c">!&gt; as returned by [[f77_gerqf:sgerqf]].</span>
-<a id="ln-1703" name="ln-1703" href="#ln-1703"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = &#39;L&#39;`</span>
-<a id="ln-1704" name="ln-1704" href="#ln-1704"></a><span class="c">!&gt; and of order \( N \) if `SIDE = &#39;R&#39;`.</span>
+<a id="ln-1703" name="ln-1703" href="#ln-1703"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = 'L'`</span>
+<a id="ln-1704" name="ln-1704" href="#ln-1704"></a><span class="c">!&gt; and of order \( N \) if `SIDE = 'R'`.</span>
 <a id="ln-1705" name="ln-1705" href="#ln-1705"></a><span class="k">pure subroutine </span><span class="n">sormr2</span><span class="p">(</span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="n">trans</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">tau</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ldc</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
 <a id="ln-1706" name="ln-1706" href="#ln-1706"></a><span class="w">    </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">REAL32</span>
 <a id="ln-1707" name="ln-1707" href="#ln-1707"></a><span class="w">    </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">side</span>
@@ -1888,17 +1888,17 @@
 <a id="ln-1721" name="ln-1721" href="#ln-1721"></a><span class="c">!&gt; See also: [[mfi_ormr2]], [[ormr2]].</span>
 <a id="ln-1722" name="ln-1722" href="#ln-1722"></a><span class="c">!&gt; This routine overwrites the general complex \(M \times N\) matrix \( C \) with</span>
 <a id="ln-1723" name="ln-1723" href="#ln-1723"></a><span class="c">!&gt;```fortran</span>
-<a id="ln-1724" name="ln-1724" href="#ln-1724"></a><span class="c">!&gt;                 SIDE = &#39;L&#39;     SIDE = &#39;R&#39;</span>
-<a id="ln-1725" name="ln-1725" href="#ln-1725"></a><span class="c">!&gt; TRANS = &#39;N&#39;:      Q * C          C * Q</span>
-<a id="ln-1726" name="ln-1726" href="#ln-1726"></a><span class="c">!&gt; TRANS = &#39;C&#39;:      Q**H * C       C * Q**H</span>
+<a id="ln-1724" name="ln-1724" href="#ln-1724"></a><span class="c">!&gt;                 SIDE = 'L'     SIDE = 'R'</span>
+<a id="ln-1725" name="ln-1725" href="#ln-1725"></a><span class="c">!&gt; TRANS = 'N':      Q * C          C * Q</span>
+<a id="ln-1726" name="ln-1726" href="#ln-1726"></a><span class="c">!&gt; TRANS = 'C':      Q**H * C       C * Q**H</span>
 <a id="ln-1727" name="ln-1727" href="#ln-1727"></a><span class="c">!&gt;```</span>
 <a id="ln-1728" name="ln-1728" href="#ln-1728"></a><span class="c">!&gt; where Q is a complex unitary matrix defined as the product of k</span>
 <a id="ln-1729" name="ln-1729" href="#ln-1729"></a><span class="c">!&gt; elementary reflectors</span>
 <a id="ln-1730" name="ln-1730" href="#ln-1730"></a><span class="c">!&gt;</span>
 <a id="ln-1731" name="ln-1731" href="#ln-1731"></a><span class="c">!&gt; \( Q = H(1)^\dagger H(2)^\dagger \cdots H(k)^\dagger \)</span>
 <a id="ln-1732" name="ln-1732" href="#ln-1732"></a><span class="c">!&gt; as returned by [[f77_gerqf:dgerqf]].</span>
-<a id="ln-1733" name="ln-1733" href="#ln-1733"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = &#39;L&#39;`</span>
-<a id="ln-1734" name="ln-1734" href="#ln-1734"></a><span class="c">!&gt; and of order \( N \) if `SIDE = &#39;R&#39;`.</span>
+<a id="ln-1733" name="ln-1733" href="#ln-1733"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = 'L'`</span>
+<a id="ln-1734" name="ln-1734" href="#ln-1734"></a><span class="c">!&gt; and of order \( N \) if `SIDE = 'R'`.</span>
 <a id="ln-1735" name="ln-1735" href="#ln-1735"></a><span class="k">pure subroutine </span><span class="n">dormr2</span><span class="p">(</span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="n">trans</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">tau</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ldc</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
 <a id="ln-1736" name="ln-1736" href="#ln-1736"></a><span class="w">    </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">REAL64</span>
 <a id="ln-1737" name="ln-1737" href="#ln-1737"></a><span class="w">    </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">side</span>
@@ -1923,17 +1923,17 @@
 <a id="ln-1756" name="ln-1756" href="#ln-1756"></a><span class="c">!&gt; See also: [[mfi_ormqr]], [[ormqr]].</span>
 <a id="ln-1757" name="ln-1757" href="#ln-1757"></a><span class="c">!&gt; This routine overwrites the general complex \(M \times N\) matrix \( C \) with</span>
 <a id="ln-1758" name="ln-1758" href="#ln-1758"></a><span class="c">!&gt;```fortran</span>
-<a id="ln-1759" name="ln-1759" href="#ln-1759"></a><span class="c">!&gt;                 SIDE = &#39;L&#39;     SIDE = &#39;R&#39;</span>
-<a id="ln-1760" name="ln-1760" href="#ln-1760"></a><span class="c">!&gt; TRANS = &#39;N&#39;:      Q * C          C * Q</span>
-<a id="ln-1761" name="ln-1761" href="#ln-1761"></a><span class="c">!&gt; TRANS = &#39;C&#39;:      Q**H * C       C * Q**H</span>
+<a id="ln-1759" name="ln-1759" href="#ln-1759"></a><span class="c">!&gt;                 SIDE = 'L'     SIDE = 'R'</span>
+<a id="ln-1760" name="ln-1760" href="#ln-1760"></a><span class="c">!&gt; TRANS = 'N':      Q * C          C * Q</span>
+<a id="ln-1761" name="ln-1761" href="#ln-1761"></a><span class="c">!&gt; TRANS = 'C':      Q**H * C       C * Q**H</span>
 <a id="ln-1762" name="ln-1762" href="#ln-1762"></a><span class="c">!&gt;```</span>
 <a id="ln-1763" name="ln-1763" href="#ln-1763"></a><span class="c">!&gt; where Q is a complex unitary matrix defined as the product of k</span>
 <a id="ln-1764" name="ln-1764" href="#ln-1764"></a><span class="c">!&gt; elementary reflectors</span>
 <a id="ln-1765" name="ln-1765" href="#ln-1765"></a><span class="c">!&gt;</span>
 <a id="ln-1766" name="ln-1766" href="#ln-1766"></a><span class="c">!&gt; \( Q = H(1) H(2) \cdots H(k) \)</span>
 <a id="ln-1767" name="ln-1767" href="#ln-1767"></a><span class="c">!&gt; as returned by [[f77_geqrf:sgeqrf]].</span>
-<a id="ln-1768" name="ln-1768" href="#ln-1768"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = &#39;L&#39;`</span>
-<a id="ln-1769" name="ln-1769" href="#ln-1769"></a><span class="c">!&gt; and of order \( N \) if `SIDE = &#39;R&#39;`.</span>
+<a id="ln-1768" name="ln-1768" href="#ln-1768"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = 'L'`</span>
+<a id="ln-1769" name="ln-1769" href="#ln-1769"></a><span class="c">!&gt; and of order \( N \) if `SIDE = 'R'`.</span>
 <a id="ln-1770" name="ln-1770" href="#ln-1770"></a><span class="k">pure subroutine </span><span class="n">sormqr</span><span class="p">(</span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="n">trans</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">tau</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ldc</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">lwork</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
 <a id="ln-1771" name="ln-1771" href="#ln-1771"></a><span class="w">    </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">REAL32</span>
 <a id="ln-1772" name="ln-1772" href="#ln-1772"></a><span class="w">    </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">side</span>
@@ -1954,17 +1954,17 @@
 <a id="ln-1787" name="ln-1787" href="#ln-1787"></a><span class="c">!&gt; See also: [[mfi_ormqr]], [[ormqr]].</span>
 <a id="ln-1788" name="ln-1788" href="#ln-1788"></a><span class="c">!&gt; This routine overwrites the general complex \(M \times N\) matrix \( C \) with</span>
 <a id="ln-1789" name="ln-1789" href="#ln-1789"></a><span class="c">!&gt;```fortran</span>
-<a id="ln-1790" name="ln-1790" href="#ln-1790"></a><span class="c">!&gt;                 SIDE = &#39;L&#39;     SIDE = &#39;R&#39;</span>
-<a id="ln-1791" name="ln-1791" href="#ln-1791"></a><span class="c">!&gt; TRANS = &#39;N&#39;:      Q * C          C * Q</span>
-<a id="ln-1792" name="ln-1792" href="#ln-1792"></a><span class="c">!&gt; TRANS = &#39;C&#39;:      Q**H * C       C * Q**H</span>
+<a id="ln-1790" name="ln-1790" href="#ln-1790"></a><span class="c">!&gt;                 SIDE = 'L'     SIDE = 'R'</span>
+<a id="ln-1791" name="ln-1791" href="#ln-1791"></a><span class="c">!&gt; TRANS = 'N':      Q * C          C * Q</span>
+<a id="ln-1792" name="ln-1792" href="#ln-1792"></a><span class="c">!&gt; TRANS = 'C':      Q**H * C       C * Q**H</span>
 <a id="ln-1793" name="ln-1793" href="#ln-1793"></a><span class="c">!&gt;```</span>
 <a id="ln-1794" name="ln-1794" href="#ln-1794"></a><span class="c">!&gt; where Q is a complex unitary matrix defined as the product of k</span>
 <a id="ln-1795" name="ln-1795" href="#ln-1795"></a><span class="c">!&gt; elementary reflectors</span>
 <a id="ln-1796" name="ln-1796" href="#ln-1796"></a><span class="c">!&gt;</span>
 <a id="ln-1797" name="ln-1797" href="#ln-1797"></a><span class="c">!&gt; \( Q = H(1) H(2) \cdots H(k) \)</span>
 <a id="ln-1798" name="ln-1798" href="#ln-1798"></a><span class="c">!&gt; as returned by [[f77_geqrf:dgeqrf]].</span>
-<a id="ln-1799" name="ln-1799" href="#ln-1799"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = &#39;L&#39;`</span>
-<a id="ln-1800" name="ln-1800" href="#ln-1800"></a><span class="c">!&gt; and of order \( N \) if `SIDE = &#39;R&#39;`.</span>
+<a id="ln-1799" name="ln-1799" href="#ln-1799"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = 'L'`</span>
+<a id="ln-1800" name="ln-1800" href="#ln-1800"></a><span class="c">!&gt; and of order \( N \) if `SIDE = 'R'`.</span>
 <a id="ln-1801" name="ln-1801" href="#ln-1801"></a><span class="k">pure subroutine </span><span class="n">dormqr</span><span class="p">(</span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="n">trans</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">tau</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ldc</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">lwork</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
 <a id="ln-1802" name="ln-1802" href="#ln-1802"></a><span class="w">    </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">REAL64</span>
 <a id="ln-1803" name="ln-1803" href="#ln-1803"></a><span class="w">    </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">side</span>
@@ -1990,17 +1990,17 @@
 <a id="ln-1823" name="ln-1823" href="#ln-1823"></a><span class="c">!&gt; See also: [[mfi_ormrq]], [[ormrq]].</span>
 <a id="ln-1824" name="ln-1824" href="#ln-1824"></a><span class="c">!&gt; This routine overwrites the general complex \(M \times N\) matrix \( C \) with</span>
 <a id="ln-1825" name="ln-1825" href="#ln-1825"></a><span class="c">!&gt;```fortran</span>
-<a id="ln-1826" name="ln-1826" href="#ln-1826"></a><span class="c">!&gt;                 SIDE = &#39;L&#39;     SIDE = &#39;R&#39;</span>
-<a id="ln-1827" name="ln-1827" href="#ln-1827"></a><span class="c">!&gt; TRANS = &#39;N&#39;:      Q * C          C * Q</span>
-<a id="ln-1828" name="ln-1828" href="#ln-1828"></a><span class="c">!&gt; TRANS = &#39;C&#39;:      Q**H * C       C * Q**H</span>
+<a id="ln-1826" name="ln-1826" href="#ln-1826"></a><span class="c">!&gt;                 SIDE = 'L'     SIDE = 'R'</span>
+<a id="ln-1827" name="ln-1827" href="#ln-1827"></a><span class="c">!&gt; TRANS = 'N':      Q * C          C * Q</span>
+<a id="ln-1828" name="ln-1828" href="#ln-1828"></a><span class="c">!&gt; TRANS = 'C':      Q**H * C       C * Q**H</span>
 <a id="ln-1829" name="ln-1829" href="#ln-1829"></a><span class="c">!&gt;```</span>
 <a id="ln-1830" name="ln-1830" href="#ln-1830"></a><span class="c">!&gt; where Q is a complex unitary matrix defined as the product of k</span>
 <a id="ln-1831" name="ln-1831" href="#ln-1831"></a><span class="c">!&gt; elementary reflectors</span>
 <a id="ln-1832" name="ln-1832" href="#ln-1832"></a><span class="c">!&gt;</span>
 <a id="ln-1833" name="ln-1833" href="#ln-1833"></a><span class="c">!&gt; \( Q = H(1)^\dagger H(2)^\dagger \cdots H(k)^\dagger \)</span>
 <a id="ln-1834" name="ln-1834" href="#ln-1834"></a><span class="c">!&gt; as returned by [[f77_gerqf:sgerqf]].</span>
-<a id="ln-1835" name="ln-1835" href="#ln-1835"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = &#39;L&#39;`</span>
-<a id="ln-1836" name="ln-1836" href="#ln-1836"></a><span class="c">!&gt; and of order \( N \) if `SIDE = &#39;R&#39;`.</span>
+<a id="ln-1835" name="ln-1835" href="#ln-1835"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = 'L'`</span>
+<a id="ln-1836" name="ln-1836" href="#ln-1836"></a><span class="c">!&gt; and of order \( N \) if `SIDE = 'R'`.</span>
 <a id="ln-1837" name="ln-1837" href="#ln-1837"></a><span class="k">pure subroutine </span><span class="n">sormrq</span><span class="p">(</span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="n">trans</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">tau</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ldc</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">lwork</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
 <a id="ln-1838" name="ln-1838" href="#ln-1838"></a><span class="w">    </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">REAL32</span>
 <a id="ln-1839" name="ln-1839" href="#ln-1839"></a><span class="w">    </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">side</span>
@@ -2021,17 +2021,17 @@
 <a id="ln-1854" name="ln-1854" href="#ln-1854"></a><span class="c">!&gt; See also: [[mfi_ormrq]], [[ormrq]].</span>
 <a id="ln-1855" name="ln-1855" href="#ln-1855"></a><span class="c">!&gt; This routine overwrites the general complex \(M \times N\) matrix \( C \) with</span>
 <a id="ln-1856" name="ln-1856" href="#ln-1856"></a><span class="c">!&gt;```fortran</span>
-<a id="ln-1857" name="ln-1857" href="#ln-1857"></a><span class="c">!&gt;                 SIDE = &#39;L&#39;     SIDE = &#39;R&#39;</span>
-<a id="ln-1858" name="ln-1858" href="#ln-1858"></a><span class="c">!&gt; TRANS = &#39;N&#39;:      Q * C          C * Q</span>
-<a id="ln-1859" name="ln-1859" href="#ln-1859"></a><span class="c">!&gt; TRANS = &#39;C&#39;:      Q**H * C       C * Q**H</span>
+<a id="ln-1857" name="ln-1857" href="#ln-1857"></a><span class="c">!&gt;                 SIDE = 'L'     SIDE = 'R'</span>
+<a id="ln-1858" name="ln-1858" href="#ln-1858"></a><span class="c">!&gt; TRANS = 'N':      Q * C          C * Q</span>
+<a id="ln-1859" name="ln-1859" href="#ln-1859"></a><span class="c">!&gt; TRANS = 'C':      Q**H * C       C * Q**H</span>
 <a id="ln-1860" name="ln-1860" href="#ln-1860"></a><span class="c">!&gt;```</span>
 <a id="ln-1861" name="ln-1861" href="#ln-1861"></a><span class="c">!&gt; where Q is a complex unitary matrix defined as the product of k</span>
 <a id="ln-1862" name="ln-1862" href="#ln-1862"></a><span class="c">!&gt; elementary reflectors</span>
 <a id="ln-1863" name="ln-1863" href="#ln-1863"></a><span class="c">!&gt;</span>
 <a id="ln-1864" name="ln-1864" href="#ln-1864"></a><span class="c">!&gt; \( Q = H(1)^\dagger H(2)^\dagger \cdots H(k)^\dagger \)</span>
 <a id="ln-1865" name="ln-1865" href="#ln-1865"></a><span class="c">!&gt; as returned by [[f77_gerqf:dgerqf]].</span>
-<a id="ln-1866" name="ln-1866" href="#ln-1866"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = &#39;L&#39;`</span>
-<a id="ln-1867" name="ln-1867" href="#ln-1867"></a><span class="c">!&gt; and of order \( N \) if `SIDE = &#39;R&#39;`.</span>
+<a id="ln-1866" name="ln-1866" href="#ln-1866"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = 'L'`</span>
+<a id="ln-1867" name="ln-1867" href="#ln-1867"></a><span class="c">!&gt; and of order \( N \) if `SIDE = 'R'`.</span>
 <a id="ln-1868" name="ln-1868" href="#ln-1868"></a><span class="k">pure subroutine </span><span class="n">dormrq</span><span class="p">(</span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="n">trans</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">tau</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ldc</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">lwork</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
 <a id="ln-1869" name="ln-1869" href="#ln-1869"></a><span class="w">    </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">REAL64</span>
 <a id="ln-1870" name="ln-1870" href="#ln-1870"></a><span class="w">    </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">side</span>
@@ -2233,17 +2233,17 @@
 <a id="ln-2066" name="ln-2066" href="#ln-2066"></a><span class="c">!&gt; See also: [[mfi_unm2r]], [[unm2r]].</span>
 <a id="ln-2067" name="ln-2067" href="#ln-2067"></a><span class="c">!&gt; This routine overwrites the general complex \(M \times N\) matrix \( C \) with</span>
 <a id="ln-2068" name="ln-2068" href="#ln-2068"></a><span class="c">!&gt;```fortran</span>
-<a id="ln-2069" name="ln-2069" href="#ln-2069"></a><span class="c">!&gt;                 SIDE = &#39;L&#39;     SIDE = &#39;R&#39;</span>
-<a id="ln-2070" name="ln-2070" href="#ln-2070"></a><span class="c">!&gt; TRANS = &#39;N&#39;:      Q * C          C * Q</span>
-<a id="ln-2071" name="ln-2071" href="#ln-2071"></a><span class="c">!&gt; TRANS = &#39;C&#39;:      Q**H * C       C * Q**H</span>
+<a id="ln-2069" name="ln-2069" href="#ln-2069"></a><span class="c">!&gt;                 SIDE = 'L'     SIDE = 'R'</span>
+<a id="ln-2070" name="ln-2070" href="#ln-2070"></a><span class="c">!&gt; TRANS = 'N':      Q * C          C * Q</span>
+<a id="ln-2071" name="ln-2071" href="#ln-2071"></a><span class="c">!&gt; TRANS = 'C':      Q**H * C       C * Q**H</span>
 <a id="ln-2072" name="ln-2072" href="#ln-2072"></a><span class="c">!&gt;```</span>
 <a id="ln-2073" name="ln-2073" href="#ln-2073"></a><span class="c">!&gt; where Q is a complex unitary matrix defined as the product of k</span>
 <a id="ln-2074" name="ln-2074" href="#ln-2074"></a><span class="c">!&gt; elementary reflectors</span>
 <a id="ln-2075" name="ln-2075" href="#ln-2075"></a><span class="c">!&gt;</span>
 <a id="ln-2076" name="ln-2076" href="#ln-2076"></a><span class="c">!&gt; \( Q = H(1) H(2) \cdots H(k) \)</span>
 <a id="ln-2077" name="ln-2077" href="#ln-2077"></a><span class="c">!&gt; as returned by [[f77_geqrf:cgeqrf]].</span>
-<a id="ln-2078" name="ln-2078" href="#ln-2078"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = &#39;L&#39;`</span>
-<a id="ln-2079" name="ln-2079" href="#ln-2079"></a><span class="c">!&gt; and of order \( N \) if `SIDE = &#39;R&#39;`.</span>
+<a id="ln-2078" name="ln-2078" href="#ln-2078"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = 'L'`</span>
+<a id="ln-2079" name="ln-2079" href="#ln-2079"></a><span class="c">!&gt; and of order \( N \) if `SIDE = 'R'`.</span>
 <a id="ln-2080" name="ln-2080" href="#ln-2080"></a><span class="k">pure subroutine </span><span class="n">cunm2r</span><span class="p">(</span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="n">trans</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">tau</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ldc</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
 <a id="ln-2081" name="ln-2081" href="#ln-2081"></a><span class="w">    </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">REAL32</span>
 <a id="ln-2082" name="ln-2082" href="#ln-2082"></a><span class="w">    </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">side</span>
@@ -2263,17 +2263,17 @@
 <a id="ln-2096" name="ln-2096" href="#ln-2096"></a><span class="c">!&gt; See also: [[mfi_unm2r]], [[unm2r]].</span>
 <a id="ln-2097" name="ln-2097" href="#ln-2097"></a><span class="c">!&gt; This routine overwrites the general complex \(M \times N\) matrix \( C \) with</span>
 <a id="ln-2098" name="ln-2098" href="#ln-2098"></a><span class="c">!&gt;```fortran</span>
-<a id="ln-2099" name="ln-2099" href="#ln-2099"></a><span class="c">!&gt;                 SIDE = &#39;L&#39;     SIDE = &#39;R&#39;</span>
-<a id="ln-2100" name="ln-2100" href="#ln-2100"></a><span class="c">!&gt; TRANS = &#39;N&#39;:      Q * C          C * Q</span>
-<a id="ln-2101" name="ln-2101" href="#ln-2101"></a><span class="c">!&gt; TRANS = &#39;C&#39;:      Q**H * C       C * Q**H</span>
+<a id="ln-2099" name="ln-2099" href="#ln-2099"></a><span class="c">!&gt;                 SIDE = 'L'     SIDE = 'R'</span>
+<a id="ln-2100" name="ln-2100" href="#ln-2100"></a><span class="c">!&gt; TRANS = 'N':      Q * C          C * Q</span>
+<a id="ln-2101" name="ln-2101" href="#ln-2101"></a><span class="c">!&gt; TRANS = 'C':      Q**H * C       C * Q**H</span>
 <a id="ln-2102" name="ln-2102" href="#ln-2102"></a><span class="c">!&gt;```</span>
 <a id="ln-2103" name="ln-2103" href="#ln-2103"></a><span class="c">!&gt; where Q is a complex unitary matrix defined as the product of k</span>
 <a id="ln-2104" name="ln-2104" href="#ln-2104"></a><span class="c">!&gt; elementary reflectors</span>
 <a id="ln-2105" name="ln-2105" href="#ln-2105"></a><span class="c">!&gt;</span>
 <a id="ln-2106" name="ln-2106" href="#ln-2106"></a><span class="c">!&gt; \( Q = H(1) H(2) \cdots H(k) \)</span>
 <a id="ln-2107" name="ln-2107" href="#ln-2107"></a><span class="c">!&gt; as returned by [[f77_geqrf:zgeqrf]].</span>
-<a id="ln-2108" name="ln-2108" href="#ln-2108"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = &#39;L&#39;`</span>
-<a id="ln-2109" name="ln-2109" href="#ln-2109"></a><span class="c">!&gt; and of order \( N \) if `SIDE = &#39;R&#39;`.</span>
+<a id="ln-2108" name="ln-2108" href="#ln-2108"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = 'L'`</span>
+<a id="ln-2109" name="ln-2109" href="#ln-2109"></a><span class="c">!&gt; and of order \( N \) if `SIDE = 'R'`.</span>
 <a id="ln-2110" name="ln-2110" href="#ln-2110"></a><span class="k">pure subroutine </span><span class="n">zunm2r</span><span class="p">(</span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="n">trans</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">tau</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ldc</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
 <a id="ln-2111" name="ln-2111" href="#ln-2111"></a><span class="w">    </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">REAL64</span>
 <a id="ln-2112" name="ln-2112" href="#ln-2112"></a><span class="w">    </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">side</span>
@@ -2298,17 +2298,17 @@
 <a id="ln-2131" name="ln-2131" href="#ln-2131"></a><span class="c">!&gt; See also: [[mfi_unmr2]], [[unmr2]].</span>
 <a id="ln-2132" name="ln-2132" href="#ln-2132"></a><span class="c">!&gt; This routine overwrites the general complex \(M \times N\) matrix \( C \) with</span>
 <a id="ln-2133" name="ln-2133" href="#ln-2133"></a><span class="c">!&gt;```fortran</span>
-<a id="ln-2134" name="ln-2134" href="#ln-2134"></a><span class="c">!&gt;                 SIDE = &#39;L&#39;     SIDE = &#39;R&#39;</span>
-<a id="ln-2135" name="ln-2135" href="#ln-2135"></a><span class="c">!&gt; TRANS = &#39;N&#39;:      Q * C          C * Q</span>
-<a id="ln-2136" name="ln-2136" href="#ln-2136"></a><span class="c">!&gt; TRANS = &#39;C&#39;:      Q**H * C       C * Q**H</span>
+<a id="ln-2134" name="ln-2134" href="#ln-2134"></a><span class="c">!&gt;                 SIDE = 'L'     SIDE = 'R'</span>
+<a id="ln-2135" name="ln-2135" href="#ln-2135"></a><span class="c">!&gt; TRANS = 'N':      Q * C          C * Q</span>
+<a id="ln-2136" name="ln-2136" href="#ln-2136"></a><span class="c">!&gt; TRANS = 'C':      Q**H * C       C * Q**H</span>
 <a id="ln-2137" name="ln-2137" href="#ln-2137"></a><span class="c">!&gt;```</span>
 <a id="ln-2138" name="ln-2138" href="#ln-2138"></a><span class="c">!&gt; where Q is a complex unitary matrix defined as the product of k</span>
 <a id="ln-2139" name="ln-2139" href="#ln-2139"></a><span class="c">!&gt; elementary reflectors</span>
 <a id="ln-2140" name="ln-2140" href="#ln-2140"></a><span class="c">!&gt;</span>
 <a id="ln-2141" name="ln-2141" href="#ln-2141"></a><span class="c">!&gt; \( Q = H(1)^\dagger H(2)^\dagger \cdots H(k)^\dagger \)</span>
 <a id="ln-2142" name="ln-2142" href="#ln-2142"></a><span class="c">!&gt; as returned by [[f77_gerqf:cgerqf]].</span>
-<a id="ln-2143" name="ln-2143" href="#ln-2143"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = &#39;L&#39;`</span>
-<a id="ln-2144" name="ln-2144" href="#ln-2144"></a><span class="c">!&gt; and of order \( N \) if `SIDE = &#39;R&#39;`.</span>
+<a id="ln-2143" name="ln-2143" href="#ln-2143"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = 'L'`</span>
+<a id="ln-2144" name="ln-2144" href="#ln-2144"></a><span class="c">!&gt; and of order \( N \) if `SIDE = 'R'`.</span>
 <a id="ln-2145" name="ln-2145" href="#ln-2145"></a><span class="k">pure subroutine </span><span class="n">cunmr2</span><span class="p">(</span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="n">trans</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">tau</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ldc</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
 <a id="ln-2146" name="ln-2146" href="#ln-2146"></a><span class="w">    </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">REAL32</span>
 <a id="ln-2147" name="ln-2147" href="#ln-2147"></a><span class="w">    </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">side</span>
@@ -2328,17 +2328,17 @@
 <a id="ln-2161" name="ln-2161" href="#ln-2161"></a><span class="c">!&gt; See also: [[mfi_unmr2]], [[unmr2]].</span>
 <a id="ln-2162" name="ln-2162" href="#ln-2162"></a><span class="c">!&gt; This routine overwrites the general complex \(M \times N\) matrix \( C \) with</span>
 <a id="ln-2163" name="ln-2163" href="#ln-2163"></a><span class="c">!&gt;```fortran</span>
-<a id="ln-2164" name="ln-2164" href="#ln-2164"></a><span class="c">!&gt;                 SIDE = &#39;L&#39;     SIDE = &#39;R&#39;</span>
-<a id="ln-2165" name="ln-2165" href="#ln-2165"></a><span class="c">!&gt; TRANS = &#39;N&#39;:      Q * C          C * Q</span>
-<a id="ln-2166" name="ln-2166" href="#ln-2166"></a><span class="c">!&gt; TRANS = &#39;C&#39;:      Q**H * C       C * Q**H</span>
+<a id="ln-2164" name="ln-2164" href="#ln-2164"></a><span class="c">!&gt;                 SIDE = 'L'     SIDE = 'R'</span>
+<a id="ln-2165" name="ln-2165" href="#ln-2165"></a><span class="c">!&gt; TRANS = 'N':      Q * C          C * Q</span>
+<a id="ln-2166" name="ln-2166" href="#ln-2166"></a><span class="c">!&gt; TRANS = 'C':      Q**H * C       C * Q**H</span>
 <a id="ln-2167" name="ln-2167" href="#ln-2167"></a><span class="c">!&gt;```</span>
 <a id="ln-2168" name="ln-2168" href="#ln-2168"></a><span class="c">!&gt; where Q is a complex unitary matrix defined as the product of k</span>
 <a id="ln-2169" name="ln-2169" href="#ln-2169"></a><span class="c">!&gt; elementary reflectors</span>
 <a id="ln-2170" name="ln-2170" href="#ln-2170"></a><span class="c">!&gt;</span>
 <a id="ln-2171" name="ln-2171" href="#ln-2171"></a><span class="c">!&gt; \( Q = H(1)^\dagger H(2)^\dagger \cdots H(k)^\dagger \)</span>
 <a id="ln-2172" name="ln-2172" href="#ln-2172"></a><span class="c">!&gt; as returned by [[f77_gerqf:zgerqf]].</span>
-<a id="ln-2173" name="ln-2173" href="#ln-2173"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = &#39;L&#39;`</span>
-<a id="ln-2174" name="ln-2174" href="#ln-2174"></a><span class="c">!&gt; and of order \( N \) if `SIDE = &#39;R&#39;`.</span>
+<a id="ln-2173" name="ln-2173" href="#ln-2173"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = 'L'`</span>
+<a id="ln-2174" name="ln-2174" href="#ln-2174"></a><span class="c">!&gt; and of order \( N \) if `SIDE = 'R'`.</span>
 <a id="ln-2175" name="ln-2175" href="#ln-2175"></a><span class="k">pure subroutine </span><span class="n">zunmr2</span><span class="p">(</span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="n">trans</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">tau</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ldc</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
 <a id="ln-2176" name="ln-2176" href="#ln-2176"></a><span class="w">    </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">REAL64</span>
 <a id="ln-2177" name="ln-2177" href="#ln-2177"></a><span class="w">    </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">side</span>
@@ -2363,17 +2363,17 @@
 <a id="ln-2196" name="ln-2196" href="#ln-2196"></a><span class="c">!&gt; See also: [[mfi_unmqr]], [[unmqr]].</span>
 <a id="ln-2197" name="ln-2197" href="#ln-2197"></a><span class="c">!&gt; This routine overwrites the general complex \(M \times N\) matrix \( C \) with</span>
 <a id="ln-2198" name="ln-2198" href="#ln-2198"></a><span class="c">!&gt;```fortran</span>
-<a id="ln-2199" name="ln-2199" href="#ln-2199"></a><span class="c">!&gt;                 SIDE = &#39;L&#39;     SIDE = &#39;R&#39;</span>
-<a id="ln-2200" name="ln-2200" href="#ln-2200"></a><span class="c">!&gt; TRANS = &#39;N&#39;:      Q * C          C * Q</span>
-<a id="ln-2201" name="ln-2201" href="#ln-2201"></a><span class="c">!&gt; TRANS = &#39;C&#39;:      Q**H * C       C * Q**H</span>
+<a id="ln-2199" name="ln-2199" href="#ln-2199"></a><span class="c">!&gt;                 SIDE = 'L'     SIDE = 'R'</span>
+<a id="ln-2200" name="ln-2200" href="#ln-2200"></a><span class="c">!&gt; TRANS = 'N':      Q * C          C * Q</span>
+<a id="ln-2201" name="ln-2201" href="#ln-2201"></a><span class="c">!&gt; TRANS = 'C':      Q**H * C       C * Q**H</span>
 <a id="ln-2202" name="ln-2202" href="#ln-2202"></a><span class="c">!&gt;```</span>
 <a id="ln-2203" name="ln-2203" href="#ln-2203"></a><span class="c">!&gt; where Q is a complex unitary matrix defined as the product of k</span>
 <a id="ln-2204" name="ln-2204" href="#ln-2204"></a><span class="c">!&gt; elementary reflectors</span>
 <a id="ln-2205" name="ln-2205" href="#ln-2205"></a><span class="c">!&gt;</span>
 <a id="ln-2206" name="ln-2206" href="#ln-2206"></a><span class="c">!&gt; \( Q = H(1) H(2) \cdots H(k) \)</span>
 <a id="ln-2207" name="ln-2207" href="#ln-2207"></a><span class="c">!&gt; as returned by [[f77_geqrf:cgeqrf]].</span>
-<a id="ln-2208" name="ln-2208" href="#ln-2208"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = &#39;L&#39;`</span>
-<a id="ln-2209" name="ln-2209" href="#ln-2209"></a><span class="c">!&gt; and of order \( N \) if `SIDE = &#39;R&#39;`.</span>
+<a id="ln-2208" name="ln-2208" href="#ln-2208"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = 'L'`</span>
+<a id="ln-2209" name="ln-2209" href="#ln-2209"></a><span class="c">!&gt; and of order \( N \) if `SIDE = 'R'`.</span>
 <a id="ln-2210" name="ln-2210" href="#ln-2210"></a><span class="k">pure subroutine </span><span class="n">cunmqr</span><span class="p">(</span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="n">trans</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">tau</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ldc</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">lwork</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
 <a id="ln-2211" name="ln-2211" href="#ln-2211"></a><span class="w">    </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">REAL32</span>
 <a id="ln-2212" name="ln-2212" href="#ln-2212"></a><span class="w">    </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">side</span>
@@ -2394,17 +2394,17 @@
 <a id="ln-2227" name="ln-2227" href="#ln-2227"></a><span class="c">!&gt; See also: [[mfi_unmqr]], [[unmqr]].</span>
 <a id="ln-2228" name="ln-2228" href="#ln-2228"></a><span class="c">!&gt; This routine overwrites the general complex \(M \times N\) matrix \( C \) with</span>
 <a id="ln-2229" name="ln-2229" href="#ln-2229"></a><span class="c">!&gt;```fortran</span>
-<a id="ln-2230" name="ln-2230" href="#ln-2230"></a><span class="c">!&gt;                 SIDE = &#39;L&#39;     SIDE = &#39;R&#39;</span>
-<a id="ln-2231" name="ln-2231" href="#ln-2231"></a><span class="c">!&gt; TRANS = &#39;N&#39;:      Q * C          C * Q</span>
-<a id="ln-2232" name="ln-2232" href="#ln-2232"></a><span class="c">!&gt; TRANS = &#39;C&#39;:      Q**H * C       C * Q**H</span>
+<a id="ln-2230" name="ln-2230" href="#ln-2230"></a><span class="c">!&gt;                 SIDE = 'L'     SIDE = 'R'</span>
+<a id="ln-2231" name="ln-2231" href="#ln-2231"></a><span class="c">!&gt; TRANS = 'N':      Q * C          C * Q</span>
+<a id="ln-2232" name="ln-2232" href="#ln-2232"></a><span class="c">!&gt; TRANS = 'C':      Q**H * C       C * Q**H</span>
 <a id="ln-2233" name="ln-2233" href="#ln-2233"></a><span class="c">!&gt;```</span>
 <a id="ln-2234" name="ln-2234" href="#ln-2234"></a><span class="c">!&gt; where Q is a complex unitary matrix defined as the product of k</span>
 <a id="ln-2235" name="ln-2235" href="#ln-2235"></a><span class="c">!&gt; elementary reflectors</span>
 <a id="ln-2236" name="ln-2236" href="#ln-2236"></a><span class="c">!&gt;</span>
 <a id="ln-2237" name="ln-2237" href="#ln-2237"></a><span class="c">!&gt; \( Q = H(1) H(2) \cdots H(k) \)</span>
 <a id="ln-2238" name="ln-2238" href="#ln-2238"></a><span class="c">!&gt; as returned by [[f77_geqrf:zgeqrf]].</span>
-<a id="ln-2239" name="ln-2239" href="#ln-2239"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = &#39;L&#39;`</span>
-<a id="ln-2240" name="ln-2240" href="#ln-2240"></a><span class="c">!&gt; and of order \( N \) if `SIDE = &#39;R&#39;`.</span>
+<a id="ln-2239" name="ln-2239" href="#ln-2239"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = 'L'`</span>
+<a id="ln-2240" name="ln-2240" href="#ln-2240"></a><span class="c">!&gt; and of order \( N \) if `SIDE = 'R'`.</span>
 <a id="ln-2241" name="ln-2241" href="#ln-2241"></a><span class="k">pure subroutine </span><span class="n">zunmqr</span><span class="p">(</span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="n">trans</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">tau</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ldc</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">lwork</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
 <a id="ln-2242" name="ln-2242" href="#ln-2242"></a><span class="w">    </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">REAL64</span>
 <a id="ln-2243" name="ln-2243" href="#ln-2243"></a><span class="w">    </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">side</span>
@@ -2430,17 +2430,17 @@
 <a id="ln-2263" name="ln-2263" href="#ln-2263"></a><span class="c">!&gt; See also: [[mfi_unmrq]], [[unmrq]].</span>
 <a id="ln-2264" name="ln-2264" href="#ln-2264"></a><span class="c">!&gt; This routine overwrites the general complex \(M \times N\) matrix \( C \) with</span>
 <a id="ln-2265" name="ln-2265" href="#ln-2265"></a><span class="c">!&gt;```fortran</span>
-<a id="ln-2266" name="ln-2266" href="#ln-2266"></a><span class="c">!&gt;                 SIDE = &#39;L&#39;     SIDE = &#39;R&#39;</span>
-<a id="ln-2267" name="ln-2267" href="#ln-2267"></a><span class="c">!&gt; TRANS = &#39;N&#39;:      Q * C          C * Q</span>
-<a id="ln-2268" name="ln-2268" href="#ln-2268"></a><span class="c">!&gt; TRANS = &#39;C&#39;:      Q**H * C       C * Q**H</span>
+<a id="ln-2266" name="ln-2266" href="#ln-2266"></a><span class="c">!&gt;                 SIDE = 'L'     SIDE = 'R'</span>
+<a id="ln-2267" name="ln-2267" href="#ln-2267"></a><span class="c">!&gt; TRANS = 'N':      Q * C          C * Q</span>
+<a id="ln-2268" name="ln-2268" href="#ln-2268"></a><span class="c">!&gt; TRANS = 'C':      Q**H * C       C * Q**H</span>
 <a id="ln-2269" name="ln-2269" href="#ln-2269"></a><span class="c">!&gt;```</span>
 <a id="ln-2270" name="ln-2270" href="#ln-2270"></a><span class="c">!&gt; where Q is a complex unitary matrix defined as the product of k</span>
 <a id="ln-2271" name="ln-2271" href="#ln-2271"></a><span class="c">!&gt; elementary reflectors</span>
 <a id="ln-2272" name="ln-2272" href="#ln-2272"></a><span class="c">!&gt;</span>
 <a id="ln-2273" name="ln-2273" href="#ln-2273"></a><span class="c">!&gt; \( Q = H(1)^\dagger H(2)^\dagger \cdots H(k)^\dagger \)</span>
 <a id="ln-2274" name="ln-2274" href="#ln-2274"></a><span class="c">!&gt; as returned by [[f77_gerqf:cgerqf]].</span>
-<a id="ln-2275" name="ln-2275" href="#ln-2275"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = &#39;L&#39;`</span>
-<a id="ln-2276" name="ln-2276" href="#ln-2276"></a><span class="c">!&gt; and of order \( N \) if `SIDE = &#39;R&#39;`.</span>
+<a id="ln-2275" name="ln-2275" href="#ln-2275"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = 'L'`</span>
+<a id="ln-2276" name="ln-2276" href="#ln-2276"></a><span class="c">!&gt; and of order \( N \) if `SIDE = 'R'`.</span>
 <a id="ln-2277" name="ln-2277" href="#ln-2277"></a><span class="k">pure subroutine </span><span class="n">cunmrq</span><span class="p">(</span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="n">trans</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">tau</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ldc</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">lwork</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
 <a id="ln-2278" name="ln-2278" href="#ln-2278"></a><span class="w">    </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">REAL32</span>
 <a id="ln-2279" name="ln-2279" href="#ln-2279"></a><span class="w">    </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">side</span>
@@ -2461,17 +2461,17 @@
 <a id="ln-2294" name="ln-2294" href="#ln-2294"></a><span class="c">!&gt; See also: [[mfi_unmrq]], [[unmrq]].</span>
 <a id="ln-2295" name="ln-2295" href="#ln-2295"></a><span class="c">!&gt; This routine overwrites the general complex \(M \times N\) matrix \( C \) with</span>
 <a id="ln-2296" name="ln-2296" href="#ln-2296"></a><span class="c">!&gt;```fortran</span>
-<a id="ln-2297" name="ln-2297" href="#ln-2297"></a><span class="c">!&gt;                 SIDE = &#39;L&#39;     SIDE = &#39;R&#39;</span>
-<a id="ln-2298" name="ln-2298" href="#ln-2298"></a><span class="c">!&gt; TRANS = &#39;N&#39;:      Q * C          C * Q</span>
-<a id="ln-2299" name="ln-2299" href="#ln-2299"></a><span class="c">!&gt; TRANS = &#39;C&#39;:      Q**H * C       C * Q**H</span>
+<a id="ln-2297" name="ln-2297" href="#ln-2297"></a><span class="c">!&gt;                 SIDE = 'L'     SIDE = 'R'</span>
+<a id="ln-2298" name="ln-2298" href="#ln-2298"></a><span class="c">!&gt; TRANS = 'N':      Q * C          C * Q</span>
+<a id="ln-2299" name="ln-2299" href="#ln-2299"></a><span class="c">!&gt; TRANS = 'C':      Q**H * C       C * Q**H</span>
 <a id="ln-2300" name="ln-2300" href="#ln-2300"></a><span class="c">!&gt;```</span>
 <a id="ln-2301" name="ln-2301" href="#ln-2301"></a><span class="c">!&gt; where Q is a complex unitary matrix defined as the product of k</span>
 <a id="ln-2302" name="ln-2302" href="#ln-2302"></a><span class="c">!&gt; elementary reflectors</span>
 <a id="ln-2303" name="ln-2303" href="#ln-2303"></a><span class="c">!&gt;</span>
 <a id="ln-2304" name="ln-2304" href="#ln-2304"></a><span class="c">!&gt; \( Q = H(1)^\dagger H(2)^\dagger \cdots H(k)^\dagger \)</span>
 <a id="ln-2305" name="ln-2305" href="#ln-2305"></a><span class="c">!&gt; as returned by [[f77_gerqf:zgerqf]].</span>
-<a id="ln-2306" name="ln-2306" href="#ln-2306"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = &#39;L&#39;`</span>
-<a id="ln-2307" name="ln-2307" href="#ln-2307"></a><span class="c">!&gt; and of order \( N \) if `SIDE = &#39;R&#39;`.</span>
+<a id="ln-2306" name="ln-2306" href="#ln-2306"></a><span class="c">!&gt; \( Q \) is of order \( M \) if `SIDE = 'L'`</span>
+<a id="ln-2307" name="ln-2307" href="#ln-2307"></a><span class="c">!&gt; and of order \( N \) if `SIDE = 'R'`.</span>
 <a id="ln-2308" name="ln-2308" href="#ln-2308"></a><span class="k">pure subroutine </span><span class="n">zunmrq</span><span class="p">(</span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="n">trans</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"> </span><span class="n">tau</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ldc</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">lwork</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
 <a id="ln-2309" name="ln-2309" href="#ln-2309"></a><span class="w">    </span><span class="k">import</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">REAL64</span>
 <a id="ln-2310" name="ln-2310" href="#ln-2310"></a><span class="w">    </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">side</span>

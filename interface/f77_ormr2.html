@@ -173,9 +173,9 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         <p>Original interface for SORMR2
  See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a>ormr2</a>.
  This routine overwrites the general complex <script type="math/tex">M \times N</script> matrix <script type="math/tex"> C </script> with</p>
-<div class="codehilite"><pre><span></span><code><span class="w">                 </span><span class="n">SIDE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;L&#39;</span><span class="w">     </span><span class="n">SIDE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;R&#39;</span>
-<span class="w"> </span><span class="n">TRANS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;N&#39;</span><span class="p">:</span><span class="w">      </span><span class="n">Q</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">C</span><span class="w">          </span><span class="n">C</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Q</span>
-<span class="w"> </span><span class="n">TRANS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;C&#39;</span><span class="p">:</span><span class="w">      </span><span class="n">Q</span><span class="o">**</span><span class="n">H</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">C</span><span class="w">       </span><span class="n">C</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Q</span><span class="o">**</span><span class="n">H</span>
+<div class="codehilite"><pre><span></span><code><span class="w">                 </span><span class="n">SIDE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'L'</span><span class="w">     </span><span class="n">SIDE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'R'</span>
+<span class="w"> </span><span class="n">TRANS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'N'</span><span class="p">:</span><span class="w">      </span><span class="n">Q</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">C</span><span class="w">          </span><span class="n">C</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Q</span>
+<span class="w"> </span><span class="n">TRANS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'C'</span><span class="p">:</span><span class="w">      </span><span class="n">Q</span><span class="o">**</span><span class="n">H</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">C</span><span class="w">       </span><span class="n">C</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Q</span><span class="o">**</span><span class="n">H</span>
 </code></pre></div>
 
 <p>where Q is a complex unitary matrix defined as the product of k
@@ -199,7 +199,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-side~9"></span>
+              <span class="anchor" id="variable-side~19"></span>
               character(len=1),
             </td>
 <td>intent(in)</td>
@@ -214,7 +214,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-trans~49"></span>
+              <span class="anchor" id="variable-trans~59"></span>
               character(len=1),
             </td>
 <td>intent(in)</td>
@@ -229,7 +229,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-m~73"></span>
+              <span class="anchor" id="variable-m~103"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -244,7 +244,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~177"></span>
+              <span class="anchor" id="variable-n~248"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -259,7 +259,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-k~25"></span>
+              <span class="anchor" id="variable-k~35"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -274,7 +274,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~137"></span>
+              <span class="anchor" id="variable-a~183"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -289,7 +289,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-lda~133"></span>
+              <span class="anchor" id="variable-lda~169"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -319,7 +319,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-c~35"></span>
+              <span class="anchor" id="variable-c~39"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -334,7 +334,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ldc~15"></span>
+              <span class="anchor" id="variable-ldc~19"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -391,9 +391,9 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         <p>Original interface for DORMR2
  See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a>ormr2</a>.
  This routine overwrites the general complex <script type="math/tex">M \times N</script> matrix <script type="math/tex"> C </script> with</p>
-<div class="codehilite"><pre><span></span><code><span class="w">                 </span><span class="n">SIDE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;L&#39;</span><span class="w">     </span><span class="n">SIDE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;R&#39;</span>
-<span class="w"> </span><span class="n">TRANS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;N&#39;</span><span class="p">:</span><span class="w">      </span><span class="n">Q</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">C</span><span class="w">          </span><span class="n">C</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Q</span>
-<span class="w"> </span><span class="n">TRANS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;C&#39;</span><span class="p">:</span><span class="w">      </span><span class="n">Q</span><span class="o">**</span><span class="n">H</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">C</span><span class="w">       </span><span class="n">C</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Q</span><span class="o">**</span><span class="n">H</span>
+<div class="codehilite"><pre><span></span><code><span class="w">                 </span><span class="n">SIDE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'L'</span><span class="w">     </span><span class="n">SIDE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'R'</span>
+<span class="w"> </span><span class="n">TRANS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'N'</span><span class="p">:</span><span class="w">      </span><span class="n">Q</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">C</span><span class="w">          </span><span class="n">C</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Q</span>
+<span class="w"> </span><span class="n">TRANS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'C'</span><span class="p">:</span><span class="w">      </span><span class="n">Q</span><span class="o">**</span><span class="n">H</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">C</span><span class="w">       </span><span class="n">C</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Q</span><span class="o">**</span><span class="n">H</span>
 </code></pre></div>
 
 <p>where Q is a complex unitary matrix defined as the product of k
@@ -417,7 +417,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-side~10"></span>
+              <span class="anchor" id="variable-side~20"></span>
               character(len=1),
             </td>
 <td>intent(in)</td>
@@ -432,7 +432,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-trans~50"></span>
+              <span class="anchor" id="variable-trans~60"></span>
               character(len=1),
             </td>
 <td>intent(in)</td>
@@ -447,7 +447,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-m~74"></span>
+              <span class="anchor" id="variable-m~104"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -462,7 +462,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~178"></span>
+              <span class="anchor" id="variable-n~249"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -477,7 +477,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-k~26"></span>
+              <span class="anchor" id="variable-k~36"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -492,7 +492,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~138"></span>
+              <span class="anchor" id="variable-a~184"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -507,7 +507,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-lda~134"></span>
+              <span class="anchor" id="variable-lda~170"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -537,7 +537,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-c~36"></span>
+              <span class="anchor" id="variable-c~40"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -552,7 +552,7 @@ See also: <a href="../interface/mfi_ormr2.html">mfi_ormr2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ldc~16"></span>
+              <span class="anchor" id="variable-ldc~20"></span>
               integer,
             </td>
 <td>intent(in)</td>
