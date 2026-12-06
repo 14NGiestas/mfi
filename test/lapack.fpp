@@ -16,6 +16,7 @@
 #:include "test/lapack/macros/ormqr.fypp"
 #:include "test/lapack/macros/pocon.fypp"
 #:include "test/lapack/macros/potrf_potri.fypp"
+#:include "test/lapack/macros/potrs.fypp"
 #:include "test/lapack/macros/sytrf.fypp"
 #:include "test/lapack/macros/trtrs.fypp"
 
@@ -34,6 +35,7 @@
      ('?ormqr', REAL_TYPES,       ormqr),                                   &
      ('?pocon', DEFAULT_TYPES,    pocon),                                   &
      ('?potrf', DEFAULT_TYPES,    potrf_potri),                             &
+     ('?potrs', DEFAULT_TYPES,    potrs),                                   &
      ('?sytrf', REAL_TYPES,       sytrf),                                   &
      ('?trtrs', DEFAULT_TYPES,    trtrs),                                   &
      ('?ungqr', COMPLEX_TYPES,    orgqr),                                   &
