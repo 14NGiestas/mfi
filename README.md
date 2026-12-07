@@ -363,6 +363,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 
 | Status | Name  | Description |
 |--------|-------|-------------|
+| :+1: | geqr2 | QR factorization (unblocked) |
+| :+1: | gerq2 | RQ factorization (unblocked) |
 | :+1: | geqrf | QR factorization |
 | :+1: | gerqf | RQ factorization |
 | :+1: | getrf | LU factorization |
