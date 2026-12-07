@@ -1,0 +1,24 @@
+#:def gtsv(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Solves the tridiagonal linear system \( A X = B \).
+pure subroutine ${MFI_NAME}$(dl, d, du, b, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, dl(:), d(:), du(:))
+@:args(${type(wp)}$, inout, b(:,:))
+@:optional(integer, out, info)
+    integer :: n, nrhs, ldb
+    ldb = max(1,size(b,1))
+    n = size(d)
+    nrhs = size(b,2)
+    if (size(b,1) < max(1,n) .or. size(dl) < max(0,n-1) .or. size(du) < max(0,n-1)) then
+        local_info = -1001
+    else
+        call ${F77_NAME}$(n,nrhs,dl,d,du,b,ldb,local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef

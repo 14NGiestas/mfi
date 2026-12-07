@@ -1,0 +1,56 @@
+#:def gtsv(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NRHS = 2
+    ${type(wp)}$ :: DL(N-1), D(N), DU(N-1), B(N,NRHS), B_rf(N,NRHS)
+    ${type(wp)}$ :: DL_in(N-1), D_in(N), DU_in(N-1), B_in(N,NRHS)
+    integer :: info, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Tridiagonal matrix (-1, 4, -1) and two right-hand sides
+    DL = -1.0_wp
+    D = 4.0_wp
+    DU = -1.0_wp
+    B = reshape([1.0_wp, 2.0_wp, 3.0_wp, 4.0_wp, &
+                -1.0_wp, 0.5_wp, 2.0_wp, 1.0_wp], [N,NRHS])
+
+    ! Test f77 interface
+    DL_in = DL
+    D_in = D
+    DU_in = DU
+    B_in = B
+    call ${f77}$(N, NRHS, DL_in, D_in, DU_in, B_in, N, info_rf)
+    B_rf = B_in
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface (short form)
+    DL_in = DL
+    D_in = D
+    DU_in = DU
+    B_in = B
+    call mfi_${f77}$(DL_in, D_in, DU_in, B_in, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Test mfi interface (full form)
+    DL_in = DL
+    D_in = D
+    DU_in = DU
+    B_in = B
+    call ${mfi}$(DL_in, D_in, DU_in, B_in, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
