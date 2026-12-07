@@ -1,5 +1,7 @@
 #:def lartg(f77,f90,mfi,pfxs,suffix='')
 #:set wp = pfxs[0]
+#:set f_expr = 'cmplx(3.0_wp, 0.0_wp, wp)' if wp in ['c','z'] else '3.0_wp'
+#:set g_expr = '2.0_wp * cmplx(2.0_wp, 0.0_wp, wp)' if wp in ['c','z'] else '2.0_wp * 2.0_wp'
 subroutine test_${f77 + suffix}$
     use f77_lapack, only: ${f77}$
     use mfi_blas
@@ -17,7 +19,7 @@ subroutine test_${f77 + suffix}$
     f = 3.0_wp
     g = 4.0_wp
     call ${f77}$(f, g, c_rf, s_rf, r_rf)
-    call mfi_${f77}$(3.0_wp, 2.0_wp * 2.0_wp, c_mfi, s_mfi, r_mfi)
+    call mfi_${f77}$(${f_expr}$, ${g_expr}$, c_mfi, s_mfi, r_mfi)
     call assert(abs(c_mfi - c_rf) < sqrt(epsilon(1.0_wp)) .and. &
         abs(s_mfi - s_rf) < sqrt(epsilon(1.0_wp)) .and. &
         abs(r_mfi - r_rf) < sqrt(epsilon(1.0_wp)), &
