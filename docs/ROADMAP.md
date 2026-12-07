@@ -1,0 +1,65 @@
+# LAPACK Coverage Roadmap
+
+Roadmap for MFI's LAPACK coverage, generated on 2026-12-07 by comparing the
+Reference-LAPACK `SRC` file listing (994 source files) against the coverage
+tables in `README.md`. Base routine names are the file stems with the
+`.f`/`.f90` extension and one leading `s`/`d`/`c`/`z` type prefix removed
+(e.g. `sgeqrf` → `geqrf`, `dlamch` → `lamch`), deduplicated. A routine counts
+as covered when the README lists it with `:+1:`, `f77`, or `mfi_<name>`.
+Regenerate the source listing with:
+
+```sh
+gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | grep -E '\.(f|f90)$'
+```
+
+**Summary:** 697 LAPACK base routines · 50 covered by MFI · 647 missing · 234 of the missing are auxiliary helpers.
+
+(README also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
+
+## Missing driver routines
+
+| Family | Missing routines |
+|--------|------------------|
+| General eigen (nonsymmetric) | ?gees, ?geev, ?geevx, ?gges, ?ggev, ?ggevx |
+| SVD | ?gesdd, ?gejsv, ?bdsqr, ?bdsdc |
+| Simple linear solvers | ?gbsv, ?gbsvx, ?gesvx, ?gtsv, ?gtsvx, ?ptsv, ?ptsvx, ?hesv, ?hesvx, ?hpsv, ?hpsvx, ?sysv, ?sysvx, ?posv, ?posvx, ?pbsv, ?pbsvx, ?ppsv, ?ppsvx, ?spsv, ?spsvx, ?sposv, ?sgesv |
+| Symmetric/Hermitian eigen | ?heev, ?syev, ?syevd, ?syevr, ?syevx, ?hbev, ?hbevd, ?hbevx, ?sbev, ?sbevd, ?sbevx, ?hpev, ?hpevd, ?hpevx, ?spev, ?spevd, ?spevx, ?stev, ?stevd, ?stevr, ?stevx |
+| Generalized symmetric/Hermitian eigen | ?hegv, ?hegvx, ?hbgv, ?hbgvd, ?hbgvx, ?hpgv, ?hpgvd, ?hpgvx, ?sygv, ?sygvd, ?sygvx, ?sbgv, ?sbgvd, ?sbgvx, ?spgv, ?spgvd, ?spgvx |
+| CS decomposition | ?bbcsd, ?orcsd, ?uncsd |
+
+`?hegvd` is already covered and is not listed. `?sposv` and `?sgesv` are the
+mixed-precision iterative-refinement drivers.
+
+Variant-specific routines (`?*_2stage`, `?*_aa`, `?*_rk`, `?*_rook`, `?*xx`)
+are excluded from this list. The suffix-based classification also flags
+`?b2st_kernels`, which are 2-stage tridiagonal reduction kernels rather than
+drivers.
+
+## Notable other computational routines
+
+| Family | Missing routines |
+|--------|------------------|
+| Tall-skinny QR (TSQR) | ?gelq, ?gelqf, ?gelqt, ?gemqr, ?gemqrt, ?geqr, ?geqrt, ?getsqrhrt, ?orgtsqr, ?ungtsqr |
+| Pivoted QR | ?geqp3, ?geqp3rk |
+| Hessenberg/Schur | ?gehrd, ?hseqr, ?hsein, ?hgeqz |
+| Eigenvectors / invariant subspaces | ?trevc, ?trsna, ?trsen, ?trsyl, ?tgevc, ?tgsen, ?tgsyl |
+| RZ factorization | ?tzrzf, ?ormrz, ?unmrz |
+| Cholesky with pivoting | ?pstrf, ?pstf2 |
+| SVD extras | ?gesvj, ?gesvdq, ?gesvdx, ?bdsvdx |
+| Generalized eigen reduction | ?hegst, ?hbgst, ?hpgst, ?sygst, ?sbgst, ?spgst |
+
+## Missing auxiliary routines
+
+**234** base names are auxiliary: the `?la*`/`?ila*` internal helpers
+(work-array manipulation, norms, Givens rotations, Householder
+generation/application, deflation) plus `DISNA`/`DISNAN`. These are
+implementation details and are not planned for wrapping.
+
+## Recently completed
+
+- Least squares: `?gels` (modern wrapper), `?gelst`, `?getsls`, `?gelss`,
+  `?gelsy` (F77 interfaces).
+- `?gelsd`: pending because of an unreliable LAPACK workspace query; only the
+  F77 interface is listed in the README.
+- Constrained least squares / linear model: `?gglse`, `?ggglm` (F77 interfaces).
+- `?lartg` plane-rotation generation, exposed as `mfi_lartg`.
