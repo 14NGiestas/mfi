@@ -435,8 +435,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | f77 | gelsd  | Least squares (SVD, divide & conquer) |
 | :+1: | gelsy  | Least squares (complete orthogonal) |
 | :+1: | getsls | Least squares (tall-skinny QR/LQ) |
-| f77 | gglse  | Equality-constrained least squares |
-| f77 | ggglm  | Gauss-Markov linear model |
+| :+1: | gglse  | Equality-constrained least squares |
+| :+1: | ggglm  | Gauss-Markov linear model |
 
 </details>
 

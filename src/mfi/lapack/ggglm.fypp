@@ -1,0 +1,49 @@
+#:def ggglm(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Solves the general Gauss-Markov linear model
+!> minimize \( \| y \|_2 \) subject to \( d = A x + B y \).
+pure subroutine ${MFI_NAME}$(a, b, d, x, y, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(:,:))
+@:args(${type(wp)}$, inout, b(:,:))
+@:args(${type(wp)}$, inout, d(:))
+@:args(${type(wp)}$,   out, x(:))
+@:args(${type(wp)}$,   out, y(:))
+@:optional(integer, out, info)
+    integer :: n, m, p, lda, ldb, lwork, allocation_status, deallocation_status
+    ${type(wp)}$, pointer :: work(:)
+    ${type(wp)}$ :: s_work(1)
+    work => null()
+    n = size(a,1)
+    m = size(a,2)
+    p = size(b,2)
+    lda = max(1,n)
+    ldb = max(1,n)
+    if (size(b,1) < n) then
+        local_info = -1001
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call ${F77_NAME}$(n, m, p, a, lda, b, ldb, d, x, y, s_work, lwork, local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call ${F77_NAME}$(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef

@@ -5,6 +5,8 @@
 #:include "test/lapack/macros/gelss.fypp"
 #:include "test/lapack/macros/gelsy.fypp"
 #:include "test/lapack/macros/gesv.fypp"
+#:include "test/lapack/macros/ggglm.fypp"
+#:include "test/lapack/macros/gglse.fypp"
 #:include "test/lapack/macros/gesvd.fypp"
 #:include "test/lapack/macros/getrf.fypp"
 #:include "test/lapack/macros/getri.fypp"
@@ -42,6 +44,8 @@
      ('?gelst', DEFAULT_TYPES,    gels),                                    &
      ('?getsls', DEFAULT_TYPES,   gels),                                    &
      ('?gelsy', DEFAULT_TYPES,    gelsy),                                   &
+     ('?gglse', DEFAULT_TYPES,    gglse),                                   &
+     ('?ggglm', DEFAULT_TYPES,    ggglm),                                   &
      ('?gesvd', DEFAULT_TYPES,    gesvd),                                   &
      ('?gesv',  DEFAULT_TYPES,    gesv),                                    &
      ('?getrf', DEFAULT_TYPES,    getrf),                                   &
