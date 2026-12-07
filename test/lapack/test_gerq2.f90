@@ -1,0 +1,422 @@
+  program test_gerq2
+  use iso_fortran_env
+  use mfi_lapack
+  use f77_lapack, only: sgerq2, dgerq2, cgerq2, zgerq2
+  implicit none
+block
+    integer :: t_n, t_i, t_stat
+    real :: t_t1, t_t2, t_sum, t_sum2, t_tmin, t_tmax, t_sig
+    real, allocatable :: t_dt(:)
+    character(16) :: t_mu, t_ms, t_mn, t_mx
+    character(32) :: t_env
+    call get_environment_variable('MFI_TEST_SAMPLES', value=t_env, status=t_stat)
+    if (t_stat == 0 .and. len_trim(t_env) > 0) then
+        read(t_env, '(I10)', iostat=t_stat) t_n
+    else
+        t_n = 3
+    end if
+    if (t_n < 1) t_n = 1
+    allocate(t_dt(t_n))
+    t_tmin = huge(1.0)
+    t_tmax = -huge(1.0)
+    t_sum  = 0.0
+    t_sum2 = 0.0
+    do t_i = 1, t_n
+        call cpu_time(t_t1)
+ call test_sgerq2 
+        call cpu_time(t_t2)
+        t_dt(t_i) = t_t2 - t_t1
+        t_tmin = min(t_tmin, t_dt(t_i))
+        t_tmax = max(t_tmax, t_dt(t_i))
+        t_sum  = t_sum  + t_dt(t_i)
+        t_sum2 = t_sum2 + t_dt(t_i)**2
+    end do
+    deallocate(t_dt)
+    t_sig = sqrt(max(t_sum2/t_n - (t_sum/t_n)**2, 0.0))
+    call fmt_time(t_sum/t_n, t_mu)
+    call fmt_time(t_sig, t_ms)
+    call fmt_time(t_tmin, t_mn)
+    call fmt_time(t_tmax, t_mx)
+    print '(A,"  μ=",A16," σ=",A16," min=",A16," max=",A16,"  (",I0," runs)")', &
+        "testing [31ms[0m mfi_gerq2 ([34mCPU[0m) against [31msgerq2[0m", t_mu, t_ms, t_mn, t_mx, t_n
+end block
+block
+    integer :: t_n, t_i, t_stat
+    real :: t_t1, t_t2, t_sum, t_sum2, t_tmin, t_tmax, t_sig
+    real, allocatable :: t_dt(:)
+    character(16) :: t_mu, t_ms, t_mn, t_mx
+    character(32) :: t_env
+    call get_environment_variable('MFI_TEST_SAMPLES', value=t_env, status=t_stat)
+    if (t_stat == 0 .and. len_trim(t_env) > 0) then
+        read(t_env, '(I10)', iostat=t_stat) t_n
+    else
+        t_n = 3
+    end if
+    if (t_n < 1) t_n = 1
+    allocate(t_dt(t_n))
+    t_tmin = huge(1.0)
+    t_tmax = -huge(1.0)
+    t_sum  = 0.0
+    t_sum2 = 0.0
+    do t_i = 1, t_n
+        call cpu_time(t_t1)
+ call test_dgerq2 
+        call cpu_time(t_t2)
+        t_dt(t_i) = t_t2 - t_t1
+        t_tmin = min(t_tmin, t_dt(t_i))
+        t_tmax = max(t_tmax, t_dt(t_i))
+        t_sum  = t_sum  + t_dt(t_i)
+        t_sum2 = t_sum2 + t_dt(t_i)**2
+    end do
+    deallocate(t_dt)
+    t_sig = sqrt(max(t_sum2/t_n - (t_sum/t_n)**2, 0.0))
+    call fmt_time(t_sum/t_n, t_mu)
+    call fmt_time(t_sig, t_ms)
+    call fmt_time(t_tmin, t_mn)
+    call fmt_time(t_tmax, t_mx)
+    print '(A,"  μ=",A16," σ=",A16," min=",A16," max=",A16,"  (",I0," runs)")', &
+        "testing [32md[0m mfi_gerq2 ([34mCPU[0m) against [32mdgerq2[0m", t_mu, t_ms, t_mn, t_mx, t_n
+end block
+block
+    integer :: t_n, t_i, t_stat
+    real :: t_t1, t_t2, t_sum, t_sum2, t_tmin, t_tmax, t_sig
+    real, allocatable :: t_dt(:)
+    character(16) :: t_mu, t_ms, t_mn, t_mx
+    character(32) :: t_env
+    call get_environment_variable('MFI_TEST_SAMPLES', value=t_env, status=t_stat)
+    if (t_stat == 0 .and. len_trim(t_env) > 0) then
+        read(t_env, '(I10)', iostat=t_stat) t_n
+    else
+        t_n = 3
+    end if
+    if (t_n < 1) t_n = 1
+    allocate(t_dt(t_n))
+    t_tmin = huge(1.0)
+    t_tmax = -huge(1.0)
+    t_sum  = 0.0
+    t_sum2 = 0.0
+    do t_i = 1, t_n
+        call cpu_time(t_t1)
+ call test_cgerq2 
+        call cpu_time(t_t2)
+        t_dt(t_i) = t_t2 - t_t1
+        t_tmin = min(t_tmin, t_dt(t_i))
+        t_tmax = max(t_tmax, t_dt(t_i))
+        t_sum  = t_sum  + t_dt(t_i)
+        t_sum2 = t_sum2 + t_dt(t_i)**2
+    end do
+    deallocate(t_dt)
+    t_sig = sqrt(max(t_sum2/t_n - (t_sum/t_n)**2, 0.0))
+    call fmt_time(t_sum/t_n, t_mu)
+    call fmt_time(t_sig, t_ms)
+    call fmt_time(t_tmin, t_mn)
+    call fmt_time(t_tmax, t_mx)
+    print '(A,"  μ=",A16," σ=",A16," min=",A16," max=",A16,"  (",I0," runs)")', &
+        "testing [34mc[0m mfi_gerq2 ([34mCPU[0m) against [34mcgerq2[0m", t_mu, t_ms, t_mn, t_mx, t_n
+end block
+block
+    integer :: t_n, t_i, t_stat
+    real :: t_t1, t_t2, t_sum, t_sum2, t_tmin, t_tmax, t_sig
+    real, allocatable :: t_dt(:)
+    character(16) :: t_mu, t_ms, t_mn, t_mx
+    character(32) :: t_env
+    call get_environment_variable('MFI_TEST_SAMPLES', value=t_env, status=t_stat)
+    if (t_stat == 0 .and. len_trim(t_env) > 0) then
+        read(t_env, '(I10)', iostat=t_stat) t_n
+    else
+        t_n = 3
+    end if
+    if (t_n < 1) t_n = 1
+    allocate(t_dt(t_n))
+    t_tmin = huge(1.0)
+    t_tmax = -huge(1.0)
+    t_sum  = 0.0
+    t_sum2 = 0.0
+    do t_i = 1, t_n
+        call cpu_time(t_t1)
+ call test_zgerq2 
+        call cpu_time(t_t2)
+        t_dt(t_i) = t_t2 - t_t1
+        t_tmin = min(t_tmin, t_dt(t_i))
+        t_tmax = max(t_tmax, t_dt(t_i))
+        t_sum  = t_sum  + t_dt(t_i)
+        t_sum2 = t_sum2 + t_dt(t_i)**2
+    end do
+    deallocate(t_dt)
+    t_sig = sqrt(max(t_sum2/t_n - (t_sum/t_n)**2, 0.0))
+    call fmt_time(t_sum/t_n, t_mu)
+    call fmt_time(t_sig, t_ms)
+    call fmt_time(t_tmin, t_mn)
+    call fmt_time(t_tmax, t_mx)
+    print '(A,"  μ=",A16," σ=",A16," min=",A16," max=",A16,"  (",I0," runs)")', &
+        "testing [33mz[0m mfi_gerq2 ([34mCPU[0m) against [33mzgerq2[0m", t_mu, t_ms, t_mn, t_mx, t_n
+end block
+  contains
+
+  subroutine fmt_time(t, out)
+      real, intent(in) :: t
+      character(*), intent(out) :: out
+      if (t < 1.0e-3) then
+          write(out, '(F12.3,"µs")') t * 1.0e6
+      else if (t < 1.0) then
+          write(out, '(F12.3,"ms")') t * 1.0e3
+      else
+          write(out, '(F12.3,"s ")') t
+      end if
+  end subroutine fmt_time
+subroutine test_sgerq2
+    use f77_lapack, only: sgerq2, f77_gerq2
+    use mfi_blas
+    use mfi_lapack, only: mfi_gerq2, mfi_sgerq2
+
+
+    integer, parameter :: wp = REAL32
+    integer, parameter :: N = 6, M = 2
+    real(REAL32) :: A(N,M), A_in(N,M), A_rf(N,M)
+    real(REAL32) :: tau_in(min(N,M)), tau_rf(min(N,M)), tau_short(1)
+    integer :: info, info_rf, info_mfi
+    real(REAL32), allocatable :: work(:)
+
+
+    A(1,:) = [  .000000_wp,  2.000000_wp]
+    A(2,:) = [ 2.000000_wp, -1.000000_wp]
+    A(3,:) = [ 2.000000_wp, -1.000000_wp]
+    A(4,:) = [  .000000_wp,  1.500000_wp]
+    A(5,:) = [ 2.000000_wp, -1.000000_wp]
+    A(6,:) = [ 2.000000_wp, -1.000000_wp]
+
+    ! Test f77 interface (geqr2 needs WORK(n), gerq2 needs WORK(m))
+    A_in = A
+    allocate(work(max(N,M)))
+    call sgerq2(N, M, A_in, N, tau_in, work, info)
+    deallocate(work)
+    call assert(info == 0, "f77 sgerq2 failed")
+    A_rf = A_in
+    tau_rf = tau_in
+    info_rf = info
+
+    ! Test mfi interface (short form)
+    A_in = A
+    call mfi_sgerq2(A_in, tau_in, info=info_mfi)
+    call assert(all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. all(abs(tau_in - tau_rf) < sqrt(epsilon(1.0_wp))) .and.&
+        & info_mfi == info_rf, &
+                "different results for mfi_sgerq2")
+
+    ! Test mfi interface (full form)
+    A_in = A
+    call mfi_gerq2(A_in, tau_in, info=info_mfi)
+    call assert(all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. all(abs(tau_in - tau_rf) < sqrt(epsilon(1.0_wp))) .and.&
+        & info_mfi == info_rf, &
+                "different results for mfi_gerq2")
+
+    ! Test mfi interface without tau (internal allocation path)
+    A_in = A
+    call mfi_sgerq2(A_in, info=info_mfi)
+    call assert(all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. info_mfi == info_rf, &
+                "different results for mfi_sgerq2 without tau")
+
+    ! Test mfi interface with an undersized tau (must be rejected, A untouched)
+    A_in = A
+    tau_short = 0.0_wp
+    call mfi_sgerq2(A_in, tau_short, info=info_mfi)
+    call assert(info_mfi == -1001 .and. all(A_in == A), &
+                "undersized tau not rejected by mfi_sgerq2")
+
+end subroutine
+subroutine test_dgerq2
+    use f77_lapack, only: dgerq2, f77_gerq2
+    use mfi_blas
+    use mfi_lapack, only: mfi_gerq2, mfi_dgerq2
+
+
+    integer, parameter :: wp = REAL64
+    integer, parameter :: N = 6, M = 2
+    real(REAL64) :: A(N,M), A_in(N,M), A_rf(N,M)
+    real(REAL64) :: tau_in(min(N,M)), tau_rf(min(N,M)), tau_short(1)
+    integer :: info, info_rf, info_mfi
+    real(REAL64), allocatable :: work(:)
+
+
+    A(1,:) = [  .000000_wp,  2.000000_wp]
+    A(2,:) = [ 2.000000_wp, -1.000000_wp]
+    A(3,:) = [ 2.000000_wp, -1.000000_wp]
+    A(4,:) = [  .000000_wp,  1.500000_wp]
+    A(5,:) = [ 2.000000_wp, -1.000000_wp]
+    A(6,:) = [ 2.000000_wp, -1.000000_wp]
+
+    ! Test f77 interface (geqr2 needs WORK(n), gerq2 needs WORK(m))
+    A_in = A
+    allocate(work(max(N,M)))
+    call dgerq2(N, M, A_in, N, tau_in, work, info)
+    deallocate(work)
+    call assert(info == 0, "f77 dgerq2 failed")
+    A_rf = A_in
+    tau_rf = tau_in
+    info_rf = info
+
+    ! Test mfi interface (short form)
+    A_in = A
+    call mfi_dgerq2(A_in, tau_in, info=info_mfi)
+    call assert(all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. all(abs(tau_in - tau_rf) < sqrt(epsilon(1.0_wp))) .and.&
+        & info_mfi == info_rf, &
+                "different results for mfi_dgerq2")
+
+    ! Test mfi interface (full form)
+    A_in = A
+    call mfi_gerq2(A_in, tau_in, info=info_mfi)
+    call assert(all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. all(abs(tau_in - tau_rf) < sqrt(epsilon(1.0_wp))) .and.&
+        & info_mfi == info_rf, &
+                "different results for mfi_gerq2")
+
+    ! Test mfi interface without tau (internal allocation path)
+    A_in = A
+    call mfi_dgerq2(A_in, info=info_mfi)
+    call assert(all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. info_mfi == info_rf, &
+                "different results for mfi_dgerq2 without tau")
+
+    ! Test mfi interface with an undersized tau (must be rejected, A untouched)
+    A_in = A
+    tau_short = 0.0_wp
+    call mfi_dgerq2(A_in, tau_short, info=info_mfi)
+    call assert(info_mfi == -1001 .and. all(A_in == A), &
+                "undersized tau not rejected by mfi_dgerq2")
+
+end subroutine
+subroutine test_cgerq2
+    use f77_lapack, only: cgerq2, f77_gerq2
+    use mfi_blas
+    use mfi_lapack, only: mfi_gerq2, mfi_cgerq2
+
+
+    integer, parameter :: wp = REAL32
+    integer, parameter :: N = 6, M = 2
+    complex(REAL32) :: A(N,M), A_in(N,M), A_rf(N,M)
+    complex(REAL32) :: tau_in(min(N,M)), tau_rf(min(N,M)), tau_short(1)
+    integer :: info, info_rf, info_mfi
+    complex(REAL32), allocatable :: work(:)
+
+
+    A(1,:) = [  .000000_wp,  2.000000_wp]
+    A(2,:) = [ 2.000000_wp, -1.000000_wp]
+    A(3,:) = [ 2.000000_wp, -1.000000_wp]
+    A(4,:) = [  .000000_wp,  1.500000_wp]
+    A(5,:) = [ 2.000000_wp, -1.000000_wp]
+    A(6,:) = [ 2.000000_wp, -1.000000_wp]
+
+    ! Test f77 interface (geqr2 needs WORK(n), gerq2 needs WORK(m))
+    A_in = A
+    allocate(work(max(N,M)))
+    call cgerq2(N, M, A_in, N, tau_in, work, info)
+    deallocate(work)
+    call assert(info == 0, "f77 cgerq2 failed")
+    A_rf = A_in
+    tau_rf = tau_in
+    info_rf = info
+
+    ! Test mfi interface (short form)
+    A_in = A
+    call mfi_cgerq2(A_in, tau_in, info=info_mfi)
+    call assert(all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. all(abs(tau_in - tau_rf) < sqrt(epsilon(1.0_wp))) .and.&
+        & info_mfi == info_rf, &
+                "different results for mfi_cgerq2")
+
+    ! Test mfi interface (full form)
+    A_in = A
+    call mfi_gerq2(A_in, tau_in, info=info_mfi)
+    call assert(all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. all(abs(tau_in - tau_rf) < sqrt(epsilon(1.0_wp))) .and.&
+        & info_mfi == info_rf, &
+                "different results for mfi_gerq2")
+
+    ! Test mfi interface without tau (internal allocation path)
+    A_in = A
+    call mfi_cgerq2(A_in, info=info_mfi)
+    call assert(all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. info_mfi == info_rf, &
+                "different results for mfi_cgerq2 without tau")
+
+    ! Test mfi interface with an undersized tau (must be rejected, A untouched)
+    A_in = A
+    tau_short = 0.0_wp
+    call mfi_cgerq2(A_in, tau_short, info=info_mfi)
+    call assert(info_mfi == -1001 .and. all(A_in == A), &
+                "undersized tau not rejected by mfi_cgerq2")
+
+end subroutine
+subroutine test_zgerq2
+    use f77_lapack, only: zgerq2, f77_gerq2
+    use mfi_blas
+    use mfi_lapack, only: mfi_gerq2, mfi_zgerq2
+
+
+    integer, parameter :: wp = REAL64
+    integer, parameter :: N = 6, M = 2
+    complex(REAL64) :: A(N,M), A_in(N,M), A_rf(N,M)
+    complex(REAL64) :: tau_in(min(N,M)), tau_rf(min(N,M)), tau_short(1)
+    integer :: info, info_rf, info_mfi
+    complex(REAL64), allocatable :: work(:)
+
+
+    A(1,:) = [  .000000_wp,  2.000000_wp]
+    A(2,:) = [ 2.000000_wp, -1.000000_wp]
+    A(3,:) = [ 2.000000_wp, -1.000000_wp]
+    A(4,:) = [  .000000_wp,  1.500000_wp]
+    A(5,:) = [ 2.000000_wp, -1.000000_wp]
+    A(6,:) = [ 2.000000_wp, -1.000000_wp]
+
+    ! Test f77 interface (geqr2 needs WORK(n), gerq2 needs WORK(m))
+    A_in = A
+    allocate(work(max(N,M)))
+    call zgerq2(N, M, A_in, N, tau_in, work, info)
+    deallocate(work)
+    call assert(info == 0, "f77 zgerq2 failed")
+    A_rf = A_in
+    tau_rf = tau_in
+    info_rf = info
+
+    ! Test mfi interface (short form)
+    A_in = A
+    call mfi_zgerq2(A_in, tau_in, info=info_mfi)
+    call assert(all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. all(abs(tau_in - tau_rf) < sqrt(epsilon(1.0_wp))) .and.&
+        & info_mfi == info_rf, &
+                "different results for mfi_zgerq2")
+
+    ! Test mfi interface (full form)
+    A_in = A
+    call mfi_gerq2(A_in, tau_in, info=info_mfi)
+    call assert(all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. all(abs(tau_in - tau_rf) < sqrt(epsilon(1.0_wp))) .and.&
+        & info_mfi == info_rf, &
+                "different results for mfi_gerq2")
+
+    ! Test mfi interface without tau (internal allocation path)
+    A_in = A
+    call mfi_zgerq2(A_in, info=info_mfi)
+    call assert(all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. info_mfi == info_rf, &
+                "different results for mfi_zgerq2 without tau")
+
+    ! Test mfi interface with an undersized tau (must be rejected, A untouched)
+    A_in = A
+    tau_short = 0.0_wp
+    call mfi_zgerq2(A_in, tau_short, info=info_mfi)
+    call assert(info_mfi == -1001 .and. all(A_in == A), &
+                "undersized tau not rejected by mfi_zgerq2")
+
+end subroutine
+
+subroutine assert(test, msg, info)
+    logical, intent(in) :: test
+    character(*), intent(in) :: msg
+    integer, intent(in), optional :: info
+    character(1024) :: buffer
+
+    if (.not. test) then
+        if (present(info)) then
+            write(buffer, *) 'Error ', info, ': ', msg
+        else
+            write(buffer, *) 'Error: ', msg
+        end if
+        error stop trim(buffer)
+    end if
+end subroutine
+
+  end program
+
+
