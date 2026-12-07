@@ -76,6 +76,14 @@ subroutine test_${f77 + suffix}$
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
         "different results for ${mfi}$")
 
+    ! Test mfi interface without jpvt (internal pivot allocation path)
+    A_in = A
+    B_in = B
+    call mfi_${f77}$(A_in, B_in, rank=rank_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. rank_mfi == rank_ref .and. &
+        all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
+        "different results for mfi_${f77}$ without jpvt")
+
 #:if suffix
     call mfi_force_cpu()
 #:endif
