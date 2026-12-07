@@ -302,7 +302,7 @@ See also: <a>mfi_gelsd</a>, <a href="../interface/f77_gelsd.html#proc-sgelsd">sg
                  <td>Interface</td>
                  <td><p>Generic old style interface for GELSS.
 Supports s, d, c, z.
-See also: <a>mfi_gelss</a>, <a href="../interface/f77_gelss.html#proc-sgelss">sgelss</a>, <a href="../interface/f77_gelss.html#proc-dgelss">dgelss</a>, <a href="../interface/f77_gelss.html#proc-cgelss">cgelss</a>, <a href="../interface/f77_gelss.html#proc-zgelss">zgelss</a>.</p></td>
+See also: <a href="../interface/mfi_gelss.html">mfi_gelss</a>, <a href="../interface/f77_gelss.html#proc-sgelss">sgelss</a>, <a href="../interface/f77_gelss.html#proc-dgelss">dgelss</a>, <a href="../interface/f77_gelss.html#proc-cgelss">cgelss</a>, <a href="../interface/f77_gelss.html#proc-zgelss">zgelss</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_gelst.html'>f77_gelst</a></td>
@@ -1107,6 +1107,15 @@ LQ factorization: <script type="math/tex"> A X = B </script> (TRANS = 'N'), <scr
 complex routines).</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cgelss.html'>mfi_cgelss</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gelss.html">f77_gelss</a>.
+See also: <a href="../interface/mfi_gelss.html">mfi_gelss</a>, <a href="../interface/f77_gelss.html">f77_gelss</a>.
+Computes the minimum-norm solution to a linear least squares problem
+using the singular value decomposition.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cgemm.html'>mfi_cgemm</a></td>
                  <td><a href='../module/mfi_blas_gemm.html'>mfi_blas_gemm</a></td>
                  <td>Subroutine</td>
@@ -1680,6 +1689,15 @@ LQ factorization: <script type="math/tex"> A X = B </script> (TRANS = 'N'), <scr
 complex routines).</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dgelss.html'>mfi_dgelss</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gelss.html">f77_gelss</a>.
+See also: <a href="../interface/mfi_gelss.html">mfi_gelss</a>, <a href="../interface/f77_gelss.html">f77_gelss</a>.
+Computes the minimum-norm solution to a linear least squares problem
+using the singular value decomposition.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dgemm.html'>mfi_dgemm</a></td>
                  <td><a href='../module/mfi_blas_gemm.html'>mfi_blas_gemm</a></td>
                  <td>Subroutine</td>
@@ -2131,6 +2149,15 @@ See also:
 Supports s, d, c, z.
 See also:
 <a href="../interface/f77_gels.html#proc-sgels">sgels</a>, <a href="../interface/f77_gels.html#proc-dgels">dgels</a>, <a href="../interface/f77_gels.html#proc-cgels">cgels</a>, <a href="../interface/f77_gels.html#proc-zgels">zgels</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_gelss.html'>mfi_gelss</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GELSS.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_gelss.html#proc-sgelss">sgelss</a>, <a href="../interface/f77_gelss.html#proc-dgelss">dgelss</a>, <a href="../interface/f77_gelss.html#proc-cgelss">cgelss</a>, <a href="../interface/f77_gelss.html#proc-zgelss">zgelss</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_gemm.html'>mfi_gemm</a></td>
@@ -2688,6 +2715,15 @@ Solves overdetermined or underdetermined linear systems using a QR or
 LQ factorization: <script type="math/tex"> A X = B </script> (TRANS = 'N'), <script type="math/tex"> A^T X = B </script>
 (TRANS = 'T', real routines) or <script type="math/tex"> A^H X = B </script> (TRANS = 'C',
 complex routines).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sgelss.html'>mfi_sgelss</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gelss.html">f77_gelss</a>.
+See also: <a href="../interface/mfi_gelss.html">mfi_gelss</a>, <a href="../interface/f77_gelss.html">f77_gelss</a>.
+Computes the minimum-norm solution to a linear least squares problem
+using the singular value decomposition.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sgemm.html'>mfi_sgemm</a></td>
@@ -3367,6 +3403,15 @@ Solves overdetermined or underdetermined linear systems using a QR or
 LQ factorization: <script type="math/tex"> A X = B </script> (TRANS = 'N'), <script type="math/tex"> A^T X = B </script>
 (TRANS = 'T', real routines) or <script type="math/tex"> A^H X = B </script> (TRANS = 'C',
 complex routines).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zgelss.html'>mfi_zgelss</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gelss.html">f77_gelss</a>.
+See also: <a href="../interface/mfi_gelss.html">mfi_gelss</a>, <a href="../interface/f77_gelss.html">f77_gelss</a>.
+Computes the minimum-norm solution to a linear least squares problem
+using the singular value decomposition.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zgemm.html'>mfi_zgemm</a></td>
