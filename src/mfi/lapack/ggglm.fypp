@@ -19,6 +19,10 @@ pure subroutine ${MFI_NAME}$(a, b, d, x, y, info)
     p = size(b,2)
     lda = max(1,n)
     ldb = max(1,n)
+    if (size(b,1) < n) then
+        local_info = -1001
+        goto 404
+    end if
 
     ! Retrieve work array size
     lwork = -1
