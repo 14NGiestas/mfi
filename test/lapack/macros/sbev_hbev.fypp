@@ -67,6 +67,10 @@ subroutine test_${f77 + suffix}$
         "jobz='V' results differ for mfi_${f77}$")
 
     AB_in = AB
+    call mfi_${f77}$(AB_in, W_mfi, jobz='V', info=info_mfi)
+    call assert(info_mfi == -1001, "jobz='V' without z not rejected by mfi_${f77}$")
+
+    AB_in = AB
     call mfi_${f77}$(AB_in, W_short, info=info_mfi)
     call assert(info_mfi == -1001, "short w not rejected by mfi_${f77}$")
 

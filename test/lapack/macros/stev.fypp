@@ -53,13 +53,11 @@ subroutine test_${f77 + suffix}$
         0.0_wp, 0.0_wp, 0.0_wp, 1.0_wp], [N,N])) < sqrt(epsilon(1.0_wp))), &
         "eigenvectors are not orthonormal for ${mfi}$")
 
-    ! Wrapper paths: z output and the short-E guard
+    ! Wrapper paths: jobz='V' without z and the short-E guard
     D_in = D
     E_in = E
-    Z = 0.0_wp
-    call mfi_${f77}$(D_in, E_in, Z, jobz='V', info=info_mfi)
-    call assert(info_mfi == 0 .and. all(abs(D_in - W_rf) < sqrt(epsilon(1.0_wp))), &
-        "jobz='V' results differ for mfi_${f77}$")
+    call mfi_${f77}$(D_in, E_in, jobz='V', info=info_mfi)
+    call assert(info_mfi == -1001, "jobz='V' without z not rejected by mfi_${f77}$")
 
     D_in = D
     call mfi_${f77}$(D_in, E_short, info=info_mfi)

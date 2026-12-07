@@ -15,7 +15,7 @@ pure subroutine ${MFI_NAME}$(ap, w, z, jobz, uplo, info)
     ${type(wp)}$ :: s_z(1,1)
     rwork => null()
     n = size(w)
-    if (size(ap) < n*(n+1)/2) then
+    if (int(size(ap),int64) < int(n,int64)*(int(n,int64)+1)/2) then
         local_info = -1001
         goto 404
     end if
@@ -30,13 +30,18 @@ pure subroutine ${MFI_NAME}$(ap, w, z, jobz, uplo, info)
         goto 404
     end if
     if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
         ldz = max(1,size(z,1))
 #:if wp in ['c','z']
         call ${F77_NAME}$(local_jobz, local_uplo, n, ap, w, z, ldz, work, rwork, local_info)
 #:else
         call ${F77_NAME}$(local_jobz, local_uplo, n, ap, w, z, ldz, work, local_info)
 #:endif
-    else if (local_jobz == 'V' .or. local_jobz == 'v') then
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
         local_info = -1001
     else
 #:if wp in ['c','z']
