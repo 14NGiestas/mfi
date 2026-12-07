@@ -79,5 +79,16 @@ subroutine check_gels_${f77}$(A, B, trans)
     call ${mfi}$(A_in, B_in, trans=trans, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for ${mfi}$")
+
+    ! Undersized B must be rejected without touching A or B
+    block
+        ${type(wp)}$ :: A_bad(size(A,1),size(A,2)), B_bad(size(B,1)-1,size(B,2))
+        integer :: info_bad
+        A_bad = A
+        B_bad = 0.0_wp
+        call mfi_${f77}$(A_bad, B_bad, trans=trans, info=info_bad)
+        call assert(info_bad == -1001 .and. all(A_bad == A) .and. all(B_bad == 0.0_wp), &
+            "undersized b not rejected by mfi_${f77}$")
+    end block
 end subroutine
 #:enddef

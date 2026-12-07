@@ -20,6 +20,10 @@ pure subroutine ${MFI_NAME}$(a, b, trans, info)
     m = size(a,1)
     n = size(a,2)
     nrhs = size(b,2)
+    if (size(b,1) < max(m,n)) then
+        local_info = -1001
+        goto 404
+    end if
     ! Retrieve work array size
     lwork = -1
     call ${F77_NAME}$(local_trans, m, n, nrhs, a, lda, b, ldb, s_work, lwork, local_info)
