@@ -16,6 +16,10 @@ pure subroutine ${MFI_NAME}$(a, w, jobz, uplo, info)
     rwork => null()
     lda = max(1,size(a,1))
     n = size(a,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
 @:defaults(jobz='N', uplo='U')
 #:if wp in ['c','z']
     allocate(rwork(max(1,3*n-2)), stat=allocation_status)

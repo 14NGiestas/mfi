@@ -15,6 +15,10 @@ pure subroutine ${MFI_NAME}$(ab, w, z, jobz, uplo, info)
     ${type(wp)}$ :: s_z(1,1)
     rwork => null()
     n = size(ab,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
     kd = size(ab,1) - 1
     ldab = max(1,size(ab,1))
 @:defaults(jobz='N', uplo='U')

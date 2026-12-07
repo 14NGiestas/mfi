@@ -11,6 +11,10 @@ pure subroutine ${MFI_NAME}$(d, e, z, jobz, info)
     ${real(wp)}$ :: s_z(1,1)
     integer :: n, ldz, allocation_status, deallocation_status
     n = size(d)
+    if (size(e) < max(0,n-1)) then
+        local_info = -1001
+        goto 404
+    end if
 @:defaults(jobz='N')
     if (local_jobz == 'V' .or. local_jobz == 'v') then
         allocate(work(max(1,2*n-2)), stat=allocation_status)
