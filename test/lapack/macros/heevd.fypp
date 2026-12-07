@@ -53,14 +53,19 @@ subroutine test_${f77 + suffix}$
         return
     end if
 
-    ! Test mfi interface
+    ! Test mfi interface (short form)
     A_in = A
+    W_mfi = 0.0_wp
     call mfi_${f77}$(A_in, W_mfi, info=info_mfi)
     call assert(info_mfi == info_rf, "different info results for mfi_${f77}$")
+    @:assert_close_1d(W_mfi, W_rf, 'mfi_${f77}$:W', ${wp}$)
 
+    ! Test mfi interface (full form)
     A_in = A
+    W_mfi = 0.0_wp
     call ${mfi}$(A_in, W_mfi, info=info_mfi)
     call assert(info_mfi == info_rf, "different info results for ${mfi}$")
+    @:assert_close_1d(W_mfi, W_rf, '${mfi}$:W', ${wp}$)
 
 end subroutine
 #:enddef
