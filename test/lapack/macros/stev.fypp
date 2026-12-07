@@ -10,6 +10,7 @@ subroutine test_${f77 + suffix}$
     ${real(wp)}$ :: D(N), E(N-1), W(N), W_rf(N), W_mfi(N)
     ${real(wp)}$ :: D_in(N), E_in(N-1)
     ${real(wp)}$ :: Z(N,N)
+    ${real(wp)}$ :: E_short(1)
     integer :: info, info_rf, info_mfi
 
 #:if suffix
@@ -51,6 +52,18 @@ subroutine test_${f77 + suffix}$
         0.0_wp, 0.0_wp, 1.0_wp, 0.0_wp, &
         0.0_wp, 0.0_wp, 0.0_wp, 1.0_wp], [N,N])) < sqrt(epsilon(1.0_wp))), &
         "eigenvectors are not orthonormal for ${mfi}$")
+
+    ! Wrapper paths: z output and the short-E guard
+    D_in = D
+    E_in = E
+    Z = 0.0_wp
+    call mfi_${f77}$(D_in, E_in, Z, jobz='V', info=info_mfi)
+    call assert(info_mfi == 0 .and. all(abs(D_in - W_rf) < sqrt(epsilon(1.0_wp))), &
+        "jobz='V' results differ for mfi_${f77}$")
+
+    D_in = D
+    call mfi_${f77}$(D_in, E_short, info=info_mfi)
+    call assert(info_mfi == -1001, "short e not rejected by mfi_${f77}$")
 
 #:if suffix
     call mfi_force_cpu()

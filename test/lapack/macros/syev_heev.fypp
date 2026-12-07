@@ -9,6 +9,7 @@ subroutine test_${f77 + suffix}$
     integer, parameter :: N = 3
     ${type(wp)}$ :: A(N,N), A_in(N,N)
     ${real(wp)}$ :: W(N), W_rf(N), W_mfi(N)
+    ${real(wp)}$ :: W_short(1)
     ${real(wp)}$, allocatable :: rwork(:)
     ${type(wp)}$, allocatable :: work(:)
     integer :: info, info_rf, info_mfi, lwork
@@ -67,6 +68,17 @@ subroutine test_${f77 + suffix}$
     call ${mfi}$(A_in, W_mfi, jobz='N', uplo='U', info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for ${mfi}$")
+
+    ! Wrapper paths: jobz='V' and the short-W guard
+    A_in = A
+    W_mfi = 0.0_wp
+    call mfi_${f77}$(A_in, W_mfi, jobz='V', uplo='U', info=info_mfi)
+    call assert(info_mfi == 0 .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
+        "jobz='V' results differ for mfi_${f77}$")
+
+    A_in = A
+    call mfi_${f77}$(A_in, W_short, info=info_mfi)
+    call assert(info_mfi == -1001, "short w not rejected by mfi_${f77}$")
 
 #:if suffix
     call mfi_force_cpu()
