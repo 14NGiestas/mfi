@@ -2589,6 +2589,10 @@ pure subroutine mfi_sgels(a, b, trans, info)
     m = size(a,1)
     n = size(a,2)
     nrhs = size(b,2)
+    if (size(b,1) < max(m,n)) then
+        local_info = -1001
+        goto 404
+    end if
     ! Retrieve work array size
     lwork = -1
     call f77_gels(local_trans, m, n, nrhs, a, lda, b, ldb, s_work, lwork, local_info)
@@ -2639,6 +2643,10 @@ pure subroutine mfi_dgels(a, b, trans, info)
     m = size(a,1)
     n = size(a,2)
     nrhs = size(b,2)
+    if (size(b,1) < max(m,n)) then
+        local_info = -1001
+        goto 404
+    end if
     ! Retrieve work array size
     lwork = -1
     call f77_gels(local_trans, m, n, nrhs, a, lda, b, ldb, s_work, lwork, local_info)
@@ -2689,6 +2697,10 @@ pure subroutine mfi_cgels(a, b, trans, info)
     m = size(a,1)
     n = size(a,2)
     nrhs = size(b,2)
+    if (size(b,1) < max(m,n)) then
+        local_info = -1001
+        goto 404
+    end if
     ! Retrieve work array size
     lwork = -1
     call f77_gels(local_trans, m, n, nrhs, a, lda, b, ldb, s_work, lwork, local_info)
@@ -2739,6 +2751,10 @@ pure subroutine mfi_zgels(a, b, trans, info)
     m = size(a,1)
     n = size(a,2)
     nrhs = size(b,2)
+    if (size(b,1) < max(m,n)) then
+        local_info = -1001
+        goto 404
+    end if
     ! Retrieve work array size
     lwork = -1
     call f77_gels(local_trans, m, n, nrhs, a, lda, b, ldb, s_work, lwork, local_info)
@@ -3123,6 +3139,10 @@ pure subroutine mfi_sgelst(a, b, trans, info)
     m = size(a,1)
     n = size(a,2)
     nrhs = size(b,2)
+    if (size(b,1) < max(m,n)) then
+        local_info = -1001
+        goto 404
+    end if
     ! Retrieve work array size
     lwork = -1
     call f77_gelst(local_trans, m, n, nrhs, a, lda, b, ldb, s_work, lwork, local_info)
@@ -3173,6 +3193,10 @@ pure subroutine mfi_dgelst(a, b, trans, info)
     m = size(a,1)
     n = size(a,2)
     nrhs = size(b,2)
+    if (size(b,1) < max(m,n)) then
+        local_info = -1001
+        goto 404
+    end if
     ! Retrieve work array size
     lwork = -1
     call f77_gelst(local_trans, m, n, nrhs, a, lda, b, ldb, s_work, lwork, local_info)
@@ -3223,6 +3247,10 @@ pure subroutine mfi_cgelst(a, b, trans, info)
     m = size(a,1)
     n = size(a,2)
     nrhs = size(b,2)
+    if (size(b,1) < max(m,n)) then
+        local_info = -1001
+        goto 404
+    end if
     ! Retrieve work array size
     lwork = -1
     call f77_gelst(local_trans, m, n, nrhs, a, lda, b, ldb, s_work, lwork, local_info)
@@ -3273,6 +3301,10 @@ pure subroutine mfi_zgelst(a, b, trans, info)
     m = size(a,1)
     n = size(a,2)
     nrhs = size(b,2)
+    if (size(b,1) < max(m,n)) then
+        local_info = -1001
+        goto 404
+    end if
     ! Retrieve work array size
     lwork = -1
     call f77_gelst(local_trans, m, n, nrhs, a, lda, b, ldb, s_work, lwork, local_info)
@@ -3323,6 +3355,10 @@ pure subroutine mfi_sgetsls(a, b, trans, info)
     m = size(a,1)
     n = size(a,2)
     nrhs = size(b,2)
+    if (size(b,1) < max(m,n)) then
+        local_info = -1001
+        goto 404
+    end if
     ! Retrieve work array size
     lwork = -1
     call f77_getsls(local_trans, m, n, nrhs, a, lda, b, ldb, s_work, lwork, local_info)
@@ -3373,6 +3409,10 @@ pure subroutine mfi_dgetsls(a, b, trans, info)
     m = size(a,1)
     n = size(a,2)
     nrhs = size(b,2)
+    if (size(b,1) < max(m,n)) then
+        local_info = -1001
+        goto 404
+    end if
     ! Retrieve work array size
     lwork = -1
     call f77_getsls(local_trans, m, n, nrhs, a, lda, b, ldb, s_work, lwork, local_info)
@@ -3423,6 +3463,10 @@ pure subroutine mfi_cgetsls(a, b, trans, info)
     m = size(a,1)
     n = size(a,2)
     nrhs = size(b,2)
+    if (size(b,1) < max(m,n)) then
+        local_info = -1001
+        goto 404
+    end if
     ! Retrieve work array size
     lwork = -1
     call f77_getsls(local_trans, m, n, nrhs, a, lda, b, ldb, s_work, lwork, local_info)
@@ -3473,6 +3517,10 @@ pure subroutine mfi_zgetsls(a, b, trans, info)
     m = size(a,1)
     n = size(a,2)
     nrhs = size(b,2)
+    if (size(b,1) < max(m,n)) then
+        local_info = -1001
+        goto 404
+    end if
     ! Retrieve work array size
     lwork = -1
     call f77_getsls(local_trans, m, n, nrhs, a, lda, b, ldb, s_work, lwork, local_info)

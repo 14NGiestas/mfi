@@ -238,6 +238,17 @@ subroutine check_gels_sgels(A, B, trans)
     call mfi_gels(A_in, B_in, trans=trans, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_gels")
+
+    ! Undersized B must be rejected without touching A or B
+    block
+        real(REAL32) :: A_bad(size(A,1),size(A,2)), B_bad(size(B,1)-1,size(B,2))
+        integer :: info_bad
+        A_bad = A
+        B_bad = 0.0_wp
+        call mfi_sgels(A_bad, B_bad, trans=trans, info=info_bad)
+        call assert(info_bad == -1001 .and. all(A_bad == A) .and. all(B_bad == 0.0_wp), &
+            "undersized b not rejected by mfi_sgels")
+    end block
 end subroutine
 subroutine test_dgels_gpu
     use mfi_blas
@@ -313,6 +324,17 @@ subroutine check_gels_dgels(A, B, trans)
     call mfi_gels(A_in, B_in, trans=trans, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_gels")
+
+    ! Undersized B must be rejected without touching A or B
+    block
+        real(REAL64) :: A_bad(size(A,1),size(A,2)), B_bad(size(B,1)-1,size(B,2))
+        integer :: info_bad
+        A_bad = A
+        B_bad = 0.0_wp
+        call mfi_dgels(A_bad, B_bad, trans=trans, info=info_bad)
+        call assert(info_bad == -1001 .and. all(A_bad == A) .and. all(B_bad == 0.0_wp), &
+            "undersized b not rejected by mfi_dgels")
+    end block
 end subroutine
 subroutine test_cgels_gpu
     use mfi_blas
@@ -388,6 +410,17 @@ subroutine check_gels_cgels(A, B, trans)
     call mfi_gels(A_in, B_in, trans=trans, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_gels")
+
+    ! Undersized B must be rejected without touching A or B
+    block
+        complex(REAL32) :: A_bad(size(A,1),size(A,2)), B_bad(size(B,1)-1,size(B,2))
+        integer :: info_bad
+        A_bad = A
+        B_bad = 0.0_wp
+        call mfi_cgels(A_bad, B_bad, trans=trans, info=info_bad)
+        call assert(info_bad == -1001 .and. all(A_bad == A) .and. all(B_bad == 0.0_wp), &
+            "undersized b not rejected by mfi_cgels")
+    end block
 end subroutine
 subroutine test_zgels_gpu
     use mfi_blas
@@ -463,6 +496,17 @@ subroutine check_gels_zgels(A, B, trans)
     call mfi_gels(A_in, B_in, trans=trans, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_gels")
+
+    ! Undersized B must be rejected without touching A or B
+    block
+        complex(REAL64) :: A_bad(size(A,1),size(A,2)), B_bad(size(B,1)-1,size(B,2))
+        integer :: info_bad
+        A_bad = A
+        B_bad = 0.0_wp
+        call mfi_zgels(A_bad, B_bad, trans=trans, info=info_bad)
+        call assert(info_bad == -1001 .and. all(A_bad == A) .and. all(B_bad == 0.0_wp), &
+            "undersized b not rejected by mfi_zgels")
+    end block
 end subroutine
 
 subroutine assert(test, msg, info)

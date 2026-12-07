@@ -236,6 +236,17 @@ subroutine check_gels_sgetsls(A, B, trans)
     call mfi_getsls(A_in, B_in, trans=trans, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_getsls")
+
+    ! Undersized B must be rejected without touching A or B
+    block
+        real(REAL32) :: A_bad(size(A,1),size(A,2)), B_bad(size(B,1)-1,size(B,2))
+        integer :: info_bad
+        A_bad = A
+        B_bad = 0.0_wp
+        call mfi_sgetsls(A_bad, B_bad, trans=trans, info=info_bad)
+        call assert(info_bad == -1001 .and. all(A_bad == A) .and. all(B_bad == 0.0_wp), &
+            "undersized b not rejected by mfi_sgetsls")
+    end block
 end subroutine
 subroutine test_dgetsls
     use mfi_blas
@@ -309,6 +320,17 @@ subroutine check_gels_dgetsls(A, B, trans)
     call mfi_getsls(A_in, B_in, trans=trans, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_getsls")
+
+    ! Undersized B must be rejected without touching A or B
+    block
+        real(REAL64) :: A_bad(size(A,1),size(A,2)), B_bad(size(B,1)-1,size(B,2))
+        integer :: info_bad
+        A_bad = A
+        B_bad = 0.0_wp
+        call mfi_dgetsls(A_bad, B_bad, trans=trans, info=info_bad)
+        call assert(info_bad == -1001 .and. all(A_bad == A) .and. all(B_bad == 0.0_wp), &
+            "undersized b not rejected by mfi_dgetsls")
+    end block
 end subroutine
 subroutine test_cgetsls
     use mfi_blas
@@ -382,6 +404,17 @@ subroutine check_gels_cgetsls(A, B, trans)
     call mfi_getsls(A_in, B_in, trans=trans, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_getsls")
+
+    ! Undersized B must be rejected without touching A or B
+    block
+        complex(REAL32) :: A_bad(size(A,1),size(A,2)), B_bad(size(B,1)-1,size(B,2))
+        integer :: info_bad
+        A_bad = A
+        B_bad = 0.0_wp
+        call mfi_cgetsls(A_bad, B_bad, trans=trans, info=info_bad)
+        call assert(info_bad == -1001 .and. all(A_bad == A) .and. all(B_bad == 0.0_wp), &
+            "undersized b not rejected by mfi_cgetsls")
+    end block
 end subroutine
 subroutine test_zgetsls
     use mfi_blas
@@ -455,6 +488,17 @@ subroutine check_gels_zgetsls(A, B, trans)
     call mfi_getsls(A_in, B_in, trans=trans, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_getsls")
+
+    ! Undersized B must be rejected without touching A or B
+    block
+        complex(REAL64) :: A_bad(size(A,1),size(A,2)), B_bad(size(B,1)-1,size(B,2))
+        integer :: info_bad
+        A_bad = A
+        B_bad = 0.0_wp
+        call mfi_zgetsls(A_bad, B_bad, trans=trans, info=info_bad)
+        call assert(info_bad == -1001 .and. all(A_bad == A) .and. all(B_bad == 0.0_wp), &
+            "undersized b not rejected by mfi_zgetsls")
+    end block
 end subroutine
 
 subroutine assert(test, msg, info)
