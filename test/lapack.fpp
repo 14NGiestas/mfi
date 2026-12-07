@@ -5,8 +5,10 @@
 #:include "test/lapack/macros/getrf.fypp"
 #:include "test/lapack/macros/getri.fypp"
 #:include "test/lapack/macros/getrs.fypp"
+#:include "test/lapack/macros/heevd.fypp"
 #:include "test/lapack/macros/heevr.fypp"
 #:include "test/lapack/macros/heevx.fypp"
+#:include "test/lapack/macros/hegv.fypp"
 #:include "test/lapack/macros/hetrf.fypp"
 #:include "test/lapack/macros/org2r.fypp"
 #:include "test/lapack/macros/orgqr.fypp"
@@ -32,8 +34,10 @@
      ('?getrf', DEFAULT_TYPES,    getrf),                                   &
      ('?getri', DEFAULT_TYPES,    getri),                                   &
      ('?getrs', DEFAULT_TYPES,    getrs),                                   &
+     ('?heevd', COMPLEX_TYPES,    heevd),                                   &
      ('?heevr', COMPLEX_TYPES,    heevr),                                   &
      ('?heevx', COMPLEX_TYPES,    heevx),                                   &
+     ('?hegv',  COMPLEX_TYPES,    hegv),                                    &
      ('?hetrf', COMPLEX_TYPES,    hetrf),                                   &
      ('?orgqr', REAL_TYPES,       orgqr),                                   &
      ('?orgrq', REAL_TYPES,       orgqr),                                   &
