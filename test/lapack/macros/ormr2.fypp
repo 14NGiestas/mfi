@@ -1,4 +1,4 @@
-#:def ormr2(f77,f90,mfi,pfxs)
+#:def ormr2(f77,f90,mfi,pfxs,suffix='')
 #:set wp = pfxs[0]
 subroutine test_${f77 + suffix}$
     use f77_lapack, only: ${f77}$, ${f90}$
