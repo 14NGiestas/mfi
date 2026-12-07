@@ -15,6 +15,9 @@ subroutine test_${f77 + suffix}$
     ${real(wp)}$, allocatable :: rwork(:)
     integer, allocatable :: iwork(:)
     integer :: lwork, lrwork, liwork
+#:if suffix
+    call mfi_force_gpu()
+#:endif
 
     ! Create a Hermitian matrix for testing
     A = reshape([3.0_wp, 1.0_wp, 1.0_wp, &
@@ -67,5 +70,8 @@ subroutine test_${f77 + suffix}$
     call assert(info_mfi == info_rf, "different info results for ${mfi}$")
     @:assert_close_1d(W_mfi, W_rf, '${mfi}$:W', ${wp}$)
 
+#:if suffix
+    call mfi_force_cpu()
+#:endif
 end subroutine
 #:enddef
