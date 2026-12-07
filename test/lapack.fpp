@@ -13,7 +13,11 @@
 #:include "test/lapack/macros/orgr2.fypp"
 #:include "test/lapack/macros/ung2r.fypp"
 #:include "test/lapack/macros/ungr2.fypp"
+#:include "test/lapack/macros/orm2r.fypp"
 #:include "test/lapack/macros/ormqr.fypp"
+#:include "test/lapack/macros/ormr2.fypp"
+#:include "test/lapack/macros/unm2r.fypp"
+#:include "test/lapack/macros/unmr2.fypp"
 #:include "test/lapack/macros/pocon.fypp"
 #:include "test/lapack/macros/potrf_potri.fypp"
 #:include "test/lapack/macros/potrs.fypp"
@@ -34,6 +38,8 @@
      ('?orgqr', REAL_TYPES,       orgqr),                                   &
      ('?orgrq', REAL_TYPES,       orgqr),                                   &
      ('?ormqr', REAL_TYPES,       ormqr),                                   &
+     ('?orm2r', REAL_TYPES,       orm2r),                                   &
+     ('?ormr2', REAL_TYPES,       ormr2),                                   &
      ('?pocon', DEFAULT_TYPES,    pocon),                                   &
      ('?potrf', DEFAULT_TYPES,    potrf_potri),                             &
      ('?potrs', DEFAULT_TYPES,    potrs),                                   &
@@ -43,6 +49,8 @@
      ('?ungqr', COMPLEX_TYPES,    orgqr),                                   &
      ('?ungrq', COMPLEX_TYPES,    orgqr),                                   &
      ('?unmqr', COMPLEX_TYPES,    ormqr),                                   &
+     ('?unm2r', COMPLEX_TYPES,    unm2r),                                   &
+     ('?unmr2', COMPLEX_TYPES,    unmr2),                                   &
 ]
 #:set _modname = lambda name: name.replace('?','')
 

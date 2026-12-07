@@ -1,4 +1,4 @@
-#:def unmr2(f77,f90,mfi,pfxs)
+#:def unmr2(f77,f90,mfi,pfxs,suffix='')
 #:set wp = pfxs[0]
 subroutine test_${f77 + suffix}$
     use f77_lapack, only: ${f77}$, ${f90}$
@@ -8,10 +8,13 @@ subroutine test_${f77 + suffix}$
 
     integer, parameter :: wp = ${kind(wp)}$
     integer, parameter :: M = 3, N = 2, K = min(M,N)
-    ${type(wp)}$ :: A(M,N), A_copy(M,N), C(M,N), C_orig(M,N), C_rf(M,N), tau(K)
+    ${type(wp)}$ :: A(M,N), A_save(M,N), A_copy(M,N), C(M,N), C_orig(M,N), C_rf(M,N), tau(K)
     ${type(wp)}$, allocatable :: work(:)
     integer :: info, info_rf, info_mfi
     character :: side = 'L', trans = 'N'
+#:if suffix
+    call mfi_force_gpu()
+#:endif
 
     ! Create a test matrix A in appropriate form for RQ factorization
     A = 0.0_wp
@@ -33,14 +36,17 @@ subroutine test_${f77 + suffix}$
     C_rf = C
 
     ! Test f77 interface - need to allocate workspace
+    A_save = A
     allocate(work(M*N)) ! Workspace for multiplication routines
+    work = 0.0_wp
     call ${f77}$(side, trans, M, N, K, A, M, tau, C_rf, M, work, info_rf)
     deallocate(work)
 
     ! Test mfi interface (short form)
     C = C_orig  ! Reset C
-    A_copy = A  ! Use copy
+    A_copy = A_save  ! Use copy of A saved before the f77 call
     allocate(work(M*N))
+    work = 0.0_wp
     call mfi_${f77}$(A_copy, tau, C, side=side, trans=trans, info=info_mfi)
     deallocate(work)
     call assert(info_mfi == info_rf .and. all(abs(C - C_rf) < sqrt(epsilon(1.0_wp))), &
@@ -48,12 +54,16 @@ subroutine test_${f77 + suffix}$
 
     ! Test mfi interface (full form)
     C = C_orig  ! Reset C
-    A_copy = A  ! Use copy
+    A_copy = A_save  ! Use copy of A saved before the f77 call
     allocate(work(M*N))
+    work = 0.0_wp
     call ${mfi}$(A_copy, tau, C, side=side, trans=trans, info=info_mfi)
     deallocate(work)
     call assert(info_mfi == info_rf .and. all(abs(C - C_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for ${mfi}$")
 
+#:if suffix
+    call mfi_force_cpu()
+#:endif
 end subroutine
 #:enddef
