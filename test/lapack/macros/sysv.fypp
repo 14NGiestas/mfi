@@ -16,9 +16,9 @@ subroutine test_${f77 + suffix}$
 #:endif
 
     ! Symmetric indefinite matrix and two right-hand sides
-    A = reshape([4.0_wp, 1.0_wp, 1.0_wp, &
-                 1.0_wp, 3.0_wp, 1.0_wp, &
-                 1.0_wp, 1.0_wp, 2.0_wp], [N,N])
+    A = reshape([2.0_wp, 1.0_wp, 0.0_wp, &
+                 1.0_wp, 0.0_wp, 1.0_wp, &
+                 0.0_wp, 1.0_wp, 2.0_wp], [N,N])
     B = reshape([1.0_wp, 2.0_wp, 3.0_wp, &
                 -1.0_wp, 0.5_wp, 2.0_wp], [N,NRHS])
 
@@ -58,6 +58,13 @@ subroutine test_${f77 + suffix}$
     call assert(info_mfi == info_rf .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. all(ipiv == ipiv_in), &
         "different results for ${mfi}$")
+
+    ! Optional ipiv path (the wrapper allocates and frees it)
+    A_in = A
+    B_in = B
+    call mfi_${f77}$(A_in, B_in, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
+        "different results for mfi_${f77}$ without ipiv")
 
 #:if suffix
     call mfi_force_cpu()
