@@ -1,0 +1,64 @@
+#:def gels(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 4, N = 2, NRHS = 1
+    ${type(wp)}$ :: A(M,N), A_in(M,N), B(M,NRHS), B_in(M,NRHS), B_rf(M,NRHS)
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: info, info_rf, info_mfi, lwork
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Overdetermined system: A is 4 x 2, B is 4 x 1
+    A = reshape([1.0_wp, 3.0_wp, 5.0_wp, 7.0_wp, &
+                 2.0_wp, 4.0_wp, 6.0_wp, 8.0_wp], [M,N])
+    B = reshape([1.0_wp, 2.0_wp, 3.0_wp, 4.0_wp], [M,NRHS])
+
+    ! Test f77 interface - workspace query and actual call
+    A_in = A
+    B_in = B
+    allocate(work(1))
+    lwork = -1
+    call ${f77}$('N', M, N, NRHS, A_in, M, B_in, M, work, lwork, info)
+    if (info == 0) then
+        lwork = int(real(work(1), wp))
+        deallocate(work)
+        allocate(work(max(1, lwork)))
+
+        A_in = A
+        B_in = B
+        call ${f77}$('N', M, N, NRHS, A_in, M, B_in, M, work, lwork, info)
+        B_rf = B_in
+        info_rf = info
+        deallocate(work)
+    else
+        deallocate(work)
+        return
+    end if
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface (short form)
+    A_in = A
+    B_in = B
+    call mfi_${f77}$(A_in, B_in, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Test mfi interface (full form)
+    A_in = A
+    B_in = B
+    call ${mfi}$(A_in, B_in, trans='N', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
