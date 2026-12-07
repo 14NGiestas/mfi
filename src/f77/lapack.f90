@@ -1569,13 +1569,13 @@ pure subroutine zgglse(m, n, p, a, lda, b, ldb, c, d, x, work, lwork, info)
     integer, intent(in) :: lwork
 end subroutine
 end interface
-!> Generic old style interface for GGLSM.
+!> Generic old style interface for GGGLM.
 !> Supports s, d, c, z.
-!> See also: [[mfi_gglsm]], [[sgglsm]], [[dgglsm]], [[cgglsm]], [[zgglsm]].
-interface f77_gglsm
-!> Original interface for SGGLSM
-!> See also: [[mfi_gglsm]], [[gglsm]].
-pure subroutine sgglsm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)
+!> See also: [[mfi_ggglm]], [[sggglm]], [[dggglm]], [[cggglm]], [[zggglm]].
+interface f77_ggglm
+!> Original interface for SGGGLM
+!> See also: [[mfi_ggglm]], [[ggglm]].
+pure subroutine sggglm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)
     import :: REAL32
     integer, parameter :: wp = REAL32
     real(REAL32), intent(inout) :: a(lda,*)
@@ -1592,9 +1592,9 @@ pure subroutine sgglsm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)
     integer, intent(in) :: ldb
     integer, intent(in) :: lwork
 end subroutine
-!> Original interface for DGGLSM
-!> See also: [[mfi_gglsm]], [[gglsm]].
-pure subroutine dgglsm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)
+!> Original interface for DGGGLM
+!> See also: [[mfi_ggglm]], [[ggglm]].
+pure subroutine dggglm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)
     import :: REAL64
     integer, parameter :: wp = REAL64
     real(REAL64), intent(inout) :: a(lda,*)
@@ -1611,9 +1611,9 @@ pure subroutine dgglsm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)
     integer, intent(in) :: ldb
     integer, intent(in) :: lwork
 end subroutine
-!> Original interface for CGGLSM
-!> See also: [[mfi_gglsm]], [[gglsm]].
-pure subroutine cgglsm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)
+!> Original interface for CGGGLM
+!> See also: [[mfi_ggglm]], [[ggglm]].
+pure subroutine cggglm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)
     import :: REAL32
     integer, parameter :: wp = REAL32
     complex(REAL32), intent(inout) :: a(lda,*)
@@ -1630,9 +1630,9 @@ pure subroutine cgglsm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)
     integer, intent(in) :: ldb
     integer, intent(in) :: lwork
 end subroutine
-!> Original interface for ZGGLSM
-!> See also: [[mfi_gglsm]], [[gglsm]].
-pure subroutine zgglsm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)
+!> Original interface for ZGGGLM
+!> See also: [[mfi_ggglm]], [[ggglm]].
+pure subroutine zggglm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)
     import :: REAL64
     integer, parameter :: wp = REAL64
     complex(REAL64), intent(inout) :: a(lda,*)
