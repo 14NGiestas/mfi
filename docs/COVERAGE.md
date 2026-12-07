@@ -1,0 +1,198 @@
+# Supported Routines
+
+Complete BLAS and LAPACK coverage matrix. `:+1:` means a modern MFI wrapper
+exists; `f77` means only the F77 interface is provided. See
+[ROADMAP.md](ROADMAP.md) for what is still missing.
+
+## BLAS
+
+### Level 1
+
+<details>
+<summary>Click to expand</summary>
+
+| Status | Name   | Description |
+|--------|--------|-------------|
+| :+1: | asum   | Sum of vector magnitudes |
+| :+1: | axpy   | Scalar-vector product |
+| :+1: | copy   | Copy vector |
+| :+1: | dot    | Dot product |
+| :+1: | dotc   | Dot product conjugated |
+| :+1: | dotu   | Dot product unconjugated |
+| f77 | sdsdot | Extended precision inner product |
+| f77 | dsdot  | Extended precision inner product with double result |
+| :+1: | nrm2   | Vector 2-norm (Euclidean norm) |
+| :+1: | rot    | Plane rotation |
+| :+1: | rotg   | Generate Givens rotation |
+| :+1: | rotm   | Modified Givens rotation |
+| :+1: | rotmg  | Generate modified Givens rotation |
+| :+1: | scal   | Vector-scalar product |
+| :+1: | swap   | Vector-vector swap |
+
+</details>
+
+### Level 1 — Extensions
+
+<details>
+<summary>Click to expand</summary>
+
+| Status | Name  | Description |
+|--------|-------|-------------|
+| :+1: | iamax | Index of maximum absolute value element |
+| :+1: | iamin | Index of minimum absolute value element |
+| :+1: | lamch | Machine precision parameters |
+
+</details>
+
+### Level 2
+
+<details>
+<summary>Click to expand</summary>
+
+| Status | Name | Description |
+|--------|------|-------------|
+| :+1: | gbmv | Matrix-vector product (general band) |
+| :+1: | gemv | Matrix-vector product (general) |
+| :+1: | ger  | Rank-1 update (general) |
+| :+1: | gerc | Rank-1 update (general, conjugated) |
+| :+1: | geru | Rank-1 update (general, unconjugated) |
+| :+1: | hbmv | Matrix-vector product (Hermitian band) |
+| :+1: | hemv | Matrix-vector product (Hermitian) |
+| :+1: | her  | Rank-1 update (Hermitian) |
+| :+1: | her2 | Rank-2 update (Hermitian) |
+| :+1: | hpmv | Matrix-vector product (Hermitian packed) |
+| :+1: | hpr  | Rank-1 update (Hermitian packed) |
+| :+1: | hpr2 | Rank-2 update (Hermitian packed) |
+| :+1: | sbmv | Matrix-vector product (symmetric band) |
+| :+1: | spmv | Matrix-vector product (symmetric packed) |
+| :+1: | spr  | Rank-1 update (symmetric packed) |
+| :+1: | spr2 | Rank-2 update (symmetric packed) |
+| :+1: | symv | Matrix-vector product (symmetric) |
+| :+1: | syr  | Rank-1 update (symmetric) |
+| :+1: | syr2 | Rank-2 update (symmetric) |
+| :+1: | tbmv | Matrix-vector product (triangular band) |
+| :+1: | tbsv | Solve (triangular band) |
+| :+1: | tpmv | Matrix-vector product (triangular packed) |
+| :+1: | tpsv | Solve (triangular packed) |
+| :+1: | trmv | Matrix-vector product (triangular) |
+| :+1: | trsv | Solve (triangular) |
+
+</details>
+
+### Level 3
+
+<details>
+<summary>Click to expand</summary>
+
+| Status | GPU | Name  | Description |
+|--------|-----|-------|-------------|
+| :+1: | :white_check_mark: | gemm  | General matrix-matrix product |
+| :+1: | :white_check_mark: | hemm  | Hermitian × general matrix product |
+| :+1: | | herk  | Hermitian rank-k update |
+| :+1: | | her2k | Hermitian rank-2k update |
+| :+1: | :white_check_mark: | symm  | Symmetric × general matrix product |
+| :+1: | | syrk  | Symmetric rank-k update |
+| :+1: | | syr2k | Symmetric rank-2k update |
+| :+1: | :white_check_mark: | trmm  | Triangular × general matrix product |
+| :+1: | :white_check_mark: | trsm  | Solve with triangular matrix |
+
+</details>
+
+## LAPACK
+
+LAPACK coverage is growing — routines are implemented as needed.
+
+### Factorization and Solve
+
+<details>
+<summary>Click to expand</summary>
+
+| Status | Name  | Description |
+|--------|-------|-------------|
+| :+1: | geqr2 | QR factorization (unblocked) |
+| :+1: | gerq2 | RQ factorization (unblocked) |
+| :+1: | geqrf | QR factorization |
+| :+1: | gerqf | RQ factorization |
+| :+1: | getrf | LU factorization |
+| :+1: | getri | Matrix inverse (from LU) |
+| :+1: | getrs | Solve with LU-factored matrix |
+| :+1: | gesv  | Solve linear system (LU + solve) |
+| :+1: | gtsv  | Solve tridiagonal system |
+| :+1: | hetrf | Bunch-Kaufman factorization (Hermitian) |
+| :+1: | hesv  | Solve linear system (Hermitian indefinite) |
+| :+1: | pocon | Condition number estimate (Cholesky) |
+| :+1: | posv  | Solve linear system (Cholesky) |
+| :+1: | potrf | Cholesky factorization |
+| :+1: | potri | Matrix inverse (from Cholesky) |
+| :+1: | potrs | Solve with Cholesky-factored matrix |
+| :+1: | ptsv  | Solve tridiagonal system (positive definite) |
+| :+1: | sytrf | Bunch-Kaufman factorization (symmetric) |
+| :+1: | sysv  | Solve linear system (symmetric indefinite) |
+| :+1: | trtrs | Solve with triangular matrix |
+
+</details>
+
+### Orthogonal / Unitary Factors
+
+<details>
+<summary>Click to expand</summary>
+
+| Status | Name  | Description |
+|--------|-------|-------------|
+| :+1: | orgqr | Generate Q from QR (real) |
+| :+1: | orgrq | Generate Q from RQ (real) |
+| :+1: | ormqr | Multiply by Q from QR (real) |
+| :+1: | ormrq | Multiply by Q from RQ (real) |
+| :+1: | org2r | Generate Q from QR2 (real) |
+| :+1: | orm2r | Multiply by Q from QR2 (real) |
+| :+1: | orgr2 | Generate Q from RQ2 (real) |
+| :+1: | ormr2 | Multiply by Q from RQ2 (real) |
+| :+1: | ungqr | Generate Q from QR (complex) |
+| :+1: | ungrq | Generate Q from RQ (complex) |
+| :+1: | unmqr | Multiply by Q from QR (complex) |
+| :+1: | unmrq | Multiply by Q from RQ (complex) |
+| :+1: | ung2r | Generate Q from QR2 (complex) |
+| :+1: | unm2r | Multiply by Q from QR2 (complex) |
+| :+1: | ungr2 | Generate Q from RQ2 (complex) |
+| :+1: | unmr2 | Multiply by Q from RQ2 (complex) |
+
+</details>
+
+### Eigenvalues and SVD
+
+<details>
+<summary>Click to expand</summary>
+
+| Status | Name  | Description |
+|--------|-------|-------------|
+| :+1: | gesvd | Singular value decomposition |
+| :+1: | heevd | Hermitian eigenvalues (divide & conquer) |
+| :+1: | hegv  | Generalized Hermitian eigenproblem |
+| :+1: | heevr | Hermitian eigenvalues (relatively robust) |
+| f77 | heevx | Hermitian eigenvalues (expert) |
+
+</details>
+
+### Least Squares
+
+<details>
+<summary>Click to expand</summary>
+
+| Status | Name   | Description |
+|--------|--------|-------------|
+| :+1: | gels   | Least squares (QR/LQ) |
+| f77 | gelst  | Least squares (QR/LQ, T matrix) |
+| f77 | gelss  | Least squares (SVD, QR iteration) |
+| f77 | gelsd  | Least squares (SVD, divide & conquer) |
+| f77 | gelsy  | Least squares (complete orthogonal) |
+| f77 | getsls | Least squares (tall-skinny QR/LQ) |
+| f77 | gglse  | Equality-constrained least squares |
+| f77 | ggglm  | Gauss-Markov linear model |
+
+</details>
+
+### Auxiliary
+
+| Name      | Types | Description |
+|-----------|-------|-------------|
+| mfi_lartg | s, d, c, z | Generate plane rotation |
