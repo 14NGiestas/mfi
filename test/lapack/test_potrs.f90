@@ -1,0 +1,354 @@
+  program test_potrs
+  use iso_fortran_env
+  use mfi_lapack
+  use f77_lapack, only: spotrs, dpotrs, cpotrs, zpotrs
+  implicit none
+block
+    integer :: t_n, t_i, t_stat
+    real :: t_t1, t_t2, t_sum, t_sum2, t_tmin, t_tmax, t_sig
+    real, allocatable :: t_dt(:)
+    character(16) :: t_mu, t_ms, t_mn, t_mx
+    character(32) :: t_env
+    call get_environment_variable('MFI_TEST_SAMPLES', value=t_env, status=t_stat)
+    if (t_stat == 0 .and. len_trim(t_env) > 0) then
+        read(t_env, '(I10)', iostat=t_stat) t_n
+    else
+        t_n = 3
+    end if
+    if (t_n < 1) t_n = 1
+    allocate(t_dt(t_n))
+    t_tmin = huge(1.0)
+    t_tmax = -huge(1.0)
+    t_sum  = 0.0
+    t_sum2 = 0.0
+    do t_i = 1, t_n
+        call cpu_time(t_t1)
+ call test_spotrs 
+        call cpu_time(t_t2)
+        t_dt(t_i) = t_t2 - t_t1
+        t_tmin = min(t_tmin, t_dt(t_i))
+        t_tmax = max(t_tmax, t_dt(t_i))
+        t_sum  = t_sum  + t_dt(t_i)
+        t_sum2 = t_sum2 + t_dt(t_i)**2
+    end do
+    deallocate(t_dt)
+    t_sig = sqrt(max(t_sum2/t_n - (t_sum/t_n)**2, 0.0))
+    call fmt_time(t_sum/t_n, t_mu)
+    call fmt_time(t_sig, t_ms)
+    call fmt_time(t_tmin, t_mn)
+    call fmt_time(t_tmax, t_mx)
+    print '(A,"  μ=",A16," σ=",A16," min=",A16," max=",A16,"  (",I0," runs)")', &
+        "testing [31ms[0m mfi_potrs ([34mCPU[0m) against [31mspotrs[0m", t_mu, t_ms, t_mn, t_mx, t_n
+end block
+block
+    integer :: t_n, t_i, t_stat
+    real :: t_t1, t_t2, t_sum, t_sum2, t_tmin, t_tmax, t_sig
+    real, allocatable :: t_dt(:)
+    character(16) :: t_mu, t_ms, t_mn, t_mx
+    character(32) :: t_env
+    call get_environment_variable('MFI_TEST_SAMPLES', value=t_env, status=t_stat)
+    if (t_stat == 0 .and. len_trim(t_env) > 0) then
+        read(t_env, '(I10)', iostat=t_stat) t_n
+    else
+        t_n = 3
+    end if
+    if (t_n < 1) t_n = 1
+    allocate(t_dt(t_n))
+    t_tmin = huge(1.0)
+    t_tmax = -huge(1.0)
+    t_sum  = 0.0
+    t_sum2 = 0.0
+    do t_i = 1, t_n
+        call cpu_time(t_t1)
+ call test_dpotrs 
+        call cpu_time(t_t2)
+        t_dt(t_i) = t_t2 - t_t1
+        t_tmin = min(t_tmin, t_dt(t_i))
+        t_tmax = max(t_tmax, t_dt(t_i))
+        t_sum  = t_sum  + t_dt(t_i)
+        t_sum2 = t_sum2 + t_dt(t_i)**2
+    end do
+    deallocate(t_dt)
+    t_sig = sqrt(max(t_sum2/t_n - (t_sum/t_n)**2, 0.0))
+    call fmt_time(t_sum/t_n, t_mu)
+    call fmt_time(t_sig, t_ms)
+    call fmt_time(t_tmin, t_mn)
+    call fmt_time(t_tmax, t_mx)
+    print '(A,"  μ=",A16," σ=",A16," min=",A16," max=",A16,"  (",I0," runs)")', &
+        "testing [32md[0m mfi_potrs ([34mCPU[0m) against [32mdpotrs[0m", t_mu, t_ms, t_mn, t_mx, t_n
+end block
+block
+    integer :: t_n, t_i, t_stat
+    real :: t_t1, t_t2, t_sum, t_sum2, t_tmin, t_tmax, t_sig
+    real, allocatable :: t_dt(:)
+    character(16) :: t_mu, t_ms, t_mn, t_mx
+    character(32) :: t_env
+    call get_environment_variable('MFI_TEST_SAMPLES', value=t_env, status=t_stat)
+    if (t_stat == 0 .and. len_trim(t_env) > 0) then
+        read(t_env, '(I10)', iostat=t_stat) t_n
+    else
+        t_n = 3
+    end if
+    if (t_n < 1) t_n = 1
+    allocate(t_dt(t_n))
+    t_tmin = huge(1.0)
+    t_tmax = -huge(1.0)
+    t_sum  = 0.0
+    t_sum2 = 0.0
+    do t_i = 1, t_n
+        call cpu_time(t_t1)
+ call test_cpotrs 
+        call cpu_time(t_t2)
+        t_dt(t_i) = t_t2 - t_t1
+        t_tmin = min(t_tmin, t_dt(t_i))
+        t_tmax = max(t_tmax, t_dt(t_i))
+        t_sum  = t_sum  + t_dt(t_i)
+        t_sum2 = t_sum2 + t_dt(t_i)**2
+    end do
+    deallocate(t_dt)
+    t_sig = sqrt(max(t_sum2/t_n - (t_sum/t_n)**2, 0.0))
+    call fmt_time(t_sum/t_n, t_mu)
+    call fmt_time(t_sig, t_ms)
+    call fmt_time(t_tmin, t_mn)
+    call fmt_time(t_tmax, t_mx)
+    print '(A,"  μ=",A16," σ=",A16," min=",A16," max=",A16,"  (",I0," runs)")', &
+        "testing [34mc[0m mfi_potrs ([34mCPU[0m) against [34mcpotrs[0m", t_mu, t_ms, t_mn, t_mx, t_n
+end block
+block
+    integer :: t_n, t_i, t_stat
+    real :: t_t1, t_t2, t_sum, t_sum2, t_tmin, t_tmax, t_sig
+    real, allocatable :: t_dt(:)
+    character(16) :: t_mu, t_ms, t_mn, t_mx
+    character(32) :: t_env
+    call get_environment_variable('MFI_TEST_SAMPLES', value=t_env, status=t_stat)
+    if (t_stat == 0 .and. len_trim(t_env) > 0) then
+        read(t_env, '(I10)', iostat=t_stat) t_n
+    else
+        t_n = 3
+    end if
+    if (t_n < 1) t_n = 1
+    allocate(t_dt(t_n))
+    t_tmin = huge(1.0)
+    t_tmax = -huge(1.0)
+    t_sum  = 0.0
+    t_sum2 = 0.0
+    do t_i = 1, t_n
+        call cpu_time(t_t1)
+ call test_zpotrs 
+        call cpu_time(t_t2)
+        t_dt(t_i) = t_t2 - t_t1
+        t_tmin = min(t_tmin, t_dt(t_i))
+        t_tmax = max(t_tmax, t_dt(t_i))
+        t_sum  = t_sum  + t_dt(t_i)
+        t_sum2 = t_sum2 + t_dt(t_i)**2
+    end do
+    deallocate(t_dt)
+    t_sig = sqrt(max(t_sum2/t_n - (t_sum/t_n)**2, 0.0))
+    call fmt_time(t_sum/t_n, t_mu)
+    call fmt_time(t_sig, t_ms)
+    call fmt_time(t_tmin, t_mn)
+    call fmt_time(t_tmax, t_mx)
+    print '(A,"  μ=",A16," σ=",A16," min=",A16," max=",A16,"  (",I0," runs)")', &
+        "testing [33mz[0m mfi_potrs ([34mCPU[0m) against [33mzpotrs[0m", t_mu, t_ms, t_mn, t_mx, t_n
+end block
+  contains
+
+  subroutine fmt_time(t, out)
+      real, intent(in) :: t
+      character(*), intent(out) :: out
+      if (t < 1.0e-3) then
+          write(out, '(F12.3,"µs")') t * 1.0e6
+      else if (t < 1.0) then
+          write(out, '(F12.3,"ms")') t * 1.0e3
+      else
+          write(out, '(F12.3,"s ")') t
+      end if
+  end subroutine fmt_time
+subroutine test_spotrs
+    use f77_lapack, only: spotrs, spotrf
+    use mfi_blas
+    use mfi_lapack, only: mfi_potrs, mfi_spotrs
+
+
+    integer, parameter :: wp = REAL32
+    integer, parameter :: N = 3, NRHS = 2
+    real(REAL32) :: A(N,N), A_chol(N,N), B(N,NRHS), B_rf(N,NRHS), B_mfi(N,NRHS)
+    integer :: info, info_rf, info_mfi
+
+
+    ! Create a positive definite matrix
+    A = reshape([4.0_wp, 1.0_wp, 1.0_wp, &
+                 1.0_wp, 4.0_wp, 1.0_wp, &
+                 1.0_wp, 1.0_wp, 4.0_wp], [N,N])
+    B = reshape([1.0_wp, 2.0_wp, 3.0_wp, &
+                -1.0_wp, 0.5_wp, 2.0_wp], [N,NRHS])
+
+    ! Cholesky factorization for potrs
+    A_chol = A
+    call spotrf('U', N, A_chol, N, info)
+    call assert(info == 0, "spotrf failed")
+
+    ! Test f77 interface
+    B_rf = B
+    call spotrs('U', N, NRHS, A_chol, N, B_rf, N, info_rf)
+
+    ! Test mfi interface (short form)
+    B_mfi = B
+    call mfi_spotrs(A_chol, B_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_spotrs")
+
+    ! Test mfi interface (full form)
+    B_mfi = B
+    call mfi_potrs(A_chol, B_mfi, uplo='U', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_potrs")
+
+    call mfi_force_cpu()
+end subroutine
+subroutine test_dpotrs
+    use f77_lapack, only: dpotrs, dpotrf
+    use mfi_blas
+    use mfi_lapack, only: mfi_potrs, mfi_dpotrs
+
+
+    integer, parameter :: wp = REAL64
+    integer, parameter :: N = 3, NRHS = 2
+    real(REAL64) :: A(N,N), A_chol(N,N), B(N,NRHS), B_rf(N,NRHS), B_mfi(N,NRHS)
+    integer :: info, info_rf, info_mfi
+
+
+    ! Create a positive definite matrix
+    A = reshape([4.0_wp, 1.0_wp, 1.0_wp, &
+                 1.0_wp, 4.0_wp, 1.0_wp, &
+                 1.0_wp, 1.0_wp, 4.0_wp], [N,N])
+    B = reshape([1.0_wp, 2.0_wp, 3.0_wp, &
+                -1.0_wp, 0.5_wp, 2.0_wp], [N,NRHS])
+
+    ! Cholesky factorization for potrs
+    A_chol = A
+    call dpotrf('U', N, A_chol, N, info)
+    call assert(info == 0, "dpotrf failed")
+
+    ! Test f77 interface
+    B_rf = B
+    call dpotrs('U', N, NRHS, A_chol, N, B_rf, N, info_rf)
+
+    ! Test mfi interface (short form)
+    B_mfi = B
+    call mfi_dpotrs(A_chol, B_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_dpotrs")
+
+    ! Test mfi interface (full form)
+    B_mfi = B
+    call mfi_potrs(A_chol, B_mfi, uplo='U', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_potrs")
+
+    call mfi_force_cpu()
+end subroutine
+subroutine test_cpotrs
+    use f77_lapack, only: cpotrs, cpotrf
+    use mfi_blas
+    use mfi_lapack, only: mfi_potrs, mfi_cpotrs
+
+
+    integer, parameter :: wp = REAL32
+    integer, parameter :: N = 3, NRHS = 2
+    complex(REAL32) :: A(N,N), A_chol(N,N), B(N,NRHS), B_rf(N,NRHS), B_mfi(N,NRHS)
+    integer :: info, info_rf, info_mfi
+
+
+    ! Create a positive definite matrix
+    A = reshape([4.0_wp, 1.0_wp, 1.0_wp, &
+                 1.0_wp, 4.0_wp, 1.0_wp, &
+                 1.0_wp, 1.0_wp, 4.0_wp], [N,N])
+    B = reshape([1.0_wp, 2.0_wp, 3.0_wp, &
+                -1.0_wp, 0.5_wp, 2.0_wp], [N,NRHS])
+
+    ! Cholesky factorization for potrs
+    A_chol = A
+    call cpotrf('U', N, A_chol, N, info)
+    call assert(info == 0, "cpotrf failed")
+
+    ! Test f77 interface
+    B_rf = B
+    call cpotrs('U', N, NRHS, A_chol, N, B_rf, N, info_rf)
+
+    ! Test mfi interface (short form)
+    B_mfi = B
+    call mfi_cpotrs(A_chol, B_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_cpotrs")
+
+    ! Test mfi interface (full form)
+    B_mfi = B
+    call mfi_potrs(A_chol, B_mfi, uplo='U', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_potrs")
+
+    call mfi_force_cpu()
+end subroutine
+subroutine test_zpotrs
+    use f77_lapack, only: zpotrs, zpotrf
+    use mfi_blas
+    use mfi_lapack, only: mfi_potrs, mfi_zpotrs
+
+
+    integer, parameter :: wp = REAL64
+    integer, parameter :: N = 3, NRHS = 2
+    complex(REAL64) :: A(N,N), A_chol(N,N), B(N,NRHS), B_rf(N,NRHS), B_mfi(N,NRHS)
+    integer :: info, info_rf, info_mfi
+
+
+    ! Create a positive definite matrix
+    A = reshape([4.0_wp, 1.0_wp, 1.0_wp, &
+                 1.0_wp, 4.0_wp, 1.0_wp, &
+                 1.0_wp, 1.0_wp, 4.0_wp], [N,N])
+    B = reshape([1.0_wp, 2.0_wp, 3.0_wp, &
+                -1.0_wp, 0.5_wp, 2.0_wp], [N,NRHS])
+
+    ! Cholesky factorization for potrs
+    A_chol = A
+    call zpotrf('U', N, A_chol, N, info)
+    call assert(info == 0, "zpotrf failed")
+
+    ! Test f77 interface
+    B_rf = B
+    call zpotrs('U', N, NRHS, A_chol, N, B_rf, N, info_rf)
+
+    ! Test mfi interface (short form)
+    B_mfi = B
+    call mfi_zpotrs(A_chol, B_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_zpotrs")
+
+    ! Test mfi interface (full form)
+    B_mfi = B
+    call mfi_potrs(A_chol, B_mfi, uplo='U', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_potrs")
+
+    call mfi_force_cpu()
+end subroutine
+
+subroutine assert(test, msg, info)
+    logical, intent(in) :: test
+    character(*), intent(in) :: msg
+    integer, intent(in), optional :: info
+    character(1024) :: buffer
+
+    if (.not. test) then
+        if (present(info)) then
+            write(buffer, *) 'Error ', info, ': ', msg
+        else
+            write(buffer, *) 'Error: ', msg
+        end if
+        error stop trim(buffer)
+    end if
+end subroutine
+
+  end program
+
+
