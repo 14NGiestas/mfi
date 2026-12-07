@@ -1,7 +1,11 @@
 #:def potrf_potri(f77,f90,mfi,pfxs,suffix='')
 #:set wp = pfxs[0]
 subroutine test_${f77 + suffix}$
-    use f77_lapack, only: ${f77}$, ${f90}$, f77_${wp[0]}$potrf => ${wp[0]}$potrf
+#:if f77.endswith('potri')
+    use f77_lapack, only: ${f77}$, ${f90}$, ${wp}$potrf
+#:else
+    use f77_lapack, only: ${f77}$, ${f90}$
+#:endif
     use mfi_blas
     use mfi_lapack, only: ${mfi}$, mfi_${f77}$
 
@@ -20,7 +24,15 @@ subroutine test_${f77 + suffix}$
                  1.0_wp, 4.0_wp, 1.0_wp, &
                  1.0_wp, 1.0_wp, 4.0_wp], [N,N])
 
-    ! Test f77 interface for potrf
+#:if f77.endswith('potri')
+    ! potri needs the Cholesky factor as input
+    A_in = A
+    call ${wp}$potrf('U', N, A_in, N, info)
+    call assert(info == 0, "${wp}$potrf failed")
+    A = A_in
+#:endif
+
+    ! Test f77 interface
     A_in = A
     call ${f77}$('U', N, A_in, N, info)
     A_rf = A_in
