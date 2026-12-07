@@ -441,20 +441,20 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_getsls.html">mfi_getsls</a>, <a href="../interface/f77_getsls.html#proc-sgetsls">sgetsls</a>, <a href="../interface/f77_getsls.html#proc-dgetsls">dgetsls</a>, <a href="../interface/f77_getsls.html#proc-cgetsls">cgetsls</a>, <a href="../interface/f77_getsls.html#proc-zgetsls">zgetsls</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_ggglm.html'>f77_ggglm</a></td>
+                 <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GGGLM.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_ggglm.html">mfi_ggglm</a>, <a href="../interface/f77_ggglm.html#proc-sggglm">sggglm</a>, <a href="../interface/f77_ggglm.html#proc-dggglm">dggglm</a>, <a href="../interface/f77_ggglm.html#proc-cggglm">cggglm</a>, <a href="../interface/f77_ggglm.html#proc-zggglm">zggglm</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_gglse.html'>f77_gglse</a></td>
                  <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
                  <td>Interface</td>
                  <td><p>Generic old style interface for GGLSE.
 Supports s, d, c, z.
-See also: <a>mfi_gglse</a>, <a href="../interface/f77_gglse.html#proc-sgglse">sgglse</a>, <a href="../interface/f77_gglse.html#proc-dgglse">dgglse</a>, <a href="../interface/f77_gglse.html#proc-cgglse">cgglse</a>, <a href="../interface/f77_gglse.html#proc-zgglse">zgglse</a>.</p></td>
-               </tr>
-			   <tr>
-                 <td><a href='../interface/f77_gglsm.html'>f77_gglsm</a></td>
-                 <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
-                 <td>Interface</td>
-                 <td><p>Generic old style interface for GGLSM.
-Supports s, d, c, z.
-See also: <a>mfi_gglsm</a>, <a href="../interface/f77_gglsm.html#proc-sgglsm">sgglsm</a>, <a href="../interface/f77_gglsm.html#proc-dgglsm">dgglsm</a>, <a href="../interface/f77_gglsm.html#proc-cgglsm">cgglsm</a>, <a href="../interface/f77_gglsm.html#proc-zgglsm">zgglsm</a>.</p></td>
+See also: <a href="../interface/mfi_gglse.html">mfi_gglse</a>, <a href="../interface/f77_gglse.html#proc-sgglse">sgglse</a>, <a href="../interface/f77_gglse.html#proc-dgglse">dgglse</a>, <a href="../interface/f77_gglse.html#proc-cgglse">cgglse</a>, <a href="../interface/f77_gglse.html#proc-zgglse">zgglse</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_hbmv.html'>f77_hbmv</a></td>
@@ -1238,6 +1238,24 @@ LQ factorization: <script type="math/tex"> A X = B </script> (TRANS = 'N'), <scr
 complex routines).</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cggglm.html'>mfi_cggglm</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ggglm.html">f77_ggglm</a>.
+See also: <a href="../interface/mfi_ggglm.html">mfi_ggglm</a>, <a href="../interface/f77_ggglm.html">f77_ggglm</a>.
+Solves the general Gauss-Markov linear model
+minimize <script type="math/tex"> \| y \|_2 </script> subject to <script type="math/tex"> d = A x + B y </script>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_cgglse.html'>mfi_cgglse</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gglse.html">f77_gglse</a>.
+See also: <a href="../interface/mfi_gglse.html">mfi_gglse</a>, <a href="../interface/f77_gglse.html">f77_gglse</a>.
+Solves the linear equality-constrained least squares problem
+minimize <script type="math/tex"> \| c - A x \|_2 </script> subject to <script type="math/tex"> B x = d </script>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_chbmv.html'>mfi_chbmv</a></td>
                  <td><a href='../module/mfi_blas_hbmv.html'>mfi_blas_hbmv</a></td>
                  <td>Subroutine</td>
@@ -1844,6 +1862,24 @@ LQ factorization: <script type="math/tex"> A X = B </script> (TRANS = 'N'), <scr
 complex routines).</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dggglm.html'>mfi_dggglm</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ggglm.html">f77_ggglm</a>.
+See also: <a href="../interface/mfi_ggglm.html">mfi_ggglm</a>, <a href="../interface/f77_ggglm.html">f77_ggglm</a>.
+Solves the general Gauss-Markov linear model
+minimize <script type="math/tex"> \| y \|_2 </script> subject to <script type="math/tex"> d = A x + B y </script>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dgglse.html'>mfi_dgglse</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gglse.html">f77_gglse</a>.
+See also: <a href="../interface/mfi_gglse.html">mfi_gglse</a>, <a href="../interface/f77_gglse.html">f77_gglse</a>.
+Solves the linear equality-constrained least squares problem
+minimize <script type="math/tex"> \| c - A x \|_2 </script> subject to <script type="math/tex"> B x = d </script>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dlamch.html'>mfi_dlamch</a></td>
                  <td><a href='../module/mfi_blas_lamch.html'>mfi_blas_lamch</a></td>
                  <td>Function</td>
@@ -2373,6 +2409,24 @@ See also:
 Supports s, d, c, z.
 See also:
 <a href="../interface/f77_getsls.html#proc-sgetsls">sgetsls</a>, <a href="../interface/f77_getsls.html#proc-dgetsls">dgetsls</a>, <a href="../interface/f77_getsls.html#proc-cgetsls">cgetsls</a>, <a href="../interface/f77_getsls.html#proc-zgetsls">zgetsls</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_ggglm.html'>mfi_ggglm</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GGGLM.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_ggglm.html#proc-sggglm">sggglm</a>, <a href="../interface/f77_ggglm.html#proc-dggglm">dggglm</a>, <a href="../interface/f77_ggglm.html#proc-cggglm">cggglm</a>, <a href="../interface/f77_ggglm.html#proc-zggglm">zggglm</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_gglse.html'>mfi_gglse</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GGLSE.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_gglse.html#proc-sgglse">sgglse</a>, <a href="../interface/f77_gglse.html#proc-dgglse">dgglse</a>, <a href="../interface/f77_gglse.html#proc-cgglse">cgglse</a>, <a href="../interface/f77_gglse.html#proc-zgglse">zgglse</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_hbmv.html'>mfi_hbmv</a></td>
@@ -2928,6 +2982,24 @@ Solves overdetermined or underdetermined linear systems using a QR or
 LQ factorization: <script type="math/tex"> A X = B </script> (TRANS = 'N'), <script type="math/tex"> A^T X = B </script>
 (TRANS = 'T', real routines) or <script type="math/tex"> A^H X = B </script> (TRANS = 'C',
 complex routines).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sggglm.html'>mfi_sggglm</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ggglm.html">f77_ggglm</a>.
+See also: <a href="../interface/mfi_ggglm.html">mfi_ggglm</a>, <a href="../interface/f77_ggglm.html">f77_ggglm</a>.
+Solves the general Gauss-Markov linear model
+minimize <script type="math/tex"> \| y \|_2 </script> subject to <script type="math/tex"> d = A x + B y </script>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sgglse.html'>mfi_sgglse</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gglse.html">f77_gglse</a>.
+See also: <a href="../interface/mfi_gglse.html">mfi_gglse</a>, <a href="../interface/f77_gglse.html">f77_gglse</a>.
+Solves the linear equality-constrained least squares problem
+minimize <script type="math/tex"> \| c - A x \|_2 </script> subject to <script type="math/tex"> B x = d </script>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_slamch.html'>mfi_slamch</a></td>
@@ -3654,6 +3726,24 @@ Solves overdetermined or underdetermined linear systems using a QR or
 LQ factorization: <script type="math/tex"> A X = B </script> (TRANS = 'N'), <script type="math/tex"> A^T X = B </script>
 (TRANS = 'T', real routines) or <script type="math/tex"> A^H X = B </script> (TRANS = 'C',
 complex routines).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zggglm.html'>mfi_zggglm</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ggglm.html">f77_ggglm</a>.
+See also: <a href="../interface/mfi_ggglm.html">mfi_ggglm</a>, <a href="../interface/f77_ggglm.html">f77_ggglm</a>.
+Solves the general Gauss-Markov linear model
+minimize <script type="math/tex"> \| y \|_2 </script> subject to <script type="math/tex"> d = A x + B y </script>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zgglse.html'>mfi_zgglse</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gglse.html">f77_gglse</a>.
+See also: <a href="../interface/mfi_gglse.html">mfi_gglse</a>, <a href="../interface/f77_gglse.html">f77_gglse</a>.
+Solves the linear equality-constrained least squares problem
+minimize <script type="math/tex"> \| c - A x \|_2 </script> subject to <script type="math/tex"> B x = d </script>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zhbmv.html'>mfi_zhbmv</a></td>

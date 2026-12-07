@@ -10,7 +10,7 @@
     <meta name="author" content="I. G. Pauli" >
     <link rel="icon" href="../favicon.png">
 
-    <title>f77_gglsm &ndash; MFI - Modern Fortran Interfaces</title>
+    <title>f77_ggglm &ndash; MFI - Modern Fortran Interfaces</title>
 
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
@@ -74,7 +74,7 @@
 
     <div class="container">
   <div class="row">
-    <h1>f77_gglsm
+    <h1>f77_ggglm
       <small>Interface</small>
       
     </h1>
@@ -100,7 +100,7 @@
           <ol class="breadcrumb justify-content-end mb-0">
                 <li class="breadcrumb-item"><a href='../sourcefile/lapack.f90.html'>lapack.f90</a></li>
                 <li class="breadcrumb-item"><a href='../module/f77_lapack.html'>f77_lapack</a></li>
-            <li class="breadcrumb-item active" aria-current="page">f77_gglsm</li>
+            <li class="breadcrumb-item active" aria-current="page">f77_ggglm</li>
           </ol>
         </nav>
       </div>
@@ -139,10 +139,10 @@
       </a>
       <div id="subs-0" class="collapse">
         <div class="list-group list-group-flush">
-            <a class="list-group-item" href="../interface/f77_gglsm.html#proc-sgglsm">sgglsm</a>
-            <a class="list-group-item" href="../interface/f77_gglsm.html#proc-dgglsm">dgglsm</a>
-            <a class="list-group-item" href="../interface/f77_gglsm.html#proc-cgglsm">cgglsm</a>
-            <a class="list-group-item" href="../interface/f77_gglsm.html#proc-zgglsm">zgglsm</a>
+            <a class="list-group-item" href="../interface/f77_ggglm.html#proc-sggglm">sggglm</a>
+            <a class="list-group-item" href="../interface/f77_ggglm.html#proc-dggglm">dggglm</a>
+            <a class="list-group-item" href="../interface/f77_ggglm.html#proc-cggglm">cggglm</a>
+            <a class="list-group-item" href="../interface/f77_ggglm.html#proc-zggglm">zggglm</a>
         </div>
       </div>
     </div>
@@ -161,19 +161,19 @@
     </div>
 
     <div class="col-md-9" id='text'>
-      <h2>public interface f77_gglsm</h2>
-      <p>Generic old style interface for GGLSM.
+      <h2>public interface f77_ggglm</h2>
+      <p>Generic old style interface for GGGLM.
 Supports s, d, c, z.
-See also: <a>mfi_gglsm</a>, <a href="../interface/f77_gglsm.html#proc-sgglsm">sgglsm</a>, <a href="../interface/f77_gglsm.html#proc-dgglsm">dgglsm</a>, <a href="../interface/f77_gglsm.html#proc-cgglsm">cgglsm</a>, <a href="../interface/f77_gglsm.html#proc-zgglsm">zgglsm</a>.</p>
+See also: <a href="../interface/mfi_ggglm.html">mfi_ggglm</a>, <a href="../interface/f77_ggglm.html#proc-sggglm">sggglm</a>, <a href="../interface/f77_ggglm.html#proc-dggglm">dggglm</a>, <a href="../interface/f77_ggglm.html#proc-cggglm">cggglm</a>, <a href="../interface/f77_ggglm.html#proc-zggglm">zggglm</a>.</p>
 <br>
 
         <h2>Subroutines</h2>
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-sgglsm"></span> <h3>public pure subroutine sgglsm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-sggglm"></span> <h3>public pure subroutine sggglm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)  
 </h3></div>
     <div class="card-body">
-        <p>Original interface for SGGLSM
-See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
+        <p>Original interface for SGGGLM
+See also: <a href="../interface/mfi_ggglm.html">mfi_ggglm</a>, <a>ggglm</a>.</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -188,7 +188,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~326"></span>
+              <span class="anchor" id="variable-n~304"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -203,7 +203,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-m~97"></span>
+              <span class="anchor" id="variable-m~119"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -233,7 +233,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~219"></span>
+              <span class="anchor" id="variable-a~215"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -248,7 +248,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-lda~195"></span>
+              <span class="anchor" id="variable-lda~205"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -263,7 +263,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~71"></span>
+              <span class="anchor" id="variable-b~85"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -278,7 +278,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ldb~67"></span>
+              <span class="anchor" id="variable-ldb~85"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -308,7 +308,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~201"></span>
+              <span class="anchor" id="variable-x~163"></span>
               real(kind=REAL32),
             </td>
 <td>intent(out)</td>
@@ -323,7 +323,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-y~99"></span>
+              <span class="anchor" id="variable-y~83"></span>
               real(kind=REAL32),
             </td>
 <td>intent(out)</td>
@@ -389,11 +389,11 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
   </div>
 
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-dgglsm"></span> <h3>public pure subroutine dgglsm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-dggglm"></span> <h3>public pure subroutine dggglm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)  
 </h3></div>
     <div class="card-body">
-        <p>Original interface for DGGLSM
-See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
+        <p>Original interface for DGGGLM
+See also: <a href="../interface/mfi_ggglm.html">mfi_ggglm</a>, <a>ggglm</a>.</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -408,7 +408,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~327"></span>
+              <span class="anchor" id="variable-n~305"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -423,7 +423,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-m~98"></span>
+              <span class="anchor" id="variable-m~120"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -453,7 +453,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~220"></span>
+              <span class="anchor" id="variable-a~216"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -468,7 +468,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-lda~196"></span>
+              <span class="anchor" id="variable-lda~206"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -483,7 +483,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~72"></span>
+              <span class="anchor" id="variable-b~86"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -498,7 +498,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ldb~68"></span>
+              <span class="anchor" id="variable-ldb~86"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -528,7 +528,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~202"></span>
+              <span class="anchor" id="variable-x~164"></span>
               real(kind=REAL64),
             </td>
 <td>intent(out)</td>
@@ -543,7 +543,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-y~100"></span>
+              <span class="anchor" id="variable-y~84"></span>
               real(kind=REAL64),
             </td>
 <td>intent(out)</td>
@@ -609,11 +609,11 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
   </div>
 
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-cgglsm"></span> <h3>public pure subroutine cgglsm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-cggglm"></span> <h3>public pure subroutine cggglm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)  
 </h3></div>
     <div class="card-body">
-        <p>Original interface for CGGLSM
-See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
+        <p>Original interface for CGGGLM
+See also: <a href="../interface/mfi_ggglm.html">mfi_ggglm</a>, <a>ggglm</a>.</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -628,7 +628,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~328"></span>
+              <span class="anchor" id="variable-n~306"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -643,7 +643,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-m~99"></span>
+              <span class="anchor" id="variable-m~121"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -673,7 +673,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~221"></span>
+              <span class="anchor" id="variable-a~217"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -688,7 +688,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-lda~197"></span>
+              <span class="anchor" id="variable-lda~207"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -703,7 +703,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~73"></span>
+              <span class="anchor" id="variable-b~87"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -718,7 +718,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ldb~69"></span>
+              <span class="anchor" id="variable-ldb~87"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -748,7 +748,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~203"></span>
+              <span class="anchor" id="variable-x~165"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(out)</td>
@@ -763,7 +763,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-y~101"></span>
+              <span class="anchor" id="variable-y~85"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(out)</td>
@@ -829,11 +829,11 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
   </div>
 
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-zgglsm"></span> <h3>public pure subroutine zgglsm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-zggglm"></span> <h3>public pure subroutine zggglm(n, m, p, a, lda, b, ldb, d, x, y, work, lwork, info)  
 </h3></div>
     <div class="card-body">
-        <p>Original interface for ZGGLSM
-See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
+        <p>Original interface for ZGGGLM
+See also: <a href="../interface/mfi_ggglm.html">mfi_ggglm</a>, <a>ggglm</a>.</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -848,7 +848,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~329"></span>
+              <span class="anchor" id="variable-n~307"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -863,7 +863,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-m~100"></span>
+              <span class="anchor" id="variable-m~122"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -893,7 +893,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~222"></span>
+              <span class="anchor" id="variable-a~218"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -908,7 +908,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-lda~198"></span>
+              <span class="anchor" id="variable-lda~208"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -923,7 +923,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~74"></span>
+              <span class="anchor" id="variable-b~88"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -938,7 +938,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ldb~70"></span>
+              <span class="anchor" id="variable-ldb~88"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -968,7 +968,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~204"></span>
+              <span class="anchor" id="variable-x~166"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(out)</td>
@@ -983,7 +983,7 @@ See also: <a>mfi_gglsm</a>, <a>gglsm</a>.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-y~102"></span>
+              <span class="anchor" id="variable-y~86"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(out)</td>
