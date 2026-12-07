@@ -24,6 +24,8 @@ pure subroutine ${MFI_NAME}$(d, e, z, jobz, info)
     if (present(z)) then
         ldz = max(1,size(z,1))
         call ${F77_NAME}$(local_jobz, n, d, e, z, ldz, work, local_info)
+    else if (local_jobz == 'V' .or. local_jobz == 'v') then
+        local_info = -1001
     else
         call ${F77_NAME}$(local_jobz, n, d, e, s_z, 1, work, local_info)
     end if

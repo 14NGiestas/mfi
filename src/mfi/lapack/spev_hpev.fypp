@@ -16,7 +16,7 @@ pure subroutine ${MFI_NAME}$(ap, w, z, jobz, uplo, info)
     rwork => null()
     n = size(w)
 @:defaults(jobz='N', uplo='U')
-    allocate(work(max(1,3*n-2)), stat=allocation_status)
+    allocate(work(max(1,3*n)), stat=allocation_status)
 #:if wp in ['c','z']
     if (allocation_status == 0) &
         allocate(rwork(max(1,3*n-2)), stat=allocation_status)
@@ -32,6 +32,8 @@ pure subroutine ${MFI_NAME}$(ap, w, z, jobz, uplo, info)
 #:else
         call ${F77_NAME}$(local_jobz, local_uplo, n, ap, w, z, ldz, work, local_info)
 #:endif
+    else if (local_jobz == 'V' .or. local_jobz == 'v') then
+        local_info = -1001
     else
 #:if wp in ['c','z']
         call ${F77_NAME}$(local_jobz, local_uplo, n, ap, w, s_z, 1, work, rwork, local_info)

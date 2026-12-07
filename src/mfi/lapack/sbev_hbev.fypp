@@ -34,6 +34,8 @@ pure subroutine ${MFI_NAME}$(ab, w, z, jobz, uplo, info)
 #:else
         call ${F77_NAME}$(local_jobz, local_uplo, n, kd, ab, ldab, w, z, ldz, work, local_info)
 #:endif
+    else if (local_jobz == 'V' .or. local_jobz == 'v') then
+        local_info = -1001
     else
 #:if wp in ['c','z']
         call ${F77_NAME}$(local_jobz, local_uplo, n, kd, ab, ldab, w, s_z, 1, work, rwork, local_info)

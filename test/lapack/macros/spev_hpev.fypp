@@ -25,7 +25,7 @@ subroutine test_${f77 + suffix}$
 
     ! Test f77 interface (WORK(3N-2) is required)
     AP_in = AP
-    allocate(work(3*N-2))
+    allocate(work(3*N))
 #:if wp in ['c','z']
     allocate(rwork(3*N-2))
 #:endif
