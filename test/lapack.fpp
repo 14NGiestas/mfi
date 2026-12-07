@@ -1,6 +1,7 @@
 #:include "common.fpp"
 #:include "test/lapack/macros/geqr2_gerq2.fypp"
 #:include "test/lapack/macros/geqrf_gerqf.fypp"
+#:include "test/lapack/macros/gels.fypp"
 #:include "test/lapack/macros/gesv.fypp"
 #:include "test/lapack/macros/gesvd.fypp"
 #:include "test/lapack/macros/getrf.fypp"
@@ -34,6 +35,7 @@
      ('?gerq2', DEFAULT_TYPES,    geqr2_gerq2),                             &
      ('?geqrf', DEFAULT_TYPES,    geqrf_gerqf),                             &
      ('?gerqf', DEFAULT_TYPES,    geqrf_gerqf),                             &
+     ('?gels',  DEFAULT_TYPES,    gels),                                    &
      ('?gesvd', DEFAULT_TYPES,    gesvd),                                   &
      ('?gesv',  DEFAULT_TYPES,    gesv),                                    &
      ('?getrf', DEFAULT_TYPES,    getrf),                                   &
