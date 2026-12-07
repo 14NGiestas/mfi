@@ -11,7 +11,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = [
+    ROOT / "src/f77/blas.fpp",
     ROOT / "src/f77/lapack.fpp",
+    ROOT / "src/mfi/blas.fpp",
     ROOT / "src/mfi/lapack.fpp",
 ]
 DOCS = ROOT / "docs/COVERAGE.md"
@@ -30,9 +32,24 @@ def registered():
     return names
 
 
+name_re = re.compile(r"[a-z0-9_]+")
+
+
 def documented():
-    text = DOCS.read_text()
-    return set(re.findall(r'[a-z][a-z0-9]*', text))
+    """Routine names from the name column of :+1:/f77 rows (and mfi_ rows)."""
+    names = set()
+    for line in DOCS.read_text().splitlines():
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if not cells:
+            continue
+        if cells[0] in (":+1:", "f77"):
+            for cell in cells[1:]:
+                if name_re.fullmatch(cell):
+                    names.add(cell)
+                    break
+        elif cells[0].startswith("mfi_"):
+            names.add(cells[0][4:])
+    return names
 
 
 def main():
