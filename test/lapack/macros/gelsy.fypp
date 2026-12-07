@@ -8,8 +8,10 @@ subroutine test_${f77 + suffix}$
     integer, parameter :: wp = ${kind(wp)}$
     integer, parameter :: M = 4, N = 2, NRHS = 1
     ${type(wp)}$ :: A(M,N), A_in(M,N), B(M,NRHS), B_in(M,NRHS), B_rf(M,NRHS), B_bad(1,NRHS)
+    ${type(wp)}$ :: A_rd(M,N), B_rd(M,NRHS), B_rf_rd(M,NRHS)
     ${real(wp)}$ :: rcond
     integer :: jpvt(N), jpvt_in(N), info, info_rf, info_mfi, lwork, rank_ref, rank_mfi
+    integer :: rank_ref_rd, rank_mfi_rd
     ${real(wp)}$, allocatable :: rwork(:)
     ${type(wp)}$, allocatable :: work(:)
 
@@ -83,6 +85,33 @@ subroutine test_${f77 + suffix}$
     call assert(info_mfi == info_rf .and. rank_mfi == rank_ref .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
         "different results for mfi_${f77}$ without jpvt")
+
+    ! Rank-deficient system with jpvt omitted: the wrapper must zero the
+    ! pivots it allocates internally, matching the reference behaviour.
+    A_rd = A
+    A_rd(:,2) = 2.0_wp * A_rd(:,1)   ! second column is a multiple of the first
+    B_rd = B
+    A_in = A_rd
+    B_in = B_rd
+    jpvt_in = 0
+    allocate(work(max(1, lwork)))
+#:if wp in ['c','z']
+    allocate(rwork(2*N))
+    call ${f77}$(M, N, NRHS, A_in, M, B_in, M, jpvt_in, rcond, rank_ref_rd, work, lwork, rwork, info)
+    deallocate(rwork)
+#:else
+    call ${f77}$(M, N, NRHS, A_in, M, B_in, M, jpvt_in, rcond, rank_ref_rd, work, lwork, info)
+#:endif
+    deallocate(work)
+    call assert(info == 0, "f77 ${f77}$ failed (rank deficient)")
+    B_rf_rd = B_in
+
+    A_in = A_rd
+    B_in = B_rd
+    call mfi_${f77}$(A_in, B_in, rank=rank_mfi_rd, info=info_mfi)
+    call assert(rank_mfi_rd == rank_ref_rd .and. &
+        all(abs(B_in - B_rf_rd) < sqrt(epsilon(1.0_wp))), &
+        "different results for mfi_${f77}$ (rank deficient, jpvt omitted)")
 
     ! B with fewer than max(M,N) rows must be rejected
     A_in = A
