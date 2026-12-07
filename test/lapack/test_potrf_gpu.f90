@@ -165,7 +165,7 @@ end block
       end if
   end subroutine fmt_time
 subroutine test_spotrf_gpu
-    use f77_lapack, only: spotrf, f77_potrf, f77_spotrf => spotrf
+    use f77_lapack, only: spotrf, f77_potrf
     use mfi_blas
     use mfi_lapack, only: mfi_potrf, mfi_spotrf
 
@@ -182,7 +182,8 @@ subroutine test_spotrf_gpu
                  1.0_wp, 4.0_wp, 1.0_wp, &
                  1.0_wp, 1.0_wp, 4.0_wp], [N,N])
 
-    ! Test f77 interface for potrf
+
+    ! Test f77 interface
     A_in = A
     call spotrf('U', N, A_in, N, info)
     A_rf = A_in
@@ -206,7 +207,7 @@ subroutine test_spotrf_gpu
     call mfi_force_cpu()
 end subroutine
 subroutine test_dpotrf_gpu
-    use f77_lapack, only: dpotrf, f77_potrf, f77_dpotrf => dpotrf
+    use f77_lapack, only: dpotrf, f77_potrf
     use mfi_blas
     use mfi_lapack, only: mfi_potrf, mfi_dpotrf
 
@@ -223,7 +224,8 @@ subroutine test_dpotrf_gpu
                  1.0_wp, 4.0_wp, 1.0_wp, &
                  1.0_wp, 1.0_wp, 4.0_wp], [N,N])
 
-    ! Test f77 interface for potrf
+
+    ! Test f77 interface
     A_in = A
     call dpotrf('U', N, A_in, N, info)
     A_rf = A_in
@@ -247,7 +249,7 @@ subroutine test_dpotrf_gpu
     call mfi_force_cpu()
 end subroutine
 subroutine test_cpotrf_gpu
-    use f77_lapack, only: cpotrf, f77_potrf, f77_cpotrf => cpotrf
+    use f77_lapack, only: cpotrf, f77_potrf
     use mfi_blas
     use mfi_lapack, only: mfi_potrf, mfi_cpotrf
 
@@ -264,7 +266,8 @@ subroutine test_cpotrf_gpu
                  1.0_wp, 4.0_wp, 1.0_wp, &
                  1.0_wp, 1.0_wp, 4.0_wp], [N,N])
 
-    ! Test f77 interface for potrf
+
+    ! Test f77 interface
     A_in = A
     call cpotrf('U', N, A_in, N, info)
     A_rf = A_in
@@ -288,7 +291,7 @@ subroutine test_cpotrf_gpu
     call mfi_force_cpu()
 end subroutine
 subroutine test_zpotrf_gpu
-    use f77_lapack, only: zpotrf, f77_potrf, f77_zpotrf => zpotrf
+    use f77_lapack, only: zpotrf, f77_potrf
     use mfi_blas
     use mfi_lapack, only: mfi_potrf, mfi_zpotrf
 
@@ -305,7 +308,8 @@ subroutine test_zpotrf_gpu
                  1.0_wp, 4.0_wp, 1.0_wp, &
                  1.0_wp, 1.0_wp, 4.0_wp], [N,N])
 
-    ! Test f77 interface for potrf
+
+    ! Test f77 interface
     A_in = A
     call zpotrf('U', N, A_in, N, info)
     A_rf = A_in
