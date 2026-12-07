@@ -1,6 +1,6 @@
 #:def org2r(f77,f90,mfi,pfxs,suffix='')
 #:set wp = pfxs[0]
-#:set f77_fac = prefix(wp, '?geqrf')
+#:set f77_fac = prefix(wp, '?geqr2')
 subroutine test_${f77 + suffix}$
     use f77_lapack, only: ${f77}$, ${f90}$, ${f77_fac}$
     use mfi_blas
@@ -25,7 +25,7 @@ subroutine test_${f77 + suffix}$
     ! Factorize to get tau and Householder vectors
     allocate(work(M*N))
     A_rf = A
-    call ${f77_fac}$(M, N, A_rf, M, tau, work, size(work), info)
+    call ${f77_fac}$(M, N, A_rf, M, tau, work, info)
     if (info /= 0) return
 
     ! Test f77 interface - generate Q from factorized data
@@ -33,7 +33,7 @@ subroutine test_${f77 + suffix}$
 
     ! Test mfi interface (short form) - factorize again, then generate
     A_mfi = A
-    call ${f77_fac}$(M, N, A_mfi, M, tau, work, size(work), info)
+    call ${f77_fac}$(M, N, A_mfi, M, tau, work, info)
     if (info /= 0) return
     call mfi_${f77}$(A_mfi, tau, k=min(M,N), info=info_mfi)
     call assert(info_mfi == info_rf .and. &
@@ -42,7 +42,7 @@ subroutine test_${f77 + suffix}$
 
     ! Test mfi interface (full form) - factorize again, then generate
     A_mfi = A
-    call ${f77_fac}$(M, N, A_mfi, M, tau, work, size(work), info)
+    call ${f77_fac}$(M, N, A_mfi, M, tau, work, info)
     if (info /= 0) return
     call ${mfi}$(A_mfi, tau, k=min(M,N), info=info_mfi)
     call assert(info_mfi == info_rf .and. &
