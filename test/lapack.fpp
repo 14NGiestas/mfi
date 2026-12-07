@@ -37,6 +37,7 @@
      ('?pocon', DEFAULT_TYPES,    pocon),                                   &
      ('?potrf', DEFAULT_TYPES,    potrf_potri),                             &
      ('?potrs', DEFAULT_TYPES,    potrs),                                   &
+     ('?potri', DEFAULT_TYPES,    potrf_potri),                             &
      ('?sytrf', REAL_TYPES,       sytrf),                                   &
      ('?trtrs', DEFAULT_TYPES,    trtrs),                                   &
      ('?ungqr', COMPLEX_TYPES,    orgqr),                                   &
