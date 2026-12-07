@@ -2,10 +2,10 @@
 
 Roadmap for MFI's LAPACK coverage, generated on 2026-12-07 by comparing the
 Reference-LAPACK `SRC` file listing (994 source files) against the coverage
-tables in `README.md`. Base routine names are the file stems with the
+tables in `docs/COVERAGE.md`. Base routine names are the file stems with the
 `.f`/`.f90` extension and one leading `s`/`d`/`c`/`z` type prefix removed
 (e.g. `sgeqrf` → `geqrf`, `dlamch` → `lamch`), deduplicated. A routine counts
-as covered when the README lists it with `:+1:`, `f77`, or `mfi_<name>`.
+as covered when `docs/COVERAGE.md` lists it with `:+1:`, `f77`, or `mfi_<name>`.
 Regenerate the source listing with:
 
 ```sh
@@ -14,7 +14,7 @@ gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | g
 
 **Summary:** 697 LAPACK base routines · 50 covered by MFI · 647 missing · 234 of the missing are auxiliary helpers.
 
-(README also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
+(`docs/COVERAGE.md` also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
 
 ## Missing driver routines
 
@@ -60,6 +60,6 @@ implementation details and are not planned for wrapping.
 - Least squares: `?gels` (modern wrapper), `?gelst`, `?getsls`, `?gelss`,
   `?gelsy` (F77 interfaces).
 - `?gelsd`: pending because of an unreliable LAPACK workspace query; only the
-  F77 interface is listed in the README.
+  F77 interface is listed in `docs/COVERAGE.md`.
 - Constrained least squares / linear model: `?gglse`, `?ggglm` (F77 interfaces).
 - `?lartg` plane-rotation generation, exposed as `mfi_lartg`.

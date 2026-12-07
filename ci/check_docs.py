@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Check that every routine registered in the MFI modules is documented.
 
-The COLLECT lists in src/f77/lapack.fpp and src/mfi/lapack.fpp are the
-source of truth for what MFI exposes; docs/COVERAGE.md must mention every
-one of them (as :+1: or f77).
+The COLLECT lists in src/f77/{blas,lapack}.fpp and src/mfi/{blas,lapack}.fpp
+are the source of truth for what MFI exposes; docs/COVERAGE.md must mention
+every one of them (as :+1: or f77).
 """
 import re
 import sys
