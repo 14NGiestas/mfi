@@ -6,6 +6,7 @@
 #:include "src/mfi/lapack/getri.fypp"
 #:include "src/mfi/lapack/getrs.fypp"
 #:include "src/mfi/lapack/hetrf.fypp"
+#:include "src/mfi/lapack/gelss.fypp"
 #:include "src/mfi/lapack/gesvd.fypp"
 #:include "src/mfi/lapack/hegv.fypp"
 #:include "src/mfi/lapack/heevd.fypp"
@@ -38,6 +39,7 @@
     ('?heevr',  COMPLEX_TYPES, heevr),       &
     ('?heevx',  COMPLEX_TYPES, heevx),       &
     ('?gels',   DEFAULT_TYPES, gels),        &
+    ('?gelss',  DEFAULT_TYPES, gelss),       &
     ('?gesvd',  DEFAULT_TYPES, gesvd),       &
     ('?orgqr',  REAL_TYPES,    orgqr),       &
     ('?orgrq',  REAL_TYPES,    orgqr),       &
