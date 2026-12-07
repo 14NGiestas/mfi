@@ -1,0 +1,53 @@
+#:def unmrq(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$, ${wp}$gerqf
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 3, N = 2, K = 2
+    ${type(wp)}$ :: A(K,M), A_save(K,M), C(M,N), C_orig(M,N), C_rf(M,N), tau(K)
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: info, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! RQ-factorize a K x M matrix: A holds the reflectors, tau the scalars
+    A = reshape([cmplx(2.0_wp, 0.5_wp), cmplx(1.0_wp, -0.3_wp), cmplx(1.0_wp, 0.2_wp), &
+                 cmplx(1.0_wp, -0.2_wp), cmplx(2.0_wp, 0.1_wp), cmplx(1.0_wp, -0.1_wp)], [K,M])
+    allocate(work(M*N))
+    call ${wp}$gerqf(K, M, A, K, tau, work, size(work), info)
+    call assert(info == 0, "${wp}$gerqf failed")
+    A_save = A
+
+    ! C matrix to multiply
+    C = reshape([cmplx(2.0_wp, 0.1_wp), cmplx(1.0_wp, -0.1_wp), cmplx(1.0_wp, 0.2_wp), &
+                 cmplx(1.0_wp, -0.1_wp), cmplx(2.0_wp, 0.3_wp), cmplx(1.0_wp, -0.2_wp)], [M,N], order=[2,1])
+    C_orig = C
+
+    ! Reference call: Q from the RQ factorization applied to C from the left
+    C_rf = C
+    call ${f77}$('L', 'N', M, N, K, A_save, K, tau, C_rf, M, work, size(work), info_rf)
+    call assert(info_rf == 0, "${f77}$ failed")
+
+    ! Test mfi interface (short form)
+    C = C_orig
+    call mfi_${f77}$(A_save, tau, C, side='L', trans='N', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(C - C_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Test mfi interface (full form)
+    C = C_orig
+    call ${mfi}$(A_save, tau, C, side='L', trans='N', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(C - C_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+
+    deallocate(work)
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
