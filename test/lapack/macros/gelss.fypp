@@ -1,0 +1,160 @@
+#:def gelss(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 4, N = 2, NRHS = 1
+    ${type(wp)}$ :: A(M,N), A_in(M,N), B(M,NRHS), B_in(M,NRHS), B_rf(M,NRHS)
+    ${real(wp)}$ :: S(min(M,N)), S_in(min(M,N)), S_rf(min(M,N)), S_short(1)
+    ${real(wp)}$ :: rcond
+    ${real(wp)}$, allocatable :: rwork(:)
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: info, info_rf, info_mfi, lwork, rank_ref, rank_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Overdetermined system: A is 4 x 2, B is 4 x 1
+    A = reshape([1.0_wp, 3.0_wp, 5.0_wp, 7.0_wp, &
+                 2.0_wp, 4.0_wp, 6.0_wp, 8.0_wp], [M,N])
+    B = reshape([1.0_wp, 2.0_wp, 3.0_wp, 4.0_wp], [M,NRHS])
+    rcond = -1.0_wp
+
+    ! Test f77 interface - workspace query and actual call
+    A_in = A
+    B_in = B
+#:if wp in ['c','z']
+    allocate(rwork(5*min(M,N)))
+#:endif
+    allocate(work(1))
+    lwork = -1
+#:if wp in ['c','z']
+    call ${f77}$(M, N, NRHS, A_in, M, B_in, M, S_in, rcond, rank_ref, work, lwork, rwork, info)
+#:else
+    call ${f77}$(M, N, NRHS, A_in, M, B_in, M, S_in, rcond, rank_ref, work, lwork, info)
+#:endif
+    call assert(info == 0, "workspace query failed for ${f77}$")
+    lwork = int(real(work(1), wp))
+    deallocate(work)
+    allocate(work(max(1, lwork)))
+    A_in = A
+    B_in = B
+#:if wp in ['c','z']
+    call ${f77}$(M, N, NRHS, A_in, M, B_in, M, S_in, rcond, rank_ref, work, lwork, rwork, info)
+#:else
+    call ${f77}$(M, N, NRHS, A_in, M, B_in, M, S_in, rcond, rank_ref, work, lwork, info)
+#:endif
+    B_rf = B_in
+    S_rf = S_in
+    info_rf = info
+    deallocate(work)
+#:if wp in ['c','z']
+    deallocate(rwork)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface (short form)
+    A_in = A
+    B_in = B
+    S_in = 0.0_wp
+    call mfi_${f77}$(A_in, B_in, S_in, rank=rank_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. rank_mfi == rank_ref .and. &
+        all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
+        all(abs(S_in - S_rf) < sqrt(epsilon(1.0_wp))), &
+        "different results for mfi_${f77}$")
+
+    ! Test mfi interface (full form)
+    A_in = A
+    B_in = B
+    S_in = 0.0_wp
+    call ${mfi}$(A_in, B_in, S_in, rcond=rcond, rank=rank_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. rank_mfi == rank_ref .and. &
+        all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
+        all(abs(S_in - S_rf) < sqrt(epsilon(1.0_wp))), &
+        "different results for ${mfi}$")
+
+    ! Test mfi interface without S (internal allocation path)
+    A_in = A
+    B_in = B
+    call mfi_${f77}$(A_in, B_in, rank=rank_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. rank_mfi == rank_ref .and. &
+        all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
+        "different results for mfi_${f77}$ without s")
+
+    ! Test mfi interface with an undersized S (must be rejected, A and B untouched)
+    A_in = A
+    B_in = B
+    S_short = 0.0_wp
+    call mfi_${f77}$(A_in, B_in, S_short, info=info_mfi)
+    call assert(info_mfi == -1001 .and. all(A_in == A) .and. all(B_in == B), &
+        "undersized s not rejected by mfi_${f77}$")
+
+    ! Underdetermined system (M < N): B must have max(M,N) rows
+    block
+        integer, parameter :: Mu = 2, Nu = 4
+        ${type(wp)}$ :: Au(Mu,Nu), Au_in(Mu,Nu), Bu(Nu,NRHS), Bu_in(Nu,NRHS), Bu_rf(Nu,NRHS), B_bad(Mu,NRHS)
+        ${real(wp)}$ :: Su(min(Mu,Nu)), Su_rf(min(Mu,Nu))
+        ${type(wp)}$, allocatable :: work_u(:)
+        ${real(wp)}$, allocatable :: rwork_u(:)
+        integer :: info_u, info_u_rf, info_u_mfi, lwork_u, rank_u, rank_u_rf
+
+        Au = reshape([1.0_wp, 3.0_wp, 2.0_wp, 4.0_wp, &
+                      2.0_wp, 1.0_wp, 5.0_wp, 3.0_wp], [Mu,Nu])
+        Bu = reshape([1.0_wp, 2.0_wp, 3.0_wp, 4.0_wp], [Nu,NRHS])
+
+        Au_in = Au
+        Bu_in = Bu
+        allocate(work_u(1))
+#:if wp in ['c','z']
+        allocate(rwork_u(5*min(Mu,Nu)))
+#:endif
+        lwork_u = -1
+#:if wp in ['c','z']
+        call ${f77}$(Mu, Nu, NRHS, Au_in, Mu, Bu_in, Nu, Su, rcond, rank_u_rf, work_u, lwork_u, rwork_u, info_u)
+#:else
+        call ${f77}$(Mu, Nu, NRHS, Au_in, Mu, Bu_in, Nu, Su, rcond, rank_u_rf, work_u, lwork_u, info_u)
+#:endif
+        call assert(info_u == 0, "workspace query failed for ${f77}$ (underdetermined)")
+        lwork_u = int(real(work_u(1), wp))
+        deallocate(work_u)
+        allocate(work_u(max(1, lwork_u)))
+        Au_in = Au
+#:if wp in ['c','z']
+        call ${f77}$(Mu, Nu, NRHS, Au_in, Mu, Bu_in, Nu, Su, rcond, rank_u_rf, work_u, lwork_u, rwork_u, info_u)
+#:else
+        call ${f77}$(Mu, Nu, NRHS, Au_in, Mu, Bu_in, Nu, Su, rcond, rank_u_rf, work_u, lwork_u, info_u)
+#:endif
+        Bu_rf = Bu_in
+        Su_rf = Su
+        info_u_rf = info_u
+        call assert(info_u_rf == 0, "f77 ${f77}$ failed (underdetermined)")
+
+        Au_in = Au
+        call mfi_${f77}$(Au_in, Bu, Su, rank=rank_u, info=info_u_mfi)
+        call assert(info_u_mfi == info_u_rf .and. rank_u == rank_u_rf .and. &
+            all(abs(Bu - Bu_rf) < sqrt(epsilon(1.0_wp))) .and. &
+            all(abs(Su - Su_rf) < sqrt(epsilon(1.0_wp))), &
+            "different results for mfi_${f77}$ (underdetermined)")
+
+        ! B with fewer than max(M,N) rows must be rejected
+        Au_in = Au
+        B_bad = 0.0_wp
+        call mfi_${f77}$(Au_in, B_bad, info=info_u_mfi)
+        call assert(info_u_mfi == -1001 .and. all(Au_in == Au), &
+            "undersized b not rejected by mfi_${f77}$")
+
+        deallocate(work_u)
+#:if wp in ['c','z']
+        deallocate(rwork_u)
+#:endif
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

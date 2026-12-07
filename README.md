@@ -431,7 +431,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 |--------|--------|-------------|
 | :+1: | gels   | Least squares (QR/LQ) |
 | f77 | gelst  | Least squares (QR/LQ, T matrix) |
-| f77 | gelss  | Least squares (SVD, QR iteration) |
+| :+1: | gelss  | Least squares (SVD, QR iteration) |
 | f77 | gelsd  | Least squares (SVD, divide & conquer) |
 | f77 | gelsy  | Least squares (complete orthogonal) |
 | f77 | getsls | Least squares (tall-skinny QR/LQ) |
