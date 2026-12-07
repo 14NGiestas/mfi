@@ -9,7 +9,7 @@ subroutine test_${f77 + suffix}$
     integer, parameter :: wp = ${kind(wp)}$
     integer, parameter :: N = 6, M = 2
     ${type(wp)}$ :: A(N,M), A_in(N,M), A_rf(N,M)
-    ${type(wp)}$ :: tau_in(min(N,M)), tau_rf(min(N,M))
+    ${type(wp)}$ :: tau_in(min(N,M)), tau_rf(min(N,M)), tau_short(1)
     integer :: info, info_rf, info_mfi
     ${type(wp)}$, allocatable :: work(:)
 
@@ -45,6 +45,19 @@ subroutine test_${f77 + suffix}$
     call ${mfi}$(A_in, tau_in, info=info_mfi)
     call assert(all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. all(abs(tau_in - tau_rf) < sqrt(epsilon(1.0_wp))) .and. info_mfi == info_rf, &
                 "different results for ${mfi}$")
+
+    ! Test mfi interface without tau (internal allocation path)
+    A_in = A
+    call mfi_${f77}$(A_in, info=info_mfi)
+    call assert(all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. info_mfi == info_rf, &
+                "different results for mfi_${f77}$ without tau")
+
+    ! Test mfi interface with an undersized tau (must be rejected, A untouched)
+    A_in = A
+    tau_short = 0.0_wp
+    call mfi_${f77}$(A_in, tau_short, info=info_mfi)
+    call assert(info_mfi == -1001 .and. all(A_in == A), &
+                "undersized tau not rejected by mfi_${f77}$")
 
 #:if suffix
     call mfi_force_cpu()
