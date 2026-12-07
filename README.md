@@ -430,11 +430,11 @@ LAPACK coverage is growing — routines are implemented as needed.
 | Status | Name   | Description |
 |--------|--------|-------------|
 | :+1: | gels   | Least squares (QR/LQ) |
-| f77 | gelst  | Least squares (QR/LQ, T matrix) |
+| :+1: | gelst  | Least squares (QR/LQ, T matrix) |
 | :+1: | gelss  | Least squares (SVD, QR iteration) |
 | f77 | gelsd  | Least squares (SVD, divide & conquer) |
-| f77 | gelsy  | Least squares (complete orthogonal) |
-| f77 | getsls | Least squares (tall-skinny QR/LQ) |
+| :+1: | gelsy  | Least squares (complete orthogonal) |
+| :+1: | getsls | Least squares (tall-skinny QR/LQ) |
 | f77 | gglse  | Equality-constrained least squares |
 | f77 | ggglm  | Gauss-Markov linear model |
 

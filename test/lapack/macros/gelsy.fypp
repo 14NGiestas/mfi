@@ -1,0 +1,83 @@
+#:def gelsy(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 4, N = 2, NRHS = 1
+    ${type(wp)}$ :: A(M,N), A_in(M,N), B(M,NRHS), B_in(M,NRHS), B_rf(M,NRHS)
+    ${real(wp)}$ :: rcond
+    integer :: jpvt(N), jpvt_in(N), info, info_rf, info_mfi, lwork, rank_ref, rank_mfi
+    ${real(wp)}$, allocatable :: rwork(:)
+    ${type(wp)}$, allocatable :: work(:)
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Overdetermined system: A is 4 x 2, B is 4 x 1
+    A = reshape([1.0_wp, 3.0_wp, 5.0_wp, 7.0_wp, &
+                 2.0_wp, 4.0_wp, 6.0_wp, 8.0_wp], [M,N])
+    B = reshape([1.0_wp, 2.0_wp, 3.0_wp, 4.0_wp], [M,NRHS])
+    rcond = -1.0_wp
+
+    ! Test f77 interface - workspace query and actual call
+    A_in = A
+    B_in = B
+    jpvt = 0
+    jpvt_in = jpvt
+#:if wp in ['c','z']
+    allocate(rwork(2*N))
+#:endif
+    allocate(work(1))
+    lwork = -1
+#:if wp in ['c','z']
+    call ${f77}$(M, N, NRHS, A_in, M, B_in, M, jpvt_in, rcond, rank_ref, work, lwork, rwork, info)
+#:else
+    call ${f77}$(M, N, NRHS, A_in, M, B_in, M, jpvt_in, rcond, rank_ref, work, lwork, info)
+#:endif
+    call assert(info == 0, "workspace query failed for ${f77}$")
+    lwork = int(real(work(1), wp))
+    deallocate(work)
+    allocate(work(max(1, lwork)))
+    A_in = A
+    B_in = B
+    jpvt_in = jpvt
+#:if wp in ['c','z']
+    call ${f77}$(M, N, NRHS, A_in, M, B_in, M, jpvt_in, rcond, rank_ref, work, lwork, rwork, info)
+#:else
+    call ${f77}$(M, N, NRHS, A_in, M, B_in, M, jpvt_in, rcond, rank_ref, work, lwork, info)
+#:endif
+    B_rf = B_in
+    info_rf = info
+    deallocate(work)
+#:if wp in ['c','z']
+    deallocate(rwork)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface (short form)
+    A_in = A
+    B_in = B
+    jpvt_in = jpvt
+    call mfi_${f77}$(A_in, B_in, jpvt_in, rank=rank_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. rank_mfi == rank_ref .and. &
+        all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
+        "different results for mfi_${f77}$")
+
+    ! Test mfi interface (full form)
+    A_in = A
+    B_in = B
+    jpvt_in = jpvt
+    call ${mfi}$(A_in, B_in, jpvt_in, rcond=rcond, rank=rank_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. rank_mfi == rank_ref .and. &
+        all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
+        "different results for ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

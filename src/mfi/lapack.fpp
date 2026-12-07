@@ -24,6 +24,7 @@
 #:include "src/mfi/lapack/orgr2.fypp"
 #:include "src/mfi/lapack/ormr2.fypp"
 #:include "src/mfi/lapack/gels.fypp"
+#:include "src/mfi/lapack/gelsy.fypp"
 #:include "src/mfi/lapack/gesv.fypp"
 #:set COLLECT = [                            &
     ('?geqr2',  DEFAULT_TYPES, geqr2_gerq2), &
@@ -40,6 +41,9 @@
     ('?heevx',  COMPLEX_TYPES, heevx),       &
     ('?gels',   DEFAULT_TYPES, gels),        &
     ('?gelss',  DEFAULT_TYPES, gelss),       &
+    ('?gelst',  DEFAULT_TYPES, gels),        &
+    ('?getsls', DEFAULT_TYPES, gels),        &
+    ('?gelsy',  DEFAULT_TYPES, gelsy),       &
     ('?gesvd',  DEFAULT_TYPES, gesvd),       &
     ('?orgqr',  REAL_TYPES,    orgqr),       &
     ('?orgrq',  REAL_TYPES,    orgqr),       &
