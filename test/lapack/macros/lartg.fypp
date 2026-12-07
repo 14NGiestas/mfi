@@ -20,6 +20,8 @@ subroutine test_${f77 + suffix}$
     g = 4.0_wp
     call ${f77}$(f, g, c_rf, s_rf, r_rf)
     call mfi_${f77}$(${f_expr}$, ${g_expr}$, c_mfi, s_mfi, r_mfi)
+    ! Also exercise the public generic entry point
+    call ${mfi}$(${f_expr}$, ${g_expr}$, c_mfi, s_mfi, r_mfi)
     call assert(abs(c_mfi - c_rf) < sqrt(epsilon(1.0_wp)) .and. &
         abs(s_mfi - s_rf) < sqrt(epsilon(1.0_wp)) .and. &
         abs(r_mfi - r_rf) < sqrt(epsilon(1.0_wp)), &
