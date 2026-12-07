@@ -10,6 +10,7 @@ subroutine test_${f77 + suffix}$
     ${type(wp)}$ :: AP(NP), AP_in(NP)
     ${real(wp)}$ :: W(N), W_rf(N), W_mfi(N)
     ${real(wp)}$, allocatable :: rwork(:)
+    ${type(wp)}$ :: Z_dummy(1,1)
     ${type(wp)}$, allocatable :: work(:)
     integer :: info, info_rf, info_mfi
 
@@ -30,9 +31,9 @@ subroutine test_${f77 + suffix}$
     allocate(rwork(3*N-2))
 #:endif
 #:if wp in ['c','z']
-    call ${f77}$('N', 'U', N, AP_in, W, AP_in, 1, work, rwork, info)
+    call ${f77}$('N', 'U', N, AP_in, W, Z_dummy, 1, work, rwork, info)
 #:else
-    call ${f77}$('N', 'U', N, AP_in, W, AP_in, 1, work, info)
+    call ${f77}$('N', 'U', N, AP_in, W, Z_dummy, 1, work, info)
 #:endif
     W_rf = W
     info_rf = info
