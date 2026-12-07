@@ -34,6 +34,7 @@
 #:include "src/mfi/lapack/posv.fypp"
 #:include "src/mfi/lapack/ptsv.fypp"
 #:include "src/mfi/lapack/sysv.fypp"
+#:include "src/mfi/lapack/stev.fypp"
 #:include "src/mfi/lapack/syev_heev.fypp"
 #:set COLLECT = [                            &
     ('?geqr2',  DEFAULT_TYPES, geqr2_gerq2), &
@@ -85,6 +86,7 @@
     ('?posv',   DEFAULT_TYPES, posv),        &
     ('?ptsv',   DEFAULT_TYPES, ptsv),        &
     ('?sysv',   DEFAULT_TYPES, sysv),        &
+    ('?stev',   REAL_TYPES,    stev),        &
     ('?syev',   REAL_TYPES,    syev_heev),    &
     ('?heev',   COMPLEX_TYPES, syev_heev),    &
 ]

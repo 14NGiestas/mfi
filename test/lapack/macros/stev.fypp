@@ -1,0 +1,59 @@
+#:def stev(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4
+    ${real(wp)}$ :: D(N), E(N-1), W(N), W_rf(N), W_mfi(N)
+    ${real(wp)}$ :: D_in(N), E_in(N-1)
+    ${real(wp)}$ :: Z(N,N)
+    integer :: info, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Symmetric tridiagonal matrix (d=4, e=-1)
+    D = 4.0_wp
+    E = -1.0_wp
+
+    ! Test f77 interface
+    D_in = D
+    E_in = E
+    call ${f77}$('N', N, D_in, E_in, Z, 1, W, info_rf)
+    W_rf = D_in
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface (short form, eigenvalues only)
+    D_in = D
+    E_in = E
+    W_mfi = 0.0_wp
+    call mfi_${f77}$(D_in, E_in, info=info_mfi)
+    W_mfi = D_in
+    call assert(info_mfi == info_rf .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Test mfi interface (full form, eigenvectors)
+    D_in = D
+    E_in = E
+    W_mfi = 0.0_wp
+    Z = 0.0_wp
+    call ${mfi}$(D_in, E_in, Z, jobz='V', info=info_mfi)
+    W_mfi = D_in
+    call assert(info_mfi == info_rf .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+    call assert(all(abs(matmul(transpose(Z), Z) - reshape([ &
+        1.0_wp, 0.0_wp, 0.0_wp, 0.0_wp, &
+        0.0_wp, 1.0_wp, 0.0_wp, 0.0_wp, &
+        0.0_wp, 0.0_wp, 1.0_wp, 0.0_wp, &
+        0.0_wp, 0.0_wp, 0.0_wp, 1.0_wp], [N,N])) < sqrt(epsilon(1.0_wp))), &
+        "eigenvectors are not orthonormal for ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
