@@ -1,65 +1,83 @@
 #:def gels(f77,f90,mfi,pfxs,suffix='')
 #:set wp = pfxs[0]
+#:set trans_char = 'C' if wp in ['c','z'] else 'T'
 subroutine test_${f77 + suffix}$
-    use f77_lapack, only: ${f77}$, ${f90}$
     use mfi_blas
-    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
-
     integer, parameter :: wp = ${kind(wp)}$
-    integer, parameter :: M = 4, N = 2, NRHS = 1
-    ${type(wp)}$ :: A(M,N), A_in(M,N), B(M,NRHS), B_in(M,NRHS), B_rf(M,NRHS)
-    ${type(wp)}$, allocatable :: work(:)
-    integer :: info, info_rf, info_mfi, lwork
+    ${type(wp)}$ :: A_od(4,2), B_od(4,1)
+    ${type(wp)}$ :: A_ud(2,4), B_ud(4,1)
 
 #:if suffix
     call mfi_force_gpu()
 #:endif
 
-    ! Overdetermined system: A is 4 x 2, B is 4 x 1
-    A = reshape([1.0_wp, 3.0_wp, 5.0_wp, 7.0_wp, &
-                 2.0_wp, 4.0_wp, 6.0_wp, 8.0_wp], [M,N])
-    B = reshape([1.0_wp, 2.0_wp, 3.0_wp, 4.0_wp], [M,NRHS])
+    ! Overdetermined system (QR path), TRANS='N'
+    A_od = reshape([1.0_wp, 3.0_wp, 5.0_wp, 7.0_wp, &
+                    2.0_wp, 4.0_wp, 6.0_wp, 8.0_wp], [4,2])
+    B_od = reshape([1.0_wp, 2.0_wp, 3.0_wp, 4.0_wp], [4,1])
+    call check_gels_${f77}$(A_od, B_od, 'N')
 
-    ! Test f77 interface - workspace query and actual call
+    ! Transpose (real) / conjugate-transpose (complex): LQ path for M > N
+    call check_gels_${f77}$(A_od, B_od, '${trans_char}$')
+
+    ! Underdetermined system (LQ path), B has max(M,N) rows
+    A_ud = reshape([1.0_wp, 2.0_wp, &
+                    3.0_wp, 4.0_wp, &
+                    5.0_wp, 6.0_wp, &
+                    7.0_wp, 8.0_wp], [2,4])
+    B_ud = reshape([1.0_wp, 2.0_wp, 3.0_wp, 4.0_wp], [4,1])
+    call check_gels_${f77}$(A_ud, B_ud, 'N')
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+
+subroutine check_gels_${f77}$(A, B, trans)
+    integer, parameter :: wp = ${kind(wp)}$
+    ${type(wp)}$, intent(in) :: A(:,:)
+    ${type(wp)}$, intent(in) :: B(:,:)
+    character, intent(in) :: trans
+    ${type(wp)}$ :: A_in(size(A,1),size(A,2)), B_in(size(B,1),size(B,2)), B_rf(size(B,1),size(B,2))
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: info, info_rf, info_mfi, lwork, m, n, nrhs, lda, ldb
+
+    m = size(A,1)
+    n = size(A,2)
+    nrhs = size(B,2)
+    lda = max(1,m)
+    ldb = max(1,size(B,1))
+
+    ! Reference f77 call: workspace query, then actual call
     A_in = A
     B_in = B
     allocate(work(1))
     lwork = -1
-    call ${f77}$('N', M, N, NRHS, A_in, M, B_in, M, work, lwork, info)
-    if (info == 0) then
-        lwork = int(real(work(1), wp))
-        deallocate(work)
-        allocate(work(max(1, lwork)))
-
-        A_in = A
-        B_in = B
-        call ${f77}$('N', M, N, NRHS, A_in, M, B_in, M, work, lwork, info)
-        B_rf = B_in
-        info_rf = info
-        deallocate(work)
-    else
-        deallocate(work)
-        call assert(.false., "workspace query failed for ${f77}$")
-        return
-    end if
+    call ${f77}$(trans, m, n, nrhs, A_in, lda, B_in, ldb, work, lwork, info)
+    call assert(info == 0, "workspace query failed for ${f77}$")
+    lwork = int(real(work(1), wp))
+    deallocate(work)
+    allocate(work(max(1, lwork)))
+    A_in = A
+    B_in = B
+    call ${f77}$(trans, m, n, nrhs, A_in, lda, B_in, ldb, work, lwork, info)
+    B_rf = B_in
+    info_rf = info
+    deallocate(work)
     call assert(info_rf == 0, "f77 ${f77}$ failed")
 
     ! Test mfi interface (short form)
     A_in = A
     B_in = B
-    call mfi_${f77}$(A_in, B_in, info=info_mfi)
+    call mfi_${f77}$(A_in, B_in, trans=trans, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_${f77}$")
 
     ! Test mfi interface (full form)
     A_in = A
     B_in = B
-    call ${mfi}$(A_in, B_in, trans='N', info=info_mfi)
+    call ${mfi}$(A_in, B_in, trans=trans, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for ${mfi}$")
-
-#:if suffix
-    call mfi_force_cpu()
-#:endif
 end subroutine
 #:enddef
