@@ -1,0 +1,63 @@
+#:def spev_hpev(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NP = N*(N+1)/2
+    ${type(wp)}$ :: AP(NP), AP_in(NP)
+    ${real(wp)}$ :: W(N), W_rf(N), W_mfi(N)
+    ${real(wp)}$, allocatable :: rwork(:)
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: info, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Packed upper triangle of the matrix with diagonal 4 and off-diagonal -1
+    AP = 0.0_wp
+    AP(1) = 4.0_wp; AP(2) = -1.0_wp; AP(3) = 4.0_wp
+    AP(4) = 0.0_wp; AP(5) = -1.0_wp; AP(6) = 4.0_wp
+    AP(7) = 0.0_wp; AP(8) = 0.0_wp; AP(9) = -1.0_wp; AP(10) = 4.0_wp
+
+    ! Test f77 interface (WORK(3N-2) is required)
+    AP_in = AP
+    allocate(work(3*N-2))
+#:if wp in ['c','z']
+    allocate(rwork(3*N-2))
+#:endif
+#:if wp in ['c','z']
+    call ${f77}$('N', 'U', N, AP_in, W, AP_in, 1, work, rwork, info)
+#:else
+    call ${f77}$('N', 'U', N, AP_in, W, AP_in, 1, work, info)
+#:endif
+    W_rf = W
+    info_rf = info
+    deallocate(work)
+#:if wp in ['c','z']
+    deallocate(rwork)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface (short form)
+    AP_in = AP
+    W_mfi = 0.0_wp
+    call mfi_${f77}$(AP_in, W_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Test mfi interface (full form)
+    AP_in = AP
+    W_mfi = 0.0_wp
+    call ${mfi}$(AP_in, W_mfi, jobz='N', uplo='U', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

@@ -36,6 +36,8 @@
 #:include "src/mfi/lapack/sysv.fypp"
 #:include "src/mfi/lapack/stev.fypp"
 #:include "src/mfi/lapack/syev_heev.fypp"
+#:include "src/mfi/lapack/sbev_hbev.fypp"
+#:include "src/mfi/lapack/spev_hpev.fypp"
 #:set COLLECT = [                            &
     ('?geqr2',  DEFAULT_TYPES, geqr2_gerq2), &
     ('?lartg',  DEFAULT_TYPES, lartg),       &
@@ -89,6 +91,10 @@
     ('?stev',   REAL_TYPES,    stev),        &
     ('?syev',   REAL_TYPES,    syev_heev),    &
     ('?heev',   COMPLEX_TYPES, syev_heev),    &
+    ('?sbev',   REAL_TYPES,    sbev_hbev),    &
+    ('?hbev',   COMPLEX_TYPES, sbev_hbev),    &
+    ('?spev',   REAL_TYPES,    spev_hpev),    &
+    ('?hpev',   COMPLEX_TYPES, spev_hpev),    &
 ]
 #:endmute
 !> Modern fortran interfaces for LAPACK

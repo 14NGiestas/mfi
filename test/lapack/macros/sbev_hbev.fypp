@@ -1,0 +1,62 @@
+#:def sbev_hbev(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, KD = 1
+    ${type(wp)}$ :: AB(KD+1,N), AB_in(KD+1,N)
+    ${real(wp)}$ :: W(N), W_rf(N), W_mfi(N)
+    ${real(wp)}$, allocatable :: rwork(:)
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: info, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Symmetric/Hermitian band matrix: diagonal 4, off-diagonal -1 (UPLO='U')
+    AB = 0.0_wp
+    AB(KD+1,:) = 4.0_wp
+    AB(KD,2:N) = -1.0_wp
+
+    ! Test f77 interface (WORK(3N-2) is required)
+    AB_in = AB
+    allocate(work(3*N-2))
+#:if wp in ['c','z']
+    allocate(rwork(3*N-2))
+#:endif
+#:if wp in ['c','z']
+    call ${f77}$('N', 'U', N, KD, AB_in, KD+1, W, AB_in, 1, work, rwork, info)
+#:else
+    call ${f77}$('N', 'U', N, KD, AB_in, KD+1, W, AB_in, 1, work, info)
+#:endif
+    W_rf = W
+    info_rf = info
+    deallocate(work)
+#:if wp in ['c','z']
+    deallocate(rwork)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface (short form)
+    AB_in = AB
+    W_mfi = 0.0_wp
+    call mfi_${f77}$(AB_in, W_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Test mfi interface (full form)
+    AB_in = AB
+    W_mfi = 0.0_wp
+    call ${mfi}$(AB_in, W_mfi, jobz='N', uplo='U', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
