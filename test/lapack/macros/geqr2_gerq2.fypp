@@ -29,7 +29,7 @@ subroutine test_${f77 + suffix}$
     allocate(work(max(N,M)))
     call ${f77}$(N, M, A_in, N, tau_in, work, info)
     deallocate(work)
-    if (info /= 0) return  ! Skip test if f77 interface failed
+    call assert(info == 0, "f77 ${f77}$ failed")
     A_rf = A_in
     tau_rf = tau_in
     info_rf = info
