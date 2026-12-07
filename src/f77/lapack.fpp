@@ -33,6 +33,7 @@
 #:include "src/f77/lapack/posv.fypp"
 #:include "src/f77/lapack/ptsv.fypp"
 #:include "src/f77/lapack/sysv.fypp"
+#:include "src/f77/lapack/syev_heev.fypp"
 #:set COLLECT = [                                  &
     ('?geqr2',  DEFAULT_TYPES, geqr2_gerq2),       &
     ('?gerq2',  DEFAULT_TYPES, geqr2_gerq2),       &
@@ -84,6 +85,8 @@
     ('?posv',   DEFAULT_TYPES, posv),              &
     ('?ptsv',   DEFAULT_TYPES, ptsv),              &
     ('?sysv',   DEFAULT_TYPES, sysv),              &
+    ('?syev',   REAL_TYPES,    syev_heev),          &
+    ('?heev',   COMPLEX_TYPES, syev_heev),          &
 ]
 #:endmute
 !> Improved and original F77 interfaces for LAPACK

@@ -1,0 +1,21 @@
+#:def syev_heev(NAME,pfxs)
+#:set wp=pfxs[0]
+#:if wp in ['c','z']
+!> ${NAME.upper()}$ computes all eigenvalues and, optionally, eigenvectors of a Hermitian matrix.
+pure subroutine ${NAME}$(jobz, uplo, n, a, lda, w, work, lwork, rwork, info)
+#:else
+!> ${NAME.upper()}$ computes all eigenvalues and, optionally, eigenvectors of a symmetric matrix.
+pure subroutine ${NAME}$(jobz, uplo, n, a, lda, w, work, lwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character,    in, jobz, uplo)
+@:args(${type(wp)}$,  inout, a(lda,*), work(*))
+@:args(${real(wp)}$,    out, w(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$,  inout, rwork(*))
+#:endif
+@:args(integer,      out, info)
+@:args(integer,       in, n, lda, lwork)
+end subroutine
+#:enddef
