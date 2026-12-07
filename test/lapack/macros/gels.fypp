@@ -39,6 +39,7 @@ subroutine test_${f77 + suffix}$
         deallocate(work)
     else
         deallocate(work)
+        call assert(.false., "workspace query failed for ${f77}$")
         return
     end if
     call assert(info_rf == 0, "f77 ${f77}$ failed")
