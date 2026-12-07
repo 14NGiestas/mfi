@@ -1,0 +1,45 @@
+#:def gglse(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Solves the linear equality-constrained least squares problem
+!> minimize \( \| c - A x \|_2 \) subject to \( B x = d \).
+pure subroutine ${MFI_NAME}$(a, b, c, d, x, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(:,:))
+@:args(${type(wp)}$, inout, b(:,:))
+@:args(${type(wp)}$, inout, c(:))
+@:args(${type(wp)}$, inout, d(:))
+@:args(${type(wp)}$,   out, x(:))
+@:optional(integer, out, info)
+    integer :: m, n, p, lda, ldb, lwork, allocation_status, deallocation_status
+    ${type(wp)}$, pointer :: work(:)
+    ${type(wp)}$ :: s_work(1)
+    work => null()
+    m = size(a,1)
+    n = size(a,2)
+    p = size(b,1)
+    lda = max(1,m)
+    ldb = max(1,p)
+
+    ! Retrieve work array size
+    lwork = -1
+    call ${F77_NAME}$(m, n, p, a, lda, b, ldb, c, d, x, s_work, lwork, local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, m + n + p, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call ${F77_NAME}$(m, n, p, a, lda, b, ldb, c, d, x, work, lwork, local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef

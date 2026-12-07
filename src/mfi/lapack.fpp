@@ -7,6 +7,8 @@
 #:include "src/mfi/lapack/getrs.fypp"
 #:include "src/mfi/lapack/hetrf.fypp"
 #:include "src/mfi/lapack/gelss.fypp"
+#:include "src/mfi/lapack/ggglm.fypp"
+#:include "src/mfi/lapack/gglse.fypp"
 #:include "src/mfi/lapack/gesvd.fypp"
 #:include "src/mfi/lapack/hegv.fypp"
 #:include "src/mfi/lapack/heevd.fypp"
@@ -44,6 +46,8 @@
     ('?gelst',  DEFAULT_TYPES, gels),        &
     ('?getsls', DEFAULT_TYPES, gels),        &
     ('?gelsy',  DEFAULT_TYPES, gelsy),       &
+    ('?gglse',  DEFAULT_TYPES, gglse),       &
+    ('?ggglm',  DEFAULT_TYPES, ggglm),       &
     ('?gesvd',  DEFAULT_TYPES, gesvd),       &
     ('?orgqr',  REAL_TYPES,    orgqr),       &
     ('?orgrq',  REAL_TYPES,    orgqr),       &

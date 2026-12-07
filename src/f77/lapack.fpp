@@ -53,7 +53,7 @@
     ('?gelss',  DEFAULT_TYPES, gelss),             &
     ('?gelsy',  DEFAULT_TYPES, gelsy),             &
     ('?gglse',  DEFAULT_TYPES, gglse),             &
-    ('?gglsm',  DEFAULT_TYPES, gglsm),             &
+    ('?ggglm',  DEFAULT_TYPES, gglsm),             &
     ('?org2r',  REAL_TYPES,    org2r_orgr2_ung2r_ungr2), &
     ('?orgr2',  REAL_TYPES,    org2r_orgr2_ung2r_ungr2), &
     ('?orm2r',  REAL_TYPES,    orm2r_ormr2_unm2r_unmr2), &
