@@ -7,7 +7,7 @@ subroutine test_${f77 + suffix}$
 
     integer, parameter :: wp = ${kind(wp)}$
     integer, parameter :: M = 4, N = 2, NRHS = 1
-    ${type(wp)}$ :: A(M,N), A_in(M,N), B(M,NRHS), B_in(M,NRHS), B_rf(M,NRHS)
+    ${type(wp)}$ :: A(M,N), A_in(M,N), B(M,NRHS), B_in(M,NRHS), B_rf(M,NRHS), B_bad(1,NRHS)
     ${real(wp)}$ :: rcond
     integer :: jpvt(N), jpvt_in(N), info, info_rf, info_mfi, lwork, rank_ref, rank_mfi
     ${real(wp)}$, allocatable :: rwork(:)
@@ -83,6 +83,13 @@ subroutine test_${f77 + suffix}$
     call assert(info_mfi == info_rf .and. rank_mfi == rank_ref .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))), &
         "different results for mfi_${f77}$ without jpvt")
+
+    ! B with fewer than max(M,N) rows must be rejected
+    A_in = A
+    B_bad = 0.0_wp
+    call mfi_${f77}$(A_in, B_bad, info=info_mfi)
+    call assert(info_mfi == -1001 .and. all(A_in == A) .and. all(B_bad == 0.0_wp), &
+        "undersized b not rejected by mfi_${f77}$")
 
 #:if suffix
     call mfi_force_cpu()

@@ -26,6 +26,10 @@ pure subroutine ${MFI_NAME}$(a, b, jpvt, rcond, rank, info)
     local_info = 0
     local_rank = 0
     allocation_status = 0
+    if (size(b,1) < max(m,n)) then
+        local_info = -1001
+        goto 404
+    end if
     if (present(jpvt)) then
         if (size(jpvt) < n) then
             local_info = -1001
