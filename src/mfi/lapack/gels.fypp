@@ -1,8 +1,9 @@
 #:def gels(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
-!> Solves overdetermined or underdetermined linear systems
-!> \( A X = B \) (or \( A^T X = B \) when TRANS = 'T') using a QR or LQ
-!> factorization.
+!> Solves overdetermined or underdetermined linear systems using a QR or
+!> LQ factorization: \( A X = B \) (TRANS = 'N'), \( A^T X = B \)
+!> (TRANS = 'T', real routines) or \( A^H X = B \) (TRANS = 'C',
+!> complex routines).
 pure subroutine ${MFI_NAME}$(a, b, trans, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, inout, a(:,:))
