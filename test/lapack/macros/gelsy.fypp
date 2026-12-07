@@ -21,7 +21,7 @@ subroutine test_${f77 + suffix}$
     A = reshape([1.0_wp, 3.0_wp, 5.0_wp, 7.0_wp, &
                  2.0_wp, 4.0_wp, 6.0_wp, 8.0_wp], [M,N])
     B = reshape([1.0_wp, 2.0_wp, 3.0_wp, 4.0_wp], [M,NRHS])
-    rcond = -1.0_wp
+    rcond = epsilon(1.0_wp)*max(M,N)
 
     ! Test f77 interface - workspace query and actual call
     A_in = A

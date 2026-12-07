@@ -40,7 +40,7 @@ pure subroutine ${MFI_NAME}$(a, b, jpvt, rcond, rank, info)
         end if
         local_jpvt = 0
     end if
-@:defaults(rcond=-1.0_wp)
+@:defaults(rcond=epsilon(1.0_wp)*max(m,n))
 #:if wp in ['c','z']
     allocate(rwork(max(1,2*n)), stat=allocation_status)
     if (allocation_status /= 0) then
