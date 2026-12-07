@@ -610,7 +610,7 @@ See also: <a href="../interface/mfi_iamin.html">mfi_iamin</a>, <a href="../inter
                  <td>Interface</td>
                  <td><p>Generic old style interface for LARTG.
 Supports s, d, c, z.
-See also: <a>mfi_lartg</a>, <a href="../interface/f77_lartg.html#proc-slartg">slartg</a>, <a href="../interface/f77_lartg.html#proc-dlartg">dlartg</a>, <a href="../interface/f77_lartg.html#proc-clartg">clartg</a>, <a href="../interface/f77_lartg.html#proc-zlartg">zlartg</a>.</p></td>
+See also: <a href="../interface/mfi_lartg.html">mfi_lartg</a>, <a href="../interface/f77_lartg.html#proc-slartg">slartg</a>, <a href="../interface/f77_lartg.html#proc-dlartg">dlartg</a>, <a href="../interface/f77_lartg.html#proc-clartg">clartg</a>, <a href="../interface/f77_lartg.html#proc-zlartg">zlartg</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_nrm2.html'>f77_nrm2</a></td>
@@ -1365,6 +1365,17 @@ See also: <a href="../interface/mfi_hpr.html">mfi_hpr</a>, <a href="../interface
 See also: <a href="../interface/mfi_hpr2.html">mfi_hpr2</a>, <a href="../interface/f77_hpr2.html">f77_hpr2</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_clartg.html'>mfi_clartg</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_lartg.html">f77_lartg</a>.
+See also: <a href="../interface/mfi_lartg.html">mfi_lartg</a>, <a href="../interface/f77_lartg.html">f77_lartg</a>.
+Generates a plane rotation so that
+<script type="math/tex"> \begin{pmatrix} c & s \\ -\bar{s} & c \end{pmatrix}
+   \begin{pmatrix} f \\ g \end{pmatrix} =
+   \begin{pmatrix} r \\ 0 \end{pmatrix} </script>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_copy.html'>mfi_copy</a></td>
                  <td><a href='../module/mfi_blas_copy.html'>mfi_blas_copy</a></td>
                  <td>Interface</td>
@@ -1885,6 +1896,17 @@ minimize <script type="math/tex"> \| c - A x \|_2 </script> subject to <script t
                  <td>Function</td>
                  <td><p>Modern interface for <a>f77_lamch</a>.
 See also: <a href="../interface/mfi_lamch.html">mfi_lamch</a>, <a>f77_lamch</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dlartg.html'>mfi_dlartg</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_lartg.html">f77_lartg</a>.
+See also: <a href="../interface/mfi_lartg.html">mfi_lartg</a>, <a href="../interface/f77_lartg.html">f77_lartg</a>.
+Generates a plane rotation so that
+<script type="math/tex"> \begin{pmatrix} c & s \\ -\bar{s} & c \end{pmatrix}
+   \begin{pmatrix} f \\ g \end{pmatrix} =
+   \begin{pmatrix} r \\ 0 \end{pmatrix} </script>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dnrm2.html'>mfi_dnrm2</a></td>
@@ -2647,6 +2669,15 @@ See also:
 <a>f77_lamch</a>, <a>f77_lamch</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_lartg.html'>mfi_lartg</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for LARTG.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_lartg.html#proc-slartg">slartg</a>, <a href="../interface/f77_lartg.html#proc-dlartg">dlartg</a>, <a href="../interface/f77_lartg.html#proc-clartg">clartg</a>, <a href="../interface/f77_lartg.html#proc-zlartg">zlartg</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_nrm2.html'>mfi_nrm2</a></td>
                  <td><a href='../module/mfi_blas_nrm2.html'>mfi_blas_nrm2</a></td>
                  <td>Interface</td>
@@ -3007,6 +3038,17 @@ minimize <script type="math/tex"> \| c - A x \|_2 </script> subject to <script t
                  <td>Function</td>
                  <td><p>Modern interface for <a>f77_lamch</a>.
 See also: <a href="../interface/mfi_lamch.html">mfi_lamch</a>, <a>f77_lamch</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_slartg.html'>mfi_slartg</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_lartg.html">f77_lartg</a>.
+See also: <a href="../interface/mfi_lartg.html">mfi_lartg</a>, <a href="../interface/f77_lartg.html">f77_lartg</a>.
+Generates a plane rotation so that
+<script type="math/tex"> \begin{pmatrix} c & s \\ -\bar{s} & c \end{pmatrix}
+   \begin{pmatrix} f \\ g \end{pmatrix} =
+   \begin{pmatrix} r \\ 0 \end{pmatrix} </script>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_snrm2.html'>mfi_snrm2</a></td>
@@ -3853,6 +3895,17 @@ See also: <a href="../interface/mfi_hpr.html">mfi_hpr</a>, <a href="../interface
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_hpr2.html">f77_hpr2</a>.
 See also: <a href="../interface/mfi_hpr2.html">mfi_hpr2</a>, <a href="../interface/f77_hpr2.html">f77_hpr2</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zlartg.html'>mfi_zlartg</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_lartg.html">f77_lartg</a>.
+See also: <a href="../interface/mfi_lartg.html">mfi_lartg</a>, <a href="../interface/f77_lartg.html">f77_lartg</a>.
+Generates a plane rotation so that
+<script type="math/tex"> \begin{pmatrix} c & s \\ -\bar{s} & c \end{pmatrix}
+   \begin{pmatrix} f \\ g \end{pmatrix} =
+   \begin{pmatrix} r \\ 0 \end{pmatrix} </script>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zpocon.html'>mfi_zpocon</a></td>
