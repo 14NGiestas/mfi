@@ -2768,6 +2768,333 @@ pure subroutine zgesv(n, nrhs, a, lda, ipiv, b, ldb, info)
     integer, intent(out) :: info
 end subroutine
 end interface
+!> Generic old style interface for GTSV.
+!> Supports s, d, c, z.
+!> See also: [[mfi_gtsv]], [[sgtsv]], [[dgtsv]], [[cgtsv]], [[zgtsv]].
+interface f77_gtsv
+!> Original interface for SGTSV
+!> See also: [[mfi_gtsv]], [[gtsv]].
+!> SGTSV solves a tridiagonal system of linear equations
+!> \( A X = B \).
+pure subroutine sgtsv(n, nrhs, dl, d, du, b, ldb, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    real(REAL32), intent(inout) :: dl(*)
+    real(REAL32), intent(inout) :: d(*)
+    real(REAL32), intent(inout) :: du(*)
+    real(REAL32), intent(inout) :: b(ldb,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: ldb
+end subroutine
+!> Original interface for DGTSV
+!> See also: [[mfi_gtsv]], [[gtsv]].
+!> DGTSV solves a tridiagonal system of linear equations
+!> \( A X = B \).
+pure subroutine dgtsv(n, nrhs, dl, d, du, b, ldb, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    real(REAL64), intent(inout) :: dl(*)
+    real(REAL64), intent(inout) :: d(*)
+    real(REAL64), intent(inout) :: du(*)
+    real(REAL64), intent(inout) :: b(ldb,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: ldb
+end subroutine
+!> Original interface for CGTSV
+!> See also: [[mfi_gtsv]], [[gtsv]].
+!> CGTSV solves a tridiagonal system of linear equations
+!> \( A X = B \).
+pure subroutine cgtsv(n, nrhs, dl, d, du, b, ldb, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    complex(REAL32), intent(inout) :: dl(*)
+    complex(REAL32), intent(inout) :: d(*)
+    complex(REAL32), intent(inout) :: du(*)
+    complex(REAL32), intent(inout) :: b(ldb,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: ldb
+end subroutine
+!> Original interface for ZGTSV
+!> See also: [[mfi_gtsv]], [[gtsv]].
+!> ZGTSV solves a tridiagonal system of linear equations
+!> \( A X = B \).
+pure subroutine zgtsv(n, nrhs, dl, d, du, b, ldb, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    complex(REAL64), intent(inout) :: dl(*)
+    complex(REAL64), intent(inout) :: d(*)
+    complex(REAL64), intent(inout) :: du(*)
+    complex(REAL64), intent(inout) :: b(ldb,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: ldb
+end subroutine
+end interface
+!> Generic old style interface for HESV.
+!> Supports c, z.
+!> See also: [[mfi_hesv]], [[chesv]], [[zhesv]].
+interface f77_hesv
+!> Original interface for CHESV
+!> See also: [[mfi_hesv]], [[hesv]].
+!> CHESV computes the solution to a system of linear equations
+!> \( A X = B \), where A is a Hermitian indefinite matrix.
+pure subroutine chesv(uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: uplo
+    complex(REAL32), intent(inout) :: a(lda,*)
+    complex(REAL32), intent(inout) :: b(ldb,*)
+    complex(REAL32), intent(inout) :: work(*)
+    integer, intent(out) :: ipiv(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldb
+    integer, intent(in) :: lwork
+end subroutine
+!> Original interface for ZHESV
+!> See also: [[mfi_hesv]], [[hesv]].
+!> ZHESV computes the solution to a system of linear equations
+!> \( A X = B \), where A is a Hermitian indefinite matrix.
+pure subroutine zhesv(uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: uplo
+    complex(REAL64), intent(inout) :: a(lda,*)
+    complex(REAL64), intent(inout) :: b(ldb,*)
+    complex(REAL64), intent(inout) :: work(*)
+    integer, intent(out) :: ipiv(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldb
+    integer, intent(in) :: lwork
+end subroutine
+end interface
+!> Generic old style interface for POSV.
+!> Supports s, d, c, z.
+!> See also: [[mfi_posv]], [[sposv]], [[dposv]], [[cposv]], [[zposv]].
+interface f77_posv
+!> Original interface for SPOSV
+!> See also: [[mfi_posv]], [[posv]].
+!> SPOSV computes the solution to a system of linear equations
+!> \( A X = B \), where A is a symmetric/Hermitian positive definite matrix.
+pure subroutine sposv(uplo, n, nrhs, a, lda, b, ldb, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: uplo
+    real(REAL32), intent(inout) :: a(lda,*)
+    real(REAL32), intent(inout) :: b(ldb,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldb
+end subroutine
+!> Original interface for DPOSV
+!> See also: [[mfi_posv]], [[posv]].
+!> DPOSV computes the solution to a system of linear equations
+!> \( A X = B \), where A is a symmetric/Hermitian positive definite matrix.
+pure subroutine dposv(uplo, n, nrhs, a, lda, b, ldb, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: uplo
+    real(REAL64), intent(inout) :: a(lda,*)
+    real(REAL64), intent(inout) :: b(ldb,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldb
+end subroutine
+!> Original interface for CPOSV
+!> See also: [[mfi_posv]], [[posv]].
+!> CPOSV computes the solution to a system of linear equations
+!> \( A X = B \), where A is a symmetric/Hermitian positive definite matrix.
+pure subroutine cposv(uplo, n, nrhs, a, lda, b, ldb, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: uplo
+    complex(REAL32), intent(inout) :: a(lda,*)
+    complex(REAL32), intent(inout) :: b(ldb,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldb
+end subroutine
+!> Original interface for ZPOSV
+!> See also: [[mfi_posv]], [[posv]].
+!> ZPOSV computes the solution to a system of linear equations
+!> \( A X = B \), where A is a symmetric/Hermitian positive definite matrix.
+pure subroutine zposv(uplo, n, nrhs, a, lda, b, ldb, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: uplo
+    complex(REAL64), intent(inout) :: a(lda,*)
+    complex(REAL64), intent(inout) :: b(ldb,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldb
+end subroutine
+end interface
+!> Generic old style interface for PTSV.
+!> Supports s, d, c, z.
+!> See also: [[mfi_ptsv]], [[sptsv]], [[dptsv]], [[cptsv]], [[zptsv]].
+interface f77_ptsv
+!> Original interface for SPTSV
+!> See also: [[mfi_ptsv]], [[ptsv]].
+!> SPTSV solves a tridiagonal system of linear equations
+!> \( A X = B \) with a positive definite matrix A.
+pure subroutine sptsv(n, nrhs, d, e, b, ldb, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    real(REAL32), intent(inout) :: d(*)
+    real(REAL32), intent(inout) :: e(*)
+    real(REAL32), intent(inout) :: b(ldb,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: ldb
+end subroutine
+!> Original interface for DPTSV
+!> See also: [[mfi_ptsv]], [[ptsv]].
+!> DPTSV solves a tridiagonal system of linear equations
+!> \( A X = B \) with a positive definite matrix A.
+pure subroutine dptsv(n, nrhs, d, e, b, ldb, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    real(REAL64), intent(inout) :: d(*)
+    real(REAL64), intent(inout) :: e(*)
+    real(REAL64), intent(inout) :: b(ldb,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: ldb
+end subroutine
+!> Original interface for CPTSV
+!> See also: [[mfi_ptsv]], [[ptsv]].
+!> CPTSV solves a tridiagonal system of linear equations
+!> \( A X = B \) with a positive definite matrix A.
+pure subroutine cptsv(n, nrhs, d, e, b, ldb, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    real(REAL32), intent(inout) :: d(*)
+    complex(REAL32), intent(inout) :: e(*)
+    complex(REAL32), intent(inout) :: b(ldb,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: ldb
+end subroutine
+!> Original interface for ZPTSV
+!> See also: [[mfi_ptsv]], [[ptsv]].
+!> ZPTSV solves a tridiagonal system of linear equations
+!> \( A X = B \) with a positive definite matrix A.
+pure subroutine zptsv(n, nrhs, d, e, b, ldb, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    real(REAL64), intent(inout) :: d(*)
+    complex(REAL64), intent(inout) :: e(*)
+    complex(REAL64), intent(inout) :: b(ldb,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: ldb
+end subroutine
+end interface
+!> Generic old style interface for SYSV.
+!> Supports s, d, c, z.
+!> See also: [[mfi_sysv]], [[ssysv]], [[dsysv]], [[csysv]], [[zsysv]].
+interface f77_sysv
+!> Original interface for SSYSV
+!> See also: [[mfi_sysv]], [[sysv]].
+!> SSYSV computes the solution to a system of linear equations
+!> \( A X = B \), where A is a symmetric indefinite matrix.
+pure subroutine ssysv(uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: uplo
+    real(REAL32), intent(inout) :: a(lda,*)
+    real(REAL32), intent(inout) :: b(ldb,*)
+    real(REAL32), intent(inout) :: work(*)
+    integer, intent(out) :: ipiv(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldb
+    integer, intent(in) :: lwork
+end subroutine
+!> Original interface for DSYSV
+!> See also: [[mfi_sysv]], [[sysv]].
+!> DSYSV computes the solution to a system of linear equations
+!> \( A X = B \), where A is a symmetric indefinite matrix.
+pure subroutine dsysv(uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: uplo
+    real(REAL64), intent(inout) :: a(lda,*)
+    real(REAL64), intent(inout) :: b(ldb,*)
+    real(REAL64), intent(inout) :: work(*)
+    integer, intent(out) :: ipiv(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldb
+    integer, intent(in) :: lwork
+end subroutine
+!> Original interface for CSYSV
+!> See also: [[mfi_sysv]], [[sysv]].
+!> CSYSV computes the solution to a system of linear equations
+!> \( A X = B \), where A is a symmetric indefinite matrix.
+pure subroutine csysv(uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: uplo
+    complex(REAL32), intent(inout) :: a(lda,*)
+    complex(REAL32), intent(inout) :: b(ldb,*)
+    complex(REAL32), intent(inout) :: work(*)
+    integer, intent(out) :: ipiv(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldb
+    integer, intent(in) :: lwork
+end subroutine
+!> Original interface for ZSYSV
+!> See also: [[mfi_sysv]], [[sysv]].
+!> ZSYSV computes the solution to a system of linear equations
+!> \( A X = B \), where A is a symmetric indefinite matrix.
+pure subroutine zsysv(uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: uplo
+    complex(REAL64), intent(inout) :: a(lda,*)
+    complex(REAL64), intent(inout) :: b(ldb,*)
+    complex(REAL64), intent(inout) :: work(*)
+    integer, intent(out) :: ipiv(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldb
+    integer, intent(in) :: lwork
+end subroutine
+end interface
 
     interface f77_xerbla
         pure subroutine xerbla(name,info)

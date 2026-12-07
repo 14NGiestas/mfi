@@ -400,6 +400,54 @@ interface mfi_gesv
     module procedure :: mfi_cgesv
     module procedure :: mfi_zgesv
 end interface
+!> Generic modern interface for GTSV.
+!> Supports s, d, c, z.
+!> See also:
+!> [[f77_gtsv:sgtsv]], [[f77_gtsv:dgtsv]], [[f77_gtsv:cgtsv]], [[f77_gtsv:zgtsv]].
+interface mfi_gtsv
+    module procedure :: mfi_sgtsv
+    module procedure :: mfi_dgtsv
+    module procedure :: mfi_cgtsv
+    module procedure :: mfi_zgtsv
+end interface
+!> Generic modern interface for HESV.
+!> Supports c, z.
+!> See also:
+!> [[f77_hesv:chesv]], [[f77_hesv:zhesv]].
+interface mfi_hesv
+    module procedure :: mfi_chesv
+    module procedure :: mfi_zhesv
+end interface
+!> Generic modern interface for POSV.
+!> Supports s, d, c, z.
+!> See also:
+!> [[f77_posv:sposv]], [[f77_posv:dposv]], [[f77_posv:cposv]], [[f77_posv:zposv]].
+interface mfi_posv
+    module procedure :: mfi_sposv
+    module procedure :: mfi_dposv
+    module procedure :: mfi_cposv
+    module procedure :: mfi_zposv
+end interface
+!> Generic modern interface for PTSV.
+!> Supports s, d, c, z.
+!> See also:
+!> [[f77_ptsv:sptsv]], [[f77_ptsv:dptsv]], [[f77_ptsv:cptsv]], [[f77_ptsv:zptsv]].
+interface mfi_ptsv
+    module procedure :: mfi_sptsv
+    module procedure :: mfi_dptsv
+    module procedure :: mfi_cptsv
+    module procedure :: mfi_zptsv
+end interface
+!> Generic modern interface for SYSV.
+!> Supports s, d, c, z.
+!> See also:
+!> [[f77_sysv:ssysv]], [[f77_sysv:dsysv]], [[f77_sysv:csysv]], [[f77_sysv:zsysv]].
+interface mfi_sysv
+    module procedure :: mfi_ssysv
+    module procedure :: mfi_dsysv
+    module procedure :: mfi_csysv
+    module procedure :: mfi_zsysv
+end interface
 
 contains
 
@@ -6969,6 +7017,760 @@ pure subroutine mfi_zgesv(a, b, ipiv, info)
         info = local_info
     else if (local_info <= -1000) then
         call mfi_error('f77_gesv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_gtsv:f77_gtsv]].
+!> See also: [[mfi_gtsv]], [[f77_gtsv]].
+!> Solves the tridiagonal linear system \( A X = B \).
+pure subroutine mfi_sgtsv(dl, d, du, b, info)
+    integer, parameter :: wp = REAL32
+    real(REAL32), intent(inout) :: dl(:)
+    real(REAL32), intent(inout) :: d(:)
+    real(REAL32), intent(inout) :: du(:)
+    real(REAL32), intent(inout) :: b(:,:)
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, ldb
+    ldb = max(1,size(b,1))
+    n = size(d)
+    nrhs = size(b,2)
+    if (size(b,1) < max(1,n) .or. size(dl) < max(0,n-1) .or. size(du) < max(0,n-1)) then
+        local_info = -1001
+    else
+        call f77_gtsv(n,nrhs,dl,d,du,b,ldb,local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_gtsv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_gtsv:f77_gtsv]].
+!> See also: [[mfi_gtsv]], [[f77_gtsv]].
+!> Solves the tridiagonal linear system \( A X = B \).
+pure subroutine mfi_dgtsv(dl, d, du, b, info)
+    integer, parameter :: wp = REAL64
+    real(REAL64), intent(inout) :: dl(:)
+    real(REAL64), intent(inout) :: d(:)
+    real(REAL64), intent(inout) :: du(:)
+    real(REAL64), intent(inout) :: b(:,:)
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, ldb
+    ldb = max(1,size(b,1))
+    n = size(d)
+    nrhs = size(b,2)
+    if (size(b,1) < max(1,n) .or. size(dl) < max(0,n-1) .or. size(du) < max(0,n-1)) then
+        local_info = -1001
+    else
+        call f77_gtsv(n,nrhs,dl,d,du,b,ldb,local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_gtsv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_gtsv:f77_gtsv]].
+!> See also: [[mfi_gtsv]], [[f77_gtsv]].
+!> Solves the tridiagonal linear system \( A X = B \).
+pure subroutine mfi_cgtsv(dl, d, du, b, info)
+    integer, parameter :: wp = REAL32
+    complex(REAL32), intent(inout) :: dl(:)
+    complex(REAL32), intent(inout) :: d(:)
+    complex(REAL32), intent(inout) :: du(:)
+    complex(REAL32), intent(inout) :: b(:,:)
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, ldb
+    ldb = max(1,size(b,1))
+    n = size(d)
+    nrhs = size(b,2)
+    if (size(b,1) < max(1,n) .or. size(dl) < max(0,n-1) .or. size(du) < max(0,n-1)) then
+        local_info = -1001
+    else
+        call f77_gtsv(n,nrhs,dl,d,du,b,ldb,local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_gtsv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_gtsv:f77_gtsv]].
+!> See also: [[mfi_gtsv]], [[f77_gtsv]].
+!> Solves the tridiagonal linear system \( A X = B \).
+pure subroutine mfi_zgtsv(dl, d, du, b, info)
+    integer, parameter :: wp = REAL64
+    complex(REAL64), intent(inout) :: dl(:)
+    complex(REAL64), intent(inout) :: d(:)
+    complex(REAL64), intent(inout) :: du(:)
+    complex(REAL64), intent(inout) :: b(:,:)
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, ldb
+    ldb = max(1,size(b,1))
+    n = size(d)
+    nrhs = size(b,2)
+    if (size(b,1) < max(1,n) .or. size(dl) < max(0,n-1) .or. size(du) < max(0,n-1)) then
+        local_info = -1001
+    else
+        call f77_gtsv(n,nrhs,dl,d,du,b,ldb,local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_gtsv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_hesv:f77_hesv]].
+!> See also: [[mfi_hesv]], [[f77_hesv]].
+!> Solves the linear system \( A X = B \) for a Hermitian indefinite matrix A.
+pure subroutine mfi_chesv(a, b, ipiv, uplo, info)
+    integer, parameter :: wp = REAL32
+    complex(REAL32), intent(inout) :: a(:,:)
+    complex(REAL32), intent(inout) :: b(:,:)
+    integer, intent(out), optional, target :: ipiv(:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, lda, ldb, lwork, allocation_status, deallocation_status
+    integer, pointer :: local_ipiv(:)
+    complex(REAL32), pointer :: work(:)
+    complex(REAL32) :: s_work(1)
+    local_ipiv => null()
+    work => null()
+    lda = max(1,size(a,1))
+    ldb = max(1,size(b,1))
+    n = size(a,2)
+    nrhs = size(b,2)
+    if (present(ipiv)) then
+        if (size(ipiv) < n) then
+            local_info = -1001
+            goto 404
+        end if
+        local_ipiv => ipiv
+    else
+        allocate(local_ipiv(n), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (size(b,1) < max(1,n)) then
+        local_info = -1001
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call f77_hesv(local_uplo,n,nrhs,a,lda,local_ipiv,b,ldb,s_work,lwork,local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_hesv(local_uplo,n,nrhs,a,lda,local_ipiv,b,ldb,work,lwork,local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (.not. present(ipiv) .and. associated(local_ipiv)) &
+        deallocate(local_ipiv, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_hesv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_hesv:f77_hesv]].
+!> See also: [[mfi_hesv]], [[f77_hesv]].
+!> Solves the linear system \( A X = B \) for a Hermitian indefinite matrix A.
+pure subroutine mfi_zhesv(a, b, ipiv, uplo, info)
+    integer, parameter :: wp = REAL64
+    complex(REAL64), intent(inout) :: a(:,:)
+    complex(REAL64), intent(inout) :: b(:,:)
+    integer, intent(out), optional, target :: ipiv(:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, lda, ldb, lwork, allocation_status, deallocation_status
+    integer, pointer :: local_ipiv(:)
+    complex(REAL64), pointer :: work(:)
+    complex(REAL64) :: s_work(1)
+    local_ipiv => null()
+    work => null()
+    lda = max(1,size(a,1))
+    ldb = max(1,size(b,1))
+    n = size(a,2)
+    nrhs = size(b,2)
+    if (present(ipiv)) then
+        if (size(ipiv) < n) then
+            local_info = -1001
+            goto 404
+        end if
+        local_ipiv => ipiv
+    else
+        allocate(local_ipiv(n), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (size(b,1) < max(1,n)) then
+        local_info = -1001
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call f77_hesv(local_uplo,n,nrhs,a,lda,local_ipiv,b,ldb,s_work,lwork,local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_hesv(local_uplo,n,nrhs,a,lda,local_ipiv,b,ldb,work,lwork,local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (.not. present(ipiv) .and. associated(local_ipiv)) &
+        deallocate(local_ipiv, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_hesv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_posv:f77_posv]].
+!> See also: [[mfi_posv]], [[f77_posv]].
+!> Solves the linear system \( A X = B \) for a symmetric/Hermitian
+!> positive definite matrix A.
+pure subroutine mfi_sposv(a, b, uplo, info)
+    integer, parameter :: wp = REAL32
+    real(REAL32), intent(inout) :: a(:,:)
+    real(REAL32), intent(inout) :: b(:,:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, lda, ldb
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    lda = max(1,size(a,1))
+    ldb = max(1,size(b,1))
+    n = size(a,2)
+    nrhs = size(b,2)
+    if (size(b,1) < max(1,n)) then
+        local_info = -1001
+    else
+        call f77_posv(local_uplo,n,nrhs,a,lda,b,ldb,local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_posv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_posv:f77_posv]].
+!> See also: [[mfi_posv]], [[f77_posv]].
+!> Solves the linear system \( A X = B \) for a symmetric/Hermitian
+!> positive definite matrix A.
+pure subroutine mfi_dposv(a, b, uplo, info)
+    integer, parameter :: wp = REAL64
+    real(REAL64), intent(inout) :: a(:,:)
+    real(REAL64), intent(inout) :: b(:,:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, lda, ldb
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    lda = max(1,size(a,1))
+    ldb = max(1,size(b,1))
+    n = size(a,2)
+    nrhs = size(b,2)
+    if (size(b,1) < max(1,n)) then
+        local_info = -1001
+    else
+        call f77_posv(local_uplo,n,nrhs,a,lda,b,ldb,local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_posv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_posv:f77_posv]].
+!> See also: [[mfi_posv]], [[f77_posv]].
+!> Solves the linear system \( A X = B \) for a symmetric/Hermitian
+!> positive definite matrix A.
+pure subroutine mfi_cposv(a, b, uplo, info)
+    integer, parameter :: wp = REAL32
+    complex(REAL32), intent(inout) :: a(:,:)
+    complex(REAL32), intent(inout) :: b(:,:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, lda, ldb
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    lda = max(1,size(a,1))
+    ldb = max(1,size(b,1))
+    n = size(a,2)
+    nrhs = size(b,2)
+    if (size(b,1) < max(1,n)) then
+        local_info = -1001
+    else
+        call f77_posv(local_uplo,n,nrhs,a,lda,b,ldb,local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_posv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_posv:f77_posv]].
+!> See also: [[mfi_posv]], [[f77_posv]].
+!> Solves the linear system \( A X = B \) for a symmetric/Hermitian
+!> positive definite matrix A.
+pure subroutine mfi_zposv(a, b, uplo, info)
+    integer, parameter :: wp = REAL64
+    complex(REAL64), intent(inout) :: a(:,:)
+    complex(REAL64), intent(inout) :: b(:,:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, lda, ldb
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    lda = max(1,size(a,1))
+    ldb = max(1,size(b,1))
+    n = size(a,2)
+    nrhs = size(b,2)
+    if (size(b,1) < max(1,n)) then
+        local_info = -1001
+    else
+        call f77_posv(local_uplo,n,nrhs,a,lda,b,ldb,local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_posv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_ptsv:f77_ptsv]].
+!> See also: [[mfi_ptsv]], [[f77_ptsv]].
+!> Solves the tridiagonal linear system \( A X = B \) for a positive
+!> definite matrix A.
+pure subroutine mfi_sptsv(d, e, b, info)
+    integer, parameter :: wp = REAL32
+    real(REAL32), intent(inout) :: d(:)
+    real(REAL32), intent(inout) :: e(:)
+    real(REAL32), intent(inout) :: b(:,:)
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, ldb
+    ldb = max(1,size(b,1))
+    n = size(d)
+    nrhs = size(b,2)
+    if (size(b,1) < max(1,n) .or. size(e) < max(0,n-1)) then
+        local_info = -1001
+    else
+        call f77_ptsv(n,nrhs,d,e,b,ldb,local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_ptsv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_ptsv:f77_ptsv]].
+!> See also: [[mfi_ptsv]], [[f77_ptsv]].
+!> Solves the tridiagonal linear system \( A X = B \) for a positive
+!> definite matrix A.
+pure subroutine mfi_dptsv(d, e, b, info)
+    integer, parameter :: wp = REAL64
+    real(REAL64), intent(inout) :: d(:)
+    real(REAL64), intent(inout) :: e(:)
+    real(REAL64), intent(inout) :: b(:,:)
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, ldb
+    ldb = max(1,size(b,1))
+    n = size(d)
+    nrhs = size(b,2)
+    if (size(b,1) < max(1,n) .or. size(e) < max(0,n-1)) then
+        local_info = -1001
+    else
+        call f77_ptsv(n,nrhs,d,e,b,ldb,local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_ptsv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_ptsv:f77_ptsv]].
+!> See also: [[mfi_ptsv]], [[f77_ptsv]].
+!> Solves the tridiagonal linear system \( A X = B \) for a positive
+!> definite matrix A.
+pure subroutine mfi_cptsv(d, e, b, info)
+    integer, parameter :: wp = REAL32
+    real(REAL32), intent(inout) :: d(:)
+    complex(REAL32), intent(inout) :: e(:)
+    complex(REAL32), intent(inout) :: b(:,:)
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, ldb
+    ldb = max(1,size(b,1))
+    n = size(d)
+    nrhs = size(b,2)
+    if (size(b,1) < max(1,n) .or. size(e) < max(0,n-1)) then
+        local_info = -1001
+    else
+        call f77_ptsv(n,nrhs,d,e,b,ldb,local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_ptsv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_ptsv:f77_ptsv]].
+!> See also: [[mfi_ptsv]], [[f77_ptsv]].
+!> Solves the tridiagonal linear system \( A X = B \) for a positive
+!> definite matrix A.
+pure subroutine mfi_zptsv(d, e, b, info)
+    integer, parameter :: wp = REAL64
+    real(REAL64), intent(inout) :: d(:)
+    complex(REAL64), intent(inout) :: e(:)
+    complex(REAL64), intent(inout) :: b(:,:)
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, ldb
+    ldb = max(1,size(b,1))
+    n = size(d)
+    nrhs = size(b,2)
+    if (size(b,1) < max(1,n) .or. size(e) < max(0,n-1)) then
+        local_info = -1001
+    else
+        call f77_ptsv(n,nrhs,d,e,b,ldb,local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_ptsv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_sysv:f77_sysv]].
+!> See also: [[mfi_sysv]], [[f77_sysv]].
+!> Solves the linear system \( A X = B \) for a symmetric indefinite matrix A.
+pure subroutine mfi_ssysv(a, b, ipiv, uplo, info)
+    integer, parameter :: wp = REAL32
+    real(REAL32), intent(inout) :: a(:,:)
+    real(REAL32), intent(inout) :: b(:,:)
+    integer, intent(out), optional, target :: ipiv(:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, lda, ldb, lwork, allocation_status, deallocation_status
+    integer, pointer :: local_ipiv(:)
+    real(REAL32), pointer :: work(:)
+    real(REAL32) :: s_work(1)
+    local_ipiv => null()
+    work => null()
+    lda = max(1,size(a,1))
+    ldb = max(1,size(b,1))
+    n = size(a,2)
+    nrhs = size(b,2)
+    if (present(ipiv)) then
+        if (size(ipiv) < n) then
+            local_info = -1001
+            goto 404
+        end if
+        local_ipiv => ipiv
+    else
+        allocate(local_ipiv(n), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (size(b,1) < max(1,n)) then
+        local_info = -1001
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call f77_sysv(local_uplo,n,nrhs,a,lda,local_ipiv,b,ldb,s_work,lwork,local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_sysv(local_uplo,n,nrhs,a,lda,local_ipiv,b,ldb,work,lwork,local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (.not. present(ipiv) .and. associated(local_ipiv)) &
+        deallocate(local_ipiv, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_sysv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_sysv:f77_sysv]].
+!> See also: [[mfi_sysv]], [[f77_sysv]].
+!> Solves the linear system \( A X = B \) for a symmetric indefinite matrix A.
+pure subroutine mfi_dsysv(a, b, ipiv, uplo, info)
+    integer, parameter :: wp = REAL64
+    real(REAL64), intent(inout) :: a(:,:)
+    real(REAL64), intent(inout) :: b(:,:)
+    integer, intent(out), optional, target :: ipiv(:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, lda, ldb, lwork, allocation_status, deallocation_status
+    integer, pointer :: local_ipiv(:)
+    real(REAL64), pointer :: work(:)
+    real(REAL64) :: s_work(1)
+    local_ipiv => null()
+    work => null()
+    lda = max(1,size(a,1))
+    ldb = max(1,size(b,1))
+    n = size(a,2)
+    nrhs = size(b,2)
+    if (present(ipiv)) then
+        if (size(ipiv) < n) then
+            local_info = -1001
+            goto 404
+        end if
+        local_ipiv => ipiv
+    else
+        allocate(local_ipiv(n), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (size(b,1) < max(1,n)) then
+        local_info = -1001
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call f77_sysv(local_uplo,n,nrhs,a,lda,local_ipiv,b,ldb,s_work,lwork,local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_sysv(local_uplo,n,nrhs,a,lda,local_ipiv,b,ldb,work,lwork,local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (.not. present(ipiv) .and. associated(local_ipiv)) &
+        deallocate(local_ipiv, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_sysv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_sysv:f77_sysv]].
+!> See also: [[mfi_sysv]], [[f77_sysv]].
+!> Solves the linear system \( A X = B \) for a symmetric indefinite matrix A.
+pure subroutine mfi_csysv(a, b, ipiv, uplo, info)
+    integer, parameter :: wp = REAL32
+    complex(REAL32), intent(inout) :: a(:,:)
+    complex(REAL32), intent(inout) :: b(:,:)
+    integer, intent(out), optional, target :: ipiv(:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, lda, ldb, lwork, allocation_status, deallocation_status
+    integer, pointer :: local_ipiv(:)
+    complex(REAL32), pointer :: work(:)
+    complex(REAL32) :: s_work(1)
+    local_ipiv => null()
+    work => null()
+    lda = max(1,size(a,1))
+    ldb = max(1,size(b,1))
+    n = size(a,2)
+    nrhs = size(b,2)
+    if (present(ipiv)) then
+        if (size(ipiv) < n) then
+            local_info = -1001
+            goto 404
+        end if
+        local_ipiv => ipiv
+    else
+        allocate(local_ipiv(n), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (size(b,1) < max(1,n)) then
+        local_info = -1001
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call f77_sysv(local_uplo,n,nrhs,a,lda,local_ipiv,b,ldb,s_work,lwork,local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_sysv(local_uplo,n,nrhs,a,lda,local_ipiv,b,ldb,work,lwork,local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (.not. present(ipiv) .and. associated(local_ipiv)) &
+        deallocate(local_ipiv, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_sysv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_sysv:f77_sysv]].
+!> See also: [[mfi_sysv]], [[f77_sysv]].
+!> Solves the linear system \( A X = B \) for a symmetric indefinite matrix A.
+pure subroutine mfi_zsysv(a, b, ipiv, uplo, info)
+    integer, parameter :: wp = REAL64
+    complex(REAL64), intent(inout) :: a(:,:)
+    complex(REAL64), intent(inout) :: b(:,:)
+    integer, intent(out), optional, target :: ipiv(:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, nrhs, lda, ldb, lwork, allocation_status, deallocation_status
+    integer, pointer :: local_ipiv(:)
+    complex(REAL64), pointer :: work(:)
+    complex(REAL64) :: s_work(1)
+    local_ipiv => null()
+    work => null()
+    lda = max(1,size(a,1))
+    ldb = max(1,size(b,1))
+    n = size(a,2)
+    nrhs = size(b,2)
+    if (present(ipiv)) then
+        if (size(ipiv) < n) then
+            local_info = -1001
+            goto 404
+        end if
+        local_ipiv => ipiv
+    else
+        allocate(local_ipiv(n), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (size(b,1) < max(1,n)) then
+        local_info = -1001
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call f77_sysv(local_uplo,n,nrhs,a,lda,local_ipiv,b,ldb,s_work,lwork,local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_sysv(local_uplo,n,nrhs,a,lda,local_ipiv,b,ldb,work,lwork,local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (.not. present(ipiv) .and. associated(local_ipiv)) &
+        deallocate(local_ipiv, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_sysv', local_info)
     end if
 end subroutine
 
