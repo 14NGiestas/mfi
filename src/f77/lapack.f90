@@ -1361,14 +1361,15 @@ end subroutine
 !> Original interface for CGELSS
 !> See also: [[mfi_gelss]], [[gelss]].
 !> CGELSS solves overdetermined or underdetermined systems for GE matrices
-pure subroutine cgelss(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, info)
+pure subroutine cgelss(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, rwork, info)
     import :: REAL32
     integer, parameter :: wp = REAL32
-    complex(REAL32), intent(in) :: rcond
+    real(REAL32), intent(in) :: rcond
     complex(REAL32), intent(inout) :: a(lda,*)
     complex(REAL32), intent(inout) :: b(ldb,*)
-    complex(REAL32), intent(out) :: s(*)
+    real(REAL32), intent(out) :: s(*)
     complex(REAL32), intent(out) :: work(*)
+    real(REAL32), intent(out) :: rwork(*)
     integer, intent(out) :: info
     integer, intent(out) :: rank
     integer, intent(in) :: n
@@ -1381,14 +1382,15 @@ end subroutine
 !> Original interface for ZGELSS
 !> See also: [[mfi_gelss]], [[gelss]].
 !> ZGELSS solves overdetermined or underdetermined systems for GE matrices
-pure subroutine zgelss(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, info)
+pure subroutine zgelss(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, rwork, info)
     import :: REAL64
     integer, parameter :: wp = REAL64
-    complex(REAL64), intent(in) :: rcond
+    real(REAL64), intent(in) :: rcond
     complex(REAL64), intent(inout) :: a(lda,*)
     complex(REAL64), intent(inout) :: b(ldb,*)
-    complex(REAL64), intent(out) :: s(*)
+    real(REAL64), intent(out) :: s(*)
     complex(REAL64), intent(out) :: work(*)
+    real(REAL64), intent(out) :: rwork(*)
     integer, intent(out) :: info
     integer, intent(out) :: rank
     integer, intent(in) :: n
