@@ -163,6 +163,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gesvd | Singular value decomposition |
 | :+1: | heevd | Hermitian eigenvalues (divide & conquer) |
 | :+1: | hegvd | Generalized Hermitian eigenproblem (divide & conquer) |
+| :+1: | hegv  | Generalized Hermitian eigenproblem |
 | :+1: | heevr | Hermitian eigenvalues (relatively robust) |
 | f77 | heevx | Hermitian eigenvalues (expert) |
 

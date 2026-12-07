@@ -139,8 +139,17 @@ jobs:
       working-directory: ${{ matrix.dir }}
       run: nix develop ${{ github.workspace }}#${{ matrix.environment }} --command bash -c "fortran-fpm run"
 
+  docs-check:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Check docs coverage
+      run: python3 ci/check_docs.py
+
   deploy-artifacts:
-    needs: [exhaustive-test, consumer-test]
+    needs: [exhaustive-test, consumer-test, docs-check]
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/impl/'))
     runs-on: ubuntu-latest
     steps:
