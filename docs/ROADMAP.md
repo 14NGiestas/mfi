@@ -24,10 +24,10 @@ gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | g
 | SVD | ?gesdd, ?gejsv, ?bdsqr, ?bdsdc |
 | Simple linear solvers | ?gbsv, ?gbsvx, ?gesvx, ?gtsv, ?gtsvx, ?ptsv, ?ptsvx, ?hesv, ?hesvx, ?hpsv, ?hpsvx, ?sysv, ?sysvx, ?posv, ?posvx, ?pbsv, ?pbsvx, ?ppsv, ?ppsvx, ?spsv, ?spsvx, ?sposv, ?sgesv |
 | Symmetric/Hermitian eigen | ?heev, ?syev, ?syevd, ?syevr, ?syevx, ?hbev, ?hbevd, ?hbevx, ?sbev, ?sbevd, ?sbevx, ?hpev, ?hpevd, ?hpevx, ?spev, ?spevd, ?spevx, ?stev, ?stevd, ?stevr, ?stevx |
-| Generalized symmetric/Hermitian eigen | ?hegv, ?hegvx, ?hbgv, ?hbgvd, ?hbgvx, ?hpgv, ?hpgvd, ?hpgvx, ?sygv, ?sygvd, ?sygvx, ?sbgv, ?sbgvd, ?sbgvx, ?spgv, ?spgvd, ?spgvx |
+| Generalized symmetric/Hermitian eigen | ?hegvx, ?hbgv, ?hbgvd, ?hbgvx, ?hpgv, ?hpgvd, ?hpgvx, ?sygv, ?sygvd, ?sygvx, ?sbgv, ?sbgvd, ?sbgvx, ?spgv, ?spgvd, ?spgvx |
 | CS decomposition | ?bbcsd, ?orcsd, ?uncsd |
 
-`?hegvd` is already covered and is not listed. `?sposv` and `?sgesv` are the
+`?hegv` is already covered and is not listed. `?sposv` and `?sgesv` are the
 mixed-precision iterative-refinement drivers.
 
 Variant-specific routines (`?*_2stage`, `?*_aa`, `?*_rk`, `?*_rook`, `?*xx`)
