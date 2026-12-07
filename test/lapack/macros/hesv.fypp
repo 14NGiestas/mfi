@@ -1,0 +1,66 @@
+#:def hesv(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3, NRHS = 2
+    ${type(wp)}$ :: A(N,N), A_in(N,N), B(N,NRHS), B_in(N,NRHS), B_rf(N,NRHS)
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: ipiv(N), ipiv_in(N), info, info_rf, info_mfi, lwork
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Hermitian indefinite matrix and two right-hand sides
+    A = reshape([cmplx(4.0_wp, 0.0_wp), cmplx(1.0_wp, -1.0_wp), cmplx(1.0_wp, 0.0_wp), &
+                 cmplx(1.0_wp, 1.0_wp), cmplx(3.0_wp, 0.0_wp), cmplx(1.0_wp, -1.0_wp), &
+                 cmplx(1.0_wp, 0.0_wp), cmplx(1.0_wp, 1.0_wp), cmplx(2.0_wp, 0.0_wp)], [N,N])
+    B = reshape([1.0_wp, 2.0_wp, 3.0_wp, &
+                -1.0_wp, 0.5_wp, 2.0_wp], [N,NRHS])
+
+    ! Test f77 interface - workspace query and actual call
+    A_in = A
+    B_in = B
+    allocate(work(1))
+    lwork = -1
+    call ${f77}$('U', N, NRHS, A_in, N, ipiv, B_in, N, work, lwork, info)
+    call assert(info == 0, "workspace query failed for ${f77}$")
+    lwork = int(real(work(1), wp))
+    deallocate(work)
+    allocate(work(max(1, lwork)))
+    A_in = A
+    B_in = B
+    call ${f77}$('U', N, NRHS, A_in, N, ipiv, B_in, N, work, lwork, info)
+    B_rf = B_in
+    ipiv_in = ipiv
+    info_rf = info
+    deallocate(work)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface (short form)
+    A_in = A
+    B_in = B
+    ipiv = 0
+    call mfi_${f77}$(A_in, B_in, ipiv, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. all(ipiv == ipiv_in), &
+        "different results for mfi_${f77}$")
+
+    ! Test mfi interface (full form)
+    A_in = A
+    B_in = B
+    ipiv = 0
+    call ${mfi}$(A_in, B_in, ipiv, uplo='U', info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. all(ipiv == ipiv_in), &
+        "different results for ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

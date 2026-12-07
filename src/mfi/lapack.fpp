@@ -29,6 +29,11 @@
 #:include "src/mfi/lapack/gels.fypp"
 #:include "src/mfi/lapack/gelsy.fypp"
 #:include "src/mfi/lapack/gesv.fypp"
+#:include "src/mfi/lapack/gtsv.fypp"
+#:include "src/mfi/lapack/hesv.fypp"
+#:include "src/mfi/lapack/posv.fypp"
+#:include "src/mfi/lapack/ptsv.fypp"
+#:include "src/mfi/lapack/sysv.fypp"
 #:set COLLECT = [                            &
     ('?geqr2',  DEFAULT_TYPES, geqr2_gerq2), &
     ('?lartg',  DEFAULT_TYPES, lartg),       &
@@ -74,6 +79,11 @@
     ('?trtrs',  DEFAULT_TYPES, trtrs),       &
     ('?sytrf',  REAL_TYPES,    sytrf),       &
     ('?gesv',   DEFAULT_TYPES, gesv),        &
+    ('?gtsv',   DEFAULT_TYPES, gtsv),        &
+    ('?hesv',   COMPLEX_TYPES, hesv),        &
+    ('?posv',   DEFAULT_TYPES, posv),        &
+    ('?ptsv',   DEFAULT_TYPES, ptsv),        &
+    ('?sysv',   DEFAULT_TYPES, sysv),        &
 ]
 #:endmute
 !> Modern fortran interfaces for LAPACK

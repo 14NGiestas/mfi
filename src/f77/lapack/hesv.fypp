@@ -1,0 +1,13 @@
+#:def hesv(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the solution to a system of linear equations
+!> \( A X = B \), where A is a Hermitian indefinite matrix.
+pure subroutine ${NAME}$(uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character,    in, uplo)
+@:args(${type(wp)}$,  inout, a(lda,*), b(ldb,*), work(*))
+@:args(integer,      out, ipiv(*), info)
+@:args(integer,       in, n, nrhs, lda, ldb, lwork)
+end subroutine
+#:enddef

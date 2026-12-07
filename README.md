@@ -371,12 +371,17 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | getri | Matrix inverse (from LU) |
 | :+1: | getrs | Solve with LU-factored matrix |
 | :+1: | gesv  | Solve linear system (LU + solve) |
+| :+1: | gtsv  | Solve tridiagonal system |
 | :+1: | hetrf | Bunch-Kaufman factorization (Hermitian) |
+| :+1: | hesv  | Solve linear system (Hermitian indefinite) |
 | :+1: | pocon | Condition number estimate (Cholesky) |
+| :+1: | posv  | Solve linear system (Cholesky) |
 | :+1: | potrf | Cholesky factorization |
 | :+1: | potri | Matrix inverse (from Cholesky) |
 | :+1: | potrs | Solve with Cholesky-factored matrix |
+| :+1: | ptsv  | Solve tridiagonal system (positive definite) |
 | :+1: | sytrf | Bunch-Kaufman factorization (symmetric) |
+| :+1: | sysv  | Solve linear system (symmetric indefinite) |
 | :+1: | trtrs | Solve with triangular matrix |
 
 </details>

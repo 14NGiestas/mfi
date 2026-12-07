@@ -8,6 +8,11 @@
 #:include "test/lapack/macros/gesv.fypp"
 #:include "test/lapack/macros/ggglm.fypp"
 #:include "test/lapack/macros/gglse.fypp"
+#:include "test/lapack/macros/gtsv.fypp"
+#:include "test/lapack/macros/hesv.fypp"
+#:include "test/lapack/macros/posv.fypp"
+#:include "test/lapack/macros/ptsv.fypp"
+#:include "test/lapack/macros/sysv.fypp"
 #:include "test/lapack/macros/gesvd.fypp"
 #:include "test/lapack/macros/getrf.fypp"
 #:include "test/lapack/macros/getri.fypp"
@@ -50,6 +55,11 @@
      ('?ggglm', DEFAULT_TYPES,    ggglm),                                   &
      ('?gesvd', DEFAULT_TYPES,    gesvd),                                   &
      ('?gesv',  DEFAULT_TYPES,    gesv),                                    &
+     ('?gtsv',  DEFAULT_TYPES,    gtsv),                                    &
+     ('?hesv',  COMPLEX_TYPES,    hesv),                                    &
+     ('?posv',  DEFAULT_TYPES,    posv),                                    &
+     ('?ptsv',  DEFAULT_TYPES,    ptsv),                                    &
+     ('?sysv',  DEFAULT_TYPES,    sysv),                                    &
      ('?getrf', DEFAULT_TYPES,    getrf),                                   &
      ('?getri', DEFAULT_TYPES,    getri),                                   &
      ('?getrs', DEFAULT_TYPES,    getrs),                                   &
