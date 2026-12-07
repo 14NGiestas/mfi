@@ -1,0 +1,41 @@
+#:def lartg(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    ${type(wp)}$ :: f, g
+    ${real(wp)}$ :: c_rf, c_mfi
+    ${type(wp)}$ :: s_rf, s_mfi, r_rf, r_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    f = 3.0_wp
+    g = 4.0_wp
+    call ${f77}$(f, g, c_rf, s_rf, r_rf)
+    call mfi_${f77}$(f, g, c_mfi, s_mfi, r_mfi)
+    call assert(abs(c_mfi - c_rf) < sqrt(epsilon(1.0_wp)) .and. &
+        abs(s_mfi - s_rf) < sqrt(epsilon(1.0_wp)) .and. &
+        abs(r_mfi - r_rf) < sqrt(epsilon(1.0_wp)), &
+        "different results for mfi_${f77}$")
+
+    ! The rotation must be orthogonal and annihilate g
+    call assert(abs(c_mfi**2 + abs(s_mfi)**2 - 1.0_wp) < sqrt(epsilon(1.0_wp)), &
+        "rotation is not orthogonal")
+#:if wp in ['c','z']
+    call assert(abs(-conjg(s_mfi)*f + c_mfi*g) < sqrt(epsilon(1.0_wp))*(abs(f) + abs(g)), &
+        "rotation did not annihilate g")
+#:else
+    call assert(abs(-s_mfi*f + c_mfi*g) < sqrt(epsilon(1.0_wp))*(abs(f) + abs(g)), &
+        "rotation did not annihilate g")
+#:endif
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
