@@ -12,6 +12,9 @@ subroutine test_${f77 + suffix}$
     ${type(wp)}$, allocatable :: work(:)
     integer :: info, info_rf, info_mfi
     character :: side = 'L', trans = 'N'
+#:if suffix
+    call mfi_force_gpu()
+#:endif
 
     ! Create a test matrix A in appropriate form for RQ factorization
     A = 0.0_wp
@@ -59,5 +62,8 @@ subroutine test_${f77 + suffix}$
     call assert(info_mfi == info_rf .and. all(abs(C - C_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for ${mfi}$")
 
+#:if suffix
+    call mfi_force_cpu()
+#:endif
 end subroutine
 #:enddef
