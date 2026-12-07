@@ -1,6 +1,7 @@
 #:mute
 #:include "common.fpp"
 #:include "src/mfi/lapack/geqr2_gerq2.fypp"
+#:include "src/mfi/lapack/lartg.fypp"
 #:include "src/mfi/lapack/geqrf_gerqf.fypp"
 #:include "src/mfi/lapack/getrf.fypp"
 #:include "src/mfi/lapack/getri.fypp"
@@ -30,6 +31,7 @@
 #:include "src/mfi/lapack/gesv.fypp"
 #:set COLLECT = [                            &
     ('?geqr2',  DEFAULT_TYPES, geqr2_gerq2), &
+    ('?lartg',  DEFAULT_TYPES, lartg),       &
     ('?gerq2',  DEFAULT_TYPES, geqr2_gerq2), &
     ('?geqrf',  DEFAULT_TYPES, geqrf_gerqf), &
     ('?gerqf',  DEFAULT_TYPES, geqrf_gerqf), &
@@ -78,7 +80,6 @@
 module mfi_lapack
 use iso_fortran_env
 use f77_lapack
-use f77_lapack, only: mfi_lartg => f77_lartg
 implicit none
 
 #:for name, supported_types, code in COLLECT

@@ -1,0 +1,17 @@
+#:def lartg(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Generates a plane rotation so that
+!> \( \begin{pmatrix} c & s \\ -\bar{s} & c \end{pmatrix}
+!>    \begin{pmatrix} f \\ g \end{pmatrix} =
+!>    \begin{pmatrix} r \\ 0 \end{pmatrix} \).
+pure subroutine ${MFI_NAME}$(f, g, c, s, r)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, in, f, g)
+@:args(${real(wp)}$, out, c)
+@:args(${type(wp)}$, out, s, r)
+    ${type(wp)}$ :: local_f, local_g
+    local_f = f
+    local_g = g
+    call ${F77_NAME}$(local_f, local_g, c, s, r)
+end subroutine
+#:enddef
