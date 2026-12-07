@@ -18,7 +18,7 @@ pure subroutine ${MFI_NAME}$(ab, w, z, jobz, uplo, info)
     kd = size(ab,1) - 1
     ldab = max(1,size(ab,1))
 @:defaults(jobz='N', uplo='U')
-    allocate(work(max(1,3*n-2)), stat=allocation_status)
+    allocate(work(max(1,2*n,3*n-2)), stat=allocation_status)
 #:if wp in ['c','z']
     if (allocation_status == 0) &
         allocate(rwork(max(1,3*n-2)), stat=allocation_status)
