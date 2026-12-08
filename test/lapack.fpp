@@ -17,6 +17,7 @@
 #:include "test/lapack/macros/syev_heev.fypp"
 #:include "test/lapack/macros/sbev_hbev.fypp"
 #:include "test/lapack/macros/spev_hpev.fypp"
+#:include "test/lapack/macros/geev.fypp"
 #:include "test/lapack/macros/gesdd.fypp"
 #:include "test/lapack/macros/gesvd.fypp"
 #:include "test/lapack/macros/getrf.fypp"
@@ -58,6 +59,7 @@
      ('?gelsy', DEFAULT_TYPES,    gelsy),                                   &
      ('?gglse', DEFAULT_TYPES,    gglse),                                   &
      ('?ggglm', DEFAULT_TYPES,    ggglm),                                   &
+     ('?geev',  DEFAULT_TYPES,    geev),                                    &
      ('?gesdd', DEFAULT_TYPES,    gesdd),                                   &
      ('?gesvd', DEFAULT_TYPES,    gesvd),                                   &
      ('?gesv',  DEFAULT_TYPES,    gesv),                                    &
