@@ -49,7 +49,7 @@
 #:include "test/lapack/macros/trtrs.fypp"
 
 #:set _COLLECT = [                                                          &
-     ('?geqp3', DEFAULT_TYPES,    geqp3),                                    &
+     ('?geqp3', DEFAULT_TYPES,    geqp3),                                   &
      ('?geqr2', DEFAULT_TYPES,    geqr2_gerq2),                             &
      ('?lartg', DEFAULT_TYPES,    lartg),                                    &
      ('?gerq2', DEFAULT_TYPES,    geqr2_gerq2),                             &

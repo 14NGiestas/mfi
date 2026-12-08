@@ -4,7 +4,11 @@
 !> \( A P = Q R \). `jpvt` holds the pivot indices (on entry a nonzero
 !> entry pins that column; zero lets LAPACK choose) and `tau` the
 !> Householder scalars. Both are optional: `jpvt` is allocated and zeroed
-!> when absent, `tau` is allocated internally when absent.
+!> when absent, `tau` is allocated internally when absent. On exit `jpvt`
+!> contains the permutation such that \( A P = Q R \).
+!>
+!> `info` follows the LAPACK convention; MFI's own errors are `-1000`
+!> (allocation failure) and `-1001` (invalid wrapper argument).
 pure subroutine ${MFI_NAME}$(a, jpvt, tau, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, inout, a(:,:))
