@@ -1,0 +1,64 @@
+#:def trtri(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3
+    ${type(wp)}$ :: A(N,N), A_in(N,N), A_rf(N,N)
+    integer :: info, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Upper triangular matrix
+    A = 0.0_wp
+    A(1,1) = 2.0_wp; A(2,2) = 3.0_wp; A(3,3) = 6.0_wp
+    A(1,2) = 1.0_wp; A(1,3) = 4.0_wp; A(2,3) = 5.0_wp
+
+    ! Test f77 interface
+    A_in = A
+    call ${f77}$('U', 'N', N, A_in, N, info_rf)
+    A_rf = A_in
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface (defaults: uplo='U', diag='N')
+    A_in = A
+    call mfi_${f77}$(A_in, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Test mfi interface (full form, lower triangle)
+    A_in = transpose(A)
+    call ${f77}$('L', 'N', N, A_in, N, info_rf)
+    A_rf = A_in
+    A_in = transpose(A)
+    call ${mfi}$(A_in, uplo='L', diag='N', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+
+    ! Unit diagonal
+    A = 0.0_wp
+    A(1,1) = 1.0_wp; A(2,2) = 1.0_wp; A(3,3) = 1.0_wp
+    A(1,2) = 1.0_wp; A(1,3) = 4.0_wp; A(2,3) = 5.0_wp
+    A_in = A
+    call ${f77}$('U', 'U', N, A_in, N, info_rf)
+    A_rf = A_in
+    A_in = A
+    call mfi_${f77}$(A_in, uplo='U', diag='U', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for unit diagonal ${f77}$")
+
+    ! Singular triangular matrix reports info > 0
+    A_in = 0.0_wp
+    call mfi_${f77}$(A_in, info=info_mfi)
+    call assert(info_mfi > 0, "singular matrix not reported by mfi_${f77}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

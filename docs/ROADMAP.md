@@ -67,3 +67,5 @@ implementation details and are not planned for wrapping.
 - `?geev` general eigenproblem driver.
 - `?ggev` generalized eigenproblem driver.
 - `?geqp3` QR with column pivoting.
+- `?pstrf` pivoted Cholesky.
+- `?trtri` triangular inverse.
