@@ -8,7 +8,7 @@ subroutine test_${f77 + suffix}$
     integer, parameter :: wp = ${kind(wp)}$
     integer, parameter :: N = 3
     ${type(wp)}$ :: A(N,N), A_in(N,N), A_rf(N,N)
-    integer :: info, info_rf, info_mfi
+    integer :: info_rf, info_mfi
 
 #:if suffix
     call mfi_force_gpu()
@@ -28,8 +28,7 @@ subroutine test_${f77 + suffix}$
     ! Test mfi interface (defaults: uplo='U', diag='N')
     A_in = A
     call mfi_${f77}$(A_in, info=info_mfi)
-    call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
-                "different results for mfi_${f77}$")
+    @:assert_close(A_in, A_rf, 'mfi_${f77}$', ${wp}$)
 
     ! Test mfi interface (full form, lower triangle)
     A_in = transpose(A)
@@ -37,25 +36,67 @@ subroutine test_${f77 + suffix}$
     A_rf = A_in
     A_in = transpose(A)
     call ${mfi}$(A_in, uplo='L', diag='N', info=info_mfi)
-    call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
-                "different results for ${mfi}$")
+    @:assert_close(A_in, A_rf, '${mfi}$', ${wp}$)
 
-    ! Unit diagonal
+    ! Unit diagonal: the diagonal is not referenced, so a non-unit one must
+    ! give the same result as the f77 reference
     A = 0.0_wp
-    A(1,1) = 1.0_wp; A(2,2) = 1.0_wp; A(3,3) = 1.0_wp
+    A(1,1) = 7.0_wp; A(2,2) = -3.0_wp; A(3,3) = 2.0_wp
     A(1,2) = 1.0_wp; A(1,3) = 4.0_wp; A(2,3) = 5.0_wp
     A_in = A
     call ${f77}$('U', 'U', N, A_in, N, info_rf)
     A_rf = A_in
     A_in = A
     call mfi_${f77}$(A_in, uplo='U', diag='U', info=info_mfi)
-    call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
-                "different results for unit diagonal ${f77}$")
+    @:assert_close(A_in, A_rf, 'unit diagonal ${f77}$', ${wp}$)
 
-    ! Singular triangular matrix reports info > 0
+    ! Leading dimension from the array
+    block
+        ${type(wp)}$ :: A4(4,N), A4_rf(4,N)
+        A4 = 0.0_wp
+        A4(1:N,:) = A
+        A4_rf = A4
+        call ${f77}$('U', 'N', N, A4_rf, 4, info_rf)
+        call mfi_${f77}$(A4, info=info_mfi)
+        @:assert_close(A4, A4_rf, 'leading dimension ${f77}$', ${wp}$)
+    end block
+
+    ! n=0 and n=1
+    block
+        ${type(wp)}$ :: A0(0,0), A1(1,1)
+        integer :: info0
+        call mfi_${f77}$(A0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+        A1 = 2.0_wp
+        call mfi_${f77}$(A1, info=info0)
+        call assert(info0 == 0 .and. abs(A1(1,1) - 0.5_wp) < sqrt(epsilon(1.0_wp)), &
+            "n=1 inverse wrong for mfi_${f77}$")
+    end block
+
+    ! Singular matrix reports info > 0 (same as the reference)
+    A_in = 0.0_wp
+    call ${f77}$('U', 'N', N, A_in, N, info_rf)
     A_in = 0.0_wp
     call mfi_${f77}$(A_in, info=info_mfi)
-    call assert(info_mfi > 0, "singular matrix not reported by mfi_${f77}$")
+    call assert(info_mfi == info_rf .and. info_rf > 0, &
+        "singular matrix not reported by mfi_${f77}$")
+
+    ! Invalid arguments are forwarded
+    A_in = A
+    call mfi_${f77}$(A_in, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1, "invalid uplo not reported by mfi_${f77}$")
+    A_in = A
+    call mfi_${f77}$(A_in, diag='X', info=info_mfi)
+    call assert(info_mfi == -2, "invalid diag not reported by mfi_${f77}$")
+
+    ! Undersized A must be rejected
+    block
+        ${type(wp)}$ :: A_bad(N-1,N)
+        A_bad = 1.0_wp
+        call mfi_${f77}$(A_bad, info=info_mfi)
+        call assert(info_mfi == -1001 .and. all(A_bad == 1.0_wp), &
+            "undersized a not rejected by mfi_${f77}$")
+    end block
 
 #:if suffix
     call mfi_force_cpu()
