@@ -3,6 +3,9 @@
 !> ${NAME.upper()}$ computes eigenvalues and, optionally, left and/or right
 !> eigenvectors of a generalized eigenproblem \( A x = \lambda B x \).
 #:if wp in ['c','z']
+!> RWORK is dimension (8*N).
+#:endif
+#:if wp in ['c','z']
 pure subroutine ${NAME}$(jobvl, jobvr, n, a, lda, b, ldb, alpha, beta, vl, ldvl, vr, ldvr, work, lwork, rwork, info)
 #:else
 pure subroutine ${NAME}$(jobvl, jobvr, n, a, lda, b, ldb, alphar, alphai, beta, vl, ldvl, vr, ldvr, work, lwork, info)

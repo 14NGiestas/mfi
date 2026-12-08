@@ -12,7 +12,7 @@ Regenerate the source listing with:
 gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | grep -E '\.(f|f90)$'
 ```
 
-**Summary:** 697 LAPACK base routines · 52 covered by MFI · 645 missing · 234 of the missing are auxiliary helpers.
+**Summary:** 697 LAPACK base routines · 53 covered by MFI · 644 missing · 234 of the missing are auxiliary helpers.
 
 (`docs/COVERAGE.md` also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
 
@@ -65,3 +65,4 @@ implementation details and are not planned for wrapping.
 - `?lartg` plane-rotation generation, exposed as `mfi_lartg`.
 - `?gesdd` divide-and-conquer SVD.
 - `?geev` general eigenproblem driver.
+- `?ggev` generalized eigenproblem driver.

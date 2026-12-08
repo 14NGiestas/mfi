@@ -4,6 +4,8 @@
 !> the generalized eigenproblem \( A x = \lambda B x \). For real types the
 !> eigenvalues are \( (alphar(j) + i alphai(j)) / beta(j) \), returned via
 !> `alphar`/`alphai`/`beta`; for complex types they are `alpha(j) / beta(j)`.
+!> `beta(j)` may be zero (infinite eigenvalue) when B is singular - check it
+!> before dividing.
 !>
 !> `A` and `B` are overwritten. `vl`/`vr` are computed only when present and
 !> must be at least `n x n`. For real types, when `alphai(j) > 0` the
