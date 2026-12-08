@@ -166,10 +166,17 @@ LAPACK coverage is growing — routines are implemented as needed.
 | Status | Name  | Description |
 |--------|-------|-------------|
 | :+1: | gesvd | Singular value decomposition |
+| :+1: | hbev  | Hermitian band eigenvalues |
+| :+1: | heev  | Hermitian eigenvalues |
 | :+1: | heevd | Hermitian eigenvalues (divide & conquer) |
 | :+1: | hegv  | Generalized Hermitian eigenproblem |
 | :+1: | heevr | Hermitian eigenvalues (relatively robust) |
 | f77 | heevx | Hermitian eigenvalues (expert) |
+| :+1: | hpev  | Hermitian packed eigenvalues |
+| :+1: | sbev  | Symmetric band eigenvalues |
+| :+1: | spev  | Symmetric packed eigenvalues |
+| :+1: | stev  | Symmetric tridiagonal eigenvalues |
+| :+1: | syev  | Symmetric eigenvalues |
 
 </details>
 

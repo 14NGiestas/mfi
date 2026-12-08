@@ -1,0 +1,107 @@
+#:def syev_heev(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3
+    ${type(wp)}$ :: A(N,N), A_in(N,N)
+    ${real(wp)}$ :: W(N), W_rf(N), W_mfi(N)
+    ${real(wp)}$ :: ident(N,N)
+    integer :: i
+    ${real(wp)}$ :: W_short(1)
+    ${real(wp)}$, allocatable :: rwork(:)
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: info, info_rf, info_mfi, lwork
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ident = 0.0_wp
+    do i = 1, N
+        ident(i,i) = 1.0_wp
+    end do
+
+    ! Hermitian (symmetric for real types) matrix
+    A = 0.0_wp
+    A(1,1) = cmplx(3.0_wp, 0.0_wp); A(2,2) = cmplx(3.0_wp, 0.0_wp); A(3,3) = cmplx(3.0_wp, 0.0_wp)
+    A(1,2) = cmplx(1.0_wp, 1.0_wp); A(2,1) = cmplx(1.0_wp, -1.0_wp)
+    A(1,3) = cmplx(1.0_wp, 0.0_wp); A(3,1) = cmplx(1.0_wp, 0.0_wp)
+    A(2,3) = cmplx(1.0_wp, 1.0_wp); A(3,2) = cmplx(1.0_wp, -1.0_wp)
+
+    ! Test f77 interface - workspace query and actual call
+    A_in = A
+#:if wp in ['c','z']
+    allocate(rwork(3*N-2))
+#:endif
+    allocate(work(1))
+    lwork = -1
+#:if wp in ['c','z']
+    call ${f77}$('N', 'U', N, A_in, N, W, work, lwork, rwork, info)
+#:else
+    call ${f77}$('N', 'U', N, A_in, N, W, work, lwork, info)
+#:endif
+    call assert(info == 0, "workspace query failed for ${f77}$")
+    lwork = int(real(work(1), wp))
+    deallocate(work)
+    allocate(work(max(1, lwork)))
+    A_in = A
+#:if wp in ['c','z']
+    call ${f77}$('N', 'U', N, A_in, N, W, work, lwork, rwork, info)
+#:else
+    call ${f77}$('N', 'U', N, A_in, N, W, work, lwork, info)
+#:endif
+    W_rf = W
+    info_rf = info
+    deallocate(work)
+#:if wp in ['c','z']
+    deallocate(rwork)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface (short form)
+    A_in = A
+    W_mfi = 0.0_wp
+    call mfi_${f77}$(A_in, W_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Test mfi interface (full form)
+    A_in = A
+    W_mfi = 0.0_wp
+    call ${mfi}$(A_in, W_mfi, jobz='N', uplo='U', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+
+    ! Wrapper paths: jobz='V' and the short-W guard
+    A_in = A
+    W_mfi = 0.0_wp
+    call mfi_${f77}$(A_in, W_mfi, jobz='V', uplo='U', info=info_mfi)
+    call assert(info_mfi == 0 .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
+        "jobz='V' results differ for mfi_${f77}$")
+#:if wp in ['c','z']
+    call assert(all(abs(matmul(conjg(transpose(A_in)), A_in) - ident) < sqrt(epsilon(1.0_wp))), &
+        "eigenvectors not orthonormal for mfi_${f77}$")
+#:else
+    call assert(all(abs(matmul(transpose(A_in), A_in) - ident) < sqrt(epsilon(1.0_wp))), &
+        "eigenvectors not orthonormal for mfi_${f77}$")
+#:endif
+
+    A_in = A
+    W_mfi = 0.0_wp
+    call mfi_${f77}$(A_in, W_mfi, jobz='N', uplo='L', info=info_mfi)
+    call assert(info_mfi == 0 .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
+        "uplo='L' results differ for mfi_${f77}$")
+
+    A_in = A
+    call mfi_${f77}$(A_in, W_short, info=info_mfi)
+    call assert(info_mfi == -1001, "short w not rejected by mfi_${f77}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

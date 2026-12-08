@@ -1,0 +1,22 @@
+#:def sbev_hbev(NAME,pfxs)
+#:set wp=pfxs[0]
+#:if wp in ['c','z']
+!> ${NAME.upper()}$ computes all eigenvalues and, optionally, eigenvectors of a Hermitian band matrix.
+pure subroutine ${NAME}$(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, rwork, info)
+#:else
+!> ${NAME.upper()}$ computes all eigenvalues and, optionally, eigenvectors of a symmetric band matrix.
+pure subroutine ${NAME}$(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character,    in, jobz, uplo)
+@:args(${type(wp)}$,  inout, ab(ldab,*), work(*))
+@:args(${type(wp)}$,    out, z(ldz,*))
+@:args(${real(wp)}$,    out, w(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$,  inout, rwork(*))
+#:endif
+@:args(integer,      out, info)
+@:args(integer,       in, n, kd, ldab, ldz)
+end subroutine
+#:enddef

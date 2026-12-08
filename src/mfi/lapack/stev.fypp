@@ -1,0 +1,55 @@
+#:def stev(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes all eigenvalues and, optionally, eigenvectors of a real
+!> symmetric tridiagonal matrix.
+pure subroutine ${MFI_NAME}$(d, e, z, jobz, info)
+@:args(${real(wp)}$, inout, d(:), e(:))
+    ${real(wp)}$, intent(out), optional :: z(:,:)
+@:optional(character, in, jobz)
+@:optional(integer, out, info)
+    ${real(wp)}$, allocatable :: work(:)
+    ${real(wp)}$ :: s_z(1,1)
+    integer :: n, ldz, allocation_status, deallocation_status
+    n = size(d)
+    if (size(e) < max(0,n-1)) then
+        local_info = -1001
+        goto 404
+    end if
+@:defaults(jobz='N')
+    if (index('NnVv', local_jobz) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (local_jobz == 'V' .or. local_jobz == 'v') then
+        allocate(work(max(1,2*n-2)), stat=allocation_status)
+    else
+        allocate(work(1), stat=allocation_status)
+    end if
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+        ldz = max(1,size(z,1))
+        call ${F77_NAME}$(local_jobz, n, d, e, z, ldz, work, local_info)
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+    else
+        call ${F77_NAME}$(local_jobz, n, d, e, s_z, 1, work, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef

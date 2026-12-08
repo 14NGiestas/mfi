@@ -13,6 +13,10 @@
 #:include "test/lapack/macros/posv.fypp"
 #:include "test/lapack/macros/ptsv.fypp"
 #:include "test/lapack/macros/sysv.fypp"
+#:include "test/lapack/macros/stev.fypp"
+#:include "test/lapack/macros/syev_heev.fypp"
+#:include "test/lapack/macros/sbev_hbev.fypp"
+#:include "test/lapack/macros/spev_hpev.fypp"
 #:include "test/lapack/macros/gesvd.fypp"
 #:include "test/lapack/macros/getrf.fypp"
 #:include "test/lapack/macros/getri.fypp"
@@ -60,6 +64,13 @@
      ('?posv',  DEFAULT_TYPES,    posv),                                    &
      ('?ptsv',  DEFAULT_TYPES,    ptsv),                                    &
      ('?sysv',  DEFAULT_TYPES,    sysv),                                    &
+     ('?stev',  REAL_TYPES,       stev),                                    &
+     ('?syev',  REAL_TYPES,       syev_heev),                               &
+     ('?heev',  COMPLEX_TYPES,    syev_heev),                               &
+     ('?sbev',  REAL_TYPES,       sbev_hbev),                               &
+     ('?hbev',  COMPLEX_TYPES,    sbev_hbev),                               &
+     ('?spev',  REAL_TYPES,       spev_hpev),                               &
+     ('?hpev',  COMPLEX_TYPES,    spev_hpev),                               &
      ('?getrf', DEFAULT_TYPES,    getrf),                                   &
      ('?getri', DEFAULT_TYPES,    getri),                                   &
      ('?getrs', DEFAULT_TYPES,    getrs),                                   &
