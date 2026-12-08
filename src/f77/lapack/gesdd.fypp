@@ -1,0 +1,22 @@
+#:def gesdd(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the singular value decomposition using a
+!> divide and conquer algorithm.
+#:if wp in ['c','z']
+pure subroutine ${NAME}$(jobz, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, rwork, iwork, info)
+#:else
+pure subroutine ${NAME}$(jobz, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, iwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, jobz)
+@:args(${type(wp)}$, inout, a(lda,*), work(*))
+@:args(${type(wp)}$, out, u(ldu,*), vt(ldvt,*))
+@:args(${real(wp)}$, out, s(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:endif
+@:args(integer, out, iwork(*), info)
+@:args(integer, in, m, n, lda, ldu, ldvt, lwork)
+end subroutine
+#:enddef

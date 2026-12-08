@@ -1,0 +1,143 @@
+#:def gesdd(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes the singular value decomposition using a divide and conquer
+!> algorithm: \( A = U \Sigma V^T \) ( \( V^H \) for complex types).
+!>
+!> `jobz` selects how much is computed (default `'N'`):
+!> - `'N'`: singular values only (`u`/`vt` are ignored)
+!> - `'A'`: all of `U` (`m x m`) and `VT` (`n x n`)
+!> - `'S'`: the first `min(m,n)` singular vectors (`U` is `m x min(m,n)`,
+!>   `VT` is `min(m,n) x n`)
+!> - `'O'`: if `m >= n`, the first `n` columns of `U` overwrite `A` and
+!>   `VT` (`n x n`) is returned; if `m < n`, the first `m` rows of `V^H`
+!>   overwrite `A` and `U` (`m x m`) is returned
+!>
+!> `A` is overwritten. `info` follows the LAPACK convention (negative:
+!> invalid argument, positive: SVD did not converge); MFI's own errors use
+!> `-1000` (allocation failure) and `-1001` (invalid wrapper argument).
+pure subroutine ${MFI_NAME}$(a, s, u, vt, jobz, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(:,:))
+@:args(${real(wp)}$,   out, s(:))
+    ${type(wp)}$, intent(out), optional, target :: u(:,:), vt(:,:)
+@:optional(character, in, jobz)
+@:optional(integer, out, info)
+    integer :: m, n, lda, ldu, ldvt, lwork, minmn, allocation_status, deallocation_status
+#:if wp in ['c','z']
+    integer :: lrwork
+#:endif
+    ${type(wp)}$, target  :: s_work(1), l_a2(1,1), l_b2(1,1)
+    ${type(wp)}$, pointer :: local_u(:,:), local_vt(:,:), work(:)
+    ${real(wp)}$, pointer :: rwork(:)
+    integer, pointer :: iwork(:)
+    logical :: job_a, job_s, job_o
+    local_u => null()
+    local_vt => null()
+    work => null()
+    rwork => null()
+    iwork => null()
+    m = size(a,1)
+    n = size(a,2)
+    minmn = min(m,n)
+    lda = max(1,size(a,1))
+@:defaults(jobz='N')
+    if (index('NnAaSsOo', local_jobz) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (size(s) < minmn) then
+        local_info = -1001
+        goto 404
+    end if
+    job_a = local_jobz == 'A' .or. local_jobz == 'a'
+    job_s = local_jobz == 'S' .or. local_jobz == 's'
+    job_o = local_jobz == 'O' .or. local_jobz == 'o'
+
+    ! U is written for 'A'/'S', and for 'O' when M < N
+    if (present(u)) then
+        if ((job_a .and. (size(u,1) < max(1,m) .or. size(u,2) < m)) .or. &
+            (job_s .and. (size(u,1) < max(1,m) .or. size(u,2) < minmn)) .or. &
+            (job_o .and. m < n .and. (size(u,1) < max(1,m) .or. size(u,2) < m))) then
+            local_info = -1001
+            goto 404
+        end if
+        local_u => u
+        ldu = max(1,size(u,1))
+    else
+        if (job_a .or. job_s .or. (job_o .and. m < n)) then
+            local_info = -1001
+            goto 404
+        end if
+        local_u => l_a2
+        ldu = 1
+    end if
+
+    ! VT is written for 'A'/'S', and for 'O' when M >= N
+    if (present(vt)) then
+        if ((job_a .and. (size(vt,1) < max(1,n) .or. size(vt,2) < n)) .or. &
+            (job_s .and. (size(vt,1) < minmn .or. size(vt,2) < n)) .or. &
+            (job_o .and. m >= n .and. (size(vt,1) < max(1,n) .or. size(vt,2) < n))) then
+            local_info = -1001
+            goto 404
+        end if
+        local_vt => vt
+        ldvt = max(1,size(vt,1))
+    else
+        if (job_a .or. job_s .or. (job_o .and. m >= n)) then
+            local_info = -1001
+            goto 404
+        end if
+        local_vt => l_b2
+        ldvt = 1
+    end if
+
+    allocate(iwork(max(1,8*minmn)), stat=allocation_status)
+#:if wp in ['c','z']
+    if (allocation_status == 0) then
+        lrwork = max(1, 5*minmn*minmn + 7*minmn, &
+                       2*max(m,n)*minmn + 2*minmn*minmn + minmn)
+        allocate(rwork(lrwork), stat=allocation_status)
+    end if
+#:endif
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+#:if wp in ['c','z']
+    call ${F77_NAME}$(local_jobz, m, n, a, lda, s, local_u, ldu, local_vt, ldvt, &
+                      s_work, lwork, rwork, iwork, local_info)
+#:else
+    call ${F77_NAME}$(local_jobz, m, n, a, lda, s, local_u, ldu, local_vt, ldvt, &
+                      s_work, lwork, iwork, local_info)
+#:endif
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+#:if wp in ['c','z']
+        call ${F77_NAME}$(local_jobz, m, n, a, lda, s, local_u, ldu, local_vt, ldvt, &
+                          work, lwork, rwork, iwork, local_info)
+#:else
+        call ${F77_NAME}$(local_jobz, m, n, a, lda, s, local_u, ldu, local_vt, ldvt, &
+                          work, lwork, iwork, local_info)
+#:endif
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (associated(iwork)) deallocate(iwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef

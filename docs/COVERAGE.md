@@ -165,6 +165,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 
 | Status | Name  | Description |
 |--------|-------|-------------|
+| :+1: | gesdd | Singular value decomposition (divide & conquer) |
 | :+1: | gesvd | Singular value decomposition |
 | :+1: | hbev  | Hermitian band eigenvalues |
 | :+1: | heev  | Hermitian eigenvalues |
