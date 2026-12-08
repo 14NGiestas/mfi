@@ -8,7 +8,9 @@
 !> - `'A'`: all of `U` (`m x m`) and `VT` (`n x n`)
 !> - `'S'`: the first `min(m,n)` singular vectors (`U` is `m x min(m,n)`,
 !>   `VT` is `min(m,n) x n`)
-!> - `'O'`: `U` or `VT` is overwritten into `A`
+!> - `'O'`: if `m >= n`, the first `n` columns of `U` overwrite `A` and
+!>   `VT` (`n x n`) is returned; if `m < n`, the first `m` rows of `V^H`
+!>   overwrite `A` and `U` (`m x m`) is returned
 !>
 !> `A` is overwritten. `info` follows the LAPACK convention (negative:
 !> invalid argument, positive: SVD did not converge); MFI's own errors use

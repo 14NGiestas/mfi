@@ -94,6 +94,44 @@ subroutine test_${f77 + suffix}$
             < sqrt(epsilon(1.0_wp)) * maxval(abs(A))), "SVD reconstruction failed for jobz='A'")
     end block
 
+    ! jobz='O' with M >= N: VT is returned, U overwrites A
+    block
+        ${type(wp)}$ :: VT_O(N,N)
+        A_in = A
+        S_mfi = 0.0_wp
+        VT_O = 0.0_wp
+        call mfi_${f77}$(A_in, S_mfi, vt=VT_O, jobz='O', info=info_mfi)
+        call assert(info_mfi == 0 .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
+            "jobz='O' results differ for mfi_${f77}$")
+        call assert(all(abs(matmul(A_in(:,1:K) * spread(S_mfi, 1, M), VT_O) - A) &
+            < sqrt(epsilon(1.0_wp)) * maxval(abs(A))), "SVD reconstruction failed for jobz='O'")
+    end block
+
+    ! jobz='O' with M < N: U is returned, VT overwrites A
+    block
+        integer, parameter :: M2 = N, N2 = M, K2 = min(M2,N2)
+        ${type(wp)}$ :: AT(M2,N2), AT_in(M2,N2), U_O(M2,M2)
+        ${real(wp)}$ :: S2(K2)
+        AT = transpose(A)
+        AT_in = AT
+        S2 = 0.0_wp
+        U_O = 0.0_wp
+        call mfi_${f77}$(AT_in, S2, U_O, jobz='O', info=info_mfi)
+        call assert(info_mfi == 0, "jobz='O' (M<N) failed for mfi_${f77}$")
+        call assert(all(abs(matmul(U_O * spread(S2, 1, M2), AT_in(1:K2,:)) - AT) &
+            < sqrt(epsilon(1.0_wp)) * maxval(abs(AT))), "SVD reconstruction failed for jobz='O' (M<N)")
+    end block
+
+    ! Required outputs must not be silently stubbed
+    block
+        A_in = A
+        call mfi_${f77}$(A_in, S_mfi, jobz='A', info=info_mfi)
+        call assert(info_mfi == -1001, "jobz='A' without u/vt not rejected by mfi_${f77}$")
+        A_in = A
+        call mfi_${f77}$(A_in, S_mfi, jobz='O', info=info_mfi)
+        call assert(info_mfi == -1001, "jobz='O' without vt not rejected by mfi_${f77}$")
+    end block
+
     ! short S and undersized VT must be rejected
     block
         ${real(wp)}$ :: S_short(1)
