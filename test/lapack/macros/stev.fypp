@@ -11,6 +11,7 @@ subroutine test_${f77 + suffix}$
     ${real(wp)}$ :: D_in(N), E_in(N-1)
     ${real(wp)}$ :: Z(N,N), Z_short(N,N-1)
     ${real(wp)}$ :: E_short(1)
+    ${real(wp)}$ :: work_ref(max(1,2*N-2))
     integer :: info, info_rf, info_mfi
 
 #:if suffix
@@ -24,7 +25,7 @@ subroutine test_${f77 + suffix}$
     ! Test f77 interface
     D_in = D
     E_in = E
-    call ${f77}$('N', N, D_in, E_in, Z, 1, W, info_rf)
+    call ${f77}$('N', N, D_in, E_in, Z, 1, work_ref, info_rf)
     W_rf = D_in
     call assert(info_rf == 0, "f77 ${f77}$ failed")
 
