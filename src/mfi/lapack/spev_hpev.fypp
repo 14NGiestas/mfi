@@ -1,9 +1,9 @@
 #:def spev_hpev(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
 !> Computes all eigenvalues and, optionally, eigenvectors of a
-!> symmetric/Hermitian matrix in packed storage.
+!> symmetric/Hermitian matrix in packed storage. The problem size is
+!> taken from the size of W.
 pure subroutine ${MFI_NAME}$(ap, w, z, jobz, uplo, info)
-@:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, inout, ap(:))
 @:args(${real(wp)}$,   out, w(:))
     ${type(wp)}$, intent(out), optional :: z(:,:)

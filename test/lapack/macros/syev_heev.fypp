@@ -9,6 +9,8 @@ subroutine test_${f77 + suffix}$
     integer, parameter :: N = 3
     ${type(wp)}$ :: A(N,N), A_in(N,N)
     ${real(wp)}$ :: W(N), W_rf(N), W_mfi(N)
+    ${real(wp)}$ :: ident(N,N)
+    integer :: i
     ${real(wp)}$ :: W_short(1)
     ${real(wp)}$, allocatable :: rwork(:)
     ${type(wp)}$, allocatable :: work(:)
@@ -17,6 +19,11 @@ subroutine test_${f77 + suffix}$
 #:if suffix
     call mfi_force_gpu()
 #:endif
+
+    ident = 0.0_wp
+    do i = 1, N
+        ident(i,i) = 1.0_wp
+    end do
 
     ! Hermitian (symmetric for real types) matrix
     A = 0.0_wp
@@ -75,6 +82,19 @@ subroutine test_${f77 + suffix}$
     call mfi_${f77}$(A_in, W_mfi, jobz='V', uplo='U', info=info_mfi)
     call assert(info_mfi == 0 .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
         "jobz='V' results differ for mfi_${f77}$")
+#:if wp in ['c','z']
+    call assert(all(abs(matmul(conjg(transpose(A_in)), A_in) - ident) < sqrt(epsilon(1.0_wp))), &
+        "eigenvectors not orthonormal for mfi_${f77}$")
+#:else
+    call assert(all(abs(matmul(transpose(A_in), A_in) - ident) < sqrt(epsilon(1.0_wp))), &
+        "eigenvectors not orthonormal for mfi_${f77}$")
+#:endif
+
+    A_in = A
+    W_mfi = 0.0_wp
+    call mfi_${f77}$(A_in, W_mfi, jobz='N', uplo='L', info=info_mfi)
+    call assert(info_mfi == 0 .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
+        "uplo='L' results differ for mfi_${f77}$")
 
     A_in = A
     call mfi_${f77}$(A_in, W_short, info=info_mfi)

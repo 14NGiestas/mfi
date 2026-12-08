@@ -64,13 +64,13 @@
      ('?posv',  DEFAULT_TYPES,    posv),                                    &
      ('?ptsv',  DEFAULT_TYPES,    ptsv),                                    &
      ('?sysv',  DEFAULT_TYPES,    sysv),                                    &
-     ('?stev',  REAL_TYPES,       stev),                                  &
+     ('?stev',  REAL_TYPES,       stev),                                    &
      ('?syev',  REAL_TYPES,       syev_heev),                               &
      ('?heev',  COMPLEX_TYPES,    syev_heev),                               &
-     ('?sbev',  REAL_TYPES,       sbev_hbev),                              &
-     ('?hbev',  COMPLEX_TYPES,    sbev_hbev),                              &
-     ('?spev',  REAL_TYPES,       spev_hpev),                              &
-     ('?hpev',  COMPLEX_TYPES,    spev_hpev),                              &
+     ('?sbev',  REAL_TYPES,       sbev_hbev),                               &
+     ('?hbev',  COMPLEX_TYPES,    sbev_hbev),                               &
+     ('?spev',  REAL_TYPES,       spev_hpev),                               &
+     ('?hpev',  COMPLEX_TYPES,    spev_hpev),                               &
      ('?getrf', DEFAULT_TYPES,    getrf),                                   &
      ('?getri', DEFAULT_TYPES,    getri),                                   &
      ('?getrs', DEFAULT_TYPES,    getrs),                                   &

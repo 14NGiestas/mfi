@@ -3,7 +3,6 @@
 !> Computes all eigenvalues and, optionally, eigenvectors of a
 !> symmetric/Hermitian band matrix.
 pure subroutine ${MFI_NAME}$(ab, w, z, jobz, uplo, info)
-@:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, inout, ab(:,:))
 @:args(${real(wp)}$,   out, w(:))
     ${type(wp)}$, intent(out), optional :: z(:,:)
@@ -22,6 +21,10 @@ pure subroutine ${MFI_NAME}$(ab, w, z, jobz, uplo, info)
     kd = size(ab,1) - 1
     ldab = max(1,size(ab,1))
 @:defaults(jobz='N', uplo='U')
+    if (n == 0) then
+        local_info = 0
+        goto 404
+    end if
     allocate(work(max(1,2*n,3*n-2)), stat=allocation_status)
 #:if wp in ['c','z']
     if (allocation_status == 0) &

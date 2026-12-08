@@ -11,6 +11,8 @@ subroutine test_${f77 + suffix}$
     ${real(wp)}$ :: W(N), W_rf(N), W_mfi(N)
     ${real(wp)}$ :: W_short(1)
     ${type(wp)}$ :: Z(N,N), Z_short(N,N-1)
+    ${real(wp)}$ :: ident(N,N)
+    integer :: i
     ${real(wp)}$, allocatable :: rwork(:)
     ${type(wp)}$ :: Z_dummy(1,1)
     ${type(wp)}$, allocatable :: work(:)
@@ -19,6 +21,11 @@ subroutine test_${f77 + suffix}$
 #:if suffix
     call mfi_force_gpu()
 #:endif
+
+    ident = 0.0_wp
+    do i = 1, N
+        ident(i,i) = 1.0_wp
+    end do
 
     ! Symmetric/Hermitian band matrix: diagonal 4, off-diagonal -1 (UPLO='U')
     AB = 0.0_wp
@@ -65,6 +72,13 @@ subroutine test_${f77 + suffix}$
     call mfi_${f77}$(AB_in, W_mfi, Z, jobz='V', uplo='U', info=info_mfi)
     call assert(info_mfi == 0 .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
         "jobz='V' results differ for mfi_${f77}$")
+#:if wp in ['c','z']
+    call assert(all(abs(matmul(conjg(transpose(Z)), Z) - ident) < sqrt(epsilon(1.0_wp))), &
+        "eigenvectors not orthonormal for mfi_${f77}$")
+#:else
+    call assert(all(abs(matmul(transpose(Z), Z) - ident) < sqrt(epsilon(1.0_wp))), &
+        "eigenvectors not orthonormal for mfi_${f77}$")
+#:endif
 
     AB_in = AB
     call mfi_${f77}$(AB_in, W_mfi, jobz='V', info=info_mfi)
