@@ -16,6 +16,10 @@ pure subroutine ${MFI_NAME}$(d, e, z, jobz, info)
         goto 404
     end if
 @:defaults(jobz='N')
+    if (index('NnVv', local_jobz) == 0) then
+        local_info = -1001
+        goto 404
+    end if
     if (local_jobz == 'V' .or. local_jobz == 'v') then
         allocate(work(max(1,2*n-2)), stat=allocation_status)
     else

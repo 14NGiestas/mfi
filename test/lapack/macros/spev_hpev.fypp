@@ -93,6 +93,16 @@ subroutine test_${f77 + suffix}$
     call mfi_${f77}$(AP_short, W_mfi, info=info_mfi)
     call assert(info_mfi == -1001, "short ap not rejected by mfi_${f77}$")
 
+    ! Lower-triangle storage gives the same eigenvalues
+    AP_in = 0.0_wp
+    AP_in(1) = 4.0_wp; AP_in(2) = -1.0_wp
+    AP_in(5) = 4.0_wp; AP_in(6) = -1.0_wp
+    AP_in(8) = 4.0_wp; AP_in(9) = -1.0_wp; AP_in(10) = 4.0_wp
+    W_mfi = 0.0_wp
+    call mfi_${f77}$(AP_in, W_mfi, uplo='L', info=info_mfi)
+    call assert(info_mfi == 0 .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
+        "uplo='L' results differ for mfi_${f77}$")
+
 #:if suffix
     call mfi_force_cpu()
 #:endif

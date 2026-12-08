@@ -21,6 +21,20 @@ pure subroutine ${MFI_NAME}$(ab, w, z, jobz, uplo, info)
     kd = size(ab,1) - 1
     ldab = max(1,size(ab,1))
 @:defaults(jobz='N', uplo='U')
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+        goto 404
+    end if
     if (n == 0) then
         local_info = 0
         goto 404
@@ -35,19 +49,12 @@ pure subroutine ${MFI_NAME}$(ab, w, z, jobz, uplo, info)
         goto 404
     end if
     if (present(z)) then
-        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. &
-            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
-            local_info = -1001
-            goto 404
-        end if
         ldz = max(1,size(z,1))
 #:if wp in ['c','z']
         call ${F77_NAME}$(local_jobz, local_uplo, n, kd, ab, ldab, w, z, ldz, work, rwork, local_info)
 #:else
         call ${F77_NAME}$(local_jobz, local_uplo, n, kd, ab, ldab, w, z, ldz, work, local_info)
 #:endif
-    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
-        local_info = -1001
     else
 #:if wp in ['c','z']
         call ${F77_NAME}$(local_jobz, local_uplo, n, kd, ab, ldab, w, s_z, 1, work, rwork, local_info)
