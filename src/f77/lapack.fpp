@@ -4,6 +4,7 @@
 #:include "src/f77/lapack/geqr2_gerq2.fypp"
 #:include "src/f77/lapack/geqrf_gerqf.fypp"
 #:include "src/f77/lapack/geev.fypp"
+#:include "src/f77/lapack/ggev.fypp"
 #:include "src/f77/lapack/gesdd.fypp"
 #:include "src/f77/lapack/getrf.fypp"
 #:include "src/f77/lapack/getri.fypp"
@@ -51,6 +52,7 @@
     ('?hegv',   COMPLEX_TYPES, hegv),              &
     ('?heevd',  COMPLEX_TYPES, heevd),             &
     ('?geev',   DEFAULT_TYPES, geev),              &
+    ('?ggev',   DEFAULT_TYPES, ggev),              &
     ('?gesdd',  DEFAULT_TYPES, gesdd),             &
     ('?gesvd',  DEFAULT_TYPES, gesvd),             &
     ('?potrf',  DEFAULT_TYPES, potrf_potri),       &

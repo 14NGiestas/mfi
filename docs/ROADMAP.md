@@ -20,7 +20,7 @@ gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | g
 
 | Family | Missing routines |
 |--------|------------------|
-| General eigen (nonsymmetric) | ?gees, ?geevx, ?gges, ?ggev, ?ggevx |
+| General eigen (nonsymmetric) | ?gees, ?geevx, ?gges, ?ggevx |
 | SVD | ?gejsv, ?bdsqr, ?bdsdc |
 | Simple linear solvers | ?gbsv, ?gbsvx, ?gesvx, ?gtsv, ?gtsvx, ?ptsv, ?ptsvx, ?hesv, ?hesvx, ?hpsv, ?hpsvx, ?sysv, ?sysvx, ?posv, ?posvx, ?pbsv, ?pbsvx, ?ppsv, ?ppsvx, ?spsv, ?spsvx, ?sposv, ?sgesv |
 | Symmetric/Hermitian eigen | ?heev, ?syev, ?syevd, ?syevr, ?syevx, ?hbev, ?hbevd, ?hbevx, ?sbev, ?sbevd, ?sbevx, ?hpev, ?hpevd, ?hpevx, ?spev, ?spevd, ?spevx, ?stev, ?stevd, ?stevr, ?stevx |

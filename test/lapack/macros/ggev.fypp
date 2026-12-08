@@ -1,0 +1,133 @@
+#:def ggev(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3
+    ${type(wp)}$ :: A(N,N), A_in(N,N), B(N,N), B_in(N,N)
+    ${type(wp)}$ :: VL(N,N), VL_rf(N,N), VR(N,N), VR_rf(N,N)
+#:if wp in ['c','z']
+    ${type(wp)}$ :: ALPHA(N), ALPHA_rf(N), BETA(N), BETA_rf(N)
+    ${real(wp)}$, allocatable :: rwork(:)
+#:else
+    ${real(wp)}$ :: ALPHAR(N), ALPHAR_rf(N), ALPHAI(N), ALPHAI_rf(N), BETA(N), BETA_rf(N)
+#:endif
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: info, info_rf, info_mfi, lwork
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! General pencils (A, B) with B nonsingular
+    A = reshape([1.0_wp, 0.0_wp, 1.0_wp, &
+                 2.0_wp, 3.0_wp, 0.0_wp, &
+                 0.0_wp, 1.0_wp, 2.0_wp], [N,N])
+    B = reshape([2.0_wp, 1.0_wp, 0.0_wp, &
+                 0.0_wp, 1.0_wp, 1.0_wp, &
+                 1.0_wp, 0.0_wp, 3.0_wp], [N,N])
+
+    ! Test f77 interface (all eigenvectors) - workspace query and actual call
+    A_in = A
+    B_in = B
+#:if wp in ['c','z']
+    allocate(rwork(8*N))
+#:endif
+    allocate(work(1))
+    lwork = -1
+#:if wp in ['c','z']
+    call ${f77}$('V', 'V', N, A_in, N, B_in, N, ALPHA_rf, BETA_rf, VL_rf, N, VR_rf, N, work, lwork, rwork, info)
+#:else
+    call ${f77}$('V', 'V', N, A_in, N, B_in, N, ALPHAR_rf, ALPHAI_rf, BETA_rf, VL_rf, N, VR_rf, N, work, lwork, info)
+#:endif
+    call assert(info == 0, "workspace query failed for ${f77}$")
+    lwork = int(real(work(1), wp))
+    deallocate(work)
+    allocate(work(max(1, lwork)))
+    A_in = A
+    B_in = B
+#:if wp in ['c','z']
+    call ${f77}$('V', 'V', N, A_in, N, B_in, N, ALPHA_rf, BETA_rf, VL_rf, N, VR_rf, N, work, lwork, rwork, info)
+#:else
+    call ${f77}$('V', 'V', N, A_in, N, B_in, N, ALPHAR_rf, ALPHAI_rf, BETA_rf, VL_rf, N, VR_rf, N, work, lwork, info)
+#:endif
+    info_rf = info
+    deallocate(work)
+#:if wp in ['c','z']
+    deallocate(rwork)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface (eigenvalues only)
+    A_in = A
+    B_in = B
+#:if wp in ['c','z']
+    ALPHA = 0.0_wp
+    BETA = 0.0_wp
+    call mfi_${f77}$(A_in, B_in, ALPHA, BETA, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(ALPHA - ALPHA_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(BETA - BETA_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+#:else
+    ALPHAR = 0.0_wp
+    ALPHAI = 0.0_wp
+    BETA = 0.0_wp
+    call mfi_${f77}$(A_in, B_in, ALPHAR, ALPHAI, BETA, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(ALPHAR - ALPHAR_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(ALPHAI - ALPHAI_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(BETA - BETA_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+#:endif
+
+    ! Test mfi interface (with left and right eigenvectors)
+    A_in = A
+    B_in = B
+#:if wp in ['c','z']
+    ALPHA = 0.0_wp
+    BETA = 0.0_wp
+    VL = 0.0_wp
+    VR = 0.0_wp
+    call ${mfi}$(A_in, B_in, ALPHA, BETA, VL, VR, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(ALPHA - ALPHA_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(BETA - BETA_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(VL - VL_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(VR - VR_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+#:else
+    ALPHAR = 0.0_wp
+    ALPHAI = 0.0_wp
+    BETA = 0.0_wp
+    VL = 0.0_wp
+    VR = 0.0_wp
+    call ${mfi}$(A_in, B_in, ALPHAR, ALPHAI, BETA, VL, VR, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(ALPHAR - ALPHAR_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(ALPHAI - ALPHAI_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(BETA - BETA_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(VL - VL_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(VR - VR_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+#:endif
+
+    ! Undersized eigenvector buffer must be rejected
+    block
+        ${type(wp)}$ :: VL_bad(1,1)
+        VL_bad = 0.0_wp
+        A_in = A
+        B_in = B
+#:if wp in ['c','z']
+        call mfi_${f77}$(A_in, B_in, ALPHA, BETA, VL_bad, info=info_mfi)
+#:else
+        call mfi_${f77}$(A_in, B_in, ALPHAR, ALPHAI, BETA, VL_bad, info=info_mfi)
+#:endif
+        call assert(info_mfi == -1001 .and. all(A_in == A) .and. all(B_in == B), &
+            "undersized vl not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
