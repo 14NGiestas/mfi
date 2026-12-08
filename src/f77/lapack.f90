@@ -3095,6 +3095,279 @@ pure subroutine zsysv(uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info)
     integer, intent(in) :: lwork
 end subroutine
 end interface
+!> Generic old style interface for STEV.
+!> Supports s, d.
+!> See also: [[mfi_stev]], [[sstev]], [[dstev]].
+interface f77_stev
+!> Original interface for SSTEV
+!> See also: [[mfi_stev]], [[stev]].
+!> SSTEV computes all eigenvalues and, optionally, eigenvectors
+!> of a real symmetric tridiagonal matrix.
+pure subroutine sstev(jobz, n, d, e, z, ldz, work, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: jobz
+    real(REAL32), intent(inout) :: d(*)
+    real(REAL32), intent(inout) :: e(*)
+    real(REAL32), intent(inout) :: work(*)
+    real(REAL32), intent(out) :: z(ldz,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: ldz
+end subroutine
+!> Original interface for DSTEV
+!> See also: [[mfi_stev]], [[stev]].
+!> DSTEV computes all eigenvalues and, optionally, eigenvectors
+!> of a real symmetric tridiagonal matrix.
+pure subroutine dstev(jobz, n, d, e, z, ldz, work, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: jobz
+    real(REAL64), intent(inout) :: d(*)
+    real(REAL64), intent(inout) :: e(*)
+    real(REAL64), intent(inout) :: work(*)
+    real(REAL64), intent(out) :: z(ldz,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: ldz
+end subroutine
+end interface
+!> Generic old style interface for SYEV.
+!> Supports s, d.
+!> See also: [[mfi_syev]], [[ssyev]], [[dsyev]].
+interface f77_syev
+!> Original interface for SSYEV
+!> See also: [[mfi_syev]], [[syev]].
+!> SSYEV computes all eigenvalues and, optionally, eigenvectors of a symmetric matrix.
+pure subroutine ssyev(jobz, uplo, n, a, lda, w, work, lwork, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: jobz
+    character, intent(in) :: uplo
+    real(REAL32), intent(inout) :: a(lda,*)
+    real(REAL32), intent(inout) :: work(*)
+    real(REAL32), intent(out) :: w(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+    integer, intent(in) :: lwork
+end subroutine
+!> Original interface for DSYEV
+!> See also: [[mfi_syev]], [[syev]].
+!> DSYEV computes all eigenvalues and, optionally, eigenvectors of a symmetric matrix.
+pure subroutine dsyev(jobz, uplo, n, a, lda, w, work, lwork, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: jobz
+    character, intent(in) :: uplo
+    real(REAL64), intent(inout) :: a(lda,*)
+    real(REAL64), intent(inout) :: work(*)
+    real(REAL64), intent(out) :: w(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+    integer, intent(in) :: lwork
+end subroutine
+end interface
+!> Generic old style interface for HEEV.
+!> Supports c, z.
+!> See also: [[mfi_heev]], [[cheev]], [[zheev]].
+interface f77_heev
+!> Original interface for CHEEV
+!> See also: [[mfi_heev]], [[heev]].
+!> CHEEV computes all eigenvalues and, optionally, eigenvectors of a Hermitian matrix.
+pure subroutine cheev(jobz, uplo, n, a, lda, w, work, lwork, rwork, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: jobz
+    character, intent(in) :: uplo
+    complex(REAL32), intent(inout) :: a(lda,*)
+    complex(REAL32), intent(inout) :: work(*)
+    real(REAL32), intent(out) :: w(*)
+    real(REAL32), intent(inout) :: rwork(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+    integer, intent(in) :: lwork
+end subroutine
+!> Original interface for ZHEEV
+!> See also: [[mfi_heev]], [[heev]].
+!> ZHEEV computes all eigenvalues and, optionally, eigenvectors of a Hermitian matrix.
+pure subroutine zheev(jobz, uplo, n, a, lda, w, work, lwork, rwork, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: jobz
+    character, intent(in) :: uplo
+    complex(REAL64), intent(inout) :: a(lda,*)
+    complex(REAL64), intent(inout) :: work(*)
+    real(REAL64), intent(out) :: w(*)
+    real(REAL64), intent(inout) :: rwork(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+    integer, intent(in) :: lwork
+end subroutine
+end interface
+!> Generic old style interface for SBEV.
+!> Supports s, d.
+!> See also: [[mfi_sbev]], [[ssbev]], [[dsbev]].
+interface f77_sbev
+!> Original interface for SSBEV
+!> See also: [[mfi_sbev]], [[sbev]].
+!> SSBEV computes all eigenvalues and, optionally, eigenvectors of a symmetric band matrix.
+pure subroutine ssbev(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: jobz
+    character, intent(in) :: uplo
+    real(REAL32), intent(inout) :: ab(ldab,*)
+    real(REAL32), intent(inout) :: work(*)
+    real(REAL32), intent(out) :: z(ldz,*)
+    real(REAL32), intent(out) :: w(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: kd
+    integer, intent(in) :: ldab
+    integer, intent(in) :: ldz
+end subroutine
+!> Original interface for DSBEV
+!> See also: [[mfi_sbev]], [[sbev]].
+!> DSBEV computes all eigenvalues and, optionally, eigenvectors of a symmetric band matrix.
+pure subroutine dsbev(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: jobz
+    character, intent(in) :: uplo
+    real(REAL64), intent(inout) :: ab(ldab,*)
+    real(REAL64), intent(inout) :: work(*)
+    real(REAL64), intent(out) :: z(ldz,*)
+    real(REAL64), intent(out) :: w(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: kd
+    integer, intent(in) :: ldab
+    integer, intent(in) :: ldz
+end subroutine
+end interface
+!> Generic old style interface for HBEV.
+!> Supports c, z.
+!> See also: [[mfi_hbev]], [[chbev]], [[zhbev]].
+interface f77_hbev
+!> Original interface for CHBEV
+!> See also: [[mfi_hbev]], [[hbev]].
+!> CHBEV computes all eigenvalues and, optionally, eigenvectors of a Hermitian band matrix.
+pure subroutine chbev(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, rwork, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: jobz
+    character, intent(in) :: uplo
+    complex(REAL32), intent(inout) :: ab(ldab,*)
+    complex(REAL32), intent(inout) :: work(*)
+    complex(REAL32), intent(out) :: z(ldz,*)
+    real(REAL32), intent(out) :: w(*)
+    real(REAL32), intent(inout) :: rwork(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: kd
+    integer, intent(in) :: ldab
+    integer, intent(in) :: ldz
+end subroutine
+!> Original interface for ZHBEV
+!> See also: [[mfi_hbev]], [[hbev]].
+!> ZHBEV computes all eigenvalues and, optionally, eigenvectors of a Hermitian band matrix.
+pure subroutine zhbev(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, rwork, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: jobz
+    character, intent(in) :: uplo
+    complex(REAL64), intent(inout) :: ab(ldab,*)
+    complex(REAL64), intent(inout) :: work(*)
+    complex(REAL64), intent(out) :: z(ldz,*)
+    real(REAL64), intent(out) :: w(*)
+    real(REAL64), intent(inout) :: rwork(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: kd
+    integer, intent(in) :: ldab
+    integer, intent(in) :: ldz
+end subroutine
+end interface
+!> Generic old style interface for SPEV.
+!> Supports s, d.
+!> See also: [[mfi_spev]], [[sspev]], [[dspev]].
+interface f77_spev
+!> Original interface for SSPEV
+!> See also: [[mfi_spev]], [[spev]].
+!> SSPEV computes all eigenvalues and, optionally, eigenvectors of a symmetric packed matrix.
+pure subroutine sspev(jobz, uplo, n, ap, w, z, ldz, work, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: jobz
+    character, intent(in) :: uplo
+    real(REAL32), intent(inout) :: ap(*)
+    real(REAL32), intent(inout) :: work(*)
+    real(REAL32), intent(out) :: z(ldz,*)
+    real(REAL32), intent(out) :: w(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: ldz
+end subroutine
+!> Original interface for DSPEV
+!> See also: [[mfi_spev]], [[spev]].
+!> DSPEV computes all eigenvalues and, optionally, eigenvectors of a symmetric packed matrix.
+pure subroutine dspev(jobz, uplo, n, ap, w, z, ldz, work, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: jobz
+    character, intent(in) :: uplo
+    real(REAL64), intent(inout) :: ap(*)
+    real(REAL64), intent(inout) :: work(*)
+    real(REAL64), intent(out) :: z(ldz,*)
+    real(REAL64), intent(out) :: w(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: ldz
+end subroutine
+end interface
+!> Generic old style interface for HPEV.
+!> Supports c, z.
+!> See also: [[mfi_hpev]], [[chpev]], [[zhpev]].
+interface f77_hpev
+!> Original interface for CHPEV
+!> See also: [[mfi_hpev]], [[hpev]].
+!> CHPEV computes all eigenvalues and, optionally, eigenvectors of a Hermitian packed matrix.
+pure subroutine chpev(jobz, uplo, n, ap, w, z, ldz, work, rwork, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: jobz
+    character, intent(in) :: uplo
+    complex(REAL32), intent(inout) :: ap(*)
+    complex(REAL32), intent(inout) :: work(*)
+    complex(REAL32), intent(out) :: z(ldz,*)
+    real(REAL32), intent(out) :: w(*)
+    real(REAL32), intent(inout) :: rwork(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: ldz
+end subroutine
+!> Original interface for ZHPEV
+!> See also: [[mfi_hpev]], [[hpev]].
+!> ZHPEV computes all eigenvalues and, optionally, eigenvectors of a Hermitian packed matrix.
+pure subroutine zhpev(jobz, uplo, n, ap, w, z, ldz, work, rwork, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: jobz
+    character, intent(in) :: uplo
+    complex(REAL64), intent(inout) :: ap(*)
+    complex(REAL64), intent(inout) :: work(*)
+    complex(REAL64), intent(out) :: z(ldz,*)
+    real(REAL64), intent(out) :: w(*)
+    real(REAL64), intent(inout) :: rwork(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: ldz
+end subroutine
+end interface
 
     interface f77_xerbla
         pure subroutine xerbla(name,info)

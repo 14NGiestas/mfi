@@ -448,6 +448,62 @@ interface mfi_sysv
     module procedure :: mfi_csysv
     module procedure :: mfi_zsysv
 end interface
+!> Generic modern interface for STEV.
+!> Supports s, d.
+!> See also:
+!> [[f77_stev:sstev]], [[f77_stev:dstev]].
+interface mfi_stev
+    module procedure :: mfi_sstev
+    module procedure :: mfi_dstev
+end interface
+!> Generic modern interface for SYEV.
+!> Supports s, d.
+!> See also:
+!> [[f77_syev:ssyev]], [[f77_syev:dsyev]].
+interface mfi_syev
+    module procedure :: mfi_ssyev
+    module procedure :: mfi_dsyev
+end interface
+!> Generic modern interface for HEEV.
+!> Supports c, z.
+!> See also:
+!> [[f77_heev:cheev]], [[f77_heev:zheev]].
+interface mfi_heev
+    module procedure :: mfi_cheev
+    module procedure :: mfi_zheev
+end interface
+!> Generic modern interface for SBEV.
+!> Supports s, d.
+!> See also:
+!> [[f77_sbev:ssbev]], [[f77_sbev:dsbev]].
+interface mfi_sbev
+    module procedure :: mfi_ssbev
+    module procedure :: mfi_dsbev
+end interface
+!> Generic modern interface for HBEV.
+!> Supports c, z.
+!> See also:
+!> [[f77_hbev:chbev]], [[f77_hbev:zhbev]].
+interface mfi_hbev
+    module procedure :: mfi_chbev
+    module procedure :: mfi_zhbev
+end interface
+!> Generic modern interface for SPEV.
+!> Supports s, d.
+!> See also:
+!> [[f77_spev:sspev]], [[f77_spev:dspev]].
+interface mfi_spev
+    module procedure :: mfi_sspev
+    module procedure :: mfi_dspev
+end interface
+!> Generic modern interface for HPEV.
+!> Supports c, z.
+!> See also:
+!> [[f77_hpev:chpev]], [[f77_hpev:zhpev]].
+interface mfi_hpev
+    module procedure :: mfi_chpev
+    module procedure :: mfi_zhpev
+end interface
 
 contains
 
@@ -494,7 +550,7 @@ pure subroutine mfi_sgeqr2(a, tau, info)
         deallocate(local_tau, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_geqr2', local_info)
     end if
 end subroutine
@@ -541,7 +597,7 @@ pure subroutine mfi_dgeqr2(a, tau, info)
         deallocate(local_tau, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_geqr2', local_info)
     end if
 end subroutine
@@ -588,7 +644,7 @@ pure subroutine mfi_cgeqr2(a, tau, info)
         deallocate(local_tau, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_geqr2', local_info)
     end if
 end subroutine
@@ -635,7 +691,7 @@ pure subroutine mfi_zgeqr2(a, tau, info)
         deallocate(local_tau, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_geqr2', local_info)
     end if
 end subroutine
@@ -754,7 +810,7 @@ pure subroutine mfi_sgerq2(a, tau, info)
         deallocate(local_tau, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gerq2', local_info)
     end if
 end subroutine
@@ -801,7 +857,7 @@ pure subroutine mfi_dgerq2(a, tau, info)
         deallocate(local_tau, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gerq2', local_info)
     end if
 end subroutine
@@ -848,7 +904,7 @@ pure subroutine mfi_cgerq2(a, tau, info)
         deallocate(local_tau, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gerq2', local_info)
     end if
 end subroutine
@@ -895,7 +951,7 @@ pure subroutine mfi_zgerq2(a, tau, info)
         deallocate(local_tau, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gerq2', local_info)
     end if
 end subroutine
@@ -1707,7 +1763,7 @@ pure subroutine mfi_chetrf(a, uplo, ipiv, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_hetrf', local_info)
     end if
 end subroutine
@@ -1783,7 +1839,7 @@ pure subroutine mfi_zhetrf(a, uplo, ipiv, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_hetrf', local_info)
     end if
 end subroutine
@@ -2179,7 +2235,7 @@ pure subroutine mfi_cheevr(a, w, jobz, uplo, range, vl, vu, il, iu, abstol, m, z
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_heevr', local_info)
     end if
 end subroutine
@@ -2329,7 +2385,7 @@ pure subroutine mfi_zheevr(a, w, jobz, uplo, range, vl, vu, il, iu, abstol, m, z
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_heevr', local_info)
     end if
 end subroutine
@@ -2443,7 +2499,7 @@ pure subroutine mfi_cheevx(a, w, uplo, z, vl, vu, il, iu, m, ifail, abstol, info
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_heevx', local_info)
     end if
 end subroutine
@@ -2557,7 +2613,7 @@ pure subroutine mfi_zheevx(a, w, uplo, z, vl, vu, il, iu, m, ifail, abstol, info
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_heevx', local_info)
     end if
 end subroutine
@@ -2611,7 +2667,7 @@ pure subroutine mfi_sgels(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gels', local_info)
     end if
 end subroutine
@@ -2665,7 +2721,7 @@ pure subroutine mfi_dgels(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gels', local_info)
     end if
 end subroutine
@@ -2719,7 +2775,7 @@ pure subroutine mfi_cgels(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gels', local_info)
     end if
 end subroutine
@@ -2773,7 +2829,7 @@ pure subroutine mfi_zgels(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gels', local_info)
     end if
 end subroutine
@@ -2854,7 +2910,7 @@ pure subroutine mfi_sgelss(a, b, s, rcond, rank, info)
     if (present(rank)) rank = local_rank
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelss', local_info)
     end if
 end subroutine
@@ -2935,7 +2991,7 @@ pure subroutine mfi_dgelss(a, b, s, rcond, rank, info)
     if (present(rank)) rank = local_rank
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelss', local_info)
     end if
 end subroutine
@@ -3021,7 +3077,7 @@ pure subroutine mfi_cgelss(a, b, s, rcond, rank, info)
     if (present(rank)) rank = local_rank
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelss', local_info)
     end if
 end subroutine
@@ -3107,7 +3163,7 @@ pure subroutine mfi_zgelss(a, b, s, rcond, rank, info)
     if (present(rank)) rank = local_rank
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelss', local_info)
     end if
 end subroutine
@@ -3161,7 +3217,7 @@ pure subroutine mfi_sgelst(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelst', local_info)
     end if
 end subroutine
@@ -3215,7 +3271,7 @@ pure subroutine mfi_dgelst(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelst', local_info)
     end if
 end subroutine
@@ -3269,7 +3325,7 @@ pure subroutine mfi_cgelst(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelst', local_info)
     end if
 end subroutine
@@ -3323,7 +3379,7 @@ pure subroutine mfi_zgelst(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelst', local_info)
     end if
 end subroutine
@@ -3377,7 +3433,7 @@ pure subroutine mfi_sgetsls(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_getsls', local_info)
     end if
 end subroutine
@@ -3431,7 +3487,7 @@ pure subroutine mfi_dgetsls(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_getsls', local_info)
     end if
 end subroutine
@@ -3485,7 +3541,7 @@ pure subroutine mfi_cgetsls(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_getsls', local_info)
     end if
 end subroutine
@@ -3539,7 +3595,7 @@ pure subroutine mfi_zgetsls(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_getsls', local_info)
     end if
 end subroutine
@@ -3622,7 +3678,7 @@ pure subroutine mfi_sgelsy(a, b, jpvt, rcond, rank, info)
     if (present(rank)) rank = local_rank
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelsy', local_info)
     end if
 end subroutine
@@ -3705,7 +3761,7 @@ pure subroutine mfi_dgelsy(a, b, jpvt, rcond, rank, info)
     if (present(rank)) rank = local_rank
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelsy', local_info)
     end if
 end subroutine
@@ -3793,7 +3849,7 @@ pure subroutine mfi_cgelsy(a, b, jpvt, rcond, rank, info)
     if (present(rank)) rank = local_rank
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelsy', local_info)
     end if
 end subroutine
@@ -3881,7 +3937,7 @@ pure subroutine mfi_zgelsy(a, b, jpvt, rcond, rank, info)
     if (present(rank)) rank = local_rank
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelsy', local_info)
     end if
 end subroutine
@@ -3926,7 +3982,7 @@ pure subroutine mfi_sgglse(a, b, c, d, x, info)
     if (associated(work)) deallocate(work, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gglse', local_info)
     end if
 end subroutine
@@ -3971,7 +4027,7 @@ pure subroutine mfi_dgglse(a, b, c, d, x, info)
     if (associated(work)) deallocate(work, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gglse', local_info)
     end if
 end subroutine
@@ -4016,7 +4072,7 @@ pure subroutine mfi_cgglse(a, b, c, d, x, info)
     if (associated(work)) deallocate(work, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gglse', local_info)
     end if
 end subroutine
@@ -4061,7 +4117,7 @@ pure subroutine mfi_zgglse(a, b, c, d, x, info)
     if (associated(work)) deallocate(work, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gglse', local_info)
     end if
 end subroutine
@@ -4110,7 +4166,7 @@ pure subroutine mfi_sggglm(a, b, d, x, y, info)
     if (associated(work)) deallocate(work, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ggglm', local_info)
     end if
 end subroutine
@@ -4159,7 +4215,7 @@ pure subroutine mfi_dggglm(a, b, d, x, y, info)
     if (associated(work)) deallocate(work, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ggglm', local_info)
     end if
 end subroutine
@@ -4208,7 +4264,7 @@ pure subroutine mfi_cggglm(a, b, d, x, y, info)
     if (associated(work)) deallocate(work, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ggglm', local_info)
     end if
 end subroutine
@@ -4257,7 +4313,7 @@ pure subroutine mfi_zggglm(a, b, d, x, y, info)
     if (associated(work)) deallocate(work, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ggglm', local_info)
     end if
 end subroutine
@@ -4665,7 +4721,7 @@ pure subroutine mfi_sorgqr(a, tau, k, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_orgqr', local_info)
     end if
 end subroutine
@@ -4711,7 +4767,7 @@ pure subroutine mfi_dorgqr(a, tau, k, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_orgqr', local_info)
     end if
 end subroutine
@@ -4757,7 +4813,7 @@ pure subroutine mfi_sorgrq(a, tau, k, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_orgrq', local_info)
     end if
 end subroutine
@@ -4803,7 +4859,7 @@ pure subroutine mfi_dorgrq(a, tau, k, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_orgrq', local_info)
     end if
 end subroutine
@@ -4849,7 +4905,7 @@ pure subroutine mfi_cungqr(a, tau, k, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ungqr', local_info)
     end if
 end subroutine
@@ -4895,7 +4951,7 @@ pure subroutine mfi_zungqr(a, tau, k, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ungqr', local_info)
     end if
 end subroutine
@@ -4941,7 +4997,7 @@ pure subroutine mfi_cungrq(a, tau, k, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ungrq', local_info)
     end if
 end subroutine
@@ -4987,7 +5043,7 @@ pure subroutine mfi_zungrq(a, tau, k, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ungrq', local_info)
     end if
 end subroutine
@@ -5043,7 +5099,7 @@ pure subroutine mfi_sormqr(a, tau, c, side, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ormqr', local_info)
     end if
 end subroutine
@@ -5099,7 +5155,7 @@ pure subroutine mfi_dormqr(a, tau, c, side, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ormqr', local_info)
     end if
 end subroutine
@@ -5155,7 +5211,7 @@ pure subroutine mfi_sormrq(a, tau, c, side, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ormrq', local_info)
     end if
 end subroutine
@@ -5211,7 +5267,7 @@ pure subroutine mfi_dormrq(a, tau, c, side, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ormrq', local_info)
     end if
 end subroutine
@@ -5267,7 +5323,7 @@ pure subroutine mfi_cunmqr(a, tau, c, side, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_unmqr', local_info)
     end if
 end subroutine
@@ -5323,7 +5379,7 @@ pure subroutine mfi_zunmqr(a, tau, c, side, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_unmqr', local_info)
     end if
 end subroutine
@@ -5379,7 +5435,7 @@ pure subroutine mfi_cunmrq(a, tau, c, side, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_unmrq', local_info)
     end if
 end subroutine
@@ -5435,7 +5491,7 @@ pure subroutine mfi_zunmrq(a, tau, c, side, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_unmrq', local_info)
     end if
 end subroutine
@@ -5469,7 +5525,7 @@ pure subroutine mfi_sorg2r(a, tau, k, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_org2r', local_info)
     end if
 end subroutine
@@ -5503,7 +5559,7 @@ pure subroutine mfi_dorg2r(a, tau, k, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_org2r', local_info)
     end if
 end subroutine
@@ -5537,7 +5593,7 @@ pure subroutine mfi_cung2r(a, tau, k, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ung2r', local_info)
     end if
 end subroutine
@@ -5571,7 +5627,7 @@ pure subroutine mfi_zung2r(a, tau, k, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ung2r', local_info)
     end if
 end subroutine
@@ -5619,7 +5675,7 @@ pure subroutine mfi_sorm2r(a, tau, c, side, trans, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_orm2r', local_info)
     end if
 end subroutine
@@ -5667,7 +5723,7 @@ pure subroutine mfi_dorm2r(a, tau, c, side, trans, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_orm2r', local_info)
     end if
 end subroutine
@@ -5715,7 +5771,7 @@ pure subroutine mfi_cunm2r(a, tau, c, side, trans, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_unm2r', local_info)
     end if
 end subroutine
@@ -5763,7 +5819,7 @@ pure subroutine mfi_zunm2r(a, tau, c, side, trans, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_unm2r', local_info)
     end if
 end subroutine
@@ -5797,7 +5853,7 @@ pure subroutine mfi_sorgr2(a, tau, k, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_orgr2', local_info)
     end if
 end subroutine
@@ -5831,7 +5887,7 @@ pure subroutine mfi_dorgr2(a, tau, k, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_orgr2', local_info)
     end if
 end subroutine
@@ -5865,7 +5921,7 @@ pure subroutine mfi_cungr2(a, tau, k, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ungr2', local_info)
     end if
 end subroutine
@@ -5899,7 +5955,7 @@ pure subroutine mfi_zungr2(a, tau, k, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ungr2', local_info)
     end if
 end subroutine
@@ -5947,7 +6003,7 @@ pure subroutine mfi_sormr2(a, tau, c, side, trans, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ormr2', local_info)
     end if
 end subroutine
@@ -5995,7 +6051,7 @@ pure subroutine mfi_dormr2(a, tau, c, side, trans, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ormr2', local_info)
     end if
 end subroutine
@@ -6043,7 +6099,7 @@ pure subroutine mfi_cunmr2(a, tau, c, side, trans, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_unmr2', local_info)
     end if
 end subroutine
@@ -6091,7 +6147,7 @@ pure subroutine mfi_zunmr2(a, tau, c, side, trans, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_unmr2', local_info)
     end if
 end subroutine
@@ -6115,7 +6171,7 @@ pure subroutine mfi_spotrf(a, info, uplo)
     call f77_potrf(local_uplo,n,a,lda,local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_potrf', local_info)
     end if
 end subroutine
@@ -6139,7 +6195,7 @@ pure subroutine mfi_dpotrf(a, info, uplo)
     call f77_potrf(local_uplo,n,a,lda,local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_potrf', local_info)
     end if
 end subroutine
@@ -6163,7 +6219,7 @@ pure subroutine mfi_cpotrf(a, info, uplo)
     call f77_potrf(local_uplo,n,a,lda,local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_potrf', local_info)
     end if
 end subroutine
@@ -6187,7 +6243,7 @@ pure subroutine mfi_zpotrf(a, info, uplo)
     call f77_potrf(local_uplo,n,a,lda,local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_potrf', local_info)
     end if
 end subroutine
@@ -6211,7 +6267,7 @@ pure subroutine mfi_spotri(a, info, uplo)
     call f77_potri(local_uplo,n,a,lda,local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_potri', local_info)
     end if
 end subroutine
@@ -6235,7 +6291,7 @@ pure subroutine mfi_dpotri(a, info, uplo)
     call f77_potri(local_uplo,n,a,lda,local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_potri', local_info)
     end if
 end subroutine
@@ -6259,7 +6315,7 @@ pure subroutine mfi_cpotri(a, info, uplo)
     call f77_potri(local_uplo,n,a,lda,local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_potri', local_info)
     end if
 end subroutine
@@ -6283,7 +6339,7 @@ pure subroutine mfi_zpotri(a, info, uplo)
     call f77_potri(local_uplo,n,a,lda,local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_potri', local_info)
     end if
 end subroutine
@@ -6609,7 +6665,7 @@ pure subroutine mfi_strtrs(a, b, uplo, trans, diag, info)
     call f77_trtrs(local_uplo, local_trans, local_diag, n, nrhs, a, lda, b, ldb, local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_trtrs', local_info)
     end if
 end subroutine
@@ -6663,7 +6719,7 @@ pure subroutine mfi_dtrtrs(a, b, uplo, trans, diag, info)
     call f77_trtrs(local_uplo, local_trans, local_diag, n, nrhs, a, lda, b, ldb, local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_trtrs', local_info)
     end if
 end subroutine
@@ -6717,7 +6773,7 @@ pure subroutine mfi_ctrtrs(a, b, uplo, trans, diag, info)
     call f77_trtrs(local_uplo, local_trans, local_diag, n, nrhs, a, lda, b, ldb, local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_trtrs', local_info)
     end if
 end subroutine
@@ -6771,7 +6827,7 @@ pure subroutine mfi_ztrtrs(a, b, uplo, trans, diag, info)
     call f77_trtrs(local_uplo, local_trans, local_diag, n, nrhs, a, lda, b, ldb, local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_trtrs', local_info)
     end if
 end subroutine
@@ -6847,7 +6903,7 @@ pure subroutine mfi_ssytrf(a, uplo, ipiv, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_sytrf', local_info)
     end if
 end subroutine
@@ -6923,7 +6979,7 @@ pure subroutine mfi_dsytrf(a, uplo, ipiv, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_sytrf', local_info)
     end if
 end subroutine
@@ -7089,7 +7145,7 @@ pure subroutine mfi_sgtsv(dl, d, du, b, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gtsv', local_info)
     end if
 end subroutine
@@ -7115,7 +7171,7 @@ pure subroutine mfi_dgtsv(dl, d, du, b, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gtsv', local_info)
     end if
 end subroutine
@@ -7141,7 +7197,7 @@ pure subroutine mfi_cgtsv(dl, d, du, b, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gtsv', local_info)
     end if
 end subroutine
@@ -7167,7 +7223,7 @@ pure subroutine mfi_zgtsv(dl, d, du, b, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gtsv', local_info)
     end if
 end subroutine
@@ -7236,7 +7292,7 @@ pure subroutine mfi_chesv(a, b, ipiv, uplo, info)
         deallocate(local_ipiv, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_hesv', local_info)
     end if
 end subroutine
@@ -7305,7 +7361,7 @@ pure subroutine mfi_zhesv(a, b, ipiv, uplo, info)
         deallocate(local_ipiv, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_hesv', local_info)
     end if
 end subroutine
@@ -7338,7 +7394,7 @@ pure subroutine mfi_sposv(a, b, uplo, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_posv', local_info)
     end if
 end subroutine
@@ -7371,7 +7427,7 @@ pure subroutine mfi_dposv(a, b, uplo, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_posv', local_info)
     end if
 end subroutine
@@ -7404,7 +7460,7 @@ pure subroutine mfi_cposv(a, b, uplo, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_posv', local_info)
     end if
 end subroutine
@@ -7437,7 +7493,7 @@ pure subroutine mfi_zposv(a, b, uplo, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_posv', local_info)
     end if
 end subroutine
@@ -7463,7 +7519,7 @@ pure subroutine mfi_sptsv(d, e, b, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ptsv', local_info)
     end if
 end subroutine
@@ -7489,7 +7545,7 @@ pure subroutine mfi_dptsv(d, e, b, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ptsv', local_info)
     end if
 end subroutine
@@ -7515,7 +7571,7 @@ pure subroutine mfi_cptsv(d, e, b, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ptsv', local_info)
     end if
 end subroutine
@@ -7541,7 +7597,7 @@ pure subroutine mfi_zptsv(d, e, b, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ptsv', local_info)
     end if
 end subroutine
@@ -7610,7 +7666,7 @@ pure subroutine mfi_ssysv(a, b, ipiv, uplo, info)
         deallocate(local_ipiv, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_sysv', local_info)
     end if
 end subroutine
@@ -7679,7 +7735,7 @@ pure subroutine mfi_dsysv(a, b, ipiv, uplo, info)
         deallocate(local_ipiv, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_sysv', local_info)
     end if
 end subroutine
@@ -7748,7 +7804,7 @@ pure subroutine mfi_csysv(a, b, ipiv, uplo, info)
         deallocate(local_ipiv, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_sysv', local_info)
     end if
 end subroutine
@@ -7817,8 +7873,992 @@ pure subroutine mfi_zsysv(a, b, ipiv, uplo, info)
         deallocate(local_ipiv, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_sysv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_stev:f77_stev]].
+!> See also: [[mfi_stev]], [[f77_stev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a real
+!> symmetric tridiagonal matrix.
+pure subroutine mfi_sstev(d, e, z, jobz, info)
+    real(REAL32), intent(inout) :: d(:)
+    real(REAL32), intent(inout) :: e(:)
+    real(REAL32), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    integer, intent(out), optional :: info
+    integer :: local_info
+    real(REAL32), allocatable :: work(:)
+    real(REAL32) :: s_z(1,1)
+    integer :: n, ldz, allocation_status, deallocation_status
+    n = size(d)
+    if (size(e) < max(0,n-1)) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (index('NnVv', local_jobz) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (local_jobz == 'V' .or. local_jobz == 'v') then
+        allocate(work(max(1,2*n-2)), stat=allocation_status)
+    else
+        allocate(work(1), stat=allocation_status)
+    end if
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+        ldz = max(1,size(z,1))
+        call f77_stev(local_jobz, n, d, e, z, ldz, work, local_info)
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+    else
+        call f77_stev(local_jobz, n, d, e, s_z, 1, work, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_stev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_stev:f77_stev]].
+!> See also: [[mfi_stev]], [[f77_stev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a real
+!> symmetric tridiagonal matrix.
+pure subroutine mfi_dstev(d, e, z, jobz, info)
+    real(REAL64), intent(inout) :: d(:)
+    real(REAL64), intent(inout) :: e(:)
+    real(REAL64), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    integer, intent(out), optional :: info
+    integer :: local_info
+    real(REAL64), allocatable :: work(:)
+    real(REAL64) :: s_z(1,1)
+    integer :: n, ldz, allocation_status, deallocation_status
+    n = size(d)
+    if (size(e) < max(0,n-1)) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (index('NnVv', local_jobz) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (local_jobz == 'V' .or. local_jobz == 'v') then
+        allocate(work(max(1,2*n-2)), stat=allocation_status)
+    else
+        allocate(work(1), stat=allocation_status)
+    end if
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+        ldz = max(1,size(z,1))
+        call f77_stev(local_jobz, n, d, e, z, ldz, work, local_info)
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+    else
+        call f77_stev(local_jobz, n, d, e, s_z, 1, work, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_stev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_syev:f77_syev]].
+!> See also: [[mfi_syev]], [[f77_syev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix.
+pure subroutine mfi_ssyev(a, w, jobz, uplo, info)
+    integer, parameter :: wp = REAL32
+    real(REAL32), intent(inout) :: a(:,:)
+    real(REAL32), intent(out) :: w(:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, lda, lwork, allocation_status, deallocation_status
+    real(REAL32), pointer :: work(:)
+    real(REAL32), pointer :: rwork(:)
+    real(REAL32) :: s_work(1)
+    work => null()
+    rwork => null()
+    lda = max(1,size(a,1))
+    n = size(a,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call f77_syev(local_jobz, local_uplo, n, a, lda, w, s_work, lwork, local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_syev(local_jobz, local_uplo, n, a, lda, w, work, lwork, local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_syev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_syev:f77_syev]].
+!> See also: [[mfi_syev]], [[f77_syev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix.
+pure subroutine mfi_dsyev(a, w, jobz, uplo, info)
+    integer, parameter :: wp = REAL64
+    real(REAL64), intent(inout) :: a(:,:)
+    real(REAL64), intent(out) :: w(:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, lda, lwork, allocation_status, deallocation_status
+    real(REAL64), pointer :: work(:)
+    real(REAL64), pointer :: rwork(:)
+    real(REAL64) :: s_work(1)
+    work => null()
+    rwork => null()
+    lda = max(1,size(a,1))
+    n = size(a,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call f77_syev(local_jobz, local_uplo, n, a, lda, w, s_work, lwork, local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_syev(local_jobz, local_uplo, n, a, lda, w, work, lwork, local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_syev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_heev:f77_heev]].
+!> See also: [[mfi_heev]], [[f77_heev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix.
+pure subroutine mfi_cheev(a, w, jobz, uplo, info)
+    integer, parameter :: wp = REAL32
+    complex(REAL32), intent(inout) :: a(:,:)
+    real(REAL32), intent(out) :: w(:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, lda, lwork, allocation_status, deallocation_status
+    complex(REAL32), pointer :: work(:)
+    real(REAL32), pointer :: rwork(:)
+    complex(REAL32) :: s_work(1)
+    work => null()
+    rwork => null()
+    lda = max(1,size(a,1))
+    n = size(a,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    allocate(rwork(max(1,3*n-2)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call f77_heev(local_jobz, local_uplo, n, a, lda, w, s_work, lwork, rwork, local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_heev(local_jobz, local_uplo, n, a, lda, w, work, lwork, rwork, local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_heev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_heev:f77_heev]].
+!> See also: [[mfi_heev]], [[f77_heev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix.
+pure subroutine mfi_zheev(a, w, jobz, uplo, info)
+    integer, parameter :: wp = REAL64
+    complex(REAL64), intent(inout) :: a(:,:)
+    real(REAL64), intent(out) :: w(:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, lda, lwork, allocation_status, deallocation_status
+    complex(REAL64), pointer :: work(:)
+    real(REAL64), pointer :: rwork(:)
+    complex(REAL64) :: s_work(1)
+    work => null()
+    rwork => null()
+    lda = max(1,size(a,1))
+    n = size(a,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    allocate(rwork(max(1,3*n-2)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call f77_heev(local_jobz, local_uplo, n, a, lda, w, s_work, lwork, rwork, local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_heev(local_jobz, local_uplo, n, a, lda, w, work, lwork, rwork, local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_heev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_sbev:f77_sbev]].
+!> See also: [[mfi_sbev]], [[f77_sbev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian band matrix.
+pure subroutine mfi_ssbev(ab, w, z, jobz, uplo, info)
+    real(REAL32), intent(inout) :: ab(:,:)
+    real(REAL32), intent(out) :: w(:)
+    real(REAL32), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, kd, ldab, ldz, allocation_status, deallocation_status
+    real(REAL32), allocatable :: work(:)
+    real(REAL32), pointer :: rwork(:)
+    real(REAL32) :: s_z(1,1)
+    rwork => null()
+    n = size(ab,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    kd = size(ab,1) - 1
+    ldab = max(1,size(ab,1))
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+        goto 404
+    end if
+    if (n == 0) then
+        local_info = 0
+        goto 404
+    end if
+    allocate(work(max(1,2*n,3*n-2)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        ldz = max(1,size(z,1))
+        call f77_sbev(local_jobz, local_uplo, n, kd, ab, ldab, w, z, ldz, work, local_info)
+    else
+        call f77_sbev(local_jobz, local_uplo, n, kd, ab, ldab, w, s_z, 1, work, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_sbev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_sbev:f77_sbev]].
+!> See also: [[mfi_sbev]], [[f77_sbev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian band matrix.
+pure subroutine mfi_dsbev(ab, w, z, jobz, uplo, info)
+    real(REAL64), intent(inout) :: ab(:,:)
+    real(REAL64), intent(out) :: w(:)
+    real(REAL64), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, kd, ldab, ldz, allocation_status, deallocation_status
+    real(REAL64), allocatable :: work(:)
+    real(REAL64), pointer :: rwork(:)
+    real(REAL64) :: s_z(1,1)
+    rwork => null()
+    n = size(ab,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    kd = size(ab,1) - 1
+    ldab = max(1,size(ab,1))
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+        goto 404
+    end if
+    if (n == 0) then
+        local_info = 0
+        goto 404
+    end if
+    allocate(work(max(1,2*n,3*n-2)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        ldz = max(1,size(z,1))
+        call f77_sbev(local_jobz, local_uplo, n, kd, ab, ldab, w, z, ldz, work, local_info)
+    else
+        call f77_sbev(local_jobz, local_uplo, n, kd, ab, ldab, w, s_z, 1, work, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_sbev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_hbev:f77_hbev]].
+!> See also: [[mfi_hbev]], [[f77_hbev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian band matrix.
+pure subroutine mfi_chbev(ab, w, z, jobz, uplo, info)
+    complex(REAL32), intent(inout) :: ab(:,:)
+    real(REAL32), intent(out) :: w(:)
+    complex(REAL32), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, kd, ldab, ldz, allocation_status, deallocation_status
+    complex(REAL32), allocatable :: work(:)
+    real(REAL32), pointer :: rwork(:)
+    complex(REAL32) :: s_z(1,1)
+    rwork => null()
+    n = size(ab,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    kd = size(ab,1) - 1
+    ldab = max(1,size(ab,1))
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+        goto 404
+    end if
+    if (n == 0) then
+        local_info = 0
+        goto 404
+    end if
+    allocate(work(max(1,2*n,3*n-2)), stat=allocation_status)
+    if (allocation_status == 0) &
+        allocate(rwork(max(1,3*n-2)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        ldz = max(1,size(z,1))
+        call f77_hbev(local_jobz, local_uplo, n, kd, ab, ldab, w, z, ldz, work, rwork, local_info)
+    else
+        call f77_hbev(local_jobz, local_uplo, n, kd, ab, ldab, w, s_z, 1, work, rwork, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_hbev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_hbev:f77_hbev]].
+!> See also: [[mfi_hbev]], [[f77_hbev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian band matrix.
+pure subroutine mfi_zhbev(ab, w, z, jobz, uplo, info)
+    complex(REAL64), intent(inout) :: ab(:,:)
+    real(REAL64), intent(out) :: w(:)
+    complex(REAL64), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, kd, ldab, ldz, allocation_status, deallocation_status
+    complex(REAL64), allocatable :: work(:)
+    real(REAL64), pointer :: rwork(:)
+    complex(REAL64) :: s_z(1,1)
+    rwork => null()
+    n = size(ab,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    kd = size(ab,1) - 1
+    ldab = max(1,size(ab,1))
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+        goto 404
+    end if
+    if (n == 0) then
+        local_info = 0
+        goto 404
+    end if
+    allocate(work(max(1,2*n,3*n-2)), stat=allocation_status)
+    if (allocation_status == 0) &
+        allocate(rwork(max(1,3*n-2)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        ldz = max(1,size(z,1))
+        call f77_hbev(local_jobz, local_uplo, n, kd, ab, ldab, w, z, ldz, work, rwork, local_info)
+    else
+        call f77_hbev(local_jobz, local_uplo, n, kd, ab, ldab, w, s_z, 1, work, rwork, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_hbev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_spev:f77_spev]].
+!> See also: [[mfi_spev]], [[f77_spev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix in packed storage. The problem size is
+!> taken from the size of W.
+pure subroutine mfi_sspev(ap, w, z, jobz, uplo, info)
+    real(REAL32), intent(inout) :: ap(:)
+    real(REAL32), intent(out) :: w(:)
+    real(REAL32), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, ldz, allocation_status, deallocation_status
+    real(REAL32), allocatable :: work(:)
+    real(REAL32), pointer :: rwork(:)
+    real(REAL32) :: s_z(1,1)
+    rwork => null()
+    n = size(w)
+    if (int(size(ap),int64) < int(n,int64)*(int(n,int64)+1)/2) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+        goto 404
+    end if
+    allocate(work(max(1,3*n)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        ldz = max(1,size(z,1))
+        call f77_spev(local_jobz, local_uplo, n, ap, w, z, ldz, work, local_info)
+    else
+        call f77_spev(local_jobz, local_uplo, n, ap, w, s_z, 1, work, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_spev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_spev:f77_spev]].
+!> See also: [[mfi_spev]], [[f77_spev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix in packed storage. The problem size is
+!> taken from the size of W.
+pure subroutine mfi_dspev(ap, w, z, jobz, uplo, info)
+    real(REAL64), intent(inout) :: ap(:)
+    real(REAL64), intent(out) :: w(:)
+    real(REAL64), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, ldz, allocation_status, deallocation_status
+    real(REAL64), allocatable :: work(:)
+    real(REAL64), pointer :: rwork(:)
+    real(REAL64) :: s_z(1,1)
+    rwork => null()
+    n = size(w)
+    if (int(size(ap),int64) < int(n,int64)*(int(n,int64)+1)/2) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+        goto 404
+    end if
+    allocate(work(max(1,3*n)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        ldz = max(1,size(z,1))
+        call f77_spev(local_jobz, local_uplo, n, ap, w, z, ldz, work, local_info)
+    else
+        call f77_spev(local_jobz, local_uplo, n, ap, w, s_z, 1, work, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_spev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_hpev:f77_hpev]].
+!> See also: [[mfi_hpev]], [[f77_hpev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix in packed storage. The problem size is
+!> taken from the size of W.
+pure subroutine mfi_chpev(ap, w, z, jobz, uplo, info)
+    complex(REAL32), intent(inout) :: ap(:)
+    real(REAL32), intent(out) :: w(:)
+    complex(REAL32), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, ldz, allocation_status, deallocation_status
+    complex(REAL32), allocatable :: work(:)
+    real(REAL32), pointer :: rwork(:)
+    complex(REAL32) :: s_z(1,1)
+    rwork => null()
+    n = size(w)
+    if (int(size(ap),int64) < int(n,int64)*(int(n,int64)+1)/2) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+        goto 404
+    end if
+    allocate(work(max(1,3*n)), stat=allocation_status)
+    if (allocation_status == 0) &
+        allocate(rwork(max(1,3*n-2)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        ldz = max(1,size(z,1))
+        call f77_hpev(local_jobz, local_uplo, n, ap, w, z, ldz, work, rwork, local_info)
+    else
+        call f77_hpev(local_jobz, local_uplo, n, ap, w, s_z, 1, work, rwork, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_hpev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_hpev:f77_hpev]].
+!> See also: [[mfi_hpev]], [[f77_hpev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix in packed storage. The problem size is
+!> taken from the size of W.
+pure subroutine mfi_zhpev(ap, w, z, jobz, uplo, info)
+    complex(REAL64), intent(inout) :: ap(:)
+    real(REAL64), intent(out) :: w(:)
+    complex(REAL64), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, ldz, allocation_status, deallocation_status
+    complex(REAL64), allocatable :: work(:)
+    real(REAL64), pointer :: rwork(:)
+    complex(REAL64) :: s_z(1,1)
+    rwork => null()
+    n = size(w)
+    if (int(size(ap),int64) < int(n,int64)*(int(n,int64)+1)/2) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+        goto 404
+    end if
+    allocate(work(max(1,3*n)), stat=allocation_status)
+    if (allocation_status == 0) &
+        allocate(rwork(max(1,3*n-2)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        ldz = max(1,size(z,1))
+        call f77_hpev(local_jobz, local_uplo, n, ap, w, z, ldz, work, rwork, local_info)
+    else
+        call f77_hpev(local_jobz, local_uplo, n, ap, w, s_z, 1, work, rwork, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_hpev', local_info)
     end if
 end subroutine
 
