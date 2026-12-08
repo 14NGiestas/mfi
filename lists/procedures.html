@@ -797,6 +797,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_potrs.html">mfi_potrs</a>, <a href="../interface/f77_potrs.html#proc-spotrs">spotrs</a>, <a href="../interface/f77_potrs.html#proc-dpotrs">dpotrs</a>, <a href="../interface/f77_potrs.html#proc-cpotrs">cpotrs</a>, <a href="../interface/f77_potrs.html#proc-zpotrs">zpotrs</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_pstrf.html'>f77_pstrf</a></td>
+                 <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for PSTRF.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_pstrf.html">mfi_pstrf</a>, <a href="../interface/f77_pstrf.html#proc-spstrf">spstrf</a>, <a href="../interface/f77_pstrf.html#proc-dpstrf">dpstrf</a>, <a href="../interface/f77_pstrf.html#proc-cpstrf">cpstrf</a>, <a href="../interface/f77_pstrf.html#proc-zpstrf">zpstrf</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_ptsv.html'>f77_ptsv</a></td>
                  <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
                  <td>Interface</td>
@@ -1640,6 +1648,18 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
 See also: <a href="../interface/mfi_potrs.html">mfi_potrs</a>, <a href="../interface/f77_potrs.html">f77_potrs</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cpstrf.html'>mfi_cpstrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pstrf.html">f77_pstrf</a>.
+See also: <a href="../interface/mfi_pstrf.html">mfi_pstrf</a>, <a href="../interface/f77_pstrf.html">f77_pstrf</a>.
+Computes the Cholesky factorization with complete pivoting of a
+symmetric/Hermitian positive semidefinite matrix:
+<script type="math/tex"> P^T A P = U^T U </script> (<code>uplo='U'</code>) or <script type="math/tex"> P^T A P = L L^T </script> (<code>uplo='L'</code>).
+<code>rank</code> returns the rank and <code>piv</code> the permutation. <code>tol &lt; 0</code> (default)
+uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../proc/mfi_cpstrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cptsv.html'>mfi_cptsv</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Subroutine</td>
@@ -2339,6 +2359,18 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_potrs.html">f77_potrs</a>.
 See also: <a href="../interface/mfi_potrs.html">mfi_potrs</a>, <a href="../interface/f77_potrs.html">f77_potrs</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dpstrf.html'>mfi_dpstrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pstrf.html">f77_pstrf</a>.
+See also: <a href="../interface/mfi_pstrf.html">mfi_pstrf</a>, <a href="../interface/f77_pstrf.html">f77_pstrf</a>.
+Computes the Cholesky factorization with complete pivoting of a
+symmetric/Hermitian positive semidefinite matrix:
+<script type="math/tex"> P^T A P = U^T U </script> (<code>uplo='U'</code>) or <script type="math/tex"> P^T A P = L L^T </script> (<code>uplo='L'</code>).
+<code>rank</code> returns the rank and <code>piv</code> the permutation. <code>tol &lt; 0</code> (default)
+uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../proc/mfi_dpstrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dptsv.html'>mfi_dptsv</a></td>
@@ -3244,6 +3276,15 @@ See also:
 <a href="../interface/f77_potrs.html#proc-spotrs">spotrs</a>, <a href="../interface/f77_potrs.html#proc-dpotrs">dpotrs</a>, <a href="../interface/f77_potrs.html#proc-cpotrs">cpotrs</a>, <a href="../interface/f77_potrs.html#proc-zpotrs">zpotrs</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_pstrf.html'>mfi_pstrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for PSTRF.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_pstrf.html#proc-spstrf">spstrf</a>, <a href="../interface/f77_pstrf.html#proc-dpstrf">dpstrf</a>, <a href="../interface/f77_pstrf.html#proc-cpstrf">cpstrf</a>, <a href="../interface/f77_pstrf.html#proc-zpstrf">zpstrf</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_ptsv.html'>mfi_ptsv</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Interface</td>
@@ -3714,6 +3755,18 @@ See also:
 Supports s, d.
 See also:
 <a href="../interface/f77_spr2.html#proc-sspr2">sspr2</a>, <a href="../interface/f77_spr2.html#proc-dspr2">dspr2</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_spstrf.html'>mfi_spstrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pstrf.html">f77_pstrf</a>.
+See also: <a href="../interface/mfi_pstrf.html">mfi_pstrf</a>, <a href="../interface/f77_pstrf.html">f77_pstrf</a>.
+Computes the Cholesky factorization with complete pivoting of a
+symmetric/Hermitian positive semidefinite matrix:
+<script type="math/tex"> P^T A P = U^T U </script> (<code>uplo='U'</code>) or <script type="math/tex"> P^T A P = L L^T </script> (<code>uplo='L'</code>).
+<code>rank</code> returns the rank and <code>piv</code> the permutation. <code>tol &lt; 0</code> (default)
+uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../proc/mfi_spstrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sptsv.html'>mfi_sptsv</a></td>
@@ -4652,6 +4705,18 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_potrs.html">f77_potrs</a>.
 See also: <a href="../interface/mfi_potrs.html">mfi_potrs</a>, <a href="../interface/f77_potrs.html">f77_potrs</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zpstrf.html'>mfi_zpstrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pstrf.html">f77_pstrf</a>.
+See also: <a href="../interface/mfi_pstrf.html">mfi_pstrf</a>, <a href="../interface/f77_pstrf.html">f77_pstrf</a>.
+Computes the Cholesky factorization with complete pivoting of a
+symmetric/Hermitian positive semidefinite matrix:
+<script type="math/tex"> P^T A P = U^T U </script> (<code>uplo='U'</code>) or <script type="math/tex"> P^T A P = L L^T </script> (<code>uplo='L'</code>).
+<code>rank</code> returns the rank and <code>piv</code> the permutation. <code>tol &lt; 0</code> (default)
+uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../proc/mfi_zpstrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zptsv.html'>mfi_zptsv</a></td>
