@@ -1,0 +1,92 @@
+#:def gesdd(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 4, N = 2, K = min(M,N)
+    ${type(wp)}$ :: A(M,N), A_in(M,N)
+    ${real(wp)}$ :: S(K), S_rf(K), S_mfi(K)
+    ${type(wp)}$ :: U(M,K), U_rf(M,K), VT(K,N), VT_rf(K,N)
+    ${real(wp)}$, allocatable :: rwork(:)
+    ${type(wp)}$, allocatable :: work(:)
+    integer, allocatable :: iwork(:)
+    integer :: info, info_rf, info_mfi, lwork
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    A = reshape([1.0_wp, 3.0_wp, 5.0_wp, 7.0_wp, &
+                 2.0_wp, 4.0_wp, 6.0_wp, 8.0_wp], [M,N])
+
+    ! Test f77 interface (jobz='S') - workspace query and actual call
+    A_in = A
+    allocate(iwork(8*K))
+#:if wp in ['c','z']
+    allocate(rwork(5*K*K+7*K))
+#:endif
+    allocate(work(1))
+    lwork = -1
+#:if wp in ['c','z']
+    call ${f77}$('S', M, N, A_in, M, S, U_rf, M, VT_rf, K, work, lwork, rwork, iwork, info)
+#:else
+    call ${f77}$('S', M, N, A_in, M, S, U_rf, M, VT_rf, K, work, lwork, iwork, info)
+#:endif
+    call assert(info == 0, "workspace query failed for ${f77}$")
+    lwork = int(real(work(1), wp))
+    deallocate(work)
+    allocate(work(max(1, lwork)))
+    A_in = A
+#:if wp in ['c','z']
+    call ${f77}$('S', M, N, A_in, M, S, U_rf, M, VT_rf, K, work, lwork, rwork, iwork, info)
+#:else
+    call ${f77}$('S', M, N, A_in, M, S, U_rf, M, VT_rf, K, work, lwork, iwork, info)
+#:endif
+    S_rf = S
+    info_rf = info
+    deallocate(work)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface (jobz='N', singular values only)
+    A_in = A
+    S_mfi = 0.0_wp
+    call mfi_${f77}$(A_in, S_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$ (jobz='N')")
+
+    ! Test mfi interface (jobz='S', with U and VT)
+    A_in = A
+    S_mfi = 0.0_wp
+    U = 0.0_wp
+    VT = 0.0_wp
+    call ${mfi}$(A_in, S_mfi, U, VT, jobz='S', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$ (jobz='S')")
+    ! Singular vectors are only unique up to signs, so check the reconstruction
+    call assert(all(abs(matmul(U * spread(S_mfi, 1, M), VT) - A) &
+        < sqrt(epsilon(1.0_wp)) * maxval(abs(A))), &
+        "SVD reconstruction failed for ${mfi}$")
+
+    ! Test mfi interface with an undersized U (must be rejected)
+    block
+        ${type(wp)}$ :: U_bad(1,1)
+        U_bad = 0.0_wp
+        A_in = A
+        call mfi_${f77}$(A_in, S_mfi, U_bad, jobz='S', info=info_mfi)
+        call assert(info_mfi == -1001 .and. all(A_in == A), &
+            "undersized u not rejected by mfi_${f77}$")
+    end block
+
+    deallocate(iwork)
+#:if wp in ['c','z']
+    deallocate(rwork)
+#:endif
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

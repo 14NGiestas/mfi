@@ -10,6 +10,7 @@
 #:include "src/mfi/lapack/gelss.fypp"
 #:include "src/mfi/lapack/ggglm.fypp"
 #:include "src/mfi/lapack/gglse.fypp"
+#:include "src/mfi/lapack/gesdd.fypp"
 #:include "src/mfi/lapack/gesvd.fypp"
 #:include "src/mfi/lapack/hegv.fypp"
 #:include "src/mfi/lapack/heevd.fypp"
@@ -59,6 +60,7 @@
     ('?gelsy',  DEFAULT_TYPES, gelsy),       &
     ('?gglse',  DEFAULT_TYPES, gglse),       &
     ('?ggglm',  DEFAULT_TYPES, ggglm),       &
+    ('?gesdd',  DEFAULT_TYPES, gesdd),       &
     ('?gesvd',  DEFAULT_TYPES, gesvd),       &
     ('?orgqr',  REAL_TYPES,    orgqr),       &
     ('?orgrq',  REAL_TYPES,    orgqr),       &
