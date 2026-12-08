@@ -159,8 +159,8 @@ subroutine test_${f77 + suffix}$
 #:else
         call mfi_${f77}$(A_in, B_in, ALPHAR, ALPHAI, BETA, VL_big, info=info_mfi)
 #:endif
-        call assert(info_mfi == 0 .and. all(abs(VL_big(1:N,:) - VL_rf) < sqrt(epsilon(1.0_wp))), &
-            "leading dimension mishandled by mfi_${f77}$")
+        call assert(info_mfi == 0 .and. all(abs(VL_big(1:N,:) - VL_rf) < sqrt(epsilon(1.0_wp))) .and. &
+            all(VL_big(N+1,:) == 0.0_wp), "leading dimension mishandled by mfi_${f77}$")
     end block
 
     ! n=0 is a valid empty problem
@@ -187,7 +187,7 @@ subroutine test_${f77 + suffix}$
 #:else
         call mfi_${f77}$(A_bad, B_in, ALPHAR, ALPHAI, BETA, info=info_mfi)
 #:endif
-        call assert(info_mfi == -1001 .and. all(A_bad == 1.0_wp), &
+        call assert(info_mfi == -1001 .and. all(A_bad == 1.0_wp) .and. all(B_in == B), &
             "short a not rejected by mfi_${f77}$")
     end block
 
@@ -211,6 +211,25 @@ subroutine test_${f77 + suffix}$
 #:endif
         call assert(info_mfi == -1001 .and. all(A_in == A) .and. all(B_in == B), &
             "short eigenvalues not rejected by mfi_${f77}$")
+    end block
+
+    ! n=1 scalar edge
+    block
+        ${type(wp)}$ :: A1(1,1), B1(1,1)
+        integer :: info1
+#:if wp in ['c','z']
+        ${type(wp)}$ :: ALPHA1(1), BETA1(1)
+#:else
+        ${real(wp)}$ :: AR1(1), AI1(1), BE1(1)
+#:endif
+        A1 = 2.0_wp
+        B1 = 1.0_wp
+#:if wp in ['c','z']
+        call mfi_${f77}$(A1, B1, ALPHA1, BETA1, info=info1)
+#:else
+        call mfi_${f77}$(A1, B1, AR1, AI1, BE1, info=info1)
+#:endif
+        call assert(info1 == 0, "n=1 should succeed for mfi_${f77}$")
     end block
 
     ! A singular B yields infinite eigenvalues (beta = 0)
