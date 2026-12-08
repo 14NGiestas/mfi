@@ -448,6 +448,62 @@ interface mfi_sysv
     module procedure :: mfi_csysv
     module procedure :: mfi_zsysv
 end interface
+!> Generic modern interface for STEV.
+!> Supports s, d.
+!> See also:
+!> [[f77_stev:sstev]], [[f77_stev:dstev]].
+interface mfi_stev
+    module procedure :: mfi_sstev
+    module procedure :: mfi_dstev
+end interface
+!> Generic modern interface for SYEV.
+!> Supports s, d.
+!> See also:
+!> [[f77_syev:ssyev]], [[f77_syev:dsyev]].
+interface mfi_syev
+    module procedure :: mfi_ssyev
+    module procedure :: mfi_dsyev
+end interface
+!> Generic modern interface for HEEV.
+!> Supports c, z.
+!> See also:
+!> [[f77_heev:cheev]], [[f77_heev:zheev]].
+interface mfi_heev
+    module procedure :: mfi_cheev
+    module procedure :: mfi_zheev
+end interface
+!> Generic modern interface for SBEV.
+!> Supports s, d.
+!> See also:
+!> [[f77_sbev:ssbev]], [[f77_sbev:dsbev]].
+interface mfi_sbev
+    module procedure :: mfi_ssbev
+    module procedure :: mfi_dsbev
+end interface
+!> Generic modern interface for HBEV.
+!> Supports c, z.
+!> See also:
+!> [[f77_hbev:chbev]], [[f77_hbev:zhbev]].
+interface mfi_hbev
+    module procedure :: mfi_chbev
+    module procedure :: mfi_zhbev
+end interface
+!> Generic modern interface for SPEV.
+!> Supports s, d.
+!> See also:
+!> [[f77_spev:sspev]], [[f77_spev:dspev]].
+interface mfi_spev
+    module procedure :: mfi_sspev
+    module procedure :: mfi_dspev
+end interface
+!> Generic modern interface for HPEV.
+!> Supports c, z.
+!> See also:
+!> [[f77_hpev:chpev]], [[f77_hpev:zhpev]].
+interface mfi_hpev
+    module procedure :: mfi_chpev
+    module procedure :: mfi_zhpev
+end interface
 
 contains
 
@@ -7819,6 +7875,990 @@ pure subroutine mfi_zsysv(a, b, ipiv, uplo, info)
         info = local_info
     else if (local_info /= 0) then
         call mfi_error('f77_sysv', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_stev:f77_stev]].
+!> See also: [[mfi_stev]], [[f77_stev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a real
+!> symmetric tridiagonal matrix.
+pure subroutine mfi_sstev(d, e, z, jobz, info)
+    real(REAL32), intent(inout) :: d(:)
+    real(REAL32), intent(inout) :: e(:)
+    real(REAL32), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    integer, intent(out), optional :: info
+    integer :: local_info
+    real(REAL32), allocatable :: work(:)
+    real(REAL32) :: s_z(1,1)
+    integer :: n, ldz, allocation_status, deallocation_status
+    n = size(d)
+    if (size(e) < max(0,n-1)) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (index('NnVv', local_jobz) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (local_jobz == 'V' .or. local_jobz == 'v') then
+        allocate(work(max(1,2*n-2)), stat=allocation_status)
+    else
+        allocate(work(1), stat=allocation_status)
+    end if
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+        ldz = max(1,size(z,1))
+        call f77_stev(local_jobz, n, d, e, z, ldz, work, local_info)
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+    else
+        call f77_stev(local_jobz, n, d, e, s_z, 1, work, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_stev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_stev:f77_stev]].
+!> See also: [[mfi_stev]], [[f77_stev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a real
+!> symmetric tridiagonal matrix.
+pure subroutine mfi_dstev(d, e, z, jobz, info)
+    real(REAL64), intent(inout) :: d(:)
+    real(REAL64), intent(inout) :: e(:)
+    real(REAL64), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    integer, intent(out), optional :: info
+    integer :: local_info
+    real(REAL64), allocatable :: work(:)
+    real(REAL64) :: s_z(1,1)
+    integer :: n, ldz, allocation_status, deallocation_status
+    n = size(d)
+    if (size(e) < max(0,n-1)) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (index('NnVv', local_jobz) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (local_jobz == 'V' .or. local_jobz == 'v') then
+        allocate(work(max(1,2*n-2)), stat=allocation_status)
+    else
+        allocate(work(1), stat=allocation_status)
+    end if
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+        ldz = max(1,size(z,1))
+        call f77_stev(local_jobz, n, d, e, z, ldz, work, local_info)
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+    else
+        call f77_stev(local_jobz, n, d, e, s_z, 1, work, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_stev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_syev:f77_syev]].
+!> See also: [[mfi_syev]], [[f77_syev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix.
+pure subroutine mfi_ssyev(a, w, jobz, uplo, info)
+    integer, parameter :: wp = REAL32
+    real(REAL32), intent(inout) :: a(:,:)
+    real(REAL32), intent(out) :: w(:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, lda, lwork, allocation_status, deallocation_status
+    real(REAL32), pointer :: work(:)
+    real(REAL32), pointer :: rwork(:)
+    real(REAL32) :: s_work(1)
+    work => null()
+    rwork => null()
+    lda = max(1,size(a,1))
+    n = size(a,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call f77_syev(local_jobz, local_uplo, n, a, lda, w, s_work, lwork, local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_syev(local_jobz, local_uplo, n, a, lda, w, work, lwork, local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_syev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_syev:f77_syev]].
+!> See also: [[mfi_syev]], [[f77_syev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix.
+pure subroutine mfi_dsyev(a, w, jobz, uplo, info)
+    integer, parameter :: wp = REAL64
+    real(REAL64), intent(inout) :: a(:,:)
+    real(REAL64), intent(out) :: w(:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, lda, lwork, allocation_status, deallocation_status
+    real(REAL64), pointer :: work(:)
+    real(REAL64), pointer :: rwork(:)
+    real(REAL64) :: s_work(1)
+    work => null()
+    rwork => null()
+    lda = max(1,size(a,1))
+    n = size(a,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call f77_syev(local_jobz, local_uplo, n, a, lda, w, s_work, lwork, local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_syev(local_jobz, local_uplo, n, a, lda, w, work, lwork, local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_syev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_heev:f77_heev]].
+!> See also: [[mfi_heev]], [[f77_heev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix.
+pure subroutine mfi_cheev(a, w, jobz, uplo, info)
+    integer, parameter :: wp = REAL32
+    complex(REAL32), intent(inout) :: a(:,:)
+    real(REAL32), intent(out) :: w(:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, lda, lwork, allocation_status, deallocation_status
+    complex(REAL32), pointer :: work(:)
+    real(REAL32), pointer :: rwork(:)
+    complex(REAL32) :: s_work(1)
+    work => null()
+    rwork => null()
+    lda = max(1,size(a,1))
+    n = size(a,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    allocate(rwork(max(1,3*n-2)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call f77_heev(local_jobz, local_uplo, n, a, lda, w, s_work, lwork, rwork, local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_heev(local_jobz, local_uplo, n, a, lda, w, work, lwork, rwork, local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_heev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_heev:f77_heev]].
+!> See also: [[mfi_heev]], [[f77_heev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix.
+pure subroutine mfi_zheev(a, w, jobz, uplo, info)
+    integer, parameter :: wp = REAL64
+    complex(REAL64), intent(inout) :: a(:,:)
+    real(REAL64), intent(out) :: w(:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, lda, lwork, allocation_status, deallocation_status
+    complex(REAL64), pointer :: work(:)
+    real(REAL64), pointer :: rwork(:)
+    complex(REAL64) :: s_work(1)
+    work => null()
+    rwork => null()
+    lda = max(1,size(a,1))
+    n = size(a,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    allocate(rwork(max(1,3*n-2)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call f77_heev(local_jobz, local_uplo, n, a, lda, w, s_work, lwork, rwork, local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_heev(local_jobz, local_uplo, n, a, lda, w, work, lwork, rwork, local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_heev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_sbev:f77_sbev]].
+!> See also: [[mfi_sbev]], [[f77_sbev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian band matrix.
+pure subroutine mfi_ssbev(ab, w, z, jobz, uplo, info)
+    real(REAL32), intent(inout) :: ab(:,:)
+    real(REAL32), intent(out) :: w(:)
+    real(REAL32), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, kd, ldab, ldz, allocation_status, deallocation_status
+    real(REAL32), allocatable :: work(:)
+    real(REAL32), pointer :: rwork(:)
+    real(REAL32) :: s_z(1,1)
+    rwork => null()
+    n = size(ab,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    kd = size(ab,1) - 1
+    ldab = max(1,size(ab,1))
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+        goto 404
+    end if
+    if (n == 0) then
+        local_info = 0
+        goto 404
+    end if
+    allocate(work(max(1,2*n,3*n-2)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        ldz = max(1,size(z,1))
+        call f77_sbev(local_jobz, local_uplo, n, kd, ab, ldab, w, z, ldz, work, local_info)
+    else
+        call f77_sbev(local_jobz, local_uplo, n, kd, ab, ldab, w, s_z, 1, work, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_sbev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_sbev:f77_sbev]].
+!> See also: [[mfi_sbev]], [[f77_sbev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian band matrix.
+pure subroutine mfi_dsbev(ab, w, z, jobz, uplo, info)
+    real(REAL64), intent(inout) :: ab(:,:)
+    real(REAL64), intent(out) :: w(:)
+    real(REAL64), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, kd, ldab, ldz, allocation_status, deallocation_status
+    real(REAL64), allocatable :: work(:)
+    real(REAL64), pointer :: rwork(:)
+    real(REAL64) :: s_z(1,1)
+    rwork => null()
+    n = size(ab,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    kd = size(ab,1) - 1
+    ldab = max(1,size(ab,1))
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+        goto 404
+    end if
+    if (n == 0) then
+        local_info = 0
+        goto 404
+    end if
+    allocate(work(max(1,2*n,3*n-2)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        ldz = max(1,size(z,1))
+        call f77_sbev(local_jobz, local_uplo, n, kd, ab, ldab, w, z, ldz, work, local_info)
+    else
+        call f77_sbev(local_jobz, local_uplo, n, kd, ab, ldab, w, s_z, 1, work, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_sbev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_hbev:f77_hbev]].
+!> See also: [[mfi_hbev]], [[f77_hbev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian band matrix.
+pure subroutine mfi_chbev(ab, w, z, jobz, uplo, info)
+    complex(REAL32), intent(inout) :: ab(:,:)
+    real(REAL32), intent(out) :: w(:)
+    complex(REAL32), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, kd, ldab, ldz, allocation_status, deallocation_status
+    complex(REAL32), allocatable :: work(:)
+    real(REAL32), pointer :: rwork(:)
+    complex(REAL32) :: s_z(1,1)
+    rwork => null()
+    n = size(ab,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    kd = size(ab,1) - 1
+    ldab = max(1,size(ab,1))
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+        goto 404
+    end if
+    if (n == 0) then
+        local_info = 0
+        goto 404
+    end if
+    allocate(work(max(1,2*n,3*n-2)), stat=allocation_status)
+    if (allocation_status == 0) &
+        allocate(rwork(max(1,3*n-2)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        ldz = max(1,size(z,1))
+        call f77_hbev(local_jobz, local_uplo, n, kd, ab, ldab, w, z, ldz, work, rwork, local_info)
+    else
+        call f77_hbev(local_jobz, local_uplo, n, kd, ab, ldab, w, s_z, 1, work, rwork, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_hbev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_hbev:f77_hbev]].
+!> See also: [[mfi_hbev]], [[f77_hbev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian band matrix.
+pure subroutine mfi_zhbev(ab, w, z, jobz, uplo, info)
+    complex(REAL64), intent(inout) :: ab(:,:)
+    real(REAL64), intent(out) :: w(:)
+    complex(REAL64), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, kd, ldab, ldz, allocation_status, deallocation_status
+    complex(REAL64), allocatable :: work(:)
+    real(REAL64), pointer :: rwork(:)
+    complex(REAL64) :: s_z(1,1)
+    rwork => null()
+    n = size(ab,2)
+    if (size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    kd = size(ab,1) - 1
+    ldab = max(1,size(ab,1))
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+        goto 404
+    end if
+    if (n == 0) then
+        local_info = 0
+        goto 404
+    end if
+    allocate(work(max(1,2*n,3*n-2)), stat=allocation_status)
+    if (allocation_status == 0) &
+        allocate(rwork(max(1,3*n-2)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        ldz = max(1,size(z,1))
+        call f77_hbev(local_jobz, local_uplo, n, kd, ab, ldab, w, z, ldz, work, rwork, local_info)
+    else
+        call f77_hbev(local_jobz, local_uplo, n, kd, ab, ldab, w, s_z, 1, work, rwork, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_hbev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_spev:f77_spev]].
+!> See also: [[mfi_spev]], [[f77_spev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix in packed storage. The problem size is
+!> taken from the size of W.
+pure subroutine mfi_sspev(ap, w, z, jobz, uplo, info)
+    real(REAL32), intent(inout) :: ap(:)
+    real(REAL32), intent(out) :: w(:)
+    real(REAL32), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, ldz, allocation_status, deallocation_status
+    real(REAL32), allocatable :: work(:)
+    real(REAL32), pointer :: rwork(:)
+    real(REAL32) :: s_z(1,1)
+    rwork => null()
+    n = size(w)
+    if (int(size(ap),int64) < int(n,int64)*(int(n,int64)+1)/2) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+        goto 404
+    end if
+    allocate(work(max(1,3*n)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        ldz = max(1,size(z,1))
+        call f77_spev(local_jobz, local_uplo, n, ap, w, z, ldz, work, local_info)
+    else
+        call f77_spev(local_jobz, local_uplo, n, ap, w, s_z, 1, work, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_spev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_spev:f77_spev]].
+!> See also: [[mfi_spev]], [[f77_spev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix in packed storage. The problem size is
+!> taken from the size of W.
+pure subroutine mfi_dspev(ap, w, z, jobz, uplo, info)
+    real(REAL64), intent(inout) :: ap(:)
+    real(REAL64), intent(out) :: w(:)
+    real(REAL64), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, ldz, allocation_status, deallocation_status
+    real(REAL64), allocatable :: work(:)
+    real(REAL64), pointer :: rwork(:)
+    real(REAL64) :: s_z(1,1)
+    rwork => null()
+    n = size(w)
+    if (int(size(ap),int64) < int(n,int64)*(int(n,int64)+1)/2) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+        goto 404
+    end if
+    allocate(work(max(1,3*n)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        ldz = max(1,size(z,1))
+        call f77_spev(local_jobz, local_uplo, n, ap, w, z, ldz, work, local_info)
+    else
+        call f77_spev(local_jobz, local_uplo, n, ap, w, s_z, 1, work, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_spev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_hpev:f77_hpev]].
+!> See also: [[mfi_hpev]], [[f77_hpev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix in packed storage. The problem size is
+!> taken from the size of W.
+pure subroutine mfi_chpev(ap, w, z, jobz, uplo, info)
+    complex(REAL32), intent(inout) :: ap(:)
+    real(REAL32), intent(out) :: w(:)
+    complex(REAL32), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, ldz, allocation_status, deallocation_status
+    complex(REAL32), allocatable :: work(:)
+    real(REAL32), pointer :: rwork(:)
+    complex(REAL32) :: s_z(1,1)
+    rwork => null()
+    n = size(w)
+    if (int(size(ap),int64) < int(n,int64)*(int(n,int64)+1)/2) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+        goto 404
+    end if
+    allocate(work(max(1,3*n)), stat=allocation_status)
+    if (allocation_status == 0) &
+        allocate(rwork(max(1,3*n-2)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        ldz = max(1,size(z,1))
+        call f77_hpev(local_jobz, local_uplo, n, ap, w, z, ldz, work, rwork, local_info)
+    else
+        call f77_hpev(local_jobz, local_uplo, n, ap, w, s_z, 1, work, rwork, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_hpev', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_hpev:f77_hpev]].
+!> See also: [[mfi_hpev]], [[f77_hpev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix in packed storage. The problem size is
+!> taken from the size of W.
+pure subroutine mfi_zhpev(ap, w, z, jobz, uplo, info)
+    complex(REAL64), intent(inout) :: ap(:)
+    real(REAL64), intent(out) :: w(:)
+    complex(REAL64), intent(out), optional :: z(:,:)
+    character, intent(in), optional :: jobz
+    character :: local_jobz
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, ldz, allocation_status, deallocation_status
+    complex(REAL64), allocatable :: work(:)
+    real(REAL64), pointer :: rwork(:)
+    complex(REAL64) :: s_z(1,1)
+    rwork => null()
+    n = size(w)
+    if (int(size(ap),int64) < int(n,int64)*(int(n,int64)+1)/2) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(jobz)) then
+        local_jobz = jobz
+    else
+        local_jobz = 'N'
+    end if
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if ((local_jobz == 'V' .or. local_jobz == 'v') .and. n > 0 .and. &
+            (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+    else if (n > 0 .and. (local_jobz == 'V' .or. local_jobz == 'v')) then
+        local_info = -1001
+        goto 404
+    end if
+    allocate(work(max(1,3*n)), stat=allocation_status)
+    if (allocation_status == 0) &
+        allocate(rwork(max(1,3*n-2)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        ldz = max(1,size(z,1))
+        call f77_hpev(local_jobz, local_uplo, n, ap, w, z, ldz, work, rwork, local_info)
+    else
+        call f77_hpev(local_jobz, local_uplo, n, ap, w, s_z, 1, work, rwork, local_info)
+    end if
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info /= 0) then
+        call mfi_error('f77_hpev', local_info)
     end if
 end subroutine
 
