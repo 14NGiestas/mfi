@@ -9,7 +9,7 @@ subroutine test_${f77 + suffix}$
     integer, parameter :: N = 4
     ${real(wp)}$ :: D(N), E(N-1), W(N), W_rf(N), W_mfi(N)
     ${real(wp)}$ :: D_in(N), E_in(N-1)
-    ${real(wp)}$ :: Z(N,N)
+    ${real(wp)}$ :: Z(N,N), Z_short(N,N-1)
     ${real(wp)}$ :: E_short(1)
     integer :: info, info_rf, info_mfi
 
@@ -58,6 +58,10 @@ subroutine test_${f77 + suffix}$
     E_in = E
     call mfi_${f77}$(D_in, E_in, jobz='V', info=info_mfi)
     call assert(info_mfi == -1001, "jobz='V' without z not rejected by mfi_${f77}$")
+
+    Z_short = 0.0_wp
+    call mfi_${f77}$(D_in, E_in, Z_short, jobz='V', info=info_mfi)
+    call assert(info_mfi == -1001, "short z not rejected by mfi_${f77}$")
 
     D_in = D
     call mfi_${f77}$(D_in, E_short, info=info_mfi)

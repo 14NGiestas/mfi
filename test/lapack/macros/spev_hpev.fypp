@@ -10,7 +10,7 @@ subroutine test_${f77 + suffix}$
     ${type(wp)}$ :: AP(NP), AP_in(NP)
     ${real(wp)}$ :: W(N), W_rf(N), W_mfi(N)
     ${type(wp)}$ :: AP_short(NP-1)
-    ${type(wp)}$ :: Z(N,N)
+    ${type(wp)}$ :: Z(N,N), Z_short(N,N-1)
     ${real(wp)}$, allocatable :: rwork(:)
     ${type(wp)}$ :: Z_dummy(1,1)
     ${type(wp)}$, allocatable :: work(:)
@@ -70,6 +70,10 @@ subroutine test_${f77 + suffix}$
     AP_in = AP
     call mfi_${f77}$(AP_in, W_mfi, jobz='V', info=info_mfi)
     call assert(info_mfi == -1001, "jobz='V' without z not rejected by mfi_${f77}$")
+
+    Z_short = 0.0_wp
+    call mfi_${f77}$(AP_in, W_mfi, Z_short, jobz='V', info=info_mfi)
+    call assert(info_mfi == -1001, "short z not rejected by mfi_${f77}$")
 
     AP_short = 0.0_wp
     call mfi_${f77}$(AP_short, W_mfi, info=info_mfi)
