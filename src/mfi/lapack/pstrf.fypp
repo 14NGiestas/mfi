@@ -47,6 +47,7 @@ pure subroutine ${MFI_NAME}$(a, piv, rank, tol, uplo, info)
 
     ! Error handling
  404 continue
+    if (n == 0) local_rank = 0
     if (allocated(work)) deallocate(work, stat=deallocation_status)
     if (.not. present(piv) .and. associated(local_piv)) &
         deallocate(local_piv, stat=deallocation_status)
