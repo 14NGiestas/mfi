@@ -1,0 +1,15 @@
+#:def pstrf(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the Cholesky factorization with complete pivoting
+!> of a symmetric/Hermitian positive semidefinite matrix.
+pure subroutine ${NAME}$(uplo, n, a, lda, piv, rank, tol, work, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character,    in, uplo)
+@:args(${type(wp)}$,  inout, a(lda,*))
+@:args(${type(wp)}$,    out, work(*))
+@:args(${real(wp)}$,     in, tol)
+@:args(integer,      out, piv(*), rank, info)
+@:args(integer,       in, n, lda)
+end subroutine
+#:enddef

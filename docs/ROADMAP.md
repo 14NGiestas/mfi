@@ -44,7 +44,7 @@ drivers.
 | Hessenberg/Schur | ?gehrd, ?hseqr, ?hsein, ?hgeqz |
 | Eigenvectors / invariant subspaces | ?trevc, ?trsna, ?trsen, ?trsyl, ?tgevc, ?tgsen, ?tgsyl |
 | RZ factorization | ?tzrzf, ?ormrz, ?unmrz |
-| Cholesky with pivoting | ?pstrf, ?pstf2 |
+| Cholesky with pivoting | ?pstf2 |
 | SVD extras | ?gesvj, ?gesvdq, ?gesvdx, ?bdsvdx |
 | Generalized eigen reduction | ?hegst, ?hbgst, ?hpgst, ?sygst, ?sbgst, ?spgst |
 
