@@ -101,10 +101,45 @@ subroutine test_${f77 + suffix}$
                 "different results for ${mfi}$")
 #:endif
 
+    ! JOBVL and JOBVR are independent
+    A_in = A
+    VL = 0.0_wp
+#:if wp in ['c','z']
+    call mfi_${f77}$(A_in, W, VL, info=info_mfi)
+#:else
+    call mfi_${f77}$(A_in, WR, WI, VL, info=info_mfi)
+#:endif
+    call assert(info_mfi == 0 .and. all(abs(VL - VL_rf) < sqrt(epsilon(1.0_wp))), &
+        "VL-only results differ for mfi_${f77}$")
+    A_in = A
+    VR = 0.0_wp
+#:if wp in ['c','z']
+    call mfi_${f77}$(A_in, W, vr=VR, info=info_mfi)
+#:else
+    call mfi_${f77}$(A_in, WR, WI, vr=VR, info=info_mfi)
+#:endif
+    call assert(info_mfi == 0 .and. all(abs(VR - VR_rf) < sqrt(epsilon(1.0_wp))), &
+        "VR-only results differ for mfi_${f77}$")
+
+    ! The leading dimension comes from the array, not its second extent
+    block
+        ${type(wp)}$ :: VL_big(N+1,N)
+        A_in = A
+        VL_big = 0.0_wp
+#:if wp in ['c','z']
+        call mfi_${f77}$(A_in, W, VL_big, info=info_mfi)
+#:else
+        call mfi_${f77}$(A_in, WR, WI, VL_big, info=info_mfi)
+#:endif
+        call assert(info_mfi == 0 .and. all(abs(VL_big(1:N,:) - VL_rf) < sqrt(epsilon(1.0_wp))), &
+            "leading dimension mishandled by mfi_${f77}$")
+    end block
+
     ! Undersized eigenvector buffer must be rejected
     block
-        ${type(wp)}$ :: VL_bad(1,1)
+        ${type(wp)}$ :: VL_bad(1,1), VL_bad2(N,1)
         VL_bad = 0.0_wp
+        VL_bad2 = 0.0_wp
         A_in = A
 #:if wp in ['c','z']
         call mfi_${f77}$(A_in, W, VL_bad, info=info_mfi)
@@ -113,6 +148,14 @@ subroutine test_${f77 + suffix}$
 #:endif
         call assert(info_mfi == -1001 .and. all(A_in == A), &
             "undersized vl not rejected by mfi_${f77}$")
+        A_in = A
+#:if wp in ['c','z']
+        call mfi_${f77}$(A_in, W, VL_bad2, info=info_mfi)
+#:else
+        call mfi_${f77}$(A_in, WR, WI, VL_bad2, info=info_mfi)
+#:endif
+        call assert(info_mfi == -1001 .and. all(A_in == A), &
+            "short vl columns not rejected by mfi_${f77}$")
     end block
 
     ! Short eigenvalue buffer must be rejected
@@ -126,6 +169,10 @@ subroutine test_${f77 + suffix}$
         ${real(wp)}$ :: WR_short(1), WI_short(1)
         WR_short = 0.0_wp
         WI_short = 0.0_wp
+        A_in = A
+        call mfi_${f77}$(A_in, WR_short, WI, info=info_mfi)
+        call assert(info_mfi == -1001 .and. all(A_in == A), &
+            "short wr not rejected by mfi_${f77}$")
         A_in = A
         call mfi_${f77}$(A_in, WR_short, WI_short, info=info_mfi)
 #:endif

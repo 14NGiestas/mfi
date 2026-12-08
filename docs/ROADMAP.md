@@ -12,7 +12,7 @@ Regenerate the source listing with:
 gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | grep -E '\.(f|f90)$'
 ```
 
-**Summary:** 697 LAPACK base routines · 51 covered by MFI · 646 missing · 234 of the missing are auxiliary helpers.
+**Summary:** 697 LAPACK base routines · 52 covered by MFI · 645 missing · 234 of the missing are auxiliary helpers.
 
 (`docs/COVERAGE.md` also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
 
@@ -64,3 +64,4 @@ implementation details and are not planned for wrapping.
 - Constrained least squares / linear model: `?gglse`, `?ggglm` (F77 interfaces).
 - `?lartg` plane-rotation generation, exposed as `mfi_lartg`.
 - `?gesdd` divide-and-conquer SVD.
+- `?geev` general eigenproblem driver.

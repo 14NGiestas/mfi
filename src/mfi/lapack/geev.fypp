@@ -3,8 +3,15 @@
 !> Computes eigenvalues and, optionally, left and/or right eigenvectors of
 !> a general matrix. For real types the eigenvalues are returned as
 !> `wr` (real part) and `wi` (imaginary part); for complex types as `w`.
-!> `vl`/`vr` are computed only when present. `info` follows the LAPACK
-!> convention; MFI's own errors are `-1000` (allocation) and `-1001`.
+!>
+!> `A` is overwritten. `vl`/`vr` are computed only when present and must be
+!> at least `n x n`; for real types the eigenvectors of a conjugate pair
+!> `wr(j) +/- i wi(j)` are stored packed: column `j` holds the real part and
+!> column `j+1` the imaginary part.
+!>
+!> `info` follows the LAPACK convention (negative: invalid argument,
+!> positive: the QR algorithm failed to converge); MFI's own errors are
+!> `-1000` (allocation failure) and `-1001` (invalid wrapper argument).
 #:if wp in ['c','z']
 pure subroutine ${MFI_NAME}$(a, w, vl, vr, info)
 #:else
@@ -35,6 +42,10 @@ pure subroutine ${MFI_NAME}$(a, wr, wi, vl, vr, info)
     n = size(a,2)
     lda = max(1,size(a,1))
     local_info = 0
+    if (size(a,1) < max(1,n)) then
+        local_info = -1001
+        goto 404
+    end if
     allocation_status = 0
 #:if wp in ['c','z']
     if (size(w) < n) then
@@ -48,7 +59,7 @@ pure subroutine ${MFI_NAME}$(a, wr, wi, vl, vr, info)
     end if
 #:endif
     if (present(vl)) then
-        if (size(vl,1) < max(1,n) .or. size(vl,2) < n) then
+        if (size(vl,1) < n .or. size(vl,2) < n) then
             local_info = -1001
             goto 404
         end if
@@ -61,7 +72,7 @@ pure subroutine ${MFI_NAME}$(a, wr, wi, vl, vr, info)
         ldvl = 1
     end if
     if (present(vr)) then
-        if (size(vr,1) < max(1,n) .or. size(vr,2) < n) then
+        if (size(vr,1) < n .or. size(vr,2) < n) then
             local_info = -1001
             goto 404
         end if
