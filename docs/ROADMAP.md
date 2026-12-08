@@ -40,7 +40,7 @@ drivers.
 | Family | Missing routines |
 |--------|------------------|
 | Tall-skinny QR (TSQR) | ?gelq, ?gelqf, ?gelqt, ?gemqr, ?gemqrt, ?geqr, ?geqrt, ?getsqrhrt, ?orgtsqr, ?ungtsqr |
-| Pivoted QR | ?geqp3, ?geqp3rk |
+| Pivoted QR | ?geqp3rk |
 | Hessenberg/Schur | ?gehrd, ?hseqr, ?hsein, ?hgeqz |
 | Eigenvectors / invariant subspaces | ?trevc, ?trsna, ?trsen, ?trsyl, ?tgevc, ?tgsen, ?tgsyl |
 | RZ factorization | ?tzrzf, ?ormrz, ?unmrz |

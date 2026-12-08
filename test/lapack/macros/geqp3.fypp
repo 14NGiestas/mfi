@@ -1,0 +1,89 @@
+#:def geqp3(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 4, N = 3, K = min(M,N)
+    ${type(wp)}$ :: A(M,N), A_in(M,N), A_rf(M,N)
+    ${type(wp)}$ :: TAU(K), TAU_rf(K), TAU_mfi(K)
+    integer :: JPVT(N), JPVT_rf(N), JPVT_mfi(N)
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: info, info_rf, info_mfi, lwork
+#:if wp in ['c','z']
+    ${real(wp)}$, allocatable :: rwork(:)
+#:endif
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    A = reshape([1.0_wp, 4.0_wp, 7.0_wp, 1.0_wp, &
+                 2.0_wp, 5.0_wp, 8.0_wp, 0.0_wp, &
+                 3.0_wp, 6.0_wp, 10.0_wp, 1.0_wp], [M,N])
+    JPVT = 0
+
+    ! Test f77 interface - workspace query and actual call
+    A_in = A
+    JPVT_rf = JPVT
+#:if wp in ['c','z']
+    allocate(rwork(2*N))
+#:endif
+    allocate(work(1))
+    lwork = -1
+    call ${f77}$(M, N, A_in, M, JPVT_rf, TAU_rf, work, lwork${', rwork' if wp in ['c','z'] else ''}$, info)
+    call assert(info == 0, "workspace query failed for ${f77}$")
+    lwork = int(real(work(1), wp))
+    deallocate(work)
+    allocate(work(max(1, lwork)))
+    A_in = A
+    JPVT_rf = JPVT
+    call ${f77}$(M, N, A_in, M, JPVT_rf, TAU_rf, work, lwork${', rwork' if wp in ['c','z'] else ''}$, info)
+    A_rf = A_in
+    info_rf = info
+    deallocate(work)
+#:if wp in ['c','z']
+    deallocate(rwork)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface (jpvt present, tau omitted)
+    A_in = A
+    JPVT_mfi = JPVT
+    call mfi_${f77}$(A_in, JPVT_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(JPVT_mfi == JPVT_rf), "different results for mfi_${f77}$")
+
+    ! Test mfi interface (full form, tau present)
+    A_in = A
+    JPVT_mfi = JPVT
+    TAU_mfi = 0.0_wp
+    call ${mfi}$(A_in, JPVT_mfi, TAU_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(JPVT_mfi == JPVT_rf) .and. &
+                all(abs(TAU_mfi - TAU_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+
+    ! Test mfi interface with jpvt and tau omitted (internal allocation)
+    A_in = A
+    call mfi_${f77}$(A_in, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$ without jpvt/tau")
+
+    ! Short jpvt must be rejected
+    block
+        integer :: JPVT_bad(1)
+        JPVT_bad = 0
+        A_in = A
+        call mfi_${f77}$(A_in, JPVT_bad, info=info_mfi)
+        call assert(info_mfi == -1001 .and. all(A_in == A), &
+            "short jpvt not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
