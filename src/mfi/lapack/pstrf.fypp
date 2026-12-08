@@ -23,7 +23,7 @@ pure subroutine ${MFI_NAME}$(a, piv, rank, tol, uplo, info)
     local_piv => null()
     n = size(a,2)
     lda = max(1,size(a,1))
-    local_rank = 0  ! LAPACK does not set RANK when N == 0
+    local_rank = 0
     if (present(piv)) then
         if (size(piv) < n) then
             local_info = -1001
@@ -47,7 +47,8 @@ pure subroutine ${MFI_NAME}$(a, piv, rank, tol, uplo, info)
 
     ! Error handling
  404 continue
-    if (n == 0) local_rank = 0
+    ! LAPACK leaves RANK undefined for N == 0 or on argument errors
+    if (n == 0 .or. local_info < 0) local_rank = 0
     if (allocated(work)) deallocate(work, stat=deallocation_status)
     if (.not. present(piv) .and. associated(local_piv)) &
         deallocate(local_piv, stat=deallocation_status)
