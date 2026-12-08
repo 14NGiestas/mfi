@@ -10,7 +10,9 @@ subroutine test_${f77 + suffix}$
     ${type(wp)}$ :: A(M,N), A_in(M,N)
     ${real(wp)}$ :: S(K), S_rf(K), S_mfi(K)
     ${type(wp)}$ :: U(M,K), U_rf(M,K), VT(K,N), VT_rf(K,N)
+#:if wp in ['c','z']
     ${real(wp)}$, allocatable :: rwork(:)
+#:endif
     ${type(wp)}$, allocatable :: work(:)
     integer, allocatable :: iwork(:)
     integer :: info, info_rf, info_mfi, lwork
@@ -45,10 +47,10 @@ subroutine test_${f77 + suffix}$
 #:else
     call ${f77}$('S', M, N, A_in, M, S, U_rf, M, VT_rf, K, work, lwork, iwork, info)
 #:endif
-    S_rf = S
     info_rf = info
     deallocate(work)
     call assert(info_rf == 0, "f77 ${f77}$ failed")
+    S_rf = S
 
     ! Test mfi interface (jobz='N', singular values only)
     A_in = A
@@ -78,6 +80,34 @@ subroutine test_${f77 + suffix}$
         call mfi_${f77}$(A_in, S_mfi, U_bad, jobz='S', info=info_mfi)
         call assert(info_mfi == -1001 .and. all(A_in == A), &
             "undersized u not rejected by mfi_${f77}$")
+    end block
+
+    ! jobz='A': full U and VT
+    block
+        ${type(wp)}$ :: U_A(M,M), VT_A(N,N)
+        A_in = A
+        S_mfi = 0.0_wp
+        call ${mfi}$(A_in, S_mfi, U_A, VT_A, jobz='A', info=info_mfi)
+        call assert(info_mfi == 0 .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
+            "jobz='A' results differ for ${mfi}$")
+        call assert(all(abs(matmul(U_A(:,1:K) * spread(S_mfi, 1, M), VT_A(1:K,:)) - A) &
+            < sqrt(epsilon(1.0_wp)) * maxval(abs(A))), "SVD reconstruction failed for jobz='A'")
+    end block
+
+    ! short S and undersized VT must be rejected
+    block
+        ${real(wp)}$ :: S_short(1)
+        ${type(wp)}$ :: VT_bad(1,1)
+        S_short = 0.0_wp
+        A_in = A
+        call mfi_${f77}$(A_in, S_short, info=info_mfi)
+        call assert(info_mfi == -1001 .and. all(A_in == A), &
+            "short s not rejected by mfi_${f77}$")
+        VT_bad = 0.0_wp
+        A_in = A
+        call mfi_${f77}$(A_in, S_mfi, U, VT_bad, jobz='S', info=info_mfi)
+        call assert(info_mfi == -1001 .and. all(A_in == A), &
+            "undersized vt not rejected by mfi_${f77}$")
     end block
 
     deallocate(iwork)
