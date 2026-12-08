@@ -40,6 +40,17 @@ subroutine test_${f77 + suffix}$
             "short tau not rejected by mfi_${f77}$")
     end block
 
+    ! Short jpvt must be rejected
+    block
+        ${type(wp)}$ :: A_in(4,3)
+        integer :: JPVT_bad(1)
+        A_in = A(1:4,1:3)
+        JPVT_bad = 0
+        call mfi_${f77}$(A_in, JPVT_bad, info=info_mfi)
+        call assert(info_mfi == -1001 .and. all(A_in == A), &
+            "short jpvt not rejected by mfi_${f77}$")
+    end block
+
     ! n=0 and n=1 are valid
     block
         ${type(wp)}$ :: A0(0,0), A1(1,1), TAU1(1)

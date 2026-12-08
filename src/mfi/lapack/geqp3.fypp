@@ -18,12 +18,16 @@ pure subroutine ${MFI_NAME}$(a, jpvt, tau, info)
     integer :: m, n, lda, lwork, allocation_status, deallocation_status
     integer, pointer :: local_jpvt(:)
     ${type(wp)}$, pointer :: local_tau(:), work(:)
+#:if wp in ['c','z']
     ${real(wp)}$, pointer :: rwork(:)
+#:endif
     ${type(wp)}$ :: s_work(1)
     local_jpvt => null()
     local_tau => null()
     work => null()
+#:if wp in ['c','z']
     rwork => null()
+#:endif
     m = size(a,1)
     n = size(a,2)
     lda = max(1,size(a,1))
@@ -80,7 +84,9 @@ pure subroutine ${MFI_NAME}$(a, jpvt, tau, info)
     ! Error handling
  404 continue
     if (associated(work)) deallocate(work, stat=deallocation_status)
+#:if wp in ['c','z']
     if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+#:endif
     if (.not. present(jpvt) .and. associated(local_jpvt)) &
         deallocate(local_jpvt, stat=deallocation_status)
     if (.not. present(tau) .and. associated(local_tau)) &
