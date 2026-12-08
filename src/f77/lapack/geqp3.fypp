@@ -1,0 +1,20 @@
+#:def geqp3(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes a QR factorization with column pivoting.
+#:if wp in ['c','z']
+pure subroutine ${NAME}$(m, n, a, lda, jpvt, tau, work, lwork, rwork, info)
+#:else
+pure subroutine ${NAME}$(m, n, a, lda, jpvt, tau, work, lwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(lda,*), work(*))
+@:args(${type(wp)}$,   out, tau(*))
+@:args(integer,   inout, jpvt(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:endif
+@:args(integer,     out, info)
+@:args(integer,      in, m, n, lda, lwork)
+end subroutine
+#:enddef

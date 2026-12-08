@@ -1,5 +1,6 @@
 #:mute
 #:include "common.fpp"
+#:include "src/mfi/lapack/geqp3.fypp"
 #:include "src/mfi/lapack/geqr2_gerq2.fypp"
 #:include "src/mfi/lapack/lartg.fypp"
 #:include "src/mfi/lapack/geqrf_gerqf.fypp"
@@ -42,6 +43,7 @@
 #:include "src/mfi/lapack/sbev_hbev.fypp"
 #:include "src/mfi/lapack/spev_hpev.fypp"
 #:set COLLECT = [                            &
+    ('?geqp3',  DEFAULT_TYPES, geqp3),       &
     ('?geqr2',  DEFAULT_TYPES, geqr2_gerq2), &
     ('?lartg',  DEFAULT_TYPES, lartg),       &
     ('?gerq2',  DEFAULT_TYPES, geqr2_gerq2), &
