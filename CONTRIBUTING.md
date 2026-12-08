@@ -180,6 +180,18 @@ All CUDA-dependent code must be wrapped:
 #endif
 ```
 
+### Error Reporting
+
+LAPACK/BLAS `INFO` follows the Fortran convention: **negative** values mean an
+invalid argument, **positive** values mean a numerical failure (rank
+deficiency, no convergence, singular matrix, ...). MFI wrappers:
+
+- return `INFO` unchanged when the optional `info` argument is present;
+- call `mfi_error` (XERBLA) only for MFI's own error codes, i.e.
+  `local_info <= -1000` (allocation failure `-1000`, invalid wrapper argument
+  `-1001`) - never for LAPACK's positive `INFO`. This matches the LAPACK95
+  reference interface.
+
 ### Purity
 
 All MFI BLAS wrappers (`mfi_gemm`, `mfi_gemv`, `mfi_trsm`, `mfi_trmm`) and all `bind(c)` CUDA/cuBLAS interfaces are `pure`. Do NOT remove `pure` — dependent projects call these from `pure` contexts.

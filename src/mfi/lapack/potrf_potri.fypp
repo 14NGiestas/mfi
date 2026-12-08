@@ -12,7 +12,7 @@ pure subroutine ${MFI_NAME}$(a, info, uplo)
     call ${F77_NAME}$(local_uplo,n,a,lda,local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('${F77_NAME}$', local_info)
     end if
 end subroutine
