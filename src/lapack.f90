@@ -550,7 +550,7 @@ pure subroutine mfi_sgeqr2(a, tau, info)
         deallocate(local_tau, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_geqr2', local_info)
     end if
 end subroutine
@@ -597,7 +597,7 @@ pure subroutine mfi_dgeqr2(a, tau, info)
         deallocate(local_tau, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_geqr2', local_info)
     end if
 end subroutine
@@ -644,7 +644,7 @@ pure subroutine mfi_cgeqr2(a, tau, info)
         deallocate(local_tau, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_geqr2', local_info)
     end if
 end subroutine
@@ -691,7 +691,7 @@ pure subroutine mfi_zgeqr2(a, tau, info)
         deallocate(local_tau, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_geqr2', local_info)
     end if
 end subroutine
@@ -810,7 +810,7 @@ pure subroutine mfi_sgerq2(a, tau, info)
         deallocate(local_tau, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gerq2', local_info)
     end if
 end subroutine
@@ -857,7 +857,7 @@ pure subroutine mfi_dgerq2(a, tau, info)
         deallocate(local_tau, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gerq2', local_info)
     end if
 end subroutine
@@ -904,7 +904,7 @@ pure subroutine mfi_cgerq2(a, tau, info)
         deallocate(local_tau, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gerq2', local_info)
     end if
 end subroutine
@@ -951,7 +951,7 @@ pure subroutine mfi_zgerq2(a, tau, info)
         deallocate(local_tau, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gerq2', local_info)
     end if
 end subroutine
@@ -1763,7 +1763,7 @@ pure subroutine mfi_chetrf(a, uplo, ipiv, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_hetrf', local_info)
     end if
 end subroutine
@@ -1839,7 +1839,7 @@ pure subroutine mfi_zhetrf(a, uplo, ipiv, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_hetrf', local_info)
     end if
 end subroutine
@@ -2235,7 +2235,7 @@ pure subroutine mfi_cheevr(a, w, jobz, uplo, range, vl, vu, il, iu, abstol, m, z
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_heevr', local_info)
     end if
 end subroutine
@@ -2385,7 +2385,7 @@ pure subroutine mfi_zheevr(a, w, jobz, uplo, range, vl, vu, il, iu, abstol, m, z
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_heevr', local_info)
     end if
 end subroutine
@@ -2499,7 +2499,7 @@ pure subroutine mfi_cheevx(a, w, uplo, z, vl, vu, il, iu, m, ifail, abstol, info
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_heevx', local_info)
     end if
 end subroutine
@@ -2613,7 +2613,7 @@ pure subroutine mfi_zheevx(a, w, uplo, z, vl, vu, il, iu, m, ifail, abstol, info
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_heevx', local_info)
     end if
 end subroutine
@@ -2667,7 +2667,7 @@ pure subroutine mfi_sgels(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gels', local_info)
     end if
 end subroutine
@@ -2721,7 +2721,7 @@ pure subroutine mfi_dgels(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gels', local_info)
     end if
 end subroutine
@@ -2775,7 +2775,7 @@ pure subroutine mfi_cgels(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gels', local_info)
     end if
 end subroutine
@@ -2829,7 +2829,7 @@ pure subroutine mfi_zgels(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gels', local_info)
     end if
 end subroutine
@@ -2910,7 +2910,7 @@ pure subroutine mfi_sgelss(a, b, s, rcond, rank, info)
     if (present(rank)) rank = local_rank
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelss', local_info)
     end if
 end subroutine
@@ -2991,7 +2991,7 @@ pure subroutine mfi_dgelss(a, b, s, rcond, rank, info)
     if (present(rank)) rank = local_rank
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelss', local_info)
     end if
 end subroutine
@@ -3077,7 +3077,7 @@ pure subroutine mfi_cgelss(a, b, s, rcond, rank, info)
     if (present(rank)) rank = local_rank
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelss', local_info)
     end if
 end subroutine
@@ -3163,7 +3163,7 @@ pure subroutine mfi_zgelss(a, b, s, rcond, rank, info)
     if (present(rank)) rank = local_rank
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelss', local_info)
     end if
 end subroutine
@@ -3217,7 +3217,7 @@ pure subroutine mfi_sgelst(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelst', local_info)
     end if
 end subroutine
@@ -3271,7 +3271,7 @@ pure subroutine mfi_dgelst(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelst', local_info)
     end if
 end subroutine
@@ -3325,7 +3325,7 @@ pure subroutine mfi_cgelst(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelst', local_info)
     end if
 end subroutine
@@ -3379,7 +3379,7 @@ pure subroutine mfi_zgelst(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelst', local_info)
     end if
 end subroutine
@@ -3433,7 +3433,7 @@ pure subroutine mfi_sgetsls(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_getsls', local_info)
     end if
 end subroutine
@@ -3487,7 +3487,7 @@ pure subroutine mfi_dgetsls(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_getsls', local_info)
     end if
 end subroutine
@@ -3541,7 +3541,7 @@ pure subroutine mfi_cgetsls(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_getsls', local_info)
     end if
 end subroutine
@@ -3595,7 +3595,7 @@ pure subroutine mfi_zgetsls(a, b, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_getsls', local_info)
     end if
 end subroutine
@@ -3678,7 +3678,7 @@ pure subroutine mfi_sgelsy(a, b, jpvt, rcond, rank, info)
     if (present(rank)) rank = local_rank
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelsy', local_info)
     end if
 end subroutine
@@ -3761,7 +3761,7 @@ pure subroutine mfi_dgelsy(a, b, jpvt, rcond, rank, info)
     if (present(rank)) rank = local_rank
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelsy', local_info)
     end if
 end subroutine
@@ -3849,7 +3849,7 @@ pure subroutine mfi_cgelsy(a, b, jpvt, rcond, rank, info)
     if (present(rank)) rank = local_rank
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelsy', local_info)
     end if
 end subroutine
@@ -3937,7 +3937,7 @@ pure subroutine mfi_zgelsy(a, b, jpvt, rcond, rank, info)
     if (present(rank)) rank = local_rank
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gelsy', local_info)
     end if
 end subroutine
@@ -3982,7 +3982,7 @@ pure subroutine mfi_sgglse(a, b, c, d, x, info)
     if (associated(work)) deallocate(work, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gglse', local_info)
     end if
 end subroutine
@@ -4027,7 +4027,7 @@ pure subroutine mfi_dgglse(a, b, c, d, x, info)
     if (associated(work)) deallocate(work, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gglse', local_info)
     end if
 end subroutine
@@ -4072,7 +4072,7 @@ pure subroutine mfi_cgglse(a, b, c, d, x, info)
     if (associated(work)) deallocate(work, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gglse', local_info)
     end if
 end subroutine
@@ -4117,7 +4117,7 @@ pure subroutine mfi_zgglse(a, b, c, d, x, info)
     if (associated(work)) deallocate(work, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gglse', local_info)
     end if
 end subroutine
@@ -4166,7 +4166,7 @@ pure subroutine mfi_sggglm(a, b, d, x, y, info)
     if (associated(work)) deallocate(work, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ggglm', local_info)
     end if
 end subroutine
@@ -4215,7 +4215,7 @@ pure subroutine mfi_dggglm(a, b, d, x, y, info)
     if (associated(work)) deallocate(work, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ggglm', local_info)
     end if
 end subroutine
@@ -4264,7 +4264,7 @@ pure subroutine mfi_cggglm(a, b, d, x, y, info)
     if (associated(work)) deallocate(work, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ggglm', local_info)
     end if
 end subroutine
@@ -4313,7 +4313,7 @@ pure subroutine mfi_zggglm(a, b, d, x, y, info)
     if (associated(work)) deallocate(work, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ggglm', local_info)
     end if
 end subroutine
@@ -4721,7 +4721,7 @@ pure subroutine mfi_sorgqr(a, tau, k, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_orgqr', local_info)
     end if
 end subroutine
@@ -4767,7 +4767,7 @@ pure subroutine mfi_dorgqr(a, tau, k, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_orgqr', local_info)
     end if
 end subroutine
@@ -4813,7 +4813,7 @@ pure subroutine mfi_sorgrq(a, tau, k, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_orgrq', local_info)
     end if
 end subroutine
@@ -4859,7 +4859,7 @@ pure subroutine mfi_dorgrq(a, tau, k, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_orgrq', local_info)
     end if
 end subroutine
@@ -4905,7 +4905,7 @@ pure subroutine mfi_cungqr(a, tau, k, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ungqr', local_info)
     end if
 end subroutine
@@ -4951,7 +4951,7 @@ pure subroutine mfi_zungqr(a, tau, k, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ungqr', local_info)
     end if
 end subroutine
@@ -4997,7 +4997,7 @@ pure subroutine mfi_cungrq(a, tau, k, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ungrq', local_info)
     end if
 end subroutine
@@ -5043,7 +5043,7 @@ pure subroutine mfi_zungrq(a, tau, k, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ungrq', local_info)
     end if
 end subroutine
@@ -5099,7 +5099,7 @@ pure subroutine mfi_sormqr(a, tau, c, side, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ormqr', local_info)
     end if
 end subroutine
@@ -5155,7 +5155,7 @@ pure subroutine mfi_dormqr(a, tau, c, side, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ormqr', local_info)
     end if
 end subroutine
@@ -5211,7 +5211,7 @@ pure subroutine mfi_sormrq(a, tau, c, side, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ormrq', local_info)
     end if
 end subroutine
@@ -5267,7 +5267,7 @@ pure subroutine mfi_dormrq(a, tau, c, side, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ormrq', local_info)
     end if
 end subroutine
@@ -5323,7 +5323,7 @@ pure subroutine mfi_cunmqr(a, tau, c, side, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_unmqr', local_info)
     end if
 end subroutine
@@ -5379,7 +5379,7 @@ pure subroutine mfi_zunmqr(a, tau, c, side, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_unmqr', local_info)
     end if
 end subroutine
@@ -5435,7 +5435,7 @@ pure subroutine mfi_cunmrq(a, tau, c, side, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_unmrq', local_info)
     end if
 end subroutine
@@ -5491,7 +5491,7 @@ pure subroutine mfi_zunmrq(a, tau, c, side, trans, info)
 404 continue
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_unmrq', local_info)
     end if
 end subroutine
@@ -5525,7 +5525,7 @@ pure subroutine mfi_sorg2r(a, tau, k, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_org2r', local_info)
     end if
 end subroutine
@@ -5559,7 +5559,7 @@ pure subroutine mfi_dorg2r(a, tau, k, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_org2r', local_info)
     end if
 end subroutine
@@ -5593,7 +5593,7 @@ pure subroutine mfi_cung2r(a, tau, k, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ung2r', local_info)
     end if
 end subroutine
@@ -5627,7 +5627,7 @@ pure subroutine mfi_zung2r(a, tau, k, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ung2r', local_info)
     end if
 end subroutine
@@ -5675,7 +5675,7 @@ pure subroutine mfi_sorm2r(a, tau, c, side, trans, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_orm2r', local_info)
     end if
 end subroutine
@@ -5723,7 +5723,7 @@ pure subroutine mfi_dorm2r(a, tau, c, side, trans, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_orm2r', local_info)
     end if
 end subroutine
@@ -5771,7 +5771,7 @@ pure subroutine mfi_cunm2r(a, tau, c, side, trans, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_unm2r', local_info)
     end if
 end subroutine
@@ -5819,7 +5819,7 @@ pure subroutine mfi_zunm2r(a, tau, c, side, trans, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_unm2r', local_info)
     end if
 end subroutine
@@ -5853,7 +5853,7 @@ pure subroutine mfi_sorgr2(a, tau, k, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_orgr2', local_info)
     end if
 end subroutine
@@ -5887,7 +5887,7 @@ pure subroutine mfi_dorgr2(a, tau, k, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_orgr2', local_info)
     end if
 end subroutine
@@ -5921,7 +5921,7 @@ pure subroutine mfi_cungr2(a, tau, k, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ungr2', local_info)
     end if
 end subroutine
@@ -5955,7 +5955,7 @@ pure subroutine mfi_zungr2(a, tau, k, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ungr2', local_info)
     end if
 end subroutine
@@ -6003,7 +6003,7 @@ pure subroutine mfi_sormr2(a, tau, c, side, trans, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ormr2', local_info)
     end if
 end subroutine
@@ -6051,7 +6051,7 @@ pure subroutine mfi_dormr2(a, tau, c, side, trans, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ormr2', local_info)
     end if
 end subroutine
@@ -6099,7 +6099,7 @@ pure subroutine mfi_cunmr2(a, tau, c, side, trans, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_unmr2', local_info)
     end if
 end subroutine
@@ -6147,7 +6147,7 @@ pure subroutine mfi_zunmr2(a, tau, c, side, trans, info)
     ! Error handling
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_unmr2', local_info)
     end if
 end subroutine
@@ -6171,7 +6171,7 @@ pure subroutine mfi_spotrf(a, info, uplo)
     call f77_potrf(local_uplo,n,a,lda,local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_potrf', local_info)
     end if
 end subroutine
@@ -6195,7 +6195,7 @@ pure subroutine mfi_dpotrf(a, info, uplo)
     call f77_potrf(local_uplo,n,a,lda,local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_potrf', local_info)
     end if
 end subroutine
@@ -6219,7 +6219,7 @@ pure subroutine mfi_cpotrf(a, info, uplo)
     call f77_potrf(local_uplo,n,a,lda,local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_potrf', local_info)
     end if
 end subroutine
@@ -6243,7 +6243,7 @@ pure subroutine mfi_zpotrf(a, info, uplo)
     call f77_potrf(local_uplo,n,a,lda,local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_potrf', local_info)
     end if
 end subroutine
@@ -6267,7 +6267,7 @@ pure subroutine mfi_spotri(a, info, uplo)
     call f77_potri(local_uplo,n,a,lda,local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_potri', local_info)
     end if
 end subroutine
@@ -6291,7 +6291,7 @@ pure subroutine mfi_dpotri(a, info, uplo)
     call f77_potri(local_uplo,n,a,lda,local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_potri', local_info)
     end if
 end subroutine
@@ -6315,7 +6315,7 @@ pure subroutine mfi_cpotri(a, info, uplo)
     call f77_potri(local_uplo,n,a,lda,local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_potri', local_info)
     end if
 end subroutine
@@ -6339,7 +6339,7 @@ pure subroutine mfi_zpotri(a, info, uplo)
     call f77_potri(local_uplo,n,a,lda,local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_potri', local_info)
     end if
 end subroutine
@@ -6665,7 +6665,7 @@ pure subroutine mfi_strtrs(a, b, uplo, trans, diag, info)
     call f77_trtrs(local_uplo, local_trans, local_diag, n, nrhs, a, lda, b, ldb, local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_trtrs', local_info)
     end if
 end subroutine
@@ -6719,7 +6719,7 @@ pure subroutine mfi_dtrtrs(a, b, uplo, trans, diag, info)
     call f77_trtrs(local_uplo, local_trans, local_diag, n, nrhs, a, lda, b, ldb, local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_trtrs', local_info)
     end if
 end subroutine
@@ -6773,7 +6773,7 @@ pure subroutine mfi_ctrtrs(a, b, uplo, trans, diag, info)
     call f77_trtrs(local_uplo, local_trans, local_diag, n, nrhs, a, lda, b, ldb, local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_trtrs', local_info)
     end if
 end subroutine
@@ -6827,7 +6827,7 @@ pure subroutine mfi_ztrtrs(a, b, uplo, trans, diag, info)
     call f77_trtrs(local_uplo, local_trans, local_diag, n, nrhs, a, lda, b, ldb, local_info)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_trtrs', local_info)
     end if
 end subroutine
@@ -6903,7 +6903,7 @@ pure subroutine mfi_ssytrf(a, uplo, ipiv, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_sytrf', local_info)
     end if
 end subroutine
@@ -6979,7 +6979,7 @@ pure subroutine mfi_dsytrf(a, uplo, ipiv, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_sytrf', local_info)
     end if
 end subroutine
@@ -7145,7 +7145,7 @@ pure subroutine mfi_sgtsv(dl, d, du, b, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gtsv', local_info)
     end if
 end subroutine
@@ -7171,7 +7171,7 @@ pure subroutine mfi_dgtsv(dl, d, du, b, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gtsv', local_info)
     end if
 end subroutine
@@ -7197,7 +7197,7 @@ pure subroutine mfi_cgtsv(dl, d, du, b, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gtsv', local_info)
     end if
 end subroutine
@@ -7223,7 +7223,7 @@ pure subroutine mfi_zgtsv(dl, d, du, b, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_gtsv', local_info)
     end if
 end subroutine
@@ -7292,7 +7292,7 @@ pure subroutine mfi_chesv(a, b, ipiv, uplo, info)
         deallocate(local_ipiv, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_hesv', local_info)
     end if
 end subroutine
@@ -7361,7 +7361,7 @@ pure subroutine mfi_zhesv(a, b, ipiv, uplo, info)
         deallocate(local_ipiv, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_hesv', local_info)
     end if
 end subroutine
@@ -7394,7 +7394,7 @@ pure subroutine mfi_sposv(a, b, uplo, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_posv', local_info)
     end if
 end subroutine
@@ -7427,7 +7427,7 @@ pure subroutine mfi_dposv(a, b, uplo, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_posv', local_info)
     end if
 end subroutine
@@ -7460,7 +7460,7 @@ pure subroutine mfi_cposv(a, b, uplo, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_posv', local_info)
     end if
 end subroutine
@@ -7493,7 +7493,7 @@ pure subroutine mfi_zposv(a, b, uplo, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_posv', local_info)
     end if
 end subroutine
@@ -7519,7 +7519,7 @@ pure subroutine mfi_sptsv(d, e, b, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ptsv', local_info)
     end if
 end subroutine
@@ -7545,7 +7545,7 @@ pure subroutine mfi_dptsv(d, e, b, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ptsv', local_info)
     end if
 end subroutine
@@ -7571,7 +7571,7 @@ pure subroutine mfi_cptsv(d, e, b, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ptsv', local_info)
     end if
 end subroutine
@@ -7597,7 +7597,7 @@ pure subroutine mfi_zptsv(d, e, b, info)
     end if
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_ptsv', local_info)
     end if
 end subroutine
@@ -7666,7 +7666,7 @@ pure subroutine mfi_ssysv(a, b, ipiv, uplo, info)
         deallocate(local_ipiv, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_sysv', local_info)
     end if
 end subroutine
@@ -7735,7 +7735,7 @@ pure subroutine mfi_dsysv(a, b, ipiv, uplo, info)
         deallocate(local_ipiv, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_sysv', local_info)
     end if
 end subroutine
@@ -7804,7 +7804,7 @@ pure subroutine mfi_csysv(a, b, ipiv, uplo, info)
         deallocate(local_ipiv, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_sysv', local_info)
     end if
 end subroutine
@@ -7873,7 +7873,7 @@ pure subroutine mfi_zsysv(a, b, ipiv, uplo, info)
         deallocate(local_ipiv, stat=deallocation_status)
     if (present(info)) then
         info = local_info
-    else if (local_info /= 0) then
+    else if (local_info <= -1000) then
         call mfi_error('f77_sysv', local_info)
     end if
 end subroutine
