@@ -281,6 +281,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_gbmv.html">mfi_gbmv</a>, <a href="../interface/f77_gbmv.html#proc-sgbmv">sgbmv</a>, <a href="../interface/f77_gbmv.html#proc-dgbmv">dgbmv</a>, <a href="../interface/f77_gbmv.html#proc-cgbmv">cgbmv</a>, <a href="../interface/f77_gbmv.html#proc-zgbmv">zgbmv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_geev.html'>f77_geev</a></td>
+                 <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GEEV.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_geev.html">mfi_geev</a>, <a href="../interface/f77_geev.html#proc-sgeev">sgeev</a>, <a href="../interface/f77_geev.html#proc-dgeev">dgeev</a>, <a href="../interface/f77_geev.html#proc-cgeev">cgeev</a>, <a href="../interface/f77_geev.html#proc-zgeev">zgeev</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_gels.html'>f77_gels</a></td>
                  <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
                  <td>Interface</td>
@@ -1200,6 +1208,16 @@ See also: <a href="../interface/mfi_dotu.html">mfi_dotu</a>, <a href="../interfa
 See also: <a href="../interface/mfi_gbmv.html">mfi_gbmv</a>, <a href="../interface/f77_gbmv.html">f77_gbmv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cgeev.html'>mfi_cgeev</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_geev.html">f77_geev</a>.
+See also: <a href="../interface/mfi_geev.html">mfi_geev</a>, <a href="../interface/f77_geev.html">f77_geev</a>.
+Computes eigenvalues and, optionally, left and/or right eigenvectors of
+a general matrix. For real types the eigenvalues are returned as
+<code>wr</code> (real part) and <code>wi</code> (imaginary part); for complex types as <code>w</code>.</p><a href="../proc/mfi_cgeev.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cgels.html'>mfi_cgels</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Subroutine</td>
@@ -1921,6 +1939,16 @@ See also: <a href="../interface/mfi_dot.html">mfi_dot</a>, <a href="../interface
 See also: <a href="../interface/mfi_gbmv.html">mfi_gbmv</a>, <a href="../interface/f77_gbmv.html">f77_gbmv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dgeev.html'>mfi_dgeev</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_geev.html">f77_geev</a>.
+See also: <a href="../interface/mfi_geev.html">mfi_geev</a>, <a href="../interface/f77_geev.html">f77_geev</a>.
+Computes eigenvalues and, optionally, left and/or right eigenvectors of
+a general matrix. For real types the eigenvalues are returned as
+<code>wr</code> (real part) and <code>wi</code> (imaginary part); for complex types as <code>w</code>.</p><a href="../proc/mfi_dgeev.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dgels.html'>mfi_dgels</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Subroutine</td>
@@ -2523,6 +2551,15 @@ See also: <a href="../interface/mfi_nrm2.html">mfi_nrm2</a>, <a href="../interfa
 Supports s, d, c, z.
 See also:
 <a href="../interface/f77_gbmv.html#proc-sgbmv">sgbmv</a>, <a href="../interface/f77_gbmv.html#proc-dgbmv">dgbmv</a>, <a href="../interface/f77_gbmv.html#proc-cgbmv">cgbmv</a>, <a href="../interface/f77_gbmv.html#proc-zgbmv">zgbmv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_geev.html'>mfi_geev</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GEEV.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_geev.html#proc-sgeev">sgeev</a>, <a href="../interface/f77_geev.html#proc-dgeev">dgeev</a>, <a href="../interface/f77_geev.html#proc-cgeev">cgeev</a>, <a href="../interface/f77_geev.html#proc-zgeev">zgeev</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_gels.html'>mfi_gels</a></td>
@@ -3222,6 +3259,16 @@ See also: <a href="../interface/mfi_dot.html">mfi_dot</a>, <a href="../interface
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_gbmv.html">f77_gbmv</a>.
 See also: <a href="../interface/mfi_gbmv.html">mfi_gbmv</a>, <a href="../interface/f77_gbmv.html">f77_gbmv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sgeev.html'>mfi_sgeev</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_geev.html">f77_geev</a>.
+See also: <a href="../interface/mfi_geev.html">mfi_geev</a>, <a href="../interface/f77_geev.html">f77_geev</a>.
+Computes eigenvalues and, optionally, left and/or right eigenvectors of
+a general matrix. For real types the eigenvalues are returned as
+<code>wr</code> (real part) and <code>wi</code> (imaginary part); for complex types as <code>w</code>.</p><a href="../proc/mfi_sgeev.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sgels.html'>mfi_sgels</a></td>
@@ -4086,6 +4133,16 @@ MFI_ZDSCAL scales a vector by a constant.</p></td>
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_gbmv.html">f77_gbmv</a>.
 See also: <a href="../interface/mfi_gbmv.html">mfi_gbmv</a>, <a href="../interface/f77_gbmv.html">f77_gbmv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zgeev.html'>mfi_zgeev</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_geev.html">f77_geev</a>.
+See also: <a href="../interface/mfi_geev.html">mfi_geev</a>, <a href="../interface/f77_geev.html">f77_geev</a>.
+Computes eigenvalues and, optionally, left and/or right eigenvectors of
+a general matrix. For real types the eigenvalues are returned as
+<code>wr</code> (real part) and <code>wi</code> (imaginary part); for complex types as <code>w</code>.</p><a href="../proc/mfi_zgeev.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zgels.html'>mfi_zgels</a></td>
