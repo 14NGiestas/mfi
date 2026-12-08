@@ -7,7 +7,7 @@ subroutine test_${f77 + suffix}$
 
     integer, parameter :: wp = ${kind(wp)}$
     integer, parameter :: N = 4
-    ${real(wp)}$ :: D(N), E(N-1), W(N), W_rf(N), W_mfi(N)
+    ${real(wp)}$ :: D(N), E(N-1), W_rf(N), W_mfi(N)
     ${real(wp)}$ :: D_in(N), E_in(N-1)
     ${real(wp)}$ :: Z(N,N), Z_short(N,N-1)
     ${real(wp)}$ :: E_short(1)
@@ -53,6 +53,14 @@ subroutine test_${f77 + suffix}$
         0.0_wp, 0.0_wp, 1.0_wp, 0.0_wp, &
         0.0_wp, 0.0_wp, 0.0_wp, 1.0_wp], [N,N])) < sqrt(epsilon(1.0_wp))), &
         "eigenvectors are not orthonormal for ${mfi}$")
+
+    ! n=0 is a valid empty problem, even with z
+    block
+        ${real(wp)}$ :: D_empty(0), E_empty(0), W_empty(0), Z_empty(0,0)
+        integer :: info_empty
+        call mfi_${f77}$(D_empty, E_empty, Z_empty, jobz='V', info=info_empty)
+        call assert(info_empty == 0, "n=0 should succeed for mfi_${f77}$")
+    end block
 
     ! Wrapper paths: jobz='V' without z and the short-E guard
     D_in = D

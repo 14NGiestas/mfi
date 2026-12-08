@@ -21,6 +21,10 @@ pure subroutine ${MFI_NAME}$(a, w, jobz, uplo, info)
         goto 404
     end if
 @:defaults(jobz='N', uplo='U')
+    if (index('NnVv', local_jobz) == 0 .or. index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
 #:if wp in ['c','z']
     allocate(rwork(max(1,3*n-2)), stat=allocation_status)
     if (allocation_status /= 0) then

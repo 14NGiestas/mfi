@@ -94,11 +94,13 @@ subroutine test_${f77 + suffix}$
 
     ! n=0 is a valid empty problem
     block
-        ${type(wp)}$ :: AB_empty(0,0)
+        ${type(wp)}$ :: AB_empty(0,0), Z_empty(0,0)
         ${real(wp)}$ :: W_empty(0)
         integer :: info_empty
         call mfi_${f77}$(AB_empty, W_empty, info=info_empty)
         call assert(info_empty == 0, "n=0 should succeed for mfi_${f77}$")
+        call mfi_${f77}$(AB_empty, W_empty, Z_empty, jobz='V', info=info_empty)
+        call assert(info_empty == 0, "n=0 with z should succeed for mfi_${f77}$")
         call mfi_${f77}$(AB_empty, W_empty, jobz='X', info=info_empty)
         call assert(info_empty == -1001, "invalid jobz not rejected by mfi_${f77}$")
     end block
