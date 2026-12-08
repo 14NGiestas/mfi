@@ -10,26 +10,32 @@ subroutine test_${f77 + suffix}$
     ${type(wp)}$ :: A(N,N), A_in(N,N), A_rf(N,N)
     ${type(wp)}$ :: work(2*N)
     ${real(wp)}$ :: tol
-    integer :: piv_rf(N), piv_mfi(N), rank_ref, rank_mfi
-    integer :: info, info_rf, info_mfi
+    integer :: piv_rf(N), piv_mfi(N), rank_ref, rank_mfi, info_rf, info_mfi
+    integer :: i
+    logical :: is_perm
 
 #:if suffix
     call mfi_force_gpu()
 #:endif
 
-    ! Positive definite matrix
-    A = reshape([4.0_wp, 1.0_wp, 1.0_wp, &
-                 1.0_wp, 4.0_wp, 1.0_wp, &
-                 1.0_wp, 1.0_wp, 4.0_wp], [N,N])
+    ! Positive definite matrix with distinct diagonal entries (pivoting matters)
+    A = reshape([9.0_wp, 2.0_wp, 1.0_wp, &
+                 2.0_wp, 4.0_wp, 1.0_wp, &
+                 1.0_wp, 1.0_wp, 1.0_wp], [N,N])
     tol = -1.0_wp
 
     ! Test f77 interface
     A_in = A
     call ${f77}$('U', N, A_in, N, piv_rf, rank_ref, tol, work, info_rf)
     A_rf = A_in
-    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    call assert(info_rf == 0 .and. rank_ref == N, "f77 ${f77}$ failed")
+    is_perm = all(piv_rf >= 1) .and. all(piv_rf <= N)
+    do i = 1, N
+        is_perm = is_perm .and. (count(piv_rf == i) == 1)
+    end do
+    call assert(is_perm, "f77 ${f77}$ returned an invalid permutation")
 
-    ! Test mfi interface (piv/rank omitted)
+    ! Test mfi interface (piv/rank/tol/uplo omitted)
     A_in = A
     call mfi_${f77}$(A_in, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
@@ -44,20 +50,55 @@ subroutine test_${f77 + suffix}$
                 all(piv_mfi == piv_rf) .and. rank_mfi == rank_ref, &
                 "different results for ${mfi}$")
 
-    ! Rank-deficient matrix: rank < N and info > 0
+    ! uplo='L' is passed through
     block
-        ${type(wp)}$ :: A_s(N,N), A_s_in(N,N), A_s_rf(N,N)
+        ${type(wp)}$ :: A_L(N,N), A_L_rf(N,N)
+        integer :: piv_L(N), rank_L, info_L
+        A_L = A
+        call ${f77}$('L', N, A_L, N, piv_L, rank_L, tol, work, info_L)
+        A_L_rf = A_L
+        A_in = A
+        call mfi_${f77}$(A_in, uplo='L', info=info_mfi)
+        call assert(info_mfi == info_L .and. all(abs(A_in - A_L_rf) < sqrt(epsilon(1.0_wp))), &
+                    "uplo='L' results differ for mfi_${f77}$")
+    end block
+
+    ! Rank-deficient matrix with a large tolerance: rank < N and info > 0
+    block
+        ${type(wp)}$ :: Bm(N,2), A_s(N,N), A_s_in(N,N), A_s_rf(N,N)
         integer :: piv_s(N), rank_s_rf, rank_s, info_s_rf, info_s
-        A_s = A
-        A_s(:,N) = A_s(:,1)   ! dependent column
+        Bm = reshape([1.0_wp, 2.0_wp, 3.0_wp, 0.0_wp, 1.0_wp, 1.0_wp], [N,2])
+        A_s = matmul(Bm, transpose(Bm))
         A_s_in = A_s
-        call ${f77}$('U', N, A_s_in, N, piv_s, rank_s_rf, tol, work, info_s_rf)
+        call ${f77}$('U', N, A_s_in, N, piv_s, rank_s_rf, 100.0_wp, work, info_s_rf)
         A_s_rf = A_s_in
         A_s_in = A_s
-        call mfi_${f77}$(A_s_in, rank=rank_s, info=info_s)
+        call mfi_${f77}$(A_s_in, rank=rank_s, tol=100.0_wp, info=info_s)
         call assert(rank_s == rank_s_rf .and. rank_s < N .and. &
+                    info_s == info_s_rf .and. info_s > 0 .and. &
                     all(abs(A_s_in - A_s_rf) < sqrt(epsilon(1.0_wp))), &
                     "rank-deficient results differ for mfi_${f77}$")
+    end block
+
+    ! n=0 and n=1
+    block
+        ${type(wp)}$ :: A0(0,0), A1(1,1)
+        integer :: rank0, info0
+        call mfi_${f77}$(A0, rank=rank0, info=info0)
+        call assert(info0 == 0 .and. rank0 == 0, "n=0 should succeed for mfi_${f77}$")
+        A1 = -1.0_wp
+        call mfi_${f77}$(A1, rank=rank0, info=info0)
+        call assert(info0 == 1 .and. rank0 == 0, "n=1 non-PSD should report rank 0 for mfi_${f77}$")
+    end block
+
+    ! Undersized piv must be rejected
+    block
+        integer :: piv_bad(1)
+        piv_bad = 0
+        A_in = A
+        call mfi_${f77}$(A_in, piv_bad, info=info_mfi)
+        call assert(info_mfi == -1001 .and. all(A_in == A), &
+            "undersized piv not rejected by mfi_${f77}$")
     end block
 
 #:if suffix

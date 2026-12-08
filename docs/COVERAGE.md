@@ -124,9 +124,9 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | pocon | Condition number estimate (Cholesky) |
 | :+1: | posv  | Solve linear system (Cholesky) |
 | :+1: | potrf | Cholesky factorization |
-| :+1: | pstrf | Cholesky factorization with pivoting |
 | :+1: | potri | Matrix inverse (from Cholesky) |
 | :+1: | potrs | Solve with Cholesky-factored matrix |
+| :+1: | pstrf | Cholesky factorization with pivoting |
 | :+1: | ptsv  | Solve tridiagonal system (positive definite) |
 | :+1: | sytrf | Bunch-Kaufman factorization (symmetric) |
 | :+1: | sysv  | Solve linear system (symmetric indefinite) |

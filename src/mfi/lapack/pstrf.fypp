@@ -23,7 +23,7 @@ pure subroutine ${MFI_NAME}$(a, piv, rank, tol, uplo, info)
     local_piv => null()
     n = size(a,2)
     lda = max(1,size(a,1))
-    local_rank = 0
+    local_rank = 0  ! LAPACK does not set RANK when N == 0
     if (present(piv)) then
         if (size(piv) < n) then
             local_info = -1001
