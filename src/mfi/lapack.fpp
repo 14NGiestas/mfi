@@ -20,6 +20,7 @@
 #:include "src/mfi/lapack/heevr.fypp"
 #:include "src/mfi/lapack/heevx.fypp"
 #:include "src/mfi/lapack/potrf_potri.fypp"
+#:include "src/mfi/lapack/pstrf.fypp"
 #:include "src/mfi/lapack/potrs.fypp"
 #:include "src/mfi/lapack/pocon.fypp"
 #:include "src/mfi/lapack/trtrs.fypp"
@@ -85,6 +86,7 @@
     ('?ormr2',  REAL_TYPES,    ormr2),       &
     ('?unmr2',  COMPLEX_TYPES, ormr2),       &
     ('?potrf',  DEFAULT_TYPES, potrf_potri), &
+    ('?pstrf',  DEFAULT_TYPES, pstrf),       &
     ('?potri',  DEFAULT_TYPES, potrf_potri), &
     ('?potrs',  DEFAULT_TYPES, potrs),       &
     ('?pocon',  DEFAULT_TYPES, pocon),       &
