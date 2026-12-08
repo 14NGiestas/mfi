@@ -1,0 +1,24 @@
+#:def geev(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes eigenvalues and, optionally, left and/or
+!> right eigenvectors of a general matrix.
+#:if wp in ['c','z']
+pure subroutine ${NAME}$(jobvl, jobvr, n, a, lda, w, vl, ldvl, vr, ldvr, work, lwork, rwork, info)
+#:else
+pure subroutine ${NAME}$(jobvl, jobvr, n, a, lda, wr, wi, vl, ldvl, vr, ldvr, work, lwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, jobvl, jobvr)
+@:args(${type(wp)}$, inout, a(lda,*), work(*))
+#:if wp in ['c','z']
+@:args(${type(wp)}$, out, w(*), vl(ldvl,*), vr(ldvr,*))
+@:args(${real(wp)}$, out, rwork(*))
+#:else
+@:args(${real(wp)}$, out, wr(*), wi(*))
+@:args(${type(wp)}$, out, vl(ldvl,*), vr(ldvr,*))
+#:endif
+@:args(integer, out, info)
+@:args(integer, in, n, lda, ldvl, ldvr, lwork)
+end subroutine
+#:enddef

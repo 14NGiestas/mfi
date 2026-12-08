@@ -1,0 +1,239 @@
+#:def geev(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3
+    ${type(wp)}$ :: A(N,N), A_in(N,N)
+    ${type(wp)}$ :: VL(N,N), VL_rf(N,N), VR(N,N), VR_rf(N,N)
+#:if wp in ['c','z']
+    ${type(wp)}$ :: W(N), W_rf(N)
+#:else
+    ${real(wp)}$ :: WR(N), WR_rf(N), WI(N), WI_rf(N)
+#:endif
+    ${type(wp)}$, allocatable :: work(:)
+#:if wp in ['c','z']
+    ${real(wp)}$, allocatable :: rwork(:)
+#:endif
+    integer :: info, info_rf, info_mfi, lwork
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! General matrix with one real and one complex-conjugate pair of eigenvalues
+    A = 0.0_wp
+    A(1,2) = cmplx(-1.0_wp, 0.0_wp)
+    A(2,1) = cmplx( 1.0_wp, 0.0_wp)
+    A(2,3) = cmplx( 0.5_wp, 0.5_wp)
+    A(3,2) = cmplx( 0.5_wp, -0.5_wp)
+    A(3,3) = cmplx( 2.0_wp, 0.0_wp)
+
+    ! Test f77 interface (all eigenvectors) - workspace query and actual call
+    A_in = A
+#:if wp in ['c','z']
+    allocate(rwork(2*N))
+#:endif
+    allocate(work(1))
+    lwork = -1
+#:if wp in ['c','z']
+    call ${f77}$('V', 'V', N, A_in, N, W_rf, VL_rf, N, VR_rf, N, work, lwork, rwork, info)
+#:else
+    call ${f77}$('V', 'V', N, A_in, N, WR_rf, WI_rf, VL_rf, N, VR_rf, N, work, lwork, info)
+#:endif
+    call assert(info == 0, "workspace query failed for ${f77}$")
+    lwork = int(real(work(1), wp))
+    deallocate(work)
+    allocate(work(max(1, lwork)))
+    A_in = A
+#:if wp in ['c','z']
+    call ${f77}$('V', 'V', N, A_in, N, W_rf, VL_rf, N, VR_rf, N, work, lwork, rwork, info)
+#:else
+    call ${f77}$('V', 'V', N, A_in, N, WR_rf, WI_rf, VL_rf, N, VR_rf, N, work, lwork, info)
+#:endif
+    info_rf = info
+    deallocate(work)
+#:if wp in ['c','z']
+    deallocate(rwork)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface (eigenvalues only)
+    A_in = A
+#:if wp in ['c','z']
+    W = 0.0_wp
+    call mfi_${f77}$(A_in, W, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(W - W_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+#:else
+    WR = 0.0_wp
+    WI = 0.0_wp
+    call mfi_${f77}$(A_in, WR, WI, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(WR - WR_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(WI - WI_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+#:endif
+
+    ! Test mfi interface (with left and right eigenvectors)
+    A_in = A
+#:if wp in ['c','z']
+    W = 0.0_wp
+    VL = 0.0_wp
+    VR = 0.0_wp
+    call ${mfi}$(A_in, W, VL, VR, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(W - W_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(VL - VL_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(VR - VR_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+#:else
+    WR = 0.0_wp
+    WI = 0.0_wp
+    VL = 0.0_wp
+    VR = 0.0_wp
+    call ${mfi}$(A_in, WR, WI, VL, VR, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(WR - WR_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(WI - WI_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(VL - VL_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(VR - VR_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+#:endif
+
+    ! JOBVL and JOBVR are independent
+    A_in = A
+    VL = 0.0_wp
+#:if wp in ['c','z']
+    call mfi_${f77}$(A_in, W, VL, info=info_mfi)
+#:else
+    call mfi_${f77}$(A_in, WR, WI, VL, info=info_mfi)
+#:endif
+    call assert(info_mfi == 0 .and. all(abs(VL - VL_rf) < sqrt(epsilon(1.0_wp))), &
+        "VL-only results differ for mfi_${f77}$")
+    A_in = A
+    VR = 0.0_wp
+#:if wp in ['c','z']
+    call mfi_${f77}$(A_in, W, vr=VR, info=info_mfi)
+#:else
+    call mfi_${f77}$(A_in, WR, WI, vr=VR, info=info_mfi)
+#:endif
+    call assert(info_mfi == 0 .and. all(abs(VR - VR_rf) < sqrt(epsilon(1.0_wp))), &
+        "VR-only results differ for mfi_${f77}$")
+
+    ! The leading dimension comes from the array, not its second extent
+    block
+        ${type(wp)}$ :: VL_big(N+1,N)
+        A_in = A
+        VL_big = 0.0_wp
+#:if wp in ['c','z']
+        call mfi_${f77}$(A_in, W, VL_big, info=info_mfi)
+#:else
+        call mfi_${f77}$(A_in, WR, WI, VL_big, info=info_mfi)
+#:endif
+        call assert(info_mfi == 0 .and. all(abs(VL_big(1:N,:) - VL_rf) < sqrt(epsilon(1.0_wp))), &
+            "leading dimension mishandled by mfi_${f77}$")
+    end block
+
+    block
+        ${type(wp)}$ :: VR_big(N,N+1)
+        A_in = A
+        VR_big = 0.0_wp
+#:if wp in ['c','z']
+        call mfi_${f77}$(A_in, W, vr=VR_big, info=info_mfi)
+#:else
+        call mfi_${f77}$(A_in, WR, WI, vr=VR_big, info=info_mfi)
+#:endif
+        call assert(info_mfi == 0 .and. all(abs(VR_big(:,1:N) - VR_rf) < sqrt(epsilon(1.0_wp))), &
+            "leading dimension mishandled for vr by mfi_${f77}$")
+    end block
+
+    ! Undersized eigenvector buffer must be rejected
+    block
+        ${type(wp)}$ :: VL_bad(1,1), VL_bad2(N,1)
+        VL_bad = 0.0_wp
+        VL_bad2 = 0.0_wp
+        A_in = A
+#:if wp in ['c','z']
+        call mfi_${f77}$(A_in, W, VL_bad, info=info_mfi)
+#:else
+        call mfi_${f77}$(A_in, WR, WI, VL_bad, info=info_mfi)
+#:endif
+        call assert(info_mfi == -1001 .and. all(A_in == A), &
+            "undersized vl not rejected by mfi_${f77}$")
+        A_in = A
+#:if wp in ['c','z']
+        call mfi_${f77}$(A_in, W, VL_bad2, info=info_mfi)
+#:else
+        call mfi_${f77}$(A_in, WR, WI, VL_bad2, info=info_mfi)
+#:endif
+        call assert(info_mfi == -1001 .and. all(A_in == A), &
+            "short vl columns not rejected by mfi_${f77}$")
+        A_in = A
+#:if wp in ['c','z']
+        call mfi_${f77}$(A_in, W, vr=VL_bad, info=info_mfi)
+#:else
+        call mfi_${f77}$(A_in, WR, WI, vr=VL_bad, info=info_mfi)
+#:endif
+        call assert(info_mfi == -1001 .and. all(A_in == A), &
+            "undersized vr not rejected by mfi_${f77}$")
+    end block
+
+    ! A with fewer than n rows must be rejected
+    block
+        ${type(wp)}$ :: A_bad(N-1,N)
+        A_bad = 1.0_wp
+#:if wp in ['c','z']
+        call mfi_${f77}$(A_bad, W, info=info_mfi)
+#:else
+        call mfi_${f77}$(A_bad, WR, WI, info=info_mfi)
+#:endif
+        call assert(info_mfi == -1001 .and. all(A_bad == 1.0_wp), &
+            "short a not rejected by mfi_${f77}$")
+    end block
+
+    ! n=0 is a valid empty problem
+    block
+        ${type(wp)}$ :: A0(0,0)
+        integer :: info0
+#:if wp in ['c','z']
+        ${type(wp)}$ :: W0(0)
+        call mfi_${f77}$(A0, W0, info=info0)
+#:else
+        ${real(wp)}$ :: WR0(0), WI0(0)
+        call mfi_${f77}$(A0, WR0, WI0, info=info0)
+#:endif
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+    end block
+
+    ! Short eigenvalue buffer must be rejected
+    block
+#:if wp in ['c','z']
+        ${type(wp)}$ :: W_short(1)
+        W_short = 0.0_wp
+        A_in = A
+        call mfi_${f77}$(A_in, W_short, info=info_mfi)
+#:else
+        ${real(wp)}$ :: WR_short(1), WI_short(1)
+        WR_short = 0.0_wp
+        WI_short = 0.0_wp
+        A_in = A
+        call mfi_${f77}$(A_in, WR_short, WI, info=info_mfi)
+        call assert(info_mfi == -1001 .and. all(A_in == A), &
+            "short wr not rejected by mfi_${f77}$")
+        A_in = A
+        call mfi_${f77}$(A_in, WR, WI_short, info=info_mfi)
+        call assert(info_mfi == -1001 .and. all(A_in == A), &
+            "short wi not rejected by mfi_${f77}$")
+        A_in = A
+        call mfi_${f77}$(A_in, WR_short, WI_short, info=info_mfi)
+#:endif
+        call assert(info_mfi == -1001 .and. all(A_in == A), &
+            "short eigenvalues not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
