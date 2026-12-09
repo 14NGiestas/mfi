@@ -869,6 +869,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_ptsv.html">mfi_ptsv</a>, <a href="../interface/f77_ptsv.html#proc-sptsv">sptsv</a>, <a href="../interface/f77_ptsv.html#proc-dptsv">dptsv</a>, <a href="../interface/f77_ptsv.html#proc-cptsv">cptsv</a>, <a href="../interface/f77_ptsv.html#proc-zptsv">zptsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_pttrf.html'>f77_pttrf</a></td>
+                 <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for PTTRF.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_pttrf.html">mfi_pttrf</a>, <a href="../interface/f77_pttrf.html#proc-spttrf">spttrf</a>, <a href="../interface/f77_pttrf.html#proc-dpttrf">dpttrf</a>, <a href="../interface/f77_pttrf.html#proc-cpttrf">cpttrf</a>, <a href="../interface/f77_pttrf.html#proc-zpttrf">zpttrf</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_rot.html'>f77_rot</a></td>
                  <td><a href='../module/f77_blas_rot.html'>f77_blas_rot</a></td>
                  <td>Interface</td>
@@ -1806,6 +1814,17 @@ Solves the tridiagonal linear system <script type="math/tex"> A X = B </script> 
 definite matrix A.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cpttrf.html'>mfi_cpttrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pttrf.html">f77_pttrf</a>.
+See also: <a href="../interface/mfi_pttrf.html">mfi_pttrf</a>, <a href="../interface/f77_pttrf.html">f77_pttrf</a>.
+Computes the Cholesky factorization <script type="math/tex"> A = L D L^T </script> ( <script type="math/tex"> L D L^H </script> for
+complex types) of a positive
+definite tridiagonal matrix: <code>d</code> holds the diagonal, <code>e</code> the
+subdiagonal (real for real types, complex for complex ones).</p><a href="../proc/mfi_cpttrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_crot.html'>mfi_crot</a></td>
                  <td><a href='../module/mfi_blas_rot.html'>mfi_blas_rot</a></td>
                  <td>Subroutine</td>
@@ -2621,6 +2640,17 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
 See also: <a href="../interface/mfi_ptsv.html">mfi_ptsv</a>, <a href="../interface/f77_ptsv.html">f77_ptsv</a>.
 Solves the tridiagonal linear system <script type="math/tex"> A X = B </script> for a positive
 definite matrix A.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dpttrf.html'>mfi_dpttrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pttrf.html">f77_pttrf</a>.
+See also: <a href="../interface/mfi_pttrf.html">mfi_pttrf</a>, <a href="../interface/f77_pttrf.html">f77_pttrf</a>.
+Computes the Cholesky factorization <script type="math/tex"> A = L D L^T </script> ( <script type="math/tex"> L D L^H </script> for
+complex types) of a positive
+definite tridiagonal matrix: <code>d</code> holds the diagonal, <code>e</code> the
+subdiagonal (real for real types, complex for complex ones).</p><a href="../proc/mfi_dpttrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_drot.html'>mfi_drot</a></td>
@@ -3629,6 +3659,15 @@ See also:
 <a href="../interface/f77_ptsv.html#proc-sptsv">sptsv</a>, <a href="../interface/f77_ptsv.html#proc-dptsv">dptsv</a>, <a href="../interface/f77_ptsv.html#proc-cptsv">cptsv</a>, <a href="../interface/f77_ptsv.html#proc-zptsv">zptsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_pttrf.html'>mfi_pttrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for PTTRF.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_pttrf.html#proc-spttrf">spttrf</a>, <a href="../interface/f77_pttrf.html#proc-dpttrf">dpttrf</a>, <a href="../interface/f77_pttrf.html#proc-cpttrf">cpttrf</a>, <a href="../interface/f77_pttrf.html#proc-zpttrf">zpttrf</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_rot.html'>mfi_rot</a></td>
                  <td><a href='../module/mfi_blas_rot.html'>mfi_blas_rot</a></td>
                  <td>Interface</td>
@@ -4168,6 +4207,17 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
 See also: <a href="../interface/mfi_ptsv.html">mfi_ptsv</a>, <a href="../interface/f77_ptsv.html">f77_ptsv</a>.
 Solves the tridiagonal linear system <script type="math/tex"> A X = B </script> for a positive
 definite matrix A.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_spttrf.html'>mfi_spttrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pttrf.html">f77_pttrf</a>.
+See also: <a href="../interface/mfi_pttrf.html">mfi_pttrf</a>, <a href="../interface/f77_pttrf.html">f77_pttrf</a>.
+Computes the Cholesky factorization <script type="math/tex"> A = L D L^T </script> ( <script type="math/tex"> L D L^H </script> for
+complex types) of a positive
+definite tridiagonal matrix: <code>d</code> holds the diagonal, <code>e</code> the
+subdiagonal (real for real types, complex for complex ones).</p><a href="../proc/mfi_spttrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_srot.html'>mfi_srot</a></td>
@@ -5235,6 +5285,17 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
 See also: <a href="../interface/mfi_ptsv.html">mfi_ptsv</a>, <a href="../interface/f77_ptsv.html">f77_ptsv</a>.
 Solves the tridiagonal linear system <script type="math/tex"> A X = B </script> for a positive
 definite matrix A.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zpttrf.html'>mfi_zpttrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pttrf.html">f77_pttrf</a>.
+See also: <a href="../interface/mfi_pttrf.html">mfi_pttrf</a>, <a href="../interface/f77_pttrf.html">f77_pttrf</a>.
+Computes the Cholesky factorization <script type="math/tex"> A = L D L^T </script> ( <script type="math/tex"> L D L^H </script> for
+complex types) of a positive
+definite tridiagonal matrix: <code>d</code> holds the diagonal, <code>e</code> the
+subdiagonal (real for real types, complex for complex ones).</p><a href="../proc/mfi_zpttrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zrot.html'>mfi_zrot</a></td>
