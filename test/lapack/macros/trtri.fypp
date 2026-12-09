@@ -58,6 +58,7 @@ subroutine test_${f77 + suffix}$
         A4_rf = A4
         call ${f77}$('U', 'N', N, A4_rf, 4, info_rf)
         call mfi_${f77}$(A4, info=info_mfi)
+        call assert(info_mfi == info_rf, "leading dimension info differs for ${f77}$")
         @:assert_close(A4, A4_rf, 'leading dimension ${f77}$', ${wp}$)
     end block
 
@@ -91,10 +92,11 @@ subroutine test_${f77 + suffix}$
 
     ! Undersized A must be rejected
     block
-        ${type(wp)}$ :: A_bad(N-1,N)
+        ${type(wp)}$ :: A_bad(N-1,N), A_save(N-1,N)
         A_bad = 1.0_wp
+        A_save = A_bad
         call mfi_${f77}$(A_bad, info=info_mfi)
-        call assert(info_mfi == -1001 .and. all(A_bad == 1.0_wp), &
+        call assert(info_mfi == -1001 .and. all(A_bad == A_save), &
             "undersized a not rejected by mfi_${f77}$")
     end block
 
