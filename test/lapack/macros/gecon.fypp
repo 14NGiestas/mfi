@@ -1,7 +1,7 @@
 #:def gecon(f77,f90,mfi,pfxs,suffix='')
 #:set wp = pfxs[0]
 subroutine test_${f77 + suffix}$
-    use f77_lapack, only: ${f77}$, ${f90}$
+    use f77_lapack, only: ${f77}$, ${f90}$, ${wp}$getrf
     use mfi_blas
     use mfi_lapack, only: ${mfi}$, mfi_${f77}$
 
@@ -9,7 +9,7 @@ subroutine test_${f77 + suffix}$
     integer, parameter :: N = 3
     ${type(wp)}$ :: A(N,N)
     ${type(wp)}$ :: work(4*N)
-    ${real(wp)}$ :: anorm, rcond_rf, rcond_mfi
+    ${real(wp)}$ :: anorm1, anormI, rcond_rf, rcond_mfi
 #:if wp in ['c','z']
     ${real(wp)}$ :: rwork(2*N)
 #:else
@@ -21,40 +21,53 @@ subroutine test_${f77 + suffix}$
     call mfi_force_gpu()
 #:endif
 
-    ! General matrix, then its LU factorization (gecon works on the factors)
-    A = reshape([4.0_wp, 2.0_wp, 1.0_wp, &
+    ! General (non-symmetric) matrix; the norms are those of the ORIGINAL A
+    A = reshape([4.0_wp, 3.0_wp, 1.0_wp, &
                  2.0_wp, 5.0_wp, 3.0_wp, &
-                 1.0_wp, 3.0_wp, 6.0_wp], [N,N])
-    anorm = maxval(sum(abs(A), dim=1))   ! 1-norm of the original matrix
+                 1.0_wp, 2.0_wp, 6.0_wp], [N,N])
+    anorm1 = maxval(sum(abs(A), dim=1))   ! 1-norm
+    anormI = maxval(sum(abs(A), dim=2))   ! infinity-norm
+
+    ! gecon works on the LU factors
     block
         integer :: ipiv(N), info
         call ${wp}$getrf(N, N, A, N, ipiv, info)
         call assert(info == 0, "${wp}$getrf failed")
     end block
 
-    ! Test f77 interface
+    ! 1-norm: f77 reference (generic) then the MFI wrapper (generic)
 #:if wp in ['c','z']
-    call ${f77}$('1', N, A, N, anorm, rcond_rf, work, rwork, info_rf)
+    call ${f90}$('1', N, A, N, anorm1, rcond_rf, work, rwork, info_rf)
 #:else
-    call ${f77}$('1', N, A, N, anorm, rcond_rf, work, iwork, info_rf)
+    call ${f90}$('1', N, A, N, anorm1, rcond_rf, work, iwork, info_rf)
 #:endif
     call assert(info_rf == 0, "f77 ${f77}$ failed")
-
-    ! Test mfi interface (default norm)
-    call mfi_${f77}$(A, anorm, rcond_mfi, info=info_mfi)
+    call ${mfi}$(A, anorm1, rcond_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
                 "different results for mfi_${f77}$")
 
-    ! Test mfi interface (norm='I')
-    anorm = maxval(sum(abs(A), dim=2))
+    ! Infinity-norm
 #:if wp in ['c','z']
-    call ${f77}$('I', N, A, N, anorm, rcond_rf, work, rwork, info_rf)
+    call ${f90}$('I', N, A, N, anormI, rcond_rf, work, rwork, info_rf)
 #:else
-    call ${f77}$('I', N, A, N, anorm, rcond_rf, work, iwork, info_rf)
+    call ${f90}$('I', N, A, N, anormI, rcond_rf, work, iwork, info_rf)
 #:endif
-    call mfi_${f77}$(A, anorm, rcond_mfi, norm='I', info=info_mfi)
+    call assert(info_rf == 0, "f77 ${f77}$ failed for infinity norm")
+    call ${mfi}$(A, anormI, rcond_mfi, norm='I', info=info_mfi)
     call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
                 "different results for infinity norm mfi_${f77}$")
+
+    ! Invalid norm is forwarded
+    call ${mfi}$(A, anorm1, rcond_mfi, norm='X', info=info_mfi)
+    call assert(info_mfi == -1, "invalid norm not reported by mfi_${f77}$")
+
+    ! n=0
+    block
+        ${type(wp)}$ :: A0(0,0)
+        integer :: info0
+        call ${mfi}$(A0, 1.0_wp, rcond_mfi, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+    end block
 
 #:if suffix
     call mfi_force_cpu()

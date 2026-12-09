@@ -1,9 +1,12 @@
 #:def gecon(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
 !> Estimates the reciprocal of the condition number of a general matrix
-!> in the 1-norm, infinity-norm or one-norm, using the LU factorization
-!> computed by `?getrf` (A must already be factored). `anorm` is the norm
-!> of the original matrix.
+!> in the 1-norm (`norm='1'`, the default, or `'O'`) or the infinity-norm
+!> (`norm='I'`), using the LU factorization computed by `?getrf` (A must
+!> already be factored). `anorm` is the norm of the original matrix.
+!
+!> When `a` has more rows than columns, only its leading `n x n` block is
+!> used (as in LAPACK95).
 !>
 !> `info` follows the LAPACK convention; MFI's own error is `-1000`
 !> (allocation failure).
