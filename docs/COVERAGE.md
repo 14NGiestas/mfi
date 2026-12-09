@@ -134,6 +134,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | pbtrf | Cholesky factorization (banded) |
 | :+1: | pbtrs | Solve with banded Cholesky factors |
 | :+1: | pocon | Condition number estimate (Cholesky) |
+| :+1: | sycon | Condition number estimate (symmetric) |
+| :+1: | hecon | Condition number estimate (Hermitian) |
 | :+1: | posv  | Solve linear system (Cholesky) |
 | :+1: | ppsv  | Solve linear system (packed Cholesky) |
 | :+1: | spsv  | Solve linear system (packed symmetric indefinite) |

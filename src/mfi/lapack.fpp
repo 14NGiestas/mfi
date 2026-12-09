@@ -33,6 +33,7 @@
 #:include "src/mfi/lapack/trcon.fypp"
 #:include "src/mfi/lapack/trtri.fypp"
 #:include "src/mfi/lapack/sytrf.fypp"
+#:include "src/mfi/lapack/sycon_hecon.fypp"
 #:include "src/mfi/lapack/orgqr.fypp"
 #:include "src/mfi/lapack/ormqr.fypp"
 #:include "src/mfi/lapack/org2r.fypp"
@@ -72,6 +73,7 @@
     ('?getri',  DEFAULT_TYPES, getri),       &
     ('?getrs',  DEFAULT_TYPES, getrs),       &
     ('?hetrf',  COMPLEX_TYPES, hetrf),       &
+    ('?hecon',  COMPLEX_TYPES, sycon_hecon),       &
     ('?hegv',   COMPLEX_TYPES, hegv),        &
     ('?heevd',  COMPLEX_TYPES, heevd),       &
     ('?heevr',  COMPLEX_TYPES, heevr),       &
@@ -124,6 +126,7 @@
     ('?trtri',  DEFAULT_TYPES, trtri),       &
     ('?trti2',  DEFAULT_TYPES, trtri),       &
     ('?sytrf',  REAL_TYPES,    sytrf),       &
+    ('?sycon',  REAL_TYPES,    sycon_hecon),       &
     ('?gecon',  DEFAULT_TYPES, gecon),       &
     ('?gesv',   DEFAULT_TYPES, gesv),        &
     ('?gtsv',   DEFAULT_TYPES, gtsv),        &
