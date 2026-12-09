@@ -1,0 +1,12 @@
+#:def gttrf(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes an LU factorization of a general tridiagonal
+!> matrix using partial pivoting.
+pure subroutine ${NAME}$(n, dl, d, du, du2, ipiv, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, dl(*), d(*), du(*), du2(*))
+@:args(integer,      out, ipiv(*), info)
+@:args(integer,       in, n)
+end subroutine
+#:enddef

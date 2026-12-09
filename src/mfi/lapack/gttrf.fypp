@@ -1,0 +1,47 @@
+#:def gttrf(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes the LU factorization of a general tridiagonal matrix using
+!> partial pivoting: `dl`, `d`, `du` are overwritten with the factors,
+!> `du2` holds the second superdiagonal and `ipiv` the pivot indices.
+!>
+!> `info` follows the LAPACK convention (`> 0`: U(i,i) is exactly zero);
+!> MFI's own errors are `-1000` (allocation failure) and `-1001` (buffer
+!> too short).
+pure subroutine ${MFI_NAME}$(dl, d, du, du2, ipiv, info)
+@:args(${type(wp)}$, inout, dl(:), d(:), du(:), du2(:))
+    integer, intent(out), optional, target :: ipiv(:)
+@:optional(integer, out, info)
+    integer :: n, allocation_status, deallocation_status
+    integer, pointer :: local_ipiv(:)
+    local_ipiv => null()
+    n = size(d)
+    if (size(dl) < max(0,n-1) .or. size(du) < max(0,n-1) .or. size(du2) < max(0,n-2)) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(ipiv)) then
+        if (size(ipiv) < n) then
+            local_info = -1001
+            goto 404
+        end if
+        local_ipiv => ipiv
+    else
+        allocate(local_ipiv(n), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+    end if
+    call ${F77_NAME}$(n, dl, d, du, du2, local_ipiv, local_info)
+
+    ! Error handling
+ 404 continue
+    if (.not. present(ipiv) .and. associated(local_ipiv)) &
+        deallocate(local_ipiv, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef

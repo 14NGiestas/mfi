@@ -11,6 +11,7 @@
 #:include "test/lapack/macros/ggglm.fypp"
 #:include "test/lapack/macros/gglse.fypp"
 #:include "test/lapack/macros/gtsv.fypp"
+#:include "test/lapack/macros/gttrf.fypp"
 #:include "test/lapack/macros/hesv.fypp"
 #:include "test/lapack/macros/posv.fypp"
 #:include "test/lapack/macros/ptsv.fypp"
@@ -77,6 +78,7 @@
      ('?gecon', DEFAULT_TYPES,    gecon),                                   &
      ('?gesv',  DEFAULT_TYPES,    gesv),                                    &
      ('?gtsv',  DEFAULT_TYPES,    gtsv),                                    &
+     ('?gttrf',  DEFAULT_TYPES,    gttrf),                                    &
      ('?hesv',  COMPLEX_TYPES,    hesv),                                    &
      ('?posv',  DEFAULT_TYPES,    posv),                                    &
      ('?ptsv',  DEFAULT_TYPES,    ptsv),                                    &
