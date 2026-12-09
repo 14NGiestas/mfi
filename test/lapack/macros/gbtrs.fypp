@@ -1,0 +1,121 @@
+#:def gbtrs(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$, ${wp}$gbtrf
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$, mfi_gbtrf
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 5, KL = 1, KU = 1, LDAB = 2*KL+KU+1, NRHS = 2
+    ${type(wp)}$ :: AB(LDAB,N), AB_rf(LDAB,N), AB_mfi(LDAB,N)
+    ${type(wp)}$ :: B(N,NRHS), B_rf(N,NRHS), B_mfi(N,NRHS)
+    integer :: IPIV(N), IPIV_rf(N), IPIV_mfi(N)
+    integer :: info, info_rf, info_mfi, i
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Tridiagonal band matrix that forces row interchanges
+    AB = 0.0_wp
+    AB(KL+KU+1,:) = 4.0_wp
+    AB(KL+KU,2:N) = cmplx(-2.0_wp, 1.0_wp, wp)
+    AB(KL+KU+2,1:N-1) = -10.0_wp
+    B = reshape([cmplx(1.0_wp, 1.0_wp, wp), cmplx(2.0_wp, -1.0_wp, wp), &
+                 cmplx(3.0_wp, 0.5_wp, wp), cmplx(4.0_wp, 0.0_wp, wp), cmplx(5.0_wp, 1.0_wp, wp), &
+                 cmplx(-1.0_wp, 0.0_wp, wp), cmplx(0.5_wp, 1.0_wp, wp), &
+                 cmplx(2.0_wp, -0.5_wp, wp), cmplx(1.0_wp, 0.0_wp, wp), cmplx(0.0_wp, 2.0_wp, wp)], [N,NRHS])
+
+    ! Reference: f77 factorization + f77 solve
+    AB_rf = AB
+    call ${wp}$gbtrf(N, N, KL, KU, AB_rf, LDAB, IPIV_rf, info)
+    call assert(info == 0, "f77 ${wp}$gbtrf failed")
+    call assert(any(IPIV_rf /= [(i, i=1,N)]), "reference did not pivot")
+    B_rf = B
+    call ${f77}$('N', N, KL, KU, NRHS, AB_rf, LDAB, IPIV_rf, B_rf, N, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! MFI: factor with the wrapper, then solve (default trans)
+    AB_mfi = AB
+    call mfi_gbtrf(AB_mfi, IPIV_mfi, info=info_mfi)
+    call assert(info_mfi == 0, "mfi_gbtrf failed")
+    B_mfi = B
+    call mfi_${f77}$(AB_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Transpose, via the generic entry point
+    B_rf = B
+    call ${f77}$('T', N, KL, KU, NRHS, AB_rf, LDAB, IPIV_rf, B_rf, N, info_rf)
+    B_mfi = B
+    call ${mfi}$(AB_mfi, IPIV_mfi, B_mfi, trans='T', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "transposed results differ for ${mfi}$")
+
+    ! Conjugate-transpose solve ('C'), and AB must stay untouched
+    B_rf = B
+    call ${f77}$('C', N, KL, KU, NRHS, AB_rf, LDAB, IPIV_rf, B_rf, N, info_rf)
+    block
+        ${type(wp)}$ :: AB_save(LDAB,N)
+        B_mfi = B
+        AB_save = AB_mfi
+        call mfi_${f77}$(AB_mfi, IPIV_mfi, B_mfi, trans='C', info=info_mfi)
+        call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                    all(AB_mfi == AB_save), "conjugate-transposed results differ for mfi_${f77}$")
+    end block
+
+    ! kl=2, ku=1 (kl and ku cannot be swapped)
+    block
+        integer, parameter :: KL2 = 2, KU2 = 1, LD2 = 2*KL2+KU2+1
+        ${type(wp)}$ :: A3(LD2,N), A3_rf(LD2,N), B3(N,NRHS), B3_rf(N,NRHS)
+        integer :: IP3(N), IP3_rf(N), info3
+        A3 = 0.0_wp
+        A3(KL2+KU2+1,:) = 4.0_wp
+        A3(KL2+KU2,2:N) = -1.0_wp
+        A3(KL2+KU2+2,1:N-1) = -2.0_wp
+        A3(KL2+KU2+3,1:N-2) = -3.0_wp
+        A3_rf = A3
+        call ${wp}$gbtrf(N, N, KL2, KU2, A3_rf, LD2, IP3_rf, info)
+        call assert(info == 0, "f77 ${wp}$gbtrf failed (kl=2)")
+        B3_rf = B
+        call ${f77}$('N', N, KL2, KU2, NRHS, A3_rf, LD2, IP3_rf, B3_rf, N, info_rf)
+        call mfi_gbtrf(A3, IP3, kl=KL2, ku=KU2, info=info3)
+        B3 = B
+        call mfi_${f77}$(A3, IP3, B3, kl=KL2, ku=KU2, info=info3)
+        call assert(info3 == info_rf .and. all(abs(B3 - B3_rf) < sqrt(epsilon(1.0_wp))), &
+            "kl=2 results differ for mfi_${f77}$")
+    end block
+
+    ! Empty problems
+    block
+        ${type(wp)}$ :: AB0(1,0), B0(1,0), B_N0(N,0)
+        integer :: IP0(1), info0
+        IP0 = 0
+        call mfi_${f77}$(AB0, IP0, B0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+        call mfi_${f77}$(AB_mfi, IPIV_mfi, B_N0, info=info0)
+        call assert(info0 == 0, "nrhs=0 should succeed for mfi_${f77}$")
+    end block
+
+    ! Short B, short ipiv and invalid kl/trans must be rejected
+    block
+        ${type(wp)}$ :: B_bad(1,NRHS)
+        integer :: IPIV_bad(1)
+        B_bad = 0.0_wp
+        IPIV_bad = 0
+        B_mfi = B
+        call mfi_${f77}$(AB_mfi, IPIV_mfi, B_bad, info=info_mfi)
+        call assert(info_mfi == -1001, "short b not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AB_mfi, IPIV_bad, B_mfi, info=info_mfi)
+        call assert(info_mfi == -1001, "short ipiv not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AB_mfi, IPIV_mfi, B_mfi, kl=-1, info=info_mfi)
+        call assert(info_mfi == -1001, "negative kl not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AB_mfi, IPIV_mfi, B_mfi, trans='X', info=info_mfi)
+        call assert(info_mfi == -1001, "invalid trans not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
