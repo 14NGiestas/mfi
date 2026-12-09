@@ -917,6 +917,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_potrs.html">mfi_potrs</a>, <a href="../interface/f77_potrs.html#proc-spotrs">spotrs</a>, <a href="../interface/f77_potrs.html#proc-dpotrs">dpotrs</a>, <a href="../interface/f77_potrs.html#proc-cpotrs">cpotrs</a>, <a href="../interface/f77_potrs.html#proc-zpotrs">zpotrs</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_ppsv.html'>f77_ppsv</a></td>
+                 <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for PPSV.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_ppsv.html">mfi_ppsv</a>, <a href="../interface/f77_ppsv.html#proc-sppsv">sppsv</a>, <a href="../interface/f77_ppsv.html#proc-dppsv">dppsv</a>, <a href="../interface/f77_ppsv.html#proc-cppsv">cppsv</a>, <a href="../interface/f77_ppsv.html#proc-zppsv">zppsv</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_pstrf.html'>f77_pstrf</a></td>
                  <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
                  <td>Interface</td>
@@ -1947,6 +1955,15 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
 See also: <a href="../interface/mfi_potrs.html">mfi_potrs</a>, <a href="../interface/f77_potrs.html">f77_potrs</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cppsv.html'>mfi_cppsv</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ppsv.html">f77_ppsv</a>.
+See also: <a href="../interface/mfi_ppsv.html">mfi_ppsv</a>, <a href="../interface/f77_ppsv.html">f77_ppsv</a>.
+Solves the positive definite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
+storage (<code>ap</code>, <code>n(n+1)/2</code> elements).</p><a href="../proc/mfi_cppsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cpstrf.html'>mfi_cpstrf</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Subroutine</td>
@@ -2865,6 +2882,15 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_potrs.html">f77_potrs</a>.
 See also: <a href="../interface/mfi_potrs.html">mfi_potrs</a>, <a href="../interface/f77_potrs.html">f77_potrs</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dppsv.html'>mfi_dppsv</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ppsv.html">f77_ppsv</a>.
+See also: <a href="../interface/mfi_ppsv.html">mfi_ppsv</a>, <a href="../interface/f77_ppsv.html">f77_ppsv</a>.
+Solves the positive definite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
+storage (<code>ap</code>, <code>n(n+1)/2</code> elements).</p><a href="../proc/mfi_dppsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dpstrf.html'>mfi_dpstrf</a></td>
@@ -3969,6 +3995,15 @@ See also:
 <a href="../interface/f77_potrs.html#proc-spotrs">spotrs</a>, <a href="../interface/f77_potrs.html#proc-dpotrs">dpotrs</a>, <a href="../interface/f77_potrs.html#proc-cpotrs">cpotrs</a>, <a href="../interface/f77_potrs.html#proc-zpotrs">zpotrs</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_ppsv.html'>mfi_ppsv</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for PPSV.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_ppsv.html#proc-sppsv">sppsv</a>, <a href="../interface/f77_ppsv.html#proc-dppsv">dppsv</a>, <a href="../interface/f77_ppsv.html#proc-cppsv">cppsv</a>, <a href="../interface/f77_ppsv.html#proc-zppsv">zppsv</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_pstrf.html'>mfi_pstrf</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Interface</td>
@@ -4587,6 +4622,15 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_potrs.html">f77_potrs</a>.
 See also: <a href="../interface/mfi_potrs.html">mfi_potrs</a>, <a href="../interface/f77_potrs.html">f77_potrs</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sppsv.html'>mfi_sppsv</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ppsv.html">f77_ppsv</a>.
+See also: <a href="../interface/mfi_ppsv.html">mfi_ppsv</a>, <a href="../interface/f77_ppsv.html">f77_ppsv</a>.
+Solves the positive definite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
+storage (<code>ap</code>, <code>n(n+1)/2</code> elements).</p><a href="../proc/mfi_sppsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_spr.html'>mfi_spr</a></td>
@@ -5775,6 +5819,15 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_potrs.html">f77_potrs</a>.
 See also: <a href="../interface/mfi_potrs.html">mfi_potrs</a>, <a href="../interface/f77_potrs.html">f77_potrs</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zppsv.html'>mfi_zppsv</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ppsv.html">f77_ppsv</a>.
+See also: <a href="../interface/mfi_ppsv.html">mfi_ppsv</a>, <a href="../interface/f77_ppsv.html">f77_ppsv</a>.
+Solves the positive definite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
+storage (<code>ap</code>, <code>n(n+1)/2</code> elements).</p><a href="../proc/mfi_zppsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zpstrf.html'>mfi_zpstrf</a></td>
