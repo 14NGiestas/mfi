@@ -1,0 +1,93 @@
+#:def pttrs(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$, ${wp}$pttrf
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$, mfi_pttrf
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NRHS = 2
+    ${real(wp)}$ :: D(N)
+    ${type(wp)}$ :: E(N-1), B(N,NRHS), B_rf(N,NRHS), B_mfi(N,NRHS)
+    ${type(wp)}$ :: E_rf(N-1)
+    ${real(wp)}$ :: D_rf(N), D_mfi(N)
+    integer :: info, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Positive definite tridiagonal matrix and two right-hand sides
+    D = 4.0_wp
+    E = -1.0_wp
+    B = reshape([1.0_wp, 2.0_wp, 3.0_wp, 4.0_wp, &
+                -1.0_wp, 0.5_wp, 2.0_wp, 1.0_wp], [N,NRHS])
+
+    ! Reference: factor with f77 pttrf, then solve
+    D_rf = D
+    E_rf = E
+    call ${wp}$pttrf(N, D_rf, E_rf, info)
+    call assert(info == 0, "f77 ${wp}$pttrf failed")
+    B_rf = B
+#:if wp in ['c','z']
+    call ${f77}$('U', N, NRHS, D_rf, E_rf, B_rf, N, info_rf)
+#:else
+    call ${f77}$(N, NRHS, D_rf, E_rf, B_rf, N, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! MFI: factor with the wrapper, then solve with the specific and generic
+    D_mfi = D
+    call mfi_pttrf(D_mfi, E, info=info_mfi)
+    call assert(info_mfi == 0, "mfi_pttrf failed")
+    B_mfi = B
+    call mfi_${f77}$(D_mfi, E, B_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    B_mfi = B
+#:if wp in ['c','z']
+    call ${mfi}$(D_mfi, E, B_mfi, uplo='U', info=info_mfi)
+#:else
+    call ${mfi}$(D_mfi, E, B_mfi, info=info_mfi)
+#:endif
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+
+    ! Undersized E or B must be rejected
+    block
+        ${type(wp)}$ :: E_bad(1), B_bad(1,NRHS)
+        E_bad = 0.0_wp
+        B_bad = 0.0_wp
+        call mfi_${f77}$(D_mfi, E_bad, B_mfi, info=info_mfi)
+        call assert(info_mfi == -1001, "short e not rejected by mfi_${f77}$")
+        call mfi_${f77}$(D_mfi, E, B_bad, info=info_mfi)
+        call assert(info_mfi == -1001, "short b not rejected by mfi_${f77}$")
+    end block
+
+    ! n=1 (empty E) is valid
+    block
+        ${real(wp)}$ :: D1(1), D1_rf(1)
+        ${type(wp)}$ :: E0(0), B1(1,NRHS), B1_rf(1,NRHS)
+        integer :: info1
+        D1 = 2.0_wp
+        B1 = 1.0_wp
+        D1_rf = D1
+        B1_rf = B1
+        call ${wp}$pttrf(1, D1_rf, E0, info1)
+#:if wp in ['c','z']
+        call ${f77}$('U', 1, NRHS, D1_rf, E0, B1_rf, 1, info1)
+#:else
+        call ${f77}$(1, NRHS, D1_rf, E0, B1_rf, 1, info1)
+#:endif
+        call mfi_pttrf(D1, E0, info=info1)
+        call mfi_${f77}$(D1, E0, B1, info=info1)
+        call assert(all(abs(B1 - B1_rf) < sqrt(epsilon(1.0_wp))), &
+            "n=1 results differ for mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

@@ -42,6 +42,7 @@
 #:include "src/mfi/lapack/posv.fypp"
 #:include "src/mfi/lapack/ptsv.fypp"
 #:include "src/mfi/lapack/pttrf.fypp"
+#:include "src/mfi/lapack/pttrs.fypp"
 #:include "src/mfi/lapack/sysv.fypp"
 #:include "src/mfi/lapack/stev.fypp"
 #:include "src/mfi/lapack/syev_heev.fypp"
@@ -114,6 +115,7 @@
     ('?posv',   DEFAULT_TYPES, posv),        &
     ('?ptsv',   DEFAULT_TYPES, ptsv),        &
     ('?pttrf',  DEFAULT_TYPES, pttrf),        &
+    ('?pttrs',  DEFAULT_TYPES, pttrs),        &
     ('?sysv',   DEFAULT_TYPES, sysv),        &
     ('?stev',   REAL_TYPES,    stev),        &
     ('?syev',   REAL_TYPES,    syev_heev),    &

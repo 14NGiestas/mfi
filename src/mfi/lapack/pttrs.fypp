@@ -1,0 +1,43 @@
+#:def pttrs(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Solves the tridiagonal system \( A X = B \) using the factors from
+!> [[mfi_pttrf]]. `d` is real for all types, `e` real (s/d) or complex
+!> (c/z). For complex types `uplo` (default `'U'`) selects the factor form.
+!>
+!> `info` follows the LAPACK convention; MFI's own error is `-1001`
+!> (short `e` or `b`).
+#:if wp in ['c','z']
+pure subroutine ${MFI_NAME}$(d, e, b, uplo, info)
+#:else
+pure subroutine ${MFI_NAME}$(d, e, b, info)
+#:endif
+@:args(${real(wp)}$,  in, d(:))
+@:args(${type(wp)}$,  in, e(:))
+@:args(${type(wp)}$, inout, b(:,:))
+#:if wp in ['c','z']
+@:optional(character, in, uplo)
+#:endif
+@:optional(integer, out, info)
+    integer :: n, nrhs, ldb
+#:if wp in ['c','z']
+@:defaults(uplo='U')
+#:endif
+    n = size(d)
+    nrhs = size(b,2)
+    ldb = max(1,size(b,1))
+    if (size(e) < max(0,n-1) .or. size(b,1) < max(1,n)) then
+        local_info = -1001
+    else
+#:if wp in ['c','z']
+        call ${F77_NAME}$(local_uplo, n, nrhs, d, e, b, ldb, local_info)
+#:else
+        call ${F77_NAME}$(n, nrhs, d, e, b, ldb, local_info)
+#:endif
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef
