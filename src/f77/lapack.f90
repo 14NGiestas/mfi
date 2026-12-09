@@ -1344,6 +1344,71 @@ pure subroutine zpbtrs(uplo, n, kd, nrhs, ab, ldab, b, ldb, info)
     integer, intent(in) :: ldb
 end subroutine
 end interface
+!> Generic old style interface for GBTRF.
+!> Supports s, d, c, z.
+!> See also: [[mfi_gbtrf]], [[sgbtrf]], [[dgbtrf]], [[cgbtrf]], [[zgbtrf]].
+interface f77_gbtrf
+!> Original interface for SGBTRF
+!> See also: [[mfi_gbtrf]], [[gbtrf]].
+!> SGBTRF computes an LU factorization of a general band matrix.
+pure subroutine sgbtrf(m, n, kl, ku, ab, ldab, ipiv, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    real(REAL32), intent(inout) :: ab(ldab,*)
+    integer, intent(out) :: ipiv(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: kl
+    integer, intent(in) :: ku
+    integer, intent(in) :: ldab
+end subroutine
+!> Original interface for DGBTRF
+!> See also: [[mfi_gbtrf]], [[gbtrf]].
+!> DGBTRF computes an LU factorization of a general band matrix.
+pure subroutine dgbtrf(m, n, kl, ku, ab, ldab, ipiv, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    real(REAL64), intent(inout) :: ab(ldab,*)
+    integer, intent(out) :: ipiv(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: kl
+    integer, intent(in) :: ku
+    integer, intent(in) :: ldab
+end subroutine
+!> Original interface for CGBTRF
+!> See also: [[mfi_gbtrf]], [[gbtrf]].
+!> CGBTRF computes an LU factorization of a general band matrix.
+pure subroutine cgbtrf(m, n, kl, ku, ab, ldab, ipiv, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    complex(REAL32), intent(inout) :: ab(ldab,*)
+    integer, intent(out) :: ipiv(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: kl
+    integer, intent(in) :: ku
+    integer, intent(in) :: ldab
+end subroutine
+!> Original interface for ZGBTRF
+!> See also: [[mfi_gbtrf]], [[gbtrf]].
+!> ZGBTRF computes an LU factorization of a general band matrix.
+pure subroutine zgbtrf(m, n, kl, ku, ab, ldab, ipiv, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    complex(REAL64), intent(inout) :: ab(ldab,*)
+    integer, intent(out) :: ipiv(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: kl
+    integer, intent(in) :: ku
+    integer, intent(in) :: ldab
+end subroutine
+end interface
 !> Generic old style interface for POTF2.
 !> Supports s, d, c, z.
 !> See also: [[mfi_potf2]], [[spotf2]], [[dpotf2]], [[cpotf2]], [[zpotf2]].
