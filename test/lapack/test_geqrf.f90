@@ -222,6 +222,18 @@ subroutine test_sgeqrf
         & info_mfi == info_rf, &
                 "different results for mfi_geqrf")
 
+    ! short tau must be rejected
+    A_in = A
+    call mfi_sgeqrf(A_in, tau_in(2:), info=info_mfi)
+    call assert(info_mfi == -1001 .and. all(A_in == A), &
+                "short tau not rejected by mfi_sgeqrf")
+
+    ! tau omitted (allocated internally)
+    A_in = A
+    call mfi_sgeqrf(A_in, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_sgeqrf without tau")
+
     call mfi_force_cpu()
 end subroutine
 subroutine test_dgeqrf
@@ -281,6 +293,18 @@ subroutine test_dgeqrf
     call assert(all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. all(abs(tau_in - tau_rf) < sqrt(epsilon(1.0_wp))) .and.&
         & info_mfi == info_rf, &
                 "different results for mfi_geqrf")
+
+    ! short tau must be rejected
+    A_in = A
+    call mfi_dgeqrf(A_in, tau_in(2:), info=info_mfi)
+    call assert(info_mfi == -1001 .and. all(A_in == A), &
+                "short tau not rejected by mfi_dgeqrf")
+
+    ! tau omitted (allocated internally)
+    A_in = A
+    call mfi_dgeqrf(A_in, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_dgeqrf without tau")
 
     call mfi_force_cpu()
 end subroutine
@@ -342,6 +366,18 @@ subroutine test_cgeqrf
         & info_mfi == info_rf, &
                 "different results for mfi_geqrf")
 
+    ! short tau must be rejected
+    A_in = A
+    call mfi_cgeqrf(A_in, tau_in(2:), info=info_mfi)
+    call assert(info_mfi == -1001 .and. all(A_in == A), &
+                "short tau not rejected by mfi_cgeqrf")
+
+    ! tau omitted (allocated internally)
+    A_in = A
+    call mfi_cgeqrf(A_in, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_cgeqrf without tau")
+
     call mfi_force_cpu()
 end subroutine
 subroutine test_zgeqrf
@@ -401,6 +437,18 @@ subroutine test_zgeqrf
     call assert(all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. all(abs(tau_in - tau_rf) < sqrt(epsilon(1.0_wp))) .and.&
         & info_mfi == info_rf, &
                 "different results for mfi_geqrf")
+
+    ! short tau must be rejected
+    A_in = A
+    call mfi_zgeqrf(A_in, tau_in(2:), info=info_mfi)
+    call assert(info_mfi == -1001 .and. all(A_in == A), &
+                "short tau not rejected by mfi_zgeqrf")
+
+    ! tau omitted (allocated internally)
+    A_in = A
+    call mfi_zgeqrf(A_in, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_zgeqrf without tau")
 
     call mfi_force_cpu()
 end subroutine
