@@ -1,0 +1,13 @@
+#:def pttrf(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the Cholesky factorization of a positive
+!> definite tridiagonal matrix.
+pure subroutine ${NAME}$(n, d, e, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${real(wp)}$, inout, d(*))
+@:args(${type(wp)}$, inout, e(*))
+@:args(integer,      out, info)
+@:args(integer,       in, n)
+end subroutine
+#:enddef
