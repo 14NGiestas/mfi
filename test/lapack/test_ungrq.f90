@@ -93,7 +93,7 @@ end block
 subroutine test_cungrq
     use f77_lapack, only: cungrq, f77_ungrq
     use mfi_blas
-    use mfi_lapack, only: mfi_ungrq, mfi_cungrq, mfi_geqrf, mfi_gerqf
+    use mfi_lapack, only: mfi_ungrq, mfi_cungrq, mfi_geqrf, mfi_gerqf, mfi_gelqf, mfi_geqlf
 
 
     integer, parameter :: wp = REAL32
@@ -157,12 +157,45 @@ subroutine test_cungrq
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_ungrq")
 
+    ! Rectangular case: k = min(m,n) < max(m,n)
+    block
+        integer, parameter :: R1 = 2, R2 = 4
+        integer, parameter :: RK = min(R1,R2)
+        complex(REAL32) :: Ar(R1,R2), Ar_rf(R1,R2), tau_r(RK)
+        complex(REAL32), allocatable :: work_r(:)
+        integer :: lw, ir, ir_rf
+        Ar = 0.0_wp
+        Ar(1,1) = 3.0_wp; Ar(1,2) = 1.0_wp
+        if (R1 > 1) then; Ar(2,1) = 1.0_wp; Ar(2,2) = 4.0_wp; end if
+        if (R1 > 2) then; Ar(3,1) = 2.0_wp; Ar(3,2) = 1.0_wp; end if
+        if (R1 > 3) then; Ar(4,1) = 1.0_wp; Ar(4,2) = 2.0_wp; end if
+        if (R2 > 2) then; Ar(1,3) = 2.0_wp; if (R1 > 1) Ar(2,3) = 1.0_wp; end if
+        if (R2 > 3) then; Ar(1,4) = 1.0_wp; if (R1 > 1) Ar(2,4) = 3.0_wp; end if
+        call mfi_gerqf(Ar, tau_r, info=ir)
+        if (ir /= 0) return
+        Ar_rf = Ar
+        allocate(work_r(1))
+        lw = -1
+        call cungrq(R1, R2, RK, Ar_rf, R1, tau_r, work_r, lw, ir)
+        call assert(ir == 0, "rectangular workspace query failed for cungrq")
+        lw = int(real(work_r(1), wp))
+        deallocate(work_r)
+        allocate(work_r(max(1, lw)))
+        Ar_rf = Ar
+        call cungrq(R1, R2, RK, Ar_rf, R1, tau_r, work_r, lw, ir_rf)
+        call assert(ir_rf == 0, "rectangular reference call failed for cungrq")
+        deallocate(work_r)
+        call mfi_cungrq(Ar, tau_r, k=RK, info=ir)
+        call assert(ir == ir_rf .and. all(abs(Ar - Ar_rf) < sqrt(epsilon(1.0_wp))), &
+            "rectangular results differ for mfi_cungrq")
+    end block
+
     call mfi_force_cpu()
 end subroutine
 subroutine test_zungrq
     use f77_lapack, only: zungrq, f77_ungrq
     use mfi_blas
-    use mfi_lapack, only: mfi_ungrq, mfi_zungrq, mfi_geqrf, mfi_gerqf
+    use mfi_lapack, only: mfi_ungrq, mfi_zungrq, mfi_geqrf, mfi_gerqf, mfi_gelqf, mfi_geqlf
 
 
     integer, parameter :: wp = REAL64
@@ -225,6 +258,39 @@ subroutine test_zungrq
     call mfi_ungrq(A_in, tau_in, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_ungrq")
+
+    ! Rectangular case: k = min(m,n) < max(m,n)
+    block
+        integer, parameter :: R1 = 2, R2 = 4
+        integer, parameter :: RK = min(R1,R2)
+        complex(REAL64) :: Ar(R1,R2), Ar_rf(R1,R2), tau_r(RK)
+        complex(REAL64), allocatable :: work_r(:)
+        integer :: lw, ir, ir_rf
+        Ar = 0.0_wp
+        Ar(1,1) = 3.0_wp; Ar(1,2) = 1.0_wp
+        if (R1 > 1) then; Ar(2,1) = 1.0_wp; Ar(2,2) = 4.0_wp; end if
+        if (R1 > 2) then; Ar(3,1) = 2.0_wp; Ar(3,2) = 1.0_wp; end if
+        if (R1 > 3) then; Ar(4,1) = 1.0_wp; Ar(4,2) = 2.0_wp; end if
+        if (R2 > 2) then; Ar(1,3) = 2.0_wp; if (R1 > 1) Ar(2,3) = 1.0_wp; end if
+        if (R2 > 3) then; Ar(1,4) = 1.0_wp; if (R1 > 1) Ar(2,4) = 3.0_wp; end if
+        call mfi_gerqf(Ar, tau_r, info=ir)
+        if (ir /= 0) return
+        Ar_rf = Ar
+        allocate(work_r(1))
+        lw = -1
+        call zungrq(R1, R2, RK, Ar_rf, R1, tau_r, work_r, lw, ir)
+        call assert(ir == 0, "rectangular workspace query failed for zungrq")
+        lw = int(real(work_r(1), wp))
+        deallocate(work_r)
+        allocate(work_r(max(1, lw)))
+        Ar_rf = Ar
+        call zungrq(R1, R2, RK, Ar_rf, R1, tau_r, work_r, lw, ir_rf)
+        call assert(ir_rf == 0, "rectangular reference call failed for zungrq")
+        deallocate(work_r)
+        call mfi_zungrq(Ar, tau_r, k=RK, info=ir)
+        call assert(ir == ir_rf .and. all(abs(Ar - Ar_rf) < sqrt(epsilon(1.0_wp))), &
+            "rectangular results differ for mfi_zungrq")
+    end block
 
     call mfi_force_cpu()
 end subroutine

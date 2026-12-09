@@ -2567,10 +2567,9 @@ end interface
 interface f77_orgqr
 !> Original interface for SORGQR
 !> See also: [[mfi_orgqr]], [[orgqr]].
-!> This routine generates an \(M \times N \) real(REAL32)
-!> matrix \( Q \) with orthonormal columns,
-!> which is defined as the first \( N \) columns of a product of \( K \) elementary
-!> reflectors of order \( M \).
+!> This routine generates an \(M \times N \) real(REAL32) matrix \( Q \).
+!> It has orthonormal columns and is defined as the first \( N \) columns of
+!> a product of \( K \) elementary reflectors of order \( M \):
 !> \( Q  =  H(1) H(2) . . . H(k) \)
 !> as returned by [[f77_geqrf:sgeqrf]].
 pure subroutine sorgqr(m, n, k, a, lda, tau, work, lwork, info)
@@ -2587,13 +2586,98 @@ pure subroutine sorgqr(m, n, k, a, lda, tau, work, lwork, info)
 end subroutine
 !> Original interface for DORGQR
 !> See also: [[mfi_orgqr]], [[orgqr]].
-!> This routine generates an \(M \times N \) real(REAL64)
-!> matrix \( Q \) with orthonormal columns,
-!> which is defined as the first \( N \) columns of a product of \( K \) elementary
-!> reflectors of order \( M \).
+!> This routine generates an \(M \times N \) real(REAL64) matrix \( Q \).
+!> It has orthonormal columns and is defined as the first \( N \) columns of
+!> a product of \( K \) elementary reflectors of order \( M \):
 !> \( Q  =  H(1) H(2) . . . H(k) \)
 !> as returned by [[f77_geqrf:dgeqrf]].
 pure subroutine dorgqr(m, n, k, a, lda, tau, work, lwork, info)
+    import :: REAL64
+    real(REAL64), intent(inout) :: a(lda,*)
+    real(REAL64), intent(out) :: work(*)
+    real(REAL64), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(in) :: lwork
+    integer, intent(out) :: info
+end subroutine
+end interface
+!> Generic old style interface for ORGLQ.
+!> Supports s, d.
+!> See also: [[mfi_orglq]], [[sorglq]], [[dorglq]].
+interface f77_orglq
+!> Original interface for SORGLQ
+!> See also: [[mfi_orglq]], [[orglq]].
+!> This routine generates an \(M \times N \) real(REAL32) matrix \( Q \).
+!> It has orthonormal rows and is defined as the first \( M \) rows of
+!> a product of \( K \) elementary reflectors of order \( N \):
+!> \( Q  =  H(k)^\dagger . . . H(2)^\dagger H(1)^\dagger \)
+!> as returned by [[f77_gelqf:sgelqf]].
+pure subroutine sorglq(m, n, k, a, lda, tau, work, lwork, info)
+    import :: REAL32
+    real(REAL32), intent(inout) :: a(lda,*)
+    real(REAL32), intent(out) :: work(*)
+    real(REAL32), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(in) :: lwork
+    integer, intent(out) :: info
+end subroutine
+!> Original interface for DORGLQ
+!> See also: [[mfi_orglq]], [[orglq]].
+!> This routine generates an \(M \times N \) real(REAL64) matrix \( Q \).
+!> It has orthonormal rows and is defined as the first \( M \) rows of
+!> a product of \( K \) elementary reflectors of order \( N \):
+!> \( Q  =  H(k)^\dagger . . . H(2)^\dagger H(1)^\dagger \)
+!> as returned by [[f77_gelqf:dgelqf]].
+pure subroutine dorglq(m, n, k, a, lda, tau, work, lwork, info)
+    import :: REAL64
+    real(REAL64), intent(inout) :: a(lda,*)
+    real(REAL64), intent(out) :: work(*)
+    real(REAL64), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(in) :: lwork
+    integer, intent(out) :: info
+end subroutine
+end interface
+!> Generic old style interface for ORGQL.
+!> Supports s, d.
+!> See also: [[mfi_orgql]], [[sorgql]], [[dorgql]].
+interface f77_orgql
+!> Original interface for SORGQL
+!> See also: [[mfi_orgql]], [[orgql]].
+!> This routine generates an \(M \times N \) real(REAL32) matrix \( Q \).
+!> It has orthonormal columns and is defined as the last \( N \) columns of
+!> a product of \( K \) elementary reflectors of order \( M \):
+!> \( Q  =  H(k) . . . H(2) H(1) \)
+!> as returned by [[f77_geqlf:sgeqlf]].
+pure subroutine sorgql(m, n, k, a, lda, tau, work, lwork, info)
+    import :: REAL32
+    real(REAL32), intent(inout) :: a(lda,*)
+    real(REAL32), intent(out) :: work(*)
+    real(REAL32), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(in) :: lwork
+    integer, intent(out) :: info
+end subroutine
+!> Original interface for DORGQL
+!> See also: [[mfi_orgql]], [[orgql]].
+!> This routine generates an \(M \times N \) real(REAL64) matrix \( Q \).
+!> It has orthonormal columns and is defined as the last \( N \) columns of
+!> a product of \( K \) elementary reflectors of order \( M \):
+!> \( Q  =  H(k) . . . H(2) H(1) \)
+!> as returned by [[f77_geqlf:dgeqlf]].
+pure subroutine dorgql(m, n, k, a, lda, tau, work, lwork, info)
     import :: REAL64
     real(REAL64), intent(inout) :: a(lda,*)
     real(REAL64), intent(out) :: work(*)
@@ -2612,10 +2696,9 @@ end interface
 interface f77_orgrq
 !> Original interface for SORGRQ
 !> See also: [[mfi_orgrq]], [[orgrq]].
-!> This routine generates an \(M \times N \) real(REAL32)
-!> matrix \( Q \) with orthonormal columns,
-!> which is defined as the first \( N \) columns of a product of \( K \) elementary
-!> reflectors of order \( N \).
+!> This routine generates an \(M \times N \) real(REAL32) matrix \( Q \).
+!> It has orthonormal rows and is defined as the last \( M \) rows of
+!> a product of \( K \) elementary reflectors of order \( N \):
 !> \( Q  =  H(1)^\dagger H(2)^\dagger . . . H(k)^\dagger \)
 !> as returned by [[f77_gerqf:sgerqf]].
 pure subroutine sorgrq(m, n, k, a, lda, tau, work, lwork, info)
@@ -2632,10 +2715,9 @@ pure subroutine sorgrq(m, n, k, a, lda, tau, work, lwork, info)
 end subroutine
 !> Original interface for DORGRQ
 !> See also: [[mfi_orgrq]], [[orgrq]].
-!> This routine generates an \(M \times N \) real(REAL64)
-!> matrix \( Q \) with orthonormal columns,
-!> which is defined as the first \( N \) columns of a product of \( K \) elementary
-!> reflectors of order \( N \).
+!> This routine generates an \(M \times N \) real(REAL64) matrix \( Q \).
+!> It has orthonormal rows and is defined as the last \( M \) rows of
+!> a product of \( K \) elementary reflectors of order \( N \):
 !> \( Q  =  H(1)^\dagger H(2)^\dagger . . . H(k)^\dagger \)
 !> as returned by [[f77_gerqf:dgerqf]].
 pure subroutine dorgrq(m, n, k, a, lda, tau, work, lwork, info)
@@ -3007,10 +3089,9 @@ end interface
 interface f77_ungqr
 !> Original interface for CUNGQR
 !> See also: [[mfi_ungqr]], [[ungqr]].
-!> This routine generates an \(M \times N \) complex(REAL32)
-!> matrix \( Q \) with orthonormal columns,
-!> which is defined as the first \( N \) columns of a product of \( K \) elementary
-!> reflectors of order \( M \).
+!> This routine generates an \(M \times N \) complex(REAL32) matrix \( Q \).
+!> It has orthonormal columns and is defined as the first \( N \) columns of
+!> a product of \( K \) elementary reflectors of order \( M \):
 !> \( Q  =  H(1) H(2) . . . H(k) \)
 !> as returned by [[f77_geqrf:cgeqrf]].
 pure subroutine cungqr(m, n, k, a, lda, tau, work, lwork, info)
@@ -3027,13 +3108,98 @@ pure subroutine cungqr(m, n, k, a, lda, tau, work, lwork, info)
 end subroutine
 !> Original interface for ZUNGQR
 !> See also: [[mfi_ungqr]], [[ungqr]].
-!> This routine generates an \(M \times N \) complex(REAL64)
-!> matrix \( Q \) with orthonormal columns,
-!> which is defined as the first \( N \) columns of a product of \( K \) elementary
-!> reflectors of order \( M \).
+!> This routine generates an \(M \times N \) complex(REAL64) matrix \( Q \).
+!> It has orthonormal columns and is defined as the first \( N \) columns of
+!> a product of \( K \) elementary reflectors of order \( M \):
 !> \( Q  =  H(1) H(2) . . . H(k) \)
 !> as returned by [[f77_geqrf:zgeqrf]].
 pure subroutine zungqr(m, n, k, a, lda, tau, work, lwork, info)
+    import :: REAL64
+    complex(REAL64), intent(inout) :: a(lda,*)
+    complex(REAL64), intent(out) :: work(*)
+    complex(REAL64), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(in) :: lwork
+    integer, intent(out) :: info
+end subroutine
+end interface
+!> Generic old style interface for UNGLQ.
+!> Supports c, z.
+!> See also: [[mfi_unglq]], [[cunglq]], [[zunglq]].
+interface f77_unglq
+!> Original interface for CUNGLQ
+!> See also: [[mfi_unglq]], [[unglq]].
+!> This routine generates an \(M \times N \) complex(REAL32) matrix \( Q \).
+!> It has orthonormal rows and is defined as the first \( M \) rows of
+!> a product of \( K \) elementary reflectors of order \( N \):
+!> \( Q  =  H(k)^\dagger . . . H(2)^\dagger H(1)^\dagger \)
+!> as returned by [[f77_gelqf:cgelqf]].
+pure subroutine cunglq(m, n, k, a, lda, tau, work, lwork, info)
+    import :: REAL32
+    complex(REAL32), intent(inout) :: a(lda,*)
+    complex(REAL32), intent(out) :: work(*)
+    complex(REAL32), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(in) :: lwork
+    integer, intent(out) :: info
+end subroutine
+!> Original interface for ZUNGLQ
+!> See also: [[mfi_unglq]], [[unglq]].
+!> This routine generates an \(M \times N \) complex(REAL64) matrix \( Q \).
+!> It has orthonormal rows and is defined as the first \( M \) rows of
+!> a product of \( K \) elementary reflectors of order \( N \):
+!> \( Q  =  H(k)^\dagger . . . H(2)^\dagger H(1)^\dagger \)
+!> as returned by [[f77_gelqf:zgelqf]].
+pure subroutine zunglq(m, n, k, a, lda, tau, work, lwork, info)
+    import :: REAL64
+    complex(REAL64), intent(inout) :: a(lda,*)
+    complex(REAL64), intent(out) :: work(*)
+    complex(REAL64), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(in) :: lwork
+    integer, intent(out) :: info
+end subroutine
+end interface
+!> Generic old style interface for UNGQL.
+!> Supports c, z.
+!> See also: [[mfi_ungql]], [[cungql]], [[zungql]].
+interface f77_ungql
+!> Original interface for CUNGQL
+!> See also: [[mfi_ungql]], [[ungql]].
+!> This routine generates an \(M \times N \) complex(REAL32) matrix \( Q \).
+!> It has orthonormal columns and is defined as the last \( N \) columns of
+!> a product of \( K \) elementary reflectors of order \( M \):
+!> \( Q  =  H(k) . . . H(2) H(1) \)
+!> as returned by [[f77_geqlf:cgeqlf]].
+pure subroutine cungql(m, n, k, a, lda, tau, work, lwork, info)
+    import :: REAL32
+    complex(REAL32), intent(inout) :: a(lda,*)
+    complex(REAL32), intent(out) :: work(*)
+    complex(REAL32), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(in) :: lwork
+    integer, intent(out) :: info
+end subroutine
+!> Original interface for ZUNGQL
+!> See also: [[mfi_ungql]], [[ungql]].
+!> This routine generates an \(M \times N \) complex(REAL64) matrix \( Q \).
+!> It has orthonormal columns and is defined as the last \( N \) columns of
+!> a product of \( K \) elementary reflectors of order \( M \):
+!> \( Q  =  H(k) . . . H(2) H(1) \)
+!> as returned by [[f77_geqlf:zgeqlf]].
+pure subroutine zungql(m, n, k, a, lda, tau, work, lwork, info)
     import :: REAL64
     complex(REAL64), intent(inout) :: a(lda,*)
     complex(REAL64), intent(out) :: work(*)
@@ -3052,10 +3218,9 @@ end interface
 interface f77_ungrq
 !> Original interface for CUNGRQ
 !> See also: [[mfi_ungrq]], [[ungrq]].
-!> This routine generates an \(M \times N \) complex(REAL32)
-!> matrix \( Q \) with orthonormal columns,
-!> which is defined as the first \( N \) columns of a product of \( K \) elementary
-!> reflectors of order \( N \).
+!> This routine generates an \(M \times N \) complex(REAL32) matrix \( Q \).
+!> It has orthonormal rows and is defined as the last \( M \) rows of
+!> a product of \( K \) elementary reflectors of order \( N \):
 !> \( Q  =  H(1)^\dagger H(2)^\dagger . . . H(k)^\dagger \)
 !> as returned by [[f77_gerqf:cgerqf]].
 pure subroutine cungrq(m, n, k, a, lda, tau, work, lwork, info)
@@ -3072,10 +3237,9 @@ pure subroutine cungrq(m, n, k, a, lda, tau, work, lwork, info)
 end subroutine
 !> Original interface for ZUNGRQ
 !> See also: [[mfi_ungrq]], [[ungrq]].
-!> This routine generates an \(M \times N \) complex(REAL64)
-!> matrix \( Q \) with orthonormal columns,
-!> which is defined as the first \( N \) columns of a product of \( K \) elementary
-!> reflectors of order \( N \).
+!> This routine generates an \(M \times N \) complex(REAL64) matrix \( Q \).
+!> It has orthonormal rows and is defined as the last \( M \) rows of
+!> a product of \( K \) elementary reflectors of order \( N \):
 !> \( Q  =  H(1)^\dagger H(2)^\dagger . . . H(k)^\dagger \)
 !> as returned by [[f77_gerqf:zgerqf]].
 pure subroutine zungrq(m, n, k, a, lda, tau, work, lwork, info)
