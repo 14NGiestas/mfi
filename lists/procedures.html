@@ -821,6 +821,14 @@ Supports s, d.
 See also: <a href="../interface/mfi_ormrq.html">mfi_ormrq</a>, <a href="../interface/f77_ormrq.html#proc-sormrq">sormrq</a>, <a href="../interface/f77_ormrq.html#proc-dormrq">dormrq</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_pbtrf.html'>f77_pbtrf</a></td>
+                 <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for PBTRF.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>, <a href="../interface/f77_pbtrf.html#proc-spbtrf">spbtrf</a>, <a href="../interface/f77_pbtrf.html#proc-dpbtrf">dpbtrf</a>, <a href="../interface/f77_pbtrf.html#proc-cpbtrf">cpbtrf</a>, <a href="../interface/f77_pbtrf.html#proc-zpbtrf">zpbtrf</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_pocon.html'>f77_pocon</a></td>
                  <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
                  <td>Interface</td>
@@ -1792,6 +1800,16 @@ See also:
 <a href="../interface/f77_copy.html#proc-scopy">scopy</a>, <a href="../interface/f77_copy.html#proc-dcopy">dcopy</a>, <a href="../interface/f77_copy.html#proc-ccopy">ccopy</a>, <a href="../interface/f77_copy.html#proc-zcopy">zcopy</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cpbtrf.html'>mfi_cpbtrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbtrf.html">f77_pbtrf</a>.
+See also: <a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>, <a href="../interface/f77_pbtrf.html">f77_pbtrf</a>.
+Computes the Cholesky factorization <script type="math/tex"> A = U^H U </script> (<code>uplo='U'</code>, the
+default) or <script type="math/tex"> A = L L^H </script> (<code>uplo='L'</code>) of a symmetric/Hermitian
+positive definite band matrix.</p><a href="../proc/mfi_cpbtrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cpocon.html'>mfi_cpocon</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Subroutine</td>
@@ -2648,6 +2666,16 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_dotu.html#proc-cdotu">cdotu</a>, <a href="../interface/f77_dotu.html#proc-zdotu">zdotu</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dpbtrf.html'>mfi_dpbtrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbtrf.html">f77_pbtrf</a>.
+See also: <a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>, <a href="../interface/f77_pbtrf.html">f77_pbtrf</a>.
+Computes the Cholesky factorization <script type="math/tex"> A = U^H U </script> (<code>uplo='U'</code>, the
+default) or <script type="math/tex"> A = L L^H </script> (<code>uplo='L'</code>) of a symmetric/Hermitian
+positive definite band matrix.</p><a href="../proc/mfi_dpbtrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dpocon.html'>mfi_dpocon</a></td>
@@ -3689,6 +3717,15 @@ See also:
 <a href="../interface/f77_ormrq.html#proc-sormrq">sormrq</a>, <a href="../interface/f77_ormrq.html#proc-dormrq">dormrq</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_pbtrf.html'>mfi_pbtrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for PBTRF.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_pbtrf.html#proc-spbtrf">spbtrf</a>, <a href="../interface/f77_pbtrf.html#proc-dpbtrf">dpbtrf</a>, <a href="../interface/f77_pbtrf.html#proc-cpbtrf">cpbtrf</a>, <a href="../interface/f77_pbtrf.html#proc-zpbtrf">zpbtrf</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_pocon.html'>mfi_pocon</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Interface</td>
@@ -4236,6 +4273,16 @@ Multiplies a real matrix by the orthogonal matrix Q formed by gerq2</p></td>
                  <td><p>Modern interface for <a href="../interface/f77_ormrq.html">f77_ormrq</a>.
 See also: <a href="../interface/mfi_ormrq.html">mfi_ormrq</a>, <a href="../interface/f77_ormrq.html">f77_ormrq</a>.
 Multiplies a matrix by the orthogonal matrix Q from geqrf</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_spbtrf.html'>mfi_spbtrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbtrf.html">f77_pbtrf</a>.
+See also: <a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>, <a href="../interface/f77_pbtrf.html">f77_pbtrf</a>.
+Computes the Cholesky factorization <script type="math/tex"> A = U^H U </script> (<code>uplo='U'</code>, the
+default) or <script type="math/tex"> A = L L^H </script> (<code>uplo='L'</code>) of a symmetric/Hermitian
+positive definite band matrix.</p><a href="../proc/mfi_spbtrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_spev.html'>mfi_spev</a></td>
@@ -5380,6 +5427,16 @@ Generates a plane rotation so that
 <script type="math/tex"> \begin{pmatrix} c & s \\ -\bar{s} & c \end{pmatrix}
    \begin{pmatrix} f \\ g \end{pmatrix} =
    \begin{pmatrix} r \\ 0 \end{pmatrix} </script>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zpbtrf.html'>mfi_zpbtrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbtrf.html">f77_pbtrf</a>.
+See also: <a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>, <a href="../interface/f77_pbtrf.html">f77_pbtrf</a>.
+Computes the Cholesky factorization <script type="math/tex"> A = U^H U </script> (<code>uplo='U'</code>, the
+default) or <script type="math/tex"> A = L L^H </script> (<code>uplo='L'</code>) of a symmetric/Hermitian
+positive definite band matrix.</p><a href="../proc/mfi_zpbtrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zpocon.html'>mfi_zpocon</a></td>
