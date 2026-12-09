@@ -22,7 +22,7 @@ gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | g
 |--------|------------------|
 | General eigen (nonsymmetric) | ?gees, ?geevx, ?gges, ?ggevx |
 | SVD | ?gejsv, ?bdsqr, ?bdsdc |
-| Simple linear solvers | ?gbsv, ?gbsvx, ?gesvx, ?gtsv, ?gtsvx, ?ptsv, ?ptsvx, ?hesv, ?hesvx, ?hpsv, ?hpsvx, ?sysv, ?sysvx, ?posv, ?posvx, ?pbsv, ?pbsvx, ?ppsv, ?ppsvx, ?spsv, ?spsvx, ?sposv, ?sgesv |
+| Simple linear solvers | ?gbsvx, ?gesvx, ?gtsvx, ?ptsvx, ?hesvx, ?hpsv, ?hpsvx, ?sysvx, ?posvx, ?pbsvx, ?ppsv, ?ppsvx, ?spsv, ?spsvx, ?sposv, ?sgesv |
 | Symmetric/Hermitian eigen | ?heev, ?syev, ?syevd, ?syevr, ?syevx, ?hbev, ?hbevd, ?hbevx, ?sbev, ?sbevd, ?sbevx, ?hpev, ?hpevd, ?hpevx, ?spev, ?spevd, ?spevx, ?stev, ?stevd, ?stevr, ?stevx |
 | Generalized symmetric/Hermitian eigen | ?hegvx, ?hbgv, ?hbgvd, ?hbgvx, ?hpgv, ?hpgvd, ?hpgvx, ?sygv, ?sygvd, ?sygvx, ?sbgv, ?sbgvd, ?sbgvx, ?spgv, ?spgvd, ?spgvx |
 | CS decomposition | ?bbcsd, ?orcsd, ?uncsd |
