@@ -1,0 +1,33 @@
+#:def pbtrs(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Solves the banded system \( A X = B \) using the Cholesky factors from
+!> [[mfi_pbtrf]]. `ab` is the band storage `(kd+1, n)` of the factors.
+!>
+!> `info` follows the LAPACK convention; MFI's own error is `-1001`
+!> (invalid `uplo` or `b` with fewer than `n` rows).
+pure subroutine ${MFI_NAME}$(ab, b, uplo, info)
+@:args(${type(wp)}$, in, ab(:,:))
+@:args(${type(wp)}$, inout, b(:,:))
+@:optional(character, in, uplo)
+@:optional(integer, out, info)
+    integer :: n, kd, nrhs, ldab, ldb
+    n = size(ab,2)
+    kd = size(ab,1) - 1
+    nrhs = size(b,2)
+    ldab = max(1,size(ab,1))
+    ldb = max(1,size(b,1))
+@:defaults(uplo='U')
+    if (index('UuLl', local_uplo) == 0 .or. nrhs < 0 .or. size(b,1) < max(1,n)) then
+        local_info = -1001
+    else if (n > 0 .and. kd < 0) then
+        local_info = -1001
+    else
+        call ${F77_NAME}$(local_uplo, n, kd, nrhs, ab, ldab, b, ldb, local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef
