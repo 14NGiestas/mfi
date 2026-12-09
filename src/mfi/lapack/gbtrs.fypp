@@ -8,7 +8,7 @@
 !> [[mfi_gbtrf]]; `n = size(ab,2)` and the system is assumed square.
 !>
 !> `info` follows the LAPACK convention; MFI's own error is `-1001`
-!> (invalid sizes or `b` with fewer than `n` rows).
+!> (invalid `trans`, `kl`/`ku`, or short `ab`/`ipiv`/`b`).
 pure subroutine ${MFI_NAME}$(ab, ipiv, b, trans, kl, ku, info)
 @:args(${type(wp)}$, in, ab(:,:))
 @:args(integer, in, ipiv(:))
@@ -26,8 +26,8 @@ pure subroutine ${MFI_NAME}$(ab, ipiv, b, trans, kl, ku, info)
     if (present(kl)) l_kl = kl
     l_ku = ldab-2*l_kl-1
     if (present(ku)) l_ku = ku
-    if (l_kl < 0 .or. l_ku < 0 .or. size(ab,1) < 2*l_kl+l_ku+1 .or. &
-        size(ipiv) < n .or. size(b,1) < max(1,n)) then
+    if (index('NnTtCc', local_trans) == 0 .or. l_kl < 0 .or. l_ku < 0 .or. &
+        size(ab,1) < 2*l_kl+l_ku+1 .or. size(ipiv) < n .or. size(b,1) < max(1,n)) then
         local_info = -1001
     else if (n == 0) then
         local_info = 0
