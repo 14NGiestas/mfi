@@ -1,0 +1,11 @@
+#:def gbtrf(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes an LU factorization of a general band matrix.
+pure subroutine ${NAME}$(m, n, kl, ku, ab, ldab, ipiv, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, ab(ldab,*))
+@:args(integer, out, ipiv(*), info)
+@:args(integer, in, m, n, kl, ku, ldab)
+end subroutine
+#:enddef

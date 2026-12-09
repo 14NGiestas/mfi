@@ -117,6 +117,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gerq2 | RQ factorization (unblocked) |
 | :+1: | geqrf | QR factorization |
 | :+1: | gerqf | RQ factorization |
+| :+1: | gbtrf | LU factorization (banded) |
 | :+1: | getf2 | LU factorization (unblocked) |
 | :+1: | getrf | LU factorization |
 | :+1: | getri | Matrix inverse (from LU) |
