@@ -12,60 +12,91 @@ subroutine test_${f77 + suffix}$
     ${type(wp)}$ :: DL_mfi(N-1), D_mfi(N), DU_mfi(N-1), DU2_mfi(N-2)
     ${type(wp)}$ :: B(N,NRHS), B_rf(N,NRHS), B_mfi(N,NRHS)
     integer :: IPIV(N), IPIV_rf(N), IPIV_mfi(N)
-    integer :: info, info_rf, info_mfi
+    integer :: info, info_rf, info_mfi, i
 
 #:if suffix
     call mfi_force_gpu()
 #:endif
 
     ! Tridiagonal matrix that forces row interchanges
-    DL = -10.0_wp
-    D = 1.0_wp
-    DU = [1.0_wp, 2.0_wp, 3.0_wp]
-    B = reshape([1.0_wp, 2.0_wp, 3.0_wp, 4.0_wp, &
-                -1.0_wp, 0.5_wp, 2.0_wp, 1.0_wp], [N,NRHS])
+    DL = cmplx(-10.0_wp, 2.0_wp, wp)
+    D = cmplx(1.0_wp, 0.5_wp, wp)
+    DU = [cmplx(1.0_wp, 1.0_wp, wp), cmplx(2.0_wp, -1.0_wp, wp), cmplx(3.0_wp, 0.5_wp, wp)]
+    B = reshape([cmplx(1.0_wp, 1.0_wp, wp), cmplx(2.0_wp, -1.0_wp, wp), &
+                 cmplx(3.0_wp, 0.5_wp, wp), cmplx(4.0_wp, 0.0_wp, wp), &
+                 cmplx(-1.0_wp, 0.0_wp, wp), cmplx(0.5_wp, 1.0_wp, wp), &
+                 cmplx(2.0_wp, -0.5_wp, wp), cmplx(1.0_wp, 0.0_wp, wp)], [N,NRHS])
 
     ! Reference: f77 factorization + f77 solve
     DL_rf = DL
     D_rf = D
     DU_rf = DU
+    DU2_rf = -1234.0_wp
     call ${wp}$gttrf(N, DL_rf, D_rf, DU_rf, DU2_rf, IPIV_rf, info)
     call assert(info == 0, "f77 ${wp}$gttrf failed")
+    call assert(any(IPIV_rf /= [(i, i=1,N)]), "reference did not pivot")
     B_rf = B
     call ${f77}$('N', N, NRHS, DL_rf, D_rf, DU_rf, DU2_rf, IPIV_rf, B_rf, N, info_rf)
     call assert(info_rf == 0, "f77 ${f77}$ failed")
 
-    ! MFI: factor with the wrapper, then solve (specific and generic)
+    ! MFI: factor with the wrapper, then solve (default trans)
     DL_mfi = DL
     D_mfi = D
     DU_mfi = DU
+    DU2_mfi = -1234.0_wp
     call mfi_gttrf(DL_mfi, D_mfi, DU_mfi, DU2_mfi, IPIV_mfi, info=info_mfi)
     call assert(info_mfi == 0, "mfi_gttrf failed")
     B_mfi = B
-    call mfi_${f77}$('N', DL_mfi, D_mfi, DU_mfi, DU2_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+    call mfi_${f77}$(DL_mfi, D_mfi, DU_mfi, DU2_mfi, IPIV_mfi, B_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_${f77}$")
 
+    ! Generic entry, transpose and conjugate-transpose
     B_mfi = B
-    call ${mfi}$('N', DL_mfi, D_mfi, DU_mfi, DU2_mfi, IPIV_mfi, B_mfi, info=info_mfi)
-    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
-                "different results for ${mfi}$")
-
-    ! Transpose solve
+    call ${mfi}$(DL_mfi, D_mfi, DU_mfi, DU2_mfi, IPIV_mfi, B_mfi, trans='T', info=info_mfi)
     B_rf = B
     call ${f77}$('T', N, NRHS, DL_rf, D_rf, DU_rf, DU2_rf, IPIV_rf, B_rf, N, info_rf)
-    B_mfi = B
-    call mfi_${f77}$('T', DL_mfi, D_mfi, DU_mfi, DU2_mfi, IPIV_mfi, B_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
-                "different results for transposed mfi_${f77}$")
+                "different results for transposed ${mfi}$")
 
-    ! Short ipiv must be rejected
+    B_mfi = B
+    call mfi_${f77}$(DL_mfi, D_mfi, DU_mfi, DU2_mfi, IPIV_mfi, B_mfi, trans='C', info=info_mfi)
+    B_rf = B
+    call ${f77}$('C', N, NRHS, DL_rf, D_rf, DU_rf, DU2_rf, IPIV_rf, B_rf, N, info_rf)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for conjugate-transposed mfi_${f77}$")
+
+    ! n=1 (empty off-diagonals)
     block
+        ${type(wp)}$ :: D1(1), DL0(0), DU0(0), DU20(0), B1(1,NRHS)
+        integer :: IPIV1(1), info1
+        D1 = 2.0_wp
+        B1 = 1.0_wp
+        call mfi_gttrf(DL0, D1, DU0, DU20, IPIV1, info=info1)
+        call mfi_${f77}$(DL0, D1, DU0, DU20, IPIV1, B1, info=info1)
+        call assert(info1 == 0 .and. all(abs(B1 - 0.5_wp) < sqrt(epsilon(1.0_wp))), &
+            "n=1 results differ for mfi_${f77}$")
+    end block
+
+    ! Short buffers must be rejected
+    block
+        ${type(wp)}$ :: DL_bad(1), DU_bad(1), DU2_bad(1), B_bad(1,NRHS)
         integer :: IPIV_bad(1)
+        DL_bad = 0.0_wp
+        DU_bad = 0.0_wp
+        DU2_bad = 0.0_wp
+        B_bad = 0.0_wp
         IPIV_bad = 0
-        B_mfi = B
-        call mfi_${f77}$('N', DL_mfi, D_mfi, DU_mfi, DU2_mfi, IPIV_bad, B_mfi, info=info_mfi)
+        call mfi_${f77}$(DL_bad, D_mfi, DU_mfi, DU2_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+        call assert(info_mfi == -1001, "short dl not rejected by mfi_${f77}$")
+        call mfi_${f77}$(DL_mfi, D_mfi, DU_bad, DU2_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+        call assert(info_mfi == -1001, "short du not rejected by mfi_${f77}$")
+        call mfi_${f77}$(DL_mfi, D_mfi, DU_mfi, DU2_bad, IPIV_mfi, B_mfi, info=info_mfi)
+        call assert(info_mfi == -1001, "short du2 not rejected by mfi_${f77}$")
+        call mfi_${f77}$(DL_mfi, D_mfi, DU_mfi, DU2_mfi, IPIV_bad, B_mfi, info=info_mfi)
         call assert(info_mfi == -1001, "short ipiv not rejected by mfi_${f77}$")
+        call mfi_${f77}$(DL_mfi, D_mfi, DU_mfi, DU2_mfi, IPIV_mfi, B_bad, info=info_mfi)
+        call assert(info_mfi == -1001, "short b not rejected by mfi_${f77}$")
     end block
 
 #:if suffix

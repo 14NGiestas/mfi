@@ -1,11 +1,12 @@
 #:def gttrs(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
-!> Solves \( A X = B \) (`trans='N'`, the default) or \( A^T X = B \)
-!> (`trans='T'`/`'C'`) using the factors from [[mfi_gttrf]].
+!> Solves \( A X = B \) (`trans='N'`, the default), \( A^T X = B \)
+!> (`trans='T'`, or `'C'` for real types) or \( A^H X = B \) (`'C'` for
+!> complex types) using the factors from [[mfi_gttrf]].
 !>
 !> `info` follows the LAPACK convention; MFI's own error is `-1001`
 !> (buffer too short).
-pure subroutine ${MFI_NAME}$(trans, dl, d, du, du2, ipiv, b, info)
+pure subroutine ${MFI_NAME}$(dl, d, du, du2, ipiv, b, trans, info)
 @:args(${type(wp)}$,   in, dl(:), d(:), du(:), du2(:))
 @:args(integer,       in, ipiv(:))
 @:args(${type(wp)}$, inout, b(:,:))
