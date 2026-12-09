@@ -1,0 +1,85 @@
+#:def pbtrf(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, KD = 1
+    ${type(wp)}$ :: AB(KD+1,N), AB_rf(KD+1,N), AB_mfi(KD+1,N)
+    integer :: info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Positive definite band matrix: diagonal 4, off-diagonal -cmplx(1, 0.5) (UPLO='U')
+    AB = 0.0_wp
+    AB(KD+1,:) = 4.0_wp
+    AB(KD,2:N) = -cmplx(1.0_wp, 0.5_wp, wp)
+
+    ! Test f77 interface
+    AB_rf = AB
+    call ${f77}$('U', N, KD, AB_rf, KD+1, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface
+    AB_mfi = AB
+    call mfi_${f77}$(AB_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(AB_mfi - AB_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Test the generic entry point with the lower triangle
+    AB_mfi = 0.0_wp
+    AB_mfi(1,:) = 4.0_wp
+    AB_mfi(2,1:N-1) = cmplx(-1.0_wp, 0.5_wp, wp)
+    AB_rf = AB_mfi
+    call ${f77}$('L', N, KD, AB_rf, KD+1, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed (uplo='L')")
+    call ${mfi}$(AB_mfi, uplo='L', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(AB_mfi - AB_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$ (uplo='L')")
+
+    ! Not positive definite reports info > 0 (same as the reference)
+    AB_mfi = 0.0_wp
+    AB_mfi(KD+1,:) = -1.0_wp
+    AB_rf = AB_mfi
+    call ${f77}$('U', N, KD, AB_rf, KD+1, info_rf)
+    call mfi_${f77}$(AB_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. info_mfi > 0, &
+        "non-positive-definite band not reported by mfi_${f77}$")
+
+    ! Wider band (KD=2)
+    block
+        ${type(wp)}$ :: AB2(3,N), AB2_rf(3,N)
+        integer :: info2
+        AB2 = 0.0_wp
+        AB2(3,:) = 6.0_wp
+        AB2(2,2:N) = -cmplx(1.0_wp, 0.5_wp, wp)
+        AB2(1,3:N) = cmplx(0.5_wp, -0.5_wp, wp)
+        AB2_rf = AB2
+        call ${f77}$('U', N, 2, AB2_rf, 3, info_rf)
+        call assert(info_rf == 0, "f77 ${f77}$ failed (kd=2)")
+        call mfi_${f77}$(AB2, info=info2)
+        call assert(info2 == info_rf .and. all(abs(AB2 - AB2_rf) < sqrt(epsilon(1.0_wp))), &
+            "kd=2 results differ for mfi_${f77}$")
+    end block
+
+    ! n=0 succeeds; empty band with n>0 is rejected
+    block
+        ${type(wp)}$ :: AB0(1,0), AB_bad(0,2)
+        integer :: info0
+        call mfi_${f77}$(AB0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+        call mfi_${f77}$(AB_bad, info=info0)
+        call assert(info0 == -1001, "empty band with n>0 not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AB0, uplo='X', info=info0)
+        call assert(info0 == -1001, "invalid uplo not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

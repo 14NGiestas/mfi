@@ -17,6 +17,7 @@
 #:include "src/f77/lapack/heevr.fypp"
 #:include "src/f77/lapack/heevd.fypp"
 #:include "src/f77/lapack/potrf_potri.fypp"
+#:include "src/f77/lapack/pbtrf.fypp"
 #:include "src/f77/lapack/pstrf.fypp"
 #:include "src/f77/lapack/potrs.fypp"
 #:include "src/f77/lapack/pocon.fypp"
@@ -69,6 +70,7 @@
     ('?gesdd',  DEFAULT_TYPES, gesdd),             &
     ('?gesvd',  DEFAULT_TYPES, gesvd),             &
     ('?potrf',  DEFAULT_TYPES, potrf_potri),       &
+    ('?pbtrf',  DEFAULT_TYPES, pbtrf),             &
     ('?potf2',  DEFAULT_TYPES, potrf_potri),       &
     ('?pstrf',  DEFAULT_TYPES, pstrf),             &
     ('?potri',  DEFAULT_TYPES, potrf_potri),       &

@@ -127,6 +127,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gttrs | Solve with tridiagonal LU factors |
 | :+1: | hetrf | Bunch-Kaufman factorization (Hermitian) |
 | :+1: | hesv  | Solve linear system (Hermitian indefinite) |
+| :+1: | pbtrf | Cholesky factorization (banded) |
 | :+1: | pocon | Condition number estimate (Cholesky) |
 | :+1: | posv  | Solve linear system (Cholesky) |
 | :+1: | potf2 | Cholesky factorization (unblocked) |

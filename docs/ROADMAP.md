@@ -1,6 +1,6 @@
 # LAPACK Coverage Roadmap
 
-Roadmap for MFI's LAPACK coverage, generated on 2026-12-08 by comparing the
+Roadmap for MFI's LAPACK coverage, generated on 2026-12-09 by comparing the
 Reference-LAPACK `SRC` file listing (994 source files) against the coverage
 tables in `docs/COVERAGE.md`. Base routine names are the file stems with the
 `.f`/`.f90` extension and one leading `s`/`d`/`c`/`z` type prefix removed
@@ -12,7 +12,7 @@ Regenerate the source listing with:
 gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | grep -E '\.(f|f90)$'
 ```
 
-**Summary:** 697 LAPACK base routines · 78 covered by MFI · 619 missing · 234 of the missing are auxiliary helpers.
+**Summary:** 697 LAPACK base routines · 79 covered by MFI · 618 missing · 234 of the missing are auxiliary helpers.
 
 (`docs/COVERAGE.md` also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
 
@@ -79,3 +79,4 @@ implementation details and are not planned for wrapping.
 - `?pttrs` tridiagonal Cholesky solve.
 - `?gttrf` tridiagonal LU factorization.
 - `?gttrs` tridiagonal LU solve.
+- `?pbtrf` banded Cholesky factorization.
