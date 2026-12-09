@@ -1,0 +1,13 @@
+#:def spsv(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ solves a symmetric indefinite system of linear equations
+!> in packed storage.
+pure subroutine ${NAME}$(uplo, n, nrhs, ap, ipiv, b, ldb, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo)
+@:args(${type(wp)}$, inout, ap(*), b(ldb,*))
+@:args(integer, out, ipiv(*), info)
+@:args(integer, in, n, nrhs, ldb)
+end subroutine
+#:enddef

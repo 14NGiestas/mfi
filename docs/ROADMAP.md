@@ -12,7 +12,7 @@ Regenerate the source listing with:
 gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | grep -E '\.(f|f90)$'
 ```
 
-**Summary:** 697 LAPACK base routines · 85 covered by MFI · 612 missing · 234 of the missing are auxiliary helpers.
+**Summary:** 697 LAPACK base routines · 86 covered by MFI · 611 missing · 234 of the missing are auxiliary helpers.
 
 (`docs/COVERAGE.md` also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
 
@@ -22,7 +22,7 @@ gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | g
 |--------|------------------|
 | General eigen (nonsymmetric) | ?gees, ?geevx, ?gges, ?ggevx |
 | SVD | ?gejsv, ?bdsqr, ?bdsdc |
-| Simple linear solvers | ?gbsvx, ?gesvx, ?gtsvx, ?ptsvx, ?hesvx, ?hpsv, ?hpsvx, ?sysvx, ?posvx, ?pbsvx, ?ppsvx, ?spsv, ?spsvx, ?sposv, ?sgesv |
+| Simple linear solvers | ?gbsvx, ?gesvx, ?gtsvx, ?ptsvx, ?hesvx, ?hpsv, ?hpsvx, ?sysvx, ?posvx, ?pbsvx, ?ppsvx, ?spsvx, ?sposv, ?sgesv |
 | Symmetric/Hermitian eigen | ?heev, ?syev, ?syevd, ?syevr, ?syevx, ?hbev, ?hbevd, ?hbevx, ?sbev, ?sbevd, ?sbevx, ?hpev, ?hpevd, ?hpevx, ?spev, ?spevd, ?spevx, ?stev, ?stevd, ?stevr, ?stevx |
 | Generalized symmetric/Hermitian eigen | ?hegvx, ?hbgv, ?hbgvd, ?hbgvx, ?hpgv, ?hpgvd, ?hpgvx, ?sygv, ?sygvd, ?sygvx, ?sbgv, ?sbgvd, ?sbgvx, ?spgv, ?spgvd, ?spgvx |
 | CS decomposition | ?bbcsd, ?orcsd, ?uncsd |
@@ -86,3 +86,4 @@ implementation details and are not planned for wrapping.
 - `?gbsv` banded linear solve driver.
 - `?pbsv` banded SPD solve driver.
 - `?ppsv` packed SPD solve driver.
+- `?spsv` packed symmetric solve driver.
