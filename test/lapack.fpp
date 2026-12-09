@@ -49,6 +49,7 @@
 #:include "test/lapack/macros/potrs.fypp"
 #:include "test/lapack/macros/sytrf.fypp"
 #:include "test/lapack/macros/trtrs.fypp"
+#:include "test/lapack/macros/trcon.fypp"
 #:include "test/lapack/macros/trtri.fypp"
 
 #:set _COLLECT = [                                                          &
@@ -106,6 +107,7 @@
      ('?potri', DEFAULT_TYPES,    potrf_potri),                             &
      ('?sytrf', REAL_TYPES,       sytrf),                                   &
      ('?trtrs', DEFAULT_TYPES,    trtrs),                                   &
+     ('?trcon', DEFAULT_TYPES,    trcon),                                   &
      ('?trtri', DEFAULT_TYPES,    trtri),                                   &
      ('?ung2r', COMPLEX_TYPES,    ung2r),                                   &
      ('?ungqr', COMPLEX_TYPES,    orgqr),                                   &
