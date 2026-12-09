@@ -1,0 +1,37 @@
+#:def pbsv(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Solves the positive definite banded system \( A X = B \). `ab` is the
+!> band storage `(kd+1, n)` with `kd = size(ab,1)-1` and is overwritten
+!> with the Cholesky factor.
+!>
+!> `info` follows the LAPACK convention (`> 0`: the leading minor is not
+!> positive definite); MFI's own error is `-1001` (invalid `uplo`, or short
+!> `ab`/`b`).
+pure subroutine ${MFI_NAME}$(ab, b, uplo, info)
+@:args(${type(wp)}$, inout, ab(:,:))
+@:args(${type(wp)}$, inout, b(:,:))
+@:optional(character, in, uplo)
+@:optional(integer, out, info)
+    integer :: n, kd, nrhs, ldab, ldb
+    n = size(ab,2)
+    kd = size(ab,1) - 1
+    nrhs = size(b,2)
+    ldab = max(1,size(ab,1))
+    ldb = max(1,size(b,1))
+@:defaults(uplo='U')
+    if (index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+    else if (n == 0) then
+        local_info = 0
+    else if (kd < 0 .or. size(b,1) < n) then
+        local_info = -1001
+    else
+        call ${F77_NAME}$(local_uplo, n, kd, nrhs, ab, ldab, b, ldb, local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef
