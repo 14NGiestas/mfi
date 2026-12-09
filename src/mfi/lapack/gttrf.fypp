@@ -8,7 +8,8 @@
 !> MFI's own errors are `-1000` (allocation failure) and `-1001` (buffer
 !> too short).
 pure subroutine ${MFI_NAME}$(dl, d, du, du2, ipiv, info)
-@:args(${type(wp)}$, inout, dl(:), d(:), du(:), du2(:))
+@:args(${type(wp)}$, inout, dl(:), d(:), du(:))
+@:args(${type(wp)}$, out, du2(:))
     integer, intent(out), optional, target :: ipiv(:)
 @:optional(integer, out, info)
     integer :: n, allocation_status, deallocation_status

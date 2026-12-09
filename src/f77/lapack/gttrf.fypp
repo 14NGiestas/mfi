@@ -5,7 +5,8 @@
 pure subroutine ${NAME}$(n, dl, d, du, du2, ipiv, info)
     import :: ${kind(wp)}$
 @:parameter(integer, wp=${kind(wp)}$)
-@:args(${type(wp)}$, inout, dl(*), d(*), du(*), du2(*))
+@:args(${type(wp)}$, inout, dl(*), d(*), du(*))
+@:args(${type(wp)}$, out, du2(*))
 @:args(integer,      out, ipiv(*), info)
 @:args(integer,       in, n)
 end subroutine
