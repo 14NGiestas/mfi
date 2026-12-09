@@ -537,6 +537,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>, <a href="../interface/f77_gttrf.html#proc-sgttrf">sgttrf</a>, <a href="../interface/f77_gttrf.html#proc-dgttrf">dgttrf</a>, <a href="../interface/f77_gttrf.html#proc-cgttrf">cgttrf</a>, <a href="../interface/f77_gttrf.html#proc-zgttrf">zgttrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_gttrs.html'>f77_gttrs</a></td>
+                 <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GTTRS.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_gttrs.html">mfi_gttrs</a>, <a href="../interface/f77_gttrs.html#proc-sgttrs">sgttrs</a>, <a href="../interface/f77_gttrs.html#proc-dgttrs">dgttrs</a>, <a href="../interface/f77_gttrs.html#proc-cgttrs">cgttrs</a>, <a href="../interface/f77_gttrs.html#proc-zgttrs">zgttrs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_hbev.html'>f77_hbev</a></td>
                  <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
                  <td>Interface</td>
@@ -1609,6 +1617,16 @@ partial pivoting: <code>dl</code>, <code>d</code>, <code>du</code> are overwritt
 <code>du2</code> holds the second superdiagonal and <code>ipiv</code> the pivot indices.</p><a href="../proc/mfi_cgttrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cgttrs.html'>mfi_cgttrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gttrs.html">f77_gttrs</a>.
+See also: <a href="../interface/mfi_gttrs.html">mfi_gttrs</a>, <a href="../interface/f77_gttrs.html">f77_gttrs</a>.
+Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the default), <script type="math/tex"> A^T X = B </script>
+(<code>trans='T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for
+complex types) using the factors from <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>.</p><a href="../proc/mfi_cgttrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_chbev.html'>mfi_chbev</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Subroutine</td>
@@ -2490,6 +2508,16 @@ partial pivoting: <code>dl</code>, <code>d</code>, <code>du</code> are overwritt
 <code>du2</code> holds the second superdiagonal and <code>ipiv</code> the pivot indices.</p><a href="../proc/mfi_dgttrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dgttrs.html'>mfi_dgttrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gttrs.html">f77_gttrs</a>.
+See also: <a href="../interface/mfi_gttrs.html">mfi_gttrs</a>, <a href="../interface/f77_gttrs.html">f77_gttrs</a>.
+Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the default), <script type="math/tex"> A^T X = B </script>
+(<code>trans='T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for
+complex types) using the factors from <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>.</p><a href="../proc/mfi_dgttrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dlamch.html'>mfi_dlamch</a></td>
                  <td><a href='../module/mfi_blas_lamch.html'>mfi_blas_lamch</a></td>
                  <td>Function</td>
@@ -3290,6 +3318,15 @@ See also:
 <a href="../interface/f77_gttrf.html#proc-sgttrf">sgttrf</a>, <a href="../interface/f77_gttrf.html#proc-dgttrf">dgttrf</a>, <a href="../interface/f77_gttrf.html#proc-cgttrf">cgttrf</a>, <a href="../interface/f77_gttrf.html#proc-zgttrf">zgttrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_gttrs.html'>mfi_gttrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GTTRS.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_gttrs.html#proc-sgttrs">sgttrs</a>, <a href="../interface/f77_gttrs.html#proc-dgttrs">dgttrs</a>, <a href="../interface/f77_gttrs.html#proc-cgttrs">cgttrs</a>, <a href="../interface/f77_gttrs.html#proc-zgttrs">zgttrs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_hbev.html'>mfi_hbev</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Interface</td>
@@ -4084,6 +4121,16 @@ See also: <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>, <a href="../inter
 Computes the LU factorization of a general tridiagonal matrix using
 partial pivoting: <code>dl</code>, <code>d</code>, <code>du</code> are overwritten with the factors,
 <code>du2</code> holds the second superdiagonal and <code>ipiv</code> the pivot indices.</p><a href="../proc/mfi_sgttrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sgttrs.html'>mfi_sgttrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gttrs.html">f77_gttrs</a>.
+See also: <a href="../interface/mfi_gttrs.html">mfi_gttrs</a>, <a href="../interface/f77_gttrs.html">f77_gttrs</a>.
+Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the default), <script type="math/tex"> A^T X = B </script>
+(<code>trans='T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for
+complex types) using the factors from <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>.</p><a href="../proc/mfi_sgttrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_slamch.html'>mfi_slamch</a></td>
@@ -5167,6 +5214,16 @@ See also: <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>, <a href="../inter
 Computes the LU factorization of a general tridiagonal matrix using
 partial pivoting: <code>dl</code>, <code>d</code>, <code>du</code> are overwritten with the factors,
 <code>du2</code> holds the second superdiagonal and <code>ipiv</code> the pivot indices.</p><a href="../proc/mfi_zgttrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zgttrs.html'>mfi_zgttrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gttrs.html">f77_gttrs</a>.
+See also: <a href="../interface/mfi_gttrs.html">mfi_gttrs</a>, <a href="../interface/f77_gttrs.html">f77_gttrs</a>.
+Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the default), <script type="math/tex"> A^T X = B </script>
+(<code>trans='T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for
+complex types) using the factors from <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>.</p><a href="../proc/mfi_zgttrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zhbev.html'>mfi_zhbev</a></td>
