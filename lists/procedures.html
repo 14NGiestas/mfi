@@ -829,6 +829,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>, <a href="../interface/f77_pbtrf.html#proc-spbtrf">spbtrf</a>, <a href="../interface/f77_pbtrf.html#proc-dpbtrf">dpbtrf</a>, <a href="../interface/f77_pbtrf.html#proc-cpbtrf">cpbtrf</a>, <a href="../interface/f77_pbtrf.html#proc-zpbtrf">zpbtrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_pbtrs.html'>f77_pbtrs</a></td>
+                 <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for PBTRS.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_pbtrs.html">mfi_pbtrs</a>, <a href="../interface/f77_pbtrs.html#proc-spbtrs">spbtrs</a>, <a href="../interface/f77_pbtrs.html#proc-dpbtrs">dpbtrs</a>, <a href="../interface/f77_pbtrs.html#proc-cpbtrs">cpbtrs</a>, <a href="../interface/f77_pbtrs.html#proc-zpbtrs">zpbtrs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_pocon.html'>f77_pocon</a></td>
                  <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
                  <td>Interface</td>
@@ -1810,6 +1818,15 @@ default) or <script type="math/tex"> A = L L^H </script> (<code>uplo='L'</code>)
 positive definite band matrix.</p><a href="../proc/mfi_cpbtrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cpbtrs.html'>mfi_cpbtrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbtrs.html">f77_pbtrs</a>.
+See also: <a href="../interface/mfi_pbtrs.html">mfi_pbtrs</a>, <a href="../interface/f77_pbtrs.html">f77_pbtrs</a>.
+Solves the banded system <script type="math/tex"> A X = B </script> using the Cholesky factors from
+<a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>. <code>ab</code> is the band storage <code>(kd+1, n)</code> of the factors.</p><a href="../proc/mfi_cpbtrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cpocon.html'>mfi_cpocon</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Subroutine</td>
@@ -2676,6 +2693,15 @@ See also: <a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>, <a href="../inter
 Computes the Cholesky factorization <script type="math/tex"> A = U^H U </script> (<code>uplo='U'</code>, the
 default) or <script type="math/tex"> A = L L^H </script> (<code>uplo='L'</code>) of a symmetric/Hermitian
 positive definite band matrix.</p><a href="../proc/mfi_dpbtrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dpbtrs.html'>mfi_dpbtrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbtrs.html">f77_pbtrs</a>.
+See also: <a href="../interface/mfi_pbtrs.html">mfi_pbtrs</a>, <a href="../interface/f77_pbtrs.html">f77_pbtrs</a>.
+Solves the banded system <script type="math/tex"> A X = B </script> using the Cholesky factors from
+<a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>. <code>ab</code> is the band storage <code>(kd+1, n)</code> of the factors.</p><a href="../proc/mfi_dpbtrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dpocon.html'>mfi_dpocon</a></td>
@@ -3726,6 +3752,15 @@ See also:
 <a href="../interface/f77_pbtrf.html#proc-spbtrf">spbtrf</a>, <a href="../interface/f77_pbtrf.html#proc-dpbtrf">dpbtrf</a>, <a href="../interface/f77_pbtrf.html#proc-cpbtrf">cpbtrf</a>, <a href="../interface/f77_pbtrf.html#proc-zpbtrf">zpbtrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_pbtrs.html'>mfi_pbtrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for PBTRS.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_pbtrs.html#proc-spbtrs">spbtrs</a>, <a href="../interface/f77_pbtrs.html#proc-dpbtrs">dpbtrs</a>, <a href="../interface/f77_pbtrs.html#proc-cpbtrs">cpbtrs</a>, <a href="../interface/f77_pbtrs.html#proc-zpbtrs">zpbtrs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_pocon.html'>mfi_pocon</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Interface</td>
@@ -4283,6 +4318,15 @@ See also: <a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>, <a href="../inter
 Computes the Cholesky factorization <script type="math/tex"> A = U^H U </script> (<code>uplo='U'</code>, the
 default) or <script type="math/tex"> A = L L^H </script> (<code>uplo='L'</code>) of a symmetric/Hermitian
 positive definite band matrix.</p><a href="../proc/mfi_spbtrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_spbtrs.html'>mfi_spbtrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbtrs.html">f77_pbtrs</a>.
+See also: <a href="../interface/mfi_pbtrs.html">mfi_pbtrs</a>, <a href="../interface/f77_pbtrs.html">f77_pbtrs</a>.
+Solves the banded system <script type="math/tex"> A X = B </script> using the Cholesky factors from
+<a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>. <code>ab</code> is the band storage <code>(kd+1, n)</code> of the factors.</p><a href="../proc/mfi_spbtrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_spev.html'>mfi_spev</a></td>
@@ -5437,6 +5481,15 @@ See also: <a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>, <a href="../inter
 Computes the Cholesky factorization <script type="math/tex"> A = U^H U </script> (<code>uplo='U'</code>, the
 default) or <script type="math/tex"> A = L L^H </script> (<code>uplo='L'</code>) of a symmetric/Hermitian
 positive definite band matrix.</p><a href="../proc/mfi_zpbtrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zpbtrs.html'>mfi_zpbtrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbtrs.html">f77_pbtrs</a>.
+See also: <a href="../interface/mfi_pbtrs.html">mfi_pbtrs</a>, <a href="../interface/f77_pbtrs.html">f77_pbtrs</a>.
+Solves the banded system <script type="math/tex"> A X = B </script> using the Cholesky factors from
+<a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>. <code>ab</code> is the band storage <code>(kd+1, n)</code> of the factors.</p><a href="../proc/mfi_zpbtrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zpocon.html'>mfi_zpocon</a></td>
