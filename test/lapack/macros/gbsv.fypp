@@ -1,0 +1,69 @@
+#:def gbsv(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 5, KL = 1, KU = 1, LDAB = 2*KL+KU+1, NRHS = 2
+    ${type(wp)}$ :: AB(LDAB,N), AB_rf(LDAB,N), AB_mfi(LDAB,N)
+    ${type(wp)}$ :: B(N,NRHS), B_rf(N,NRHS), B_mfi(N,NRHS)
+    integer :: IPIV(N), IPIV_rf(N), IPIV_mfi(N), i
+    integer :: info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Tridiagonal band matrix that forces row interchanges
+    AB = 0.0_wp
+    AB(KL+KU+1,:) = 4.0_wp
+    AB(KL+KU,2:N) = cmplx(-2.0_wp, 1.0_wp, wp)
+    AB(KL+KU+2,1:N-1) = -10.0_wp
+    B = reshape([cmplx(1.0_wp, 1.0_wp, wp), cmplx(2.0_wp, -1.0_wp, wp), &
+                 cmplx(3.0_wp, 0.5_wp, wp), cmplx(4.0_wp, 0.0_wp, wp), cmplx(5.0_wp, 1.0_wp, wp), &
+                 cmplx(-1.0_wp, 0.0_wp, wp), cmplx(0.5_wp, 1.0_wp, wp), &
+                 cmplx(2.0_wp, -0.5_wp, wp), cmplx(1.0_wp, 0.0_wp, wp), cmplx(0.0_wp, 2.0_wp, wp)], [N,NRHS])
+
+    ! Test f77 interface
+    AB_rf = AB
+    B_rf = B
+    call ${f77}$(N, KL, KU, NRHS, AB_rf, LDAB, IPIV_rf, B_rf, N, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    call assert(any(IPIV_rf /= [(i, i=1,N)]), "reference did not pivot")
+
+    ! Test mfi interface (explicit band parameters)
+    AB_mfi = AB
+    B_mfi = B
+    IPIV_mfi = 0
+    call mfi_${f77}$(AB_mfi, IPIV_mfi, B_mfi, kl=KL, ku=KU, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(IPIV_mfi == IPIV_rf), "different results for mfi_${f77}$")
+
+    ! Defaults and generic entry point
+    AB_mfi = AB
+    B_mfi = B
+    call ${mfi}$(AB_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "default arguments differ for ${mfi}$")
+
+    ! Short buffers must be rejected
+    block
+        ${type(wp)}$ :: B_bad(1,NRHS)
+        integer :: IPIV_bad(1), info0
+        B_bad = 0.0_wp
+        IPIV_bad = 0
+        AB_mfi = AB
+        call mfi_${f77}$(AB_mfi, IPIV_bad, B_mfi, info=info0)
+        call assert(info0 == -1001, "short ipiv not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AB_mfi, IPIV_mfi, B_bad, info=info0)
+        call assert(info0 == -1001, "short b not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

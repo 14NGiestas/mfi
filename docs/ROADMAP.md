@@ -12,7 +12,7 @@ Regenerate the source listing with:
 gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | grep -E '\.(f|f90)$'
 ```
 
-**Summary:** 697 LAPACK base routines · 82 covered by MFI · 615 missing · 234 of the missing are auxiliary helpers.
+**Summary:** 697 LAPACK base routines · 83 covered by MFI · 614 missing · 234 of the missing are auxiliary helpers.
 
 (`docs/COVERAGE.md` also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
 
@@ -83,3 +83,4 @@ implementation details and are not planned for wrapping.
 - `?pbtrs` banded Cholesky solve.
 - `?gbtrf` banded LU factorization.
 - `?gbtrs` banded LU solve.
+- `?gbsv` banded linear solve driver.

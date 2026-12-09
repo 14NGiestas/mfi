@@ -1,0 +1,12 @@
+#:def gbsv(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ solves a general banded system of linear equations
+!> \( A X = B \).
+pure subroutine ${NAME}$(n, kl, ku, nrhs, ab, ldab, ipiv, b, ldb, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, ab(ldab,*), b(ldb,*))
+@:args(integer, out, ipiv(*), info)
+@:args(integer, in, n, kl, ku, nrhs, ldab, ldb)
+end subroutine
+#:enddef
