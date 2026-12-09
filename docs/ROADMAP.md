@@ -12,7 +12,7 @@ Regenerate the source listing with:
 gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | grep -E '\.(f|f90)$'
 ```
 
-**Summary:** 697 LAPACK base routines · 77 covered by MFI · 620 missing · 234 of the missing are auxiliary helpers.
+**Summary:** 697 LAPACK base routines · 78 covered by MFI · 619 missing · 234 of the missing are auxiliary helpers.
 
 (`docs/COVERAGE.md` also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
 
@@ -78,3 +78,4 @@ implementation details and are not planned for wrapping.
 - `?pttrf` tridiagonal Cholesky factorization.
 - `?pttrs` tridiagonal Cholesky solve.
 - `?gttrf` tridiagonal LU factorization.
+- `?gttrs` tridiagonal LU solve.
