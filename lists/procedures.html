@@ -529,6 +529,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_gtsv.html">mfi_gtsv</a>, <a href="../interface/f77_gtsv.html#proc-sgtsv">sgtsv</a>, <a href="../interface/f77_gtsv.html#proc-dgtsv">dgtsv</a>, <a href="../interface/f77_gtsv.html#proc-cgtsv">cgtsv</a>, <a href="../interface/f77_gtsv.html#proc-zgtsv">zgtsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_gttrf.html'>f77_gttrf</a></td>
+                 <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GTTRF.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>, <a href="../interface/f77_gttrf.html#proc-sgttrf">sgttrf</a>, <a href="../interface/f77_gttrf.html#proc-dgttrf">dgttrf</a>, <a href="../interface/f77_gttrf.html#proc-cgttrf">cgttrf</a>, <a href="../interface/f77_gttrf.html#proc-zgttrf">zgttrf</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_hbev.html'>f77_hbev</a></td>
                  <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
                  <td>Interface</td>
@@ -1591,6 +1599,16 @@ See also: <a href="../interface/mfi_gtsv.html">mfi_gtsv</a>, <a href="../interfa
 Solves the tridiagonal linear system <script type="math/tex"> A X = B </script>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cgttrf.html'>mfi_cgttrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gttrf.html">f77_gttrf</a>.
+See also: <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>, <a href="../interface/f77_gttrf.html">f77_gttrf</a>.
+Computes the LU factorization of a general tridiagonal matrix using
+partial pivoting: <code>dl</code>, <code>d</code>, <code>du</code> are overwritten with the factors,
+<code>du2</code> holds the second superdiagonal and <code>ipiv</code> the pivot indices.</p><a href="../proc/mfi_cgttrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_chbev.html'>mfi_chbev</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Subroutine</td>
@@ -2462,6 +2480,16 @@ See also: <a href="../interface/mfi_gtsv.html">mfi_gtsv</a>, <a href="../interfa
 Solves the tridiagonal linear system <script type="math/tex"> A X = B </script>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dgttrf.html'>mfi_dgttrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gttrf.html">f77_gttrf</a>.
+See also: <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>, <a href="../interface/f77_gttrf.html">f77_gttrf</a>.
+Computes the LU factorization of a general tridiagonal matrix using
+partial pivoting: <code>dl</code>, <code>d</code>, <code>du</code> are overwritten with the factors,
+<code>du2</code> holds the second superdiagonal and <code>ipiv</code> the pivot indices.</p><a href="../proc/mfi_dgttrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dlamch.html'>mfi_dlamch</a></td>
                  <td><a href='../module/mfi_blas_lamch.html'>mfi_blas_lamch</a></td>
                  <td>Function</td>
@@ -3253,6 +3281,15 @@ See also:
 <a href="../interface/f77_gtsv.html#proc-sgtsv">sgtsv</a>, <a href="../interface/f77_gtsv.html#proc-dgtsv">dgtsv</a>, <a href="../interface/f77_gtsv.html#proc-cgtsv">cgtsv</a>, <a href="../interface/f77_gtsv.html#proc-zgtsv">zgtsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_gttrf.html'>mfi_gttrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GTTRF.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_gttrf.html#proc-sgttrf">sgttrf</a>, <a href="../interface/f77_gttrf.html#proc-dgttrf">dgttrf</a>, <a href="../interface/f77_gttrf.html#proc-cgttrf">cgttrf</a>, <a href="../interface/f77_gttrf.html#proc-zgttrf">zgttrf</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_hbev.html'>mfi_hbev</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Interface</td>
@@ -4037,6 +4074,16 @@ minimize <script type="math/tex"> \| c - A x \|_2 </script> subject to <script t
                  <td><p>Modern interface for <a href="../interface/f77_gtsv.html">f77_gtsv</a>.
 See also: <a href="../interface/mfi_gtsv.html">mfi_gtsv</a>, <a href="../interface/f77_gtsv.html">f77_gtsv</a>.
 Solves the tridiagonal linear system <script type="math/tex"> A X = B </script>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sgttrf.html'>mfi_sgttrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gttrf.html">f77_gttrf</a>.
+See also: <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>, <a href="../interface/f77_gttrf.html">f77_gttrf</a>.
+Computes the LU factorization of a general tridiagonal matrix using
+partial pivoting: <code>dl</code>, <code>d</code>, <code>du</code> are overwritten with the factors,
+<code>du2</code> holds the second superdiagonal and <code>ipiv</code> the pivot indices.</p><a href="../proc/mfi_sgttrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_slamch.html'>mfi_slamch</a></td>
@@ -5110,6 +5157,16 @@ minimize <script type="math/tex"> \| c - A x \|_2 </script> subject to <script t
                  <td><p>Modern interface for <a href="../interface/f77_gtsv.html">f77_gtsv</a>.
 See also: <a href="../interface/mfi_gtsv.html">mfi_gtsv</a>, <a href="../interface/f77_gtsv.html">f77_gtsv</a>.
 Solves the tridiagonal linear system <script type="math/tex"> A X = B </script>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zgttrf.html'>mfi_zgttrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gttrf.html">f77_gttrf</a>.
+See also: <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>, <a href="../interface/f77_gttrf.html">f77_gttrf</a>.
+Computes the LU factorization of a general tridiagonal matrix using
+partial pivoting: <code>dl</code>, <code>d</code>, <code>du</code> are overwritten with the factors,
+<code>du2</code> holds the second superdiagonal and <code>ipiv</code> the pivot indices.</p><a href="../proc/mfi_zgttrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zhbev.html'>mfi_zhbev</a></td>
