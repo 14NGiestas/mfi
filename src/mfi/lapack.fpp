@@ -38,6 +38,7 @@
 #:include "src/mfi/lapack/gecon.fypp"
 #:include "src/mfi/lapack/gesv.fypp"
 #:include "src/mfi/lapack/gtsv.fypp"
+#:include "src/mfi/lapack/gttrf.fypp"
 #:include "src/mfi/lapack/hesv.fypp"
 #:include "src/mfi/lapack/posv.fypp"
 #:include "src/mfi/lapack/ptsv.fypp"
@@ -111,6 +112,7 @@
     ('?gecon',  DEFAULT_TYPES, gecon),       &
     ('?gesv',   DEFAULT_TYPES, gesv),        &
     ('?gtsv',   DEFAULT_TYPES, gtsv),        &
+    ('?gttrf',  DEFAULT_TYPES, gttrf),       &
     ('?hesv',   COMPLEX_TYPES, hesv),        &
     ('?posv',   DEFAULT_TYPES, posv),        &
     ('?ptsv',   DEFAULT_TYPES, ptsv),        &
