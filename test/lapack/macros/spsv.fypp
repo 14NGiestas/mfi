@@ -9,7 +9,7 @@ subroutine test_${f77 + suffix}$
     integer, parameter :: N = 3, NP = N*(N+1)/2, NRHS = 2
     ${type(wp)}$ :: AP(NP), AP_rf(NP), AP_mfi(NP)
     ${type(wp)}$ :: B(N,NRHS), B_rf(N,NRHS), B_mfi(N,NRHS)
-    integer :: IPIV(N), IPIV_rf(N), IPIV_mfi(N)
+    integer :: IPIV_rf(N), IPIV_mfi(N), i
     integer :: info_rf, info_mfi
 
 #:if suffix
@@ -19,8 +19,8 @@ subroutine test_${f77 + suffix}$
     ! Packed upper triangle of a symmetric indefinite matrix
     ! [[2,1,0],[1,0,1],[0,1,2]]
     AP = 0.0_wp
-    AP(1) = 2.0_wp; AP(2) = 1.0_wp; AP(3) = 0.0_wp
-    AP(4) = 0.0_wp; AP(5) = 1.0_wp; AP(6) = 2.0_wp
+    AP(1) = 2.0_wp; AP(2) = cmplx(1.0_wp, 0.5_wp, wp); AP(3) = 0.0_wp
+    AP(4) = 0.0_wp; AP(5) = cmplx(1.0_wp, -0.5_wp, wp); AP(6) = 2.0_wp
     B = reshape([cmplx(1.0_wp, 1.0_wp, wp), cmplx(2.0_wp, -1.0_wp, wp), &
                  cmplx(3.0_wp, 0.5_wp, wp), cmplx(-1.0_wp, 0.0_wp, wp), &
                  cmplx(0.5_wp, 1.0_wp, wp), cmplx(2.0_wp, -0.5_wp, wp)], [N,NRHS])
@@ -30,6 +30,7 @@ subroutine test_${f77 + suffix}$
     B_rf = B
     call ${f77}$('U', N, NRHS, AP_rf, IPIV_rf, B_rf, N, info_rf)
     call assert(info_rf == 0, "f77 ${f77}$ failed")
+    call assert(any(IPIV_rf /= [(i, i=1,N)]), "reference did not pivot")
 
     ! Test mfi interface
     AP_mfi = AP
@@ -45,31 +46,101 @@ subroutine test_${f77 + suffix}$
     AP_mfi = AP
     B_mfi = B
     call ${mfi}$(AP_mfi, B_mfi, info=info_mfi)
-    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for ${mfi}$ without ipiv")
 
     ! Lower triangle
     block
         ${type(wp)}$ :: AP_L(NP), AP_L_rf(NP), B_L(N,NRHS), B_L_rf(N,NRHS)
         AP_L = 0.0_wp
-        AP_L(1) = 2.0_wp; AP_L(2) = 1.0_wp; AP_L(3) = 0.0_wp; AP_L(4) = 0.0_wp
-        AP_L(5) = 0.0_wp; AP_L(6) = 1.0_wp
-        AP_L(7) = 2.0_wp
+        AP_L(1) = 2.0_wp; AP_L(2) = cmplx(1.0_wp, 0.5_wp, wp); AP_L(3) = 0.0_wp
+        AP_L(4) = 0.0_wp; AP_L(5) = cmplx(1.0_wp, -0.5_wp, wp); AP_L(6) = 2.0_wp
         AP_L_rf = AP_L
         B_L_rf = B
         call ${f77}$('L', N, NRHS, AP_L_rf, IPIV_rf, B_L_rf, N, info_rf)
+        call assert(info_rf == 0, "f77 ${f77}$ failed (uplo='L')")
         B_L = B
         call mfi_${f77}$(AP_L, B_L, uplo='L', info=info_mfi)
-        call assert(info_mfi == info_rf .and. all(abs(B_L - B_L_rf) < sqrt(epsilon(1.0_wp))), &
+        call assert(info_mfi == info_rf .and. &
+                    all(abs(B_L - B_L_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                    all(abs(AP_L - AP_L_rf) < sqrt(epsilon(1.0_wp))), &
                     "uplo='L' results differ for mfi_${f77}$")
     end block
 
-    ! Short buffers must be rejected
+    ! ldb > n is allowed because n comes from ap
+    block
+        ${type(wp)}$ :: B_big(5,NRHS), B_big_rf(5,NRHS)
+        B_big = 0.0_wp
+        B_big(1:N,:) = B
+        B_big_rf = B_big
+        AP_rf = AP
+        call ${f77}$('U', N, NRHS, AP_rf, IPIV_rf, B_big_rf, 5, info_rf)
+        call assert(info_rf == 0, "f77 ${f77}$ failed (ldb>n)")
+        AP_mfi = AP
+        call mfi_${f77}$(AP_mfi, B_big, info=info_mfi)
+        call assert(info_mfi == info_rf .and. all(abs(B_big - B_big_rf) < sqrt(epsilon(1.0_wp))), &
+                    "ldb>n results differ for mfi_${f77}$")
+    end block
+
+    ! ap between triangular numbers: n=3 and the extra element is ignored
+    block
+        ${type(wp)}$ :: AP_extra(NP+1), B_e(N,NRHS), B_e_rf(N,NRHS)
+        AP_extra = -99.0_wp
+        AP_extra(1:NP) = AP
+        AP_rf = AP
+        B_e_rf = B
+        call ${f77}$('U', N, NRHS, AP_rf, IPIV_rf, B_e_rf, N, info_rf)
+        B_e = B
+        AP_extra(1:NP) = AP
+        call mfi_${f77}$(AP_extra, B_e, info=info_mfi)
+        call assert(info_mfi == info_rf .and. all(abs(B_e - B_e_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                    abs(AP_extra(NP+1) - (-99.0_wp)) < sqrt(epsilon(1.0_wp)), &
+                    "extra ap capacity mishandled by mfi_${f77}$")
+    end block
+
+    ! oversized ap with a too-short b must be rejected
+    block
+        ${type(wp)}$ :: AP10(10), B3(N,NRHS)
+        integer :: info0
+        AP10 = 0.0_wp
+        B3 = B
+        call mfi_${f77}$(AP10, B3, info=info0)
+        call assert(info0 == -1001, "short b for oversized ap not rejected by mfi_${f77}$")
+    end block
+
+    ! Singular matrix reports info > 0 (same as the reference)
+    block
+        ${type(wp)}$ :: AP_s(NP), AP_s_rf(NP), B_s(N,NRHS), B_s_rf(N,NRHS)
+        integer :: IP_s(N)
+        AP_s = 0.0_wp
+        AP_s_rf = AP_s
+        B_s_rf = B
+        call ${f77}$('U', N, NRHS, AP_s_rf, IP_s, B_s_rf, N, info_rf)
+        B_s = B
+        call mfi_${f77}$(AP_s, B_s, info=info_mfi)
+        call assert(info_mfi == info_rf .and. info_mfi > 0, &
+                    "singular packed matrix not reported by mfi_${f77}$")
+    end block
+
+    ! Empty problems
+    block
+        ${type(wp)}$ :: AP0(0), B0(0,NRHS), B_N0(N,0)
+        integer :: info0
+        call mfi_${f77}$(AP0, B0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+        AP_mfi = AP
+        call mfi_${f77}$(AP_mfi, B_N0, info=info0)
+        call assert(info0 == 0, "nrhs=0 should succeed for mfi_${f77}$")
+    end block
+
+    ! Short buffers and invalid uplo must be rejected
     block
         ${type(wp)}$ :: B_bad(1,NRHS)
         integer :: IPIV_bad(1), info0
         B_bad = 0.0_wp
         IPIV_bad = 0
+        AP_mfi = AP
         call mfi_${f77}$(AP_mfi, B_mfi, IPIV_bad, info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_${f77}$")
         call mfi_${f77}$(AP_mfi, B_bad, info=info0)
