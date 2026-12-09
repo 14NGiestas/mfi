@@ -31,6 +31,7 @@
 #:include "src/f77/lapack/orm2r_ormr2_unm2r_unmr2.fypp"
 #:include "src/f77/lapack/ormqr_ormrq_unmqr_unmrq.fypp"
 #:include "src/f77/lapack/trtrs.fypp"
+#:include "src/f77/lapack/trcon.fypp"
 #:include "src/f77/lapack/trtri.fypp"
 #:include "src/f77/lapack/sytrf.fypp"
 #:include "src/f77/lapack/gecon.fypp"
@@ -93,6 +94,7 @@
     ('?ungrq',  COMPLEX_TYPES, orgqr_orgrq_ungqr_ungrq), &
     ('?lartg',  DEFAULT_TYPES, lartg),             &
     ('?trtrs',  DEFAULT_TYPES, trtrs),             &
+    ('?trcon',  DEFAULT_TYPES, trcon),             &
     ('?trtri',  DEFAULT_TYPES, trtri),             &
     ('?sytrf',  REAL_TYPES,    sytrf),             &
     ('?gecon',  DEFAULT_TYPES, gecon),             &

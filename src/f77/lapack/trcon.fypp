@@ -1,0 +1,24 @@
+#:def trcon(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ estimates the reciprocal of the condition number of a
+!> triangular matrix.
+#:if wp in ['c','z']
+pure subroutine ${NAME}$(norm, uplo, diag, n, a, lda, rcond, work, rwork, info)
+#:else
+pure subroutine ${NAME}$(norm, uplo, diag, n, a, lda, rcond, work, iwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, norm, uplo, diag)
+@:args(${type(wp)}$, in, a(lda,*))
+@:args(${type(wp)}$, inout, work(*))
+@:args(${real(wp)}$, out, rcond)
+#:if wp in ['c','z']
+@:args(${real(wp)}$, inout, rwork(*))
+#:else
+@:args(integer, inout, iwork(*))
+#:endif
+@:args(integer, out, info)
+@:args(integer, in, n, lda)
+end subroutine
+#:enddef
