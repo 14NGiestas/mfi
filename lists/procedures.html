@@ -281,6 +281,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_gbmv.html">mfi_gbmv</a>, <a href="../interface/f77_gbmv.html#proc-sgbmv">sgbmv</a>, <a href="../interface/f77_gbmv.html#proc-dgbmv">dgbmv</a>, <a href="../interface/f77_gbmv.html#proc-cgbmv">cgbmv</a>, <a href="../interface/f77_gbmv.html#proc-zgbmv">zgbmv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_gbtrf.html'>f77_gbtrf</a></td>
+                 <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GBTRF.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>, <a href="../interface/f77_gbtrf.html#proc-sgbtrf">sgbtrf</a>, <a href="../interface/f77_gbtrf.html#proc-dgbtrf">dgbtrf</a>, <a href="../interface/f77_gbtrf.html#proc-cgbtrf">cgbtrf</a>, <a href="../interface/f77_gbtrf.html#proc-zgbtrf">zgbtrf</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_gecon.html'>f77_gecon</a></td>
                  <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
                  <td>Interface</td>
@@ -1376,6 +1384,18 @@ See also: <a href="../interface/mfi_dotu.html">mfi_dotu</a>, <a href="../interfa
 See also: <a href="../interface/mfi_gbmv.html">mfi_gbmv</a>, <a href="../interface/f77_gbmv.html">f77_gbmv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cgbtrf.html'>mfi_cgbtrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gbtrf.html">f77_gbtrf</a>.
+See also: <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>, <a href="../interface/f77_gbtrf.html">f77_gbtrf</a>.
+Computes the LU factorization of a general band matrix stored in band
+form: <code>ab</code> has at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code> columns.
+On entry the matrix is stored with the diagonal in row <code>kl+ku+1</code>; the
+first <code>kl</code> rows are scratch and are overwritten with the <code>U</code> factor,
+while the multipliers fill the rows below.</p><a href="../proc/mfi_cgbtrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cgecon.html'>mfi_cgecon</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Subroutine</td>
@@ -2293,6 +2313,18 @@ See also: <a href="../interface/mfi_dot.html">mfi_dot</a>, <a href="../interface
 See also: <a href="../interface/mfi_gbmv.html">mfi_gbmv</a>, <a href="../interface/f77_gbmv.html">f77_gbmv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dgbtrf.html'>mfi_dgbtrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gbtrf.html">f77_gbtrf</a>.
+See also: <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>, <a href="../interface/f77_gbtrf.html">f77_gbtrf</a>.
+Computes the LU factorization of a general band matrix stored in band
+form: <code>ab</code> has at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code> columns.
+On entry the matrix is stored with the diagonal in row <code>kl+ku+1</code>; the
+first <code>kl</code> rows are scratch and are overwritten with the <code>U</code> factor,
+while the multipliers fill the rows below.</p><a href="../proc/mfi_dgbtrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dgecon.html'>mfi_dgecon</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Subroutine</td>
@@ -3091,6 +3123,15 @@ See also: <a href="../interface/mfi_nrm2.html">mfi_nrm2</a>, <a href="../interfa
 Supports s, d, c, z.
 See also:
 <a href="../interface/f77_gbmv.html#proc-sgbmv">sgbmv</a>, <a href="../interface/f77_gbmv.html#proc-dgbmv">dgbmv</a>, <a href="../interface/f77_gbmv.html#proc-cgbmv">cgbmv</a>, <a href="../interface/f77_gbmv.html#proc-zgbmv">zgbmv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_gbtrf.html'>mfi_gbtrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GBTRF.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_gbtrf.html#proc-sgbtrf">sgbtrf</a>, <a href="../interface/f77_gbtrf.html#proc-dgbtrf">dgbtrf</a>, <a href="../interface/f77_gbtrf.html#proc-cgbtrf">cgbtrf</a>, <a href="../interface/f77_gbtrf.html#proc-zgbtrf">zgbtrf</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_gecon.html'>mfi_gecon</a></td>
@@ -3943,6 +3984,18 @@ See also: <a href="../interface/mfi_dot.html">mfi_dot</a>, <a href="../interface
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_gbmv.html">f77_gbmv</a>.
 See also: <a href="../interface/mfi_gbmv.html">mfi_gbmv</a>, <a href="../interface/f77_gbmv.html">f77_gbmv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sgbtrf.html'>mfi_sgbtrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gbtrf.html">f77_gbtrf</a>.
+See also: <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>, <a href="../interface/f77_gbtrf.html">f77_gbtrf</a>.
+Computes the LU factorization of a general band matrix stored in band
+form: <code>ab</code> has at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code> columns.
+On entry the matrix is stored with the diagonal in row <code>kl+ku+1</code>; the
+first <code>kl</code> rows are scratch and are overwritten with the <code>U</code> factor,
+while the multipliers fill the rows below.</p><a href="../proc/mfi_sgbtrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sgecon.html'>mfi_sgecon</a></td>
@@ -5048,6 +5101,18 @@ MFI_ZDSCAL scales a vector by a constant.</p></td>
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_gbmv.html">f77_gbmv</a>.
 See also: <a href="../interface/mfi_gbmv.html">mfi_gbmv</a>, <a href="../interface/f77_gbmv.html">f77_gbmv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zgbtrf.html'>mfi_zgbtrf</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gbtrf.html">f77_gbtrf</a>.
+See also: <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>, <a href="../interface/f77_gbtrf.html">f77_gbtrf</a>.
+Computes the LU factorization of a general band matrix stored in band
+form: <code>ab</code> has at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code> columns.
+On entry the matrix is stored with the diagonal in row <code>kl+ku+1</code>; the
+first <code>kl</code> rows are scratch and are overwritten with the <code>U</code> factor,
+while the multipliers fill the rows below.</p><a href="../proc/mfi_zgbtrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zgecon.html'>mfi_zgecon</a></td>
