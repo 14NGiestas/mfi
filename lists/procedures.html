@@ -1029,6 +1029,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_tpsv.html">mfi_tpsv</a>, <a href="../interface/f77_tpsv.html#proc-stpsv">stpsv</a>, <a href="../interface/f77_tpsv.html#proc-dtpsv">dtpsv</a>, <a href="../interface/f77_tpsv.html#proc-ctpsv">ctpsv</a>, <a href="../interface/f77_tpsv.html#proc-ztpsv">ztpsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_trcon.html'>f77_trcon</a></td>
+                 <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for TRCON.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_trcon.html">mfi_trcon</a>, <a href="../interface/f77_trcon.html#proc-strcon">strcon</a>, <a href="../interface/f77_trcon.html#proc-dtrcon">dtrcon</a>, <a href="../interface/f77_trcon.html#proc-ctrcon">ctrcon</a>, <a href="../interface/f77_trcon.html#proc-ztrcon">ztrcon</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_trmm.html'>f77_trmm</a></td>
                  <td><a href='../module/f77_blas_trmm.html'>f77_blas_trmm</a></td>
                  <td>Interface</td>
@@ -1773,6 +1781,17 @@ See also: <a href="../interface/mfi_tpmv.html">mfi_tpmv</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_tpsv.html">f77_tpsv</a>.
 See also: <a href="../interface/mfi_tpsv.html">mfi_tpsv</a>, <a href="../interface/f77_tpsv.html">f77_tpsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_ctrcon.html'>mfi_ctrcon</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_trcon.html">f77_trcon</a>.
+See also: <a href="../interface/mfi_trcon.html">mfi_trcon</a>, <a href="../interface/f77_trcon.html">f77_trcon</a>.
+Estimates the reciprocal of the condition number of a triangular
+matrix in the 1-norm (<code>norm='1'</code>, the default, or <code>'O'</code>) or the
+infinity-norm (<code>norm='I'</code>). <code>uplo</code> selects the stored triangle
+(default <code>'U'</code>) and <code>diag</code> whether the diagonal is unit (default <code>'N'</code>).</p><a href="../proc/mfi_ctrcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_ctrmm.html'>mfi_ctrmm</a></td>
@@ -2614,6 +2633,17 @@ See also: <a href="../interface/mfi_tpmv.html">mfi_tpmv</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_tpsv.html">f77_tpsv</a>.
 See also: <a href="../interface/mfi_tpsv.html">mfi_tpsv</a>, <a href="../interface/f77_tpsv.html">f77_tpsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dtrcon.html'>mfi_dtrcon</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_trcon.html">f77_trcon</a>.
+See also: <a href="../interface/mfi_trcon.html">mfi_trcon</a>, <a href="../interface/f77_trcon.html">f77_trcon</a>.
+Estimates the reciprocal of the condition number of a triangular
+matrix in the 1-norm (<code>norm='1'</code>, the default, or <code>'O'</code>) or the
+infinity-norm (<code>norm='I'</code>). <code>uplo</code> selects the stored triangle
+(default <code>'U'</code>) and <code>diag</code> whether the diagonal is unit (default <code>'N'</code>).</p><a href="../proc/mfi_dtrcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dtrmm.html'>mfi_dtrmm</a></td>
@@ -4053,6 +4083,17 @@ See also: <a href="../interface/mfi_tpmv.html">mfi_tpmv</a>, <a href="../interfa
 See also: <a href="../interface/mfi_tpsv.html">mfi_tpsv</a>, <a href="../interface/f77_tpsv.html">f77_tpsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_strcon.html'>mfi_strcon</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_trcon.html">f77_trcon</a>.
+See also: <a href="../interface/mfi_trcon.html">mfi_trcon</a>, <a href="../interface/f77_trcon.html">f77_trcon</a>.
+Estimates the reciprocal of the condition number of a triangular
+matrix in the 1-norm (<code>norm='1'</code>, the default, or <code>'O'</code>) or the
+infinity-norm (<code>norm='I'</code>). <code>uplo</code> selects the stored triangle
+(default <code>'U'</code>) and <code>diag</code> whether the diagonal is unit (default <code>'N'</code>).</p><a href="../proc/mfi_strcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_strmm.html'>mfi_strmm</a></td>
                  <td><a href='../module/mfi_blas_trmm.html'>mfi_blas_trmm</a></td>
                  <td>Subroutine</td>
@@ -4223,6 +4264,15 @@ See also:
 Supports s, d, c, z.
 See also:
 <a href="../interface/f77_tpsv.html#proc-stpsv">stpsv</a>, <a href="../interface/f77_tpsv.html#proc-dtpsv">dtpsv</a>, <a href="../interface/f77_tpsv.html#proc-ctpsv">ctpsv</a>, <a href="../interface/f77_tpsv.html#proc-ztpsv">ztpsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_trcon.html'>mfi_trcon</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for TRCON.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_trcon.html#proc-strcon">strcon</a>, <a href="../interface/f77_trcon.html#proc-dtrcon">dtrcon</a>, <a href="../interface/f77_trcon.html#proc-ctrcon">ctrcon</a>, <a href="../interface/f77_trcon.html#proc-ztrcon">ztrcon</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_trmm.html'>mfi_trmm</a></td>
@@ -4902,6 +4952,17 @@ See also: <a href="../interface/mfi_tpmv.html">mfi_tpmv</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_tpsv.html">f77_tpsv</a>.
 See also: <a href="../interface/mfi_tpsv.html">mfi_tpsv</a>, <a href="../interface/f77_tpsv.html">f77_tpsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_ztrcon.html'>mfi_ztrcon</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_trcon.html">f77_trcon</a>.
+See also: <a href="../interface/mfi_trcon.html">mfi_trcon</a>, <a href="../interface/f77_trcon.html">f77_trcon</a>.
+Estimates the reciprocal of the condition number of a triangular
+matrix in the 1-norm (<code>norm='1'</code>, the default, or <code>'O'</code>) or the
+infinity-norm (<code>norm='I'</code>). <code>uplo</code> selects the stored triangle
+(default <code>'U'</code>) and <code>diag</code> whether the diagonal is unit (default <code>'N'</code>).</p><a href="../proc/mfi_ztrcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_ztrmm.html'>mfi_ztrmm</a></td>
