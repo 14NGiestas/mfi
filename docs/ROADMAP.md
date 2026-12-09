@@ -12,7 +12,7 @@ Regenerate the source listing with:
 gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | grep -E '\.(f|f90)$'
 ```
 
-**Summary:** 697 LAPACK base routines · 54 covered by MFI · 643 missing · 234 of the missing are auxiliary helpers.
+**Summary:** 697 LAPACK base routines · 63 covered by MFI · 634 missing · 233 of the missing are auxiliary helpers.
 
 (`docs/COVERAGE.md` also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
 
@@ -67,3 +67,5 @@ implementation details and are not planned for wrapping.
 - `?geev` general eigenproblem driver.
 - `?ggev` generalized eigenproblem driver.
 - `?geqp3` QR with column pivoting.
+- `?pstrf` pivoted Cholesky.
+- `?trtri` triangular inverse.

@@ -131,6 +131,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | sytrf | Bunch-Kaufman factorization (symmetric) |
 | :+1: | sysv  | Solve linear system (symmetric indefinite) |
 | :+1: | trtrs | Solve with triangular matrix |
+| :+1: | trtri | Inverse of a triangular matrix |
 
 </details>
 

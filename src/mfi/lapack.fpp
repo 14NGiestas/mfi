@@ -24,6 +24,7 @@
 #:include "src/mfi/lapack/potrs.fypp"
 #:include "src/mfi/lapack/pocon.fypp"
 #:include "src/mfi/lapack/trtrs.fypp"
+#:include "src/mfi/lapack/trtri.fypp"
 #:include "src/mfi/lapack/sytrf.fypp"
 #:include "src/mfi/lapack/orgqr.fypp"
 #:include "src/mfi/lapack/ormqr.fypp"
@@ -91,6 +92,7 @@
     ('?potrs',  DEFAULT_TYPES, potrs),       &
     ('?pocon',  DEFAULT_TYPES, pocon),       &
     ('?trtrs',  DEFAULT_TYPES, trtrs),       &
+    ('?trtri',  DEFAULT_TYPES, trtri),       &
     ('?sytrf',  REAL_TYPES,    sytrf),       &
     ('?gesv',   DEFAULT_TYPES, gesv),        &
     ('?gtsv',   DEFAULT_TYPES, gtsv),        &
