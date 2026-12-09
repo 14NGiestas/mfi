@@ -5,8 +5,8 @@
 !> infinity-norm (`norm='I'`). `uplo` selects the stored triangle
 !> (default `'U'`) and `diag` whether the diagonal is unit (default `'N'`).
 !>
-!> `info` follows the LAPACK convention; MFI's own error is `-1000`
-!> (allocation failure).
+!> `info` follows the LAPACK convention; MFI's own errors are `-1000`
+!> (allocation failure) and `-1001` (`a` has fewer than `n` rows).
 pure subroutine ${MFI_NAME}$(a, rcond, norm, uplo, diag, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, in, a(:,:))
@@ -24,6 +24,10 @@ pure subroutine ${MFI_NAME}$(a, rcond, norm, uplo, diag, info)
     lda = max(1,size(a,1))
 @:defaults(norm='1', uplo='U', diag='N')
     allocation_status = 0
+    if (size(a,1) < n) then
+        local_info = -1001
+        goto 404
+    end if
 #:if wp in ['c','z']
     allocate(work(max(1,2*n)), stat=allocation_status)
     if (allocation_status == 0) &
@@ -44,6 +48,7 @@ pure subroutine ${MFI_NAME}$(a, rcond, norm, uplo, diag, info)
     end if
 
     ! Error handling
+ 404 continue
     if (allocated(work)) deallocate(work, stat=deallocation_status)
 #:if wp in ['c','z']
     if (allocated(rwork)) deallocate(rwork, stat=deallocation_status)
