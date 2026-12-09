@@ -39,8 +39,31 @@ src_split: src/mfi/blas.fpp src/f77/blas.fpp
 
 # Source: split umbrella lapack.fpp into per-module .f90 files
 lapack_split: src/mfi/lapack.fpp src/f77/lapack.fpp
-	$(FPP) -m os -I. src/mfi/lapack.fpp > src/mfi/lapack.f90
-	$(FPP) -m os -I. src/f77/lapack.fpp > src/f77/lapack.f90
+	@echo "Splitting LAPACK umbrella..."
+	@rm -f src/mfi/lapack.f90 src/f77/lapack.f90 src/mfi/lapack/*.f90 src/f77/lapack/*.f90
+	$(FPP) -m os -I. src/mfi/lapack.fpp > .mfi_lapack_.tmp
+	csplit -s -z -f .mfi_lapack_ .mfi_lapack_.tmp '/^module /' '{*}'
+	@for f in .mfi_lapack_*; do \
+		mod=$$(head -1 $$f | sed 's/module \([^ ]*\).*/\1/'); \
+		if [ "$$mod" = "mfi_lapack" ]; then \
+			mv "$$f" "src/mfi/lapack.f90"; \
+		else \
+			case "$$mod" in mfi_lapack_*) name=$${mod#mfi_lapack_} ;; *) name=$$mod ;; esac; \
+			mv "$$f" "src/mfi/lapack/$$name.f90"; \
+		fi \
+	done
+	$(FPP) -m os -I. src/f77/lapack.fpp > .f77_lapack_.tmp
+	csplit -s -z -f .f77_lapack_ .f77_lapack_.tmp '/^module /' '{*}'
+	@for f in .f77_lapack_*; do \
+		mod=$$(head -1 $$f | sed 's/module \([^ ]*\).*/\1/'); \
+		if [ "$$mod" = "f77_lapack" ]; then \
+			mv "$$f" "src/f77/lapack.f90"; \
+		else \
+			case "$$mod" in f77_lapack_*) name=$${mod#f77_lapack_} ;; *) name=$$mod ;; esac; \
+			mv "$$f" "src/f77/lapack/$$name.f90"; \
+		fi \
+	done
+	@rm -f .mfi_lapack_.tmp .f77_lapack_.tmp
 
 # Test umbrella → split into per-test .f90 files
 test_blas_split: test/blas.fpp
