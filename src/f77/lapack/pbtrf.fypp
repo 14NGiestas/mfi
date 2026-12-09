@@ -1,0 +1,13 @@
+#:def pbtrf(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the Cholesky factorization of a positive
+!> definite band matrix.
+pure subroutine ${NAME}$(uplo, n, kd, ab, ldab, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo)
+@:args(${type(wp)}$, inout, ab(ldab,*))
+@:args(integer, out, info)
+@:args(integer, in, n, kd, ldab)
+end subroutine
+#:enddef

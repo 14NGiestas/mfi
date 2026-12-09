@@ -130,6 +130,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | pocon | Condition number estimate (Cholesky) |
 | :+1: | posv  | Solve linear system (Cholesky) |
 | :+1: | potf2 | Cholesky factorization (unblocked) |
+| :+1: | pbtrf | Cholesky factorization (banded) |
 | :+1: | potrf | Cholesky factorization |
 | :+1: | potri | Matrix inverse (from Cholesky) |
 | :+1: | potrs | Solve with Cholesky-factored matrix |
