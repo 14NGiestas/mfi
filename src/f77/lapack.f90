@@ -485,6 +485,59 @@ pure subroutine zgetrf(m,n,a,lda,ipiv,info)
     integer, intent(in) :: lda
 end subroutine
 end interface
+!> Generic old style interface for GETF2.
+!> Supports s, d, c, z.
+!> See also: [[mfi_getf2]], [[sgetf2]], [[dgetf2]], [[cgetf2]], [[zgetf2]].
+interface f77_getf2
+!> Original interface for SGETF2
+!> See also: [[mfi_getf2]], [[getf2]].
+pure subroutine sgetf2(m,n,a,lda,ipiv,info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    real(REAL32), intent(inout) :: a(lda,*)
+    integer, intent(out) :: ipiv(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+end subroutine
+!> Original interface for DGETF2
+!> See also: [[mfi_getf2]], [[getf2]].
+pure subroutine dgetf2(m,n,a,lda,ipiv,info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    real(REAL64), intent(inout) :: a(lda,*)
+    integer, intent(out) :: ipiv(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+end subroutine
+!> Original interface for CGETF2
+!> See also: [[mfi_getf2]], [[getf2]].
+pure subroutine cgetf2(m,n,a,lda,ipiv,info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    complex(REAL32), intent(inout) :: a(lda,*)
+    integer, intent(out) :: ipiv(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+end subroutine
+!> Original interface for ZGETF2
+!> See also: [[mfi_getf2]], [[getf2]].
+pure subroutine zgetf2(m,n,a,lda,ipiv,info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    complex(REAL64), intent(inout) :: a(lda,*)
+    integer, intent(out) :: ipiv(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+end subroutine
+end interface
 !> Generic old style interface for GETRI.
 !> Supports s, d, c, z.
 !> See also: [[mfi_getri]], [[sgetri]], [[dgetri]], [[cgetri]], [[zgetri]].
@@ -1117,7 +1170,7 @@ interface f77_potrf
 pure subroutine spotrf(uplo, n, a, lda, info)
     import :: REAL32
     integer, parameter :: wp = REAL32
-    real(REAL32), intent(in) :: a(lda,*)
+    real(REAL32), intent(inout) :: a(lda,*)
     character, intent(in) :: uplo
     integer, intent(in) :: n
     integer, intent(in) :: lda
@@ -1128,7 +1181,7 @@ end subroutine
 pure subroutine dpotrf(uplo, n, a, lda, info)
     import :: REAL64
     integer, parameter :: wp = REAL64
-    real(REAL64), intent(in) :: a(lda,*)
+    real(REAL64), intent(inout) :: a(lda,*)
     character, intent(in) :: uplo
     integer, intent(in) :: n
     integer, intent(in) :: lda
@@ -1139,7 +1192,7 @@ end subroutine
 pure subroutine cpotrf(uplo, n, a, lda, info)
     import :: REAL32
     integer, parameter :: wp = REAL32
-    complex(REAL32), intent(in) :: a(lda,*)
+    complex(REAL32), intent(inout) :: a(lda,*)
     character, intent(in) :: uplo
     integer, intent(in) :: n
     integer, intent(in) :: lda
@@ -1150,7 +1203,56 @@ end subroutine
 pure subroutine zpotrf(uplo, n, a, lda, info)
     import :: REAL64
     integer, parameter :: wp = REAL64
-    complex(REAL64), intent(in) :: a(lda,*)
+    complex(REAL64), intent(inout) :: a(lda,*)
+    character, intent(in) :: uplo
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+    integer, intent(out) :: info
+end subroutine
+end interface
+!> Generic old style interface for POTF2.
+!> Supports s, d, c, z.
+!> See also: [[mfi_potf2]], [[spotf2]], [[dpotf2]], [[cpotf2]], [[zpotf2]].
+interface f77_potf2
+!> Original interface for SPOTF2
+!> See also: [[mfi_potf2]], [[potf2]].
+pure subroutine spotf2(uplo, n, a, lda, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    real(REAL32), intent(inout) :: a(lda,*)
+    character, intent(in) :: uplo
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+    integer, intent(out) :: info
+end subroutine
+!> Original interface for DPOTF2
+!> See also: [[mfi_potf2]], [[potf2]].
+pure subroutine dpotf2(uplo, n, a, lda, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    real(REAL64), intent(inout) :: a(lda,*)
+    character, intent(in) :: uplo
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+    integer, intent(out) :: info
+end subroutine
+!> Original interface for CPOTF2
+!> See also: [[mfi_potf2]], [[potf2]].
+pure subroutine cpotf2(uplo, n, a, lda, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    complex(REAL32), intent(inout) :: a(lda,*)
+    character, intent(in) :: uplo
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+    integer, intent(out) :: info
+end subroutine
+!> Original interface for ZPOTF2
+!> See also: [[mfi_potf2]], [[potf2]].
+pure subroutine zpotf2(uplo, n, a, lda, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    complex(REAL64), intent(inout) :: a(lda,*)
     character, intent(in) :: uplo
     integer, intent(in) :: n
     integer, intent(in) :: lda
@@ -1239,7 +1341,7 @@ interface f77_potri
 pure subroutine spotri(uplo, n, a, lda, info)
     import :: REAL32
     integer, parameter :: wp = REAL32
-    real(REAL32), intent(in) :: a(lda,*)
+    real(REAL32), intent(inout) :: a(lda,*)
     character, intent(in) :: uplo
     integer, intent(in) :: n
     integer, intent(in) :: lda
@@ -1250,7 +1352,7 @@ end subroutine
 pure subroutine dpotri(uplo, n, a, lda, info)
     import :: REAL64
     integer, parameter :: wp = REAL64
-    real(REAL64), intent(in) :: a(lda,*)
+    real(REAL64), intent(inout) :: a(lda,*)
     character, intent(in) :: uplo
     integer, intent(in) :: n
     integer, intent(in) :: lda
@@ -1261,7 +1363,7 @@ end subroutine
 pure subroutine cpotri(uplo, n, a, lda, info)
     import :: REAL32
     integer, parameter :: wp = REAL32
-    complex(REAL32), intent(in) :: a(lda,*)
+    complex(REAL32), intent(inout) :: a(lda,*)
     character, intent(in) :: uplo
     integer, intent(in) :: n
     integer, intent(in) :: lda
@@ -1272,7 +1374,7 @@ end subroutine
 pure subroutine zpotri(uplo, n, a, lda, info)
     import :: REAL64
     integer, parameter :: wp = REAL64
-    complex(REAL64), intent(in) :: a(lda,*)
+    complex(REAL64), intent(inout) :: a(lda,*)
     character, intent(in) :: uplo
     integer, intent(in) :: n
     integer, intent(in) :: lda
@@ -3533,6 +3635,63 @@ end subroutine
 !> See also: [[mfi_trtri]], [[trtri]].
 !> ZTRTRI computes the inverse of a triangular matrix.
 pure subroutine ztrtri(uplo, diag, n, a, lda, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: uplo
+    character, intent(in) :: diag
+    complex(REAL64), intent(inout) :: a(lda,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+end subroutine
+end interface
+!> Generic old style interface for TRTI2.
+!> Supports s, d, c, z.
+!> See also: [[mfi_trti2]], [[strti2]], [[dtrti2]], [[ctrti2]], [[ztrti2]].
+interface f77_trti2
+!> Original interface for STRTI2
+!> See also: [[mfi_trti2]], [[trti2]].
+!> STRTI2 computes the inverse of a triangular matrix.
+pure subroutine strti2(uplo, diag, n, a, lda, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: uplo
+    character, intent(in) :: diag
+    real(REAL32), intent(inout) :: a(lda,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+end subroutine
+!> Original interface for DTRTI2
+!> See also: [[mfi_trti2]], [[trti2]].
+!> DTRTI2 computes the inverse of a triangular matrix.
+pure subroutine dtrti2(uplo, diag, n, a, lda, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: uplo
+    character, intent(in) :: diag
+    real(REAL64), intent(inout) :: a(lda,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+end subroutine
+!> Original interface for CTRTI2
+!> See also: [[mfi_trti2]], [[trti2]].
+!> CTRTI2 computes the inverse of a triangular matrix.
+pure subroutine ctrti2(uplo, diag, n, a, lda, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: uplo
+    character, intent(in) :: diag
+    complex(REAL32), intent(inout) :: a(lda,*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+end subroutine
+!> Original interface for ZTRTI2
+!> See also: [[mfi_trti2]], [[trti2]].
+!> ZTRTI2 computes the inverse of a triangular matrix.
+pure subroutine ztrti2(uplo, diag, n, a, lda, info)
     import :: REAL64
     integer, parameter :: wp = REAL64
     character, intent(in) :: uplo

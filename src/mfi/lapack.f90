@@ -94,6 +94,16 @@ interface mfi_getrf
     module procedure :: mfi_cgetrf
     module procedure :: mfi_zgetrf
 end interface
+!> Generic modern interface for GETF2.
+!> Supports s, d, c, z.
+!> See also:
+!> [[f77_getf2:sgetf2]], [[f77_getf2:dgetf2]], [[f77_getf2:cgetf2]], [[f77_getf2:zgetf2]].
+interface mfi_getf2
+    module procedure :: mfi_sgetf2
+    module procedure :: mfi_dgetf2
+    module procedure :: mfi_cgetf2
+    module procedure :: mfi_zgetf2
+end interface
 !> Generic modern interface for GETRI.
 !> Supports s, d, c, z.
 !> See also:
@@ -434,6 +444,16 @@ interface mfi_potrf
     module procedure :: mfi_cpotrf
     module procedure :: mfi_zpotrf
 end interface
+!> Generic modern interface for POTF2.
+!> Supports s, d, c, z.
+!> See also:
+!> [[f77_potf2:spotf2]], [[f77_potf2:dpotf2]], [[f77_potf2:cpotf2]], [[f77_potf2:zpotf2]].
+interface mfi_potf2
+    module procedure :: mfi_spotf2
+    module procedure :: mfi_dpotf2
+    module procedure :: mfi_cpotf2
+    module procedure :: mfi_zpotf2
+end interface
 !> Generic modern interface for PSTRF.
 !> Supports s, d, c, z.
 !> See also:
@@ -503,6 +523,16 @@ interface mfi_trtri
     module procedure :: mfi_dtrtri
     module procedure :: mfi_ctrtri
     module procedure :: mfi_ztrtri
+end interface
+!> Generic modern interface for TRTI2.
+!> Supports s, d, c, z.
+!> See also:
+!> [[f77_trti2:strti2]], [[f77_trti2:dtrti2]], [[f77_trti2:ctrti2]], [[f77_trti2:ztrti2]].
+interface mfi_trti2
+    module procedure :: mfi_strti2
+    module procedure :: mfi_dtrti2
+    module procedure :: mfi_ctrti2
+    module procedure :: mfi_ztrti2
 end interface
 !> Generic modern interface for SYTRF.
 !> Supports s, d.
@@ -2369,6 +2399,138 @@ pure subroutine mfi_zgetrf(a, ipiv, info)
         info = local_info
     else if (local_info <= -1000) then
         call mfi_error('f77_getrf', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_getf2:f77_getf2]].
+!> See also: [[mfi_getf2]], [[f77_getf2]].
+pure subroutine mfi_sgetf2(a, ipiv, info)
+    integer, parameter :: wp = REAL32
+    real(REAL32), intent(inout) :: a(:,:)
+    integer, intent(out), optional, target :: ipiv(:)
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: m, n, lda, allocation_status, deallocation_status
+    integer, pointer :: local_ipiv(:)
+    lda = max(1,size(a,1))
+    m = size(a,1)
+    n = size(a,2)
+    allocation_status = 0
+    if (present(ipiv)) then
+        local_ipiv => ipiv
+    else
+        allocate(local_ipiv(min(m,n)), stat=allocation_status)
+    end if
+    if (allocation_status == 0) then
+        call f77_getf2(m,n,a,lda,local_ipiv,local_info)
+    else
+        local_info = -1000
+    end if
+    if (.not. present(ipiv)) then
+        deallocate(local_ipiv, stat=deallocation_status)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('f77_getf2', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_getf2:f77_getf2]].
+!> See also: [[mfi_getf2]], [[f77_getf2]].
+pure subroutine mfi_dgetf2(a, ipiv, info)
+    integer, parameter :: wp = REAL64
+    real(REAL64), intent(inout) :: a(:,:)
+    integer, intent(out), optional, target :: ipiv(:)
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: m, n, lda, allocation_status, deallocation_status
+    integer, pointer :: local_ipiv(:)
+    lda = max(1,size(a,1))
+    m = size(a,1)
+    n = size(a,2)
+    allocation_status = 0
+    if (present(ipiv)) then
+        local_ipiv => ipiv
+    else
+        allocate(local_ipiv(min(m,n)), stat=allocation_status)
+    end if
+    if (allocation_status == 0) then
+        call f77_getf2(m,n,a,lda,local_ipiv,local_info)
+    else
+        local_info = -1000
+    end if
+    if (.not. present(ipiv)) then
+        deallocate(local_ipiv, stat=deallocation_status)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('f77_getf2', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_getf2:f77_getf2]].
+!> See also: [[mfi_getf2]], [[f77_getf2]].
+pure subroutine mfi_cgetf2(a, ipiv, info)
+    integer, parameter :: wp = REAL32
+    complex(REAL32), intent(inout) :: a(:,:)
+    integer, intent(out), optional, target :: ipiv(:)
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: m, n, lda, allocation_status, deallocation_status
+    integer, pointer :: local_ipiv(:)
+    lda = max(1,size(a,1))
+    m = size(a,1)
+    n = size(a,2)
+    allocation_status = 0
+    if (present(ipiv)) then
+        local_ipiv => ipiv
+    else
+        allocate(local_ipiv(min(m,n)), stat=allocation_status)
+    end if
+    if (allocation_status == 0) then
+        call f77_getf2(m,n,a,lda,local_ipiv,local_info)
+    else
+        local_info = -1000
+    end if
+    if (.not. present(ipiv)) then
+        deallocate(local_ipiv, stat=deallocation_status)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('f77_getf2', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_getf2:f77_getf2]].
+!> See also: [[mfi_getf2]], [[f77_getf2]].
+pure subroutine mfi_zgetf2(a, ipiv, info)
+    integer, parameter :: wp = REAL64
+    complex(REAL64), intent(inout) :: a(:,:)
+    integer, intent(out), optional, target :: ipiv(:)
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: m, n, lda, allocation_status, deallocation_status
+    integer, pointer :: local_ipiv(:)
+    lda = max(1,size(a,1))
+    m = size(a,1)
+    n = size(a,2)
+    allocation_status = 0
+    if (present(ipiv)) then
+        local_ipiv => ipiv
+    else
+        allocate(local_ipiv(min(m,n)), stat=allocation_status)
+    end if
+    if (allocation_status == 0) then
+        call f77_getf2(m,n,a,lda,local_ipiv,local_info)
+    else
+        local_info = -1000
+    end if
+    if (.not. present(ipiv)) then
+        deallocate(local_ipiv, stat=deallocation_status)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('f77_getf2', local_info)
     end if
 end subroutine
 !> Modern interface for [[f77_getri:f77_getri]].
@@ -8843,6 +9005,102 @@ pure subroutine mfi_zpotrf(a, info, uplo)
         call mfi_error('f77_potrf', local_info)
     end if
 end subroutine
+!> Modern interface for [[f77_potf2:f77_potf2]].
+!> See also: [[mfi_potf2]], [[f77_potf2]].
+pure subroutine mfi_spotf2(a, info, uplo)
+    integer, parameter :: wp = REAL32
+    real(REAL32), intent(inout) :: a(:,:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, lda
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    lda = max(1,size(a,1))
+    n = size(a,2)
+    call f77_potf2(local_uplo,n,a,lda,local_info)
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('f77_potf2', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_potf2:f77_potf2]].
+!> See also: [[mfi_potf2]], [[f77_potf2]].
+pure subroutine mfi_dpotf2(a, info, uplo)
+    integer, parameter :: wp = REAL64
+    real(REAL64), intent(inout) :: a(:,:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, lda
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    lda = max(1,size(a,1))
+    n = size(a,2)
+    call f77_potf2(local_uplo,n,a,lda,local_info)
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('f77_potf2', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_potf2:f77_potf2]].
+!> See also: [[mfi_potf2]], [[f77_potf2]].
+pure subroutine mfi_cpotf2(a, info, uplo)
+    integer, parameter :: wp = REAL32
+    complex(REAL32), intent(inout) :: a(:,:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, lda
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    lda = max(1,size(a,1))
+    n = size(a,2)
+    call f77_potf2(local_uplo,n,a,lda,local_info)
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('f77_potf2', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_potf2:f77_potf2]].
+!> See also: [[mfi_potf2]], [[f77_potf2]].
+pure subroutine mfi_zpotf2(a, info, uplo)
+    integer, parameter :: wp = REAL64
+    complex(REAL64), intent(inout) :: a(:,:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, lda
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    lda = max(1,size(a,1))
+    n = size(a,2)
+    call f77_potf2(local_uplo,n,a,lda,local_info)
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('f77_potf2', local_info)
+    end if
+end subroutine
 !> Modern interface for [[f77_pstrf:f77_pstrf]].
 !> See also: [[mfi_pstrf]], [[f77_pstrf]].
 !> Computes the Cholesky factorization with complete pivoting of a
@@ -10149,6 +10407,178 @@ pure subroutine mfi_ztrtri(a, uplo, diag, info)
         info = local_info
     else if (local_info <= -1000) then
         call mfi_error('f77_trtri', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_trti2:f77_trti2]].
+!> See also: [[mfi_trti2]], [[f77_trti2]].
+!> Computes the inverse of a triangular matrix. `uplo` selects the stored
+!> triangle (default `'U'`) and `diag` whether the diagonal is unit
+!> (default `'N'`, i.e. non-unit).
+!>
+!> `info < 0` reports an illegal argument (LAPACK numbering) and
+!> the unblocked `?trti2` never returns positive `info`: an exactly singular
+!> matrix yields non-finite entries instead. `-1001` is returned when `a`
+!> has fewer than `n` rows.
+pure subroutine mfi_strti2(a, uplo, diag, info)
+    integer, parameter :: wp = REAL32
+    real(REAL32), intent(inout) :: a(:,:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    character, intent(in), optional :: diag
+    character :: local_diag
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, lda
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (present(diag)) then
+        local_diag = diag
+    else
+        local_diag = 'N'
+    end if
+    lda = max(1,size(a,1))
+    n = size(a,2)
+    if (size(a,1) < n) then
+        local_info = -1001
+    else
+        call f77_trti2(local_uplo, local_diag, n, a, lda, local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('f77_trti2', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_trti2:f77_trti2]].
+!> See also: [[mfi_trti2]], [[f77_trti2]].
+!> Computes the inverse of a triangular matrix. `uplo` selects the stored
+!> triangle (default `'U'`) and `diag` whether the diagonal is unit
+!> (default `'N'`, i.e. non-unit).
+!>
+!> `info < 0` reports an illegal argument (LAPACK numbering) and
+!> the unblocked `?trti2` never returns positive `info`: an exactly singular
+!> matrix yields non-finite entries instead. `-1001` is returned when `a`
+!> has fewer than `n` rows.
+pure subroutine mfi_dtrti2(a, uplo, diag, info)
+    integer, parameter :: wp = REAL64
+    real(REAL64), intent(inout) :: a(:,:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    character, intent(in), optional :: diag
+    character :: local_diag
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, lda
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (present(diag)) then
+        local_diag = diag
+    else
+        local_diag = 'N'
+    end if
+    lda = max(1,size(a,1))
+    n = size(a,2)
+    if (size(a,1) < n) then
+        local_info = -1001
+    else
+        call f77_trti2(local_uplo, local_diag, n, a, lda, local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('f77_trti2', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_trti2:f77_trti2]].
+!> See also: [[mfi_trti2]], [[f77_trti2]].
+!> Computes the inverse of a triangular matrix. `uplo` selects the stored
+!> triangle (default `'U'`) and `diag` whether the diagonal is unit
+!> (default `'N'`, i.e. non-unit).
+!>
+!> `info < 0` reports an illegal argument (LAPACK numbering) and
+!> the unblocked `?trti2` never returns positive `info`: an exactly singular
+!> matrix yields non-finite entries instead. `-1001` is returned when `a`
+!> has fewer than `n` rows.
+pure subroutine mfi_ctrti2(a, uplo, diag, info)
+    integer, parameter :: wp = REAL32
+    complex(REAL32), intent(inout) :: a(:,:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    character, intent(in), optional :: diag
+    character :: local_diag
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, lda
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (present(diag)) then
+        local_diag = diag
+    else
+        local_diag = 'N'
+    end if
+    lda = max(1,size(a,1))
+    n = size(a,2)
+    if (size(a,1) < n) then
+        local_info = -1001
+    else
+        call f77_trti2(local_uplo, local_diag, n, a, lda, local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('f77_trti2', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_trti2:f77_trti2]].
+!> See also: [[mfi_trti2]], [[f77_trti2]].
+!> Computes the inverse of a triangular matrix. `uplo` selects the stored
+!> triangle (default `'U'`) and `diag` whether the diagonal is unit
+!> (default `'N'`, i.e. non-unit).
+!>
+!> `info < 0` reports an illegal argument (LAPACK numbering) and
+!> the unblocked `?trti2` never returns positive `info`: an exactly singular
+!> matrix yields non-finite entries instead. `-1001` is returned when `a`
+!> has fewer than `n` rows.
+pure subroutine mfi_ztrti2(a, uplo, diag, info)
+    integer, parameter :: wp = REAL64
+    complex(REAL64), intent(inout) :: a(:,:)
+    character, intent(in), optional :: uplo
+    character :: local_uplo
+    character, intent(in), optional :: diag
+    character :: local_diag
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: n, lda
+    if (present(uplo)) then
+        local_uplo = uplo
+    else
+        local_uplo = 'U'
+    end if
+    if (present(diag)) then
+        local_diag = diag
+    else
+        local_diag = 'N'
+    end if
+    lda = max(1,size(a,1))
+    n = size(a,2)
+    if (size(a,1) < n) then
+        local_info = -1001
+    else
+        call f77_trti2(local_uplo, local_diag, n, a, lda, local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('f77_trti2', local_info)
     end if
 end subroutine
 !> Modern interface for [[f77_sytrf:f77_sytrf]].

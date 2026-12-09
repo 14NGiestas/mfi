@@ -236,7 +236,7 @@ subroutine test_strtri_gpu
             "n=1 inverse wrong for mfi_strtri")
     end block
 
-    ! Singular matrix reports info > 0 (same as the reference)
+    ! Singular matrix: info handling
     A_in = 0.0_wp
     call strtri('U', 'N', N, A_in, N, info_rf)
     A_in = 0.0_wp
@@ -336,7 +336,7 @@ subroutine test_dtrtri_gpu
             "n=1 inverse wrong for mfi_dtrtri")
     end block
 
-    ! Singular matrix reports info > 0 (same as the reference)
+    ! Singular matrix: info handling
     A_in = 0.0_wp
     call dtrtri('U', 'N', N, A_in, N, info_rf)
     A_in = 0.0_wp
@@ -436,7 +436,7 @@ subroutine test_ctrtri_gpu
             "n=1 inverse wrong for mfi_ctrtri")
     end block
 
-    ! Singular matrix reports info > 0 (same as the reference)
+    ! Singular matrix: info handling
     A_in = 0.0_wp
     call ctrtri('U', 'N', N, A_in, N, info_rf)
     A_in = 0.0_wp
@@ -536,7 +536,7 @@ subroutine test_ztrtri_gpu
             "n=1 inverse wrong for mfi_ztrtri")
     end block
 
-    ! Singular matrix reports info > 0 (same as the reference)
+    ! Singular matrix: info handling
     A_in = 0.0_wp
     call ztrtri('U', 'N', N, A_in, N, info_rf)
     A_in = 0.0_wp
