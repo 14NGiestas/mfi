@@ -5,8 +5,14 @@
 !> (default `'N'`, i.e. non-unit).
 !>
 !> `info < 0` reports an illegal argument (LAPACK numbering) and
+#:if 'trti2' in F77_NAME
+!> the unblocked `?trti2` never returns positive `info`: an exactly singular
+!> matrix yields non-finite entries instead. `-1001` is returned when `a`
+!> has fewer than `n` rows.
+#:else
 !> `info > 0` means `A(info,info)` is exactly zero, so A is singular.
 !> `-1001` is returned when `a` has fewer than `n` rows.
+#:endif
 pure subroutine ${MFI_NAME}$(a, uplo, diag, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, inout, a(:,:))

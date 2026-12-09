@@ -74,12 +74,12 @@ subroutine test_${f77 + suffix}$
             "n=1 inverse wrong for mfi_${f77}$")
     end block
 
-    ! Singular matrix reports info > 0 (same as the reference)
+    ! Singular matrix: info handling
     A_in = 0.0_wp
     call ${f77}$('U', 'N', N, A_in, N, info_rf)
     A_in = 0.0_wp
     call mfi_${f77}$(A_in, info=info_mfi)
-#:if 'trti2' in f77
+#:if f77.endswith('trti2')
     ! The unblocked ?TRTI2 does not flag the exact-zero pivot; just require
     ! the wrapper to agree with the reference.
     call assert(info_mfi == info_rf, &
