@@ -58,6 +58,7 @@
      ('?lartg', DEFAULT_TYPES,    lartg),                                    &
      ('?gerq2', DEFAULT_TYPES,    geqr2_gerq2),                             &
      ('?gelqf', DEFAULT_TYPES,    geqrf_gerqf),                             &
+     ('?geqlf', DEFAULT_TYPES,    geqrf_gerqf),                             &
      ('?geqrf', DEFAULT_TYPES,    geqrf_gerqf),                             &
      ('?gerqf', DEFAULT_TYPES,    geqrf_gerqf),                             &
      ('?gels',  DEFAULT_TYPES,    gels),                                    &
