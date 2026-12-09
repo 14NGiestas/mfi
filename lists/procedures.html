@@ -289,6 +289,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>, <a href="../interface/f77_gbtrf.html#proc-sgbtrf">sgbtrf</a>, <a href="../interface/f77_gbtrf.html#proc-dgbtrf">dgbtrf</a>, <a href="../interface/f77_gbtrf.html#proc-cgbtrf">cgbtrf</a>, <a href="../interface/f77_gbtrf.html#proc-zgbtrf">zgbtrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_gbtrs.html'>f77_gbtrs</a></td>
+                 <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GBTRS.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_gbtrs.html">mfi_gbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-sgbtrs">sgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-dgbtrs">dgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-cgbtrs">cgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-zgbtrs">zgbtrs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_gecon.html'>f77_gecon</a></td>
                  <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
                  <td>Interface</td>
@@ -1396,6 +1404,16 @@ first <code>kl</code> rows are scratch and are overwritten with the <code>U</cod
 while the multipliers fill the rows below.</p><a href="../proc/mfi_cgbtrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cgbtrs.html'>mfi_cgbtrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gbtrs.html">f77_gbtrs</a>.
+See also: <a href="../interface/mfi_gbtrs.html">mfi_gbtrs</a>, <a href="../interface/f77_gbtrs.html">f77_gbtrs</a>.
+Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the default), <script type="math/tex"> A^T X = B </script>
+(<code>trans='T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for
+complex types) using the factors from <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>.</p><a href="../proc/mfi_cgbtrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cgecon.html'>mfi_cgecon</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Subroutine</td>
@@ -2325,6 +2343,16 @@ first <code>kl</code> rows are scratch and are overwritten with the <code>U</cod
 while the multipliers fill the rows below.</p><a href="../proc/mfi_dgbtrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dgbtrs.html'>mfi_dgbtrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gbtrs.html">f77_gbtrs</a>.
+See also: <a href="../interface/mfi_gbtrs.html">mfi_gbtrs</a>, <a href="../interface/f77_gbtrs.html">f77_gbtrs</a>.
+Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the default), <script type="math/tex"> A^T X = B </script>
+(<code>trans='T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for
+complex types) using the factors from <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>.</p><a href="../proc/mfi_dgbtrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dgecon.html'>mfi_dgecon</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Subroutine</td>
@@ -3132,6 +3160,15 @@ See also:
 Supports s, d, c, z.
 See also:
 <a href="../interface/f77_gbtrf.html#proc-sgbtrf">sgbtrf</a>, <a href="../interface/f77_gbtrf.html#proc-dgbtrf">dgbtrf</a>, <a href="../interface/f77_gbtrf.html#proc-cgbtrf">cgbtrf</a>, <a href="../interface/f77_gbtrf.html#proc-zgbtrf">zgbtrf</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_gbtrs.html'>mfi_gbtrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GBTRS.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_gbtrs.html#proc-sgbtrs">sgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-dgbtrs">dgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-cgbtrs">cgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-zgbtrs">zgbtrs</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_gecon.html'>mfi_gecon</a></td>
@@ -3996,6 +4033,16 @@ form: <code>ab</code> has at least <code>2*kl+ku+1</code> rows and <code>n = siz
 On entry the matrix is stored with the diagonal in row <code>kl+ku+1</code>; the
 first <code>kl</code> rows are scratch and are overwritten with the <code>U</code> factor,
 while the multipliers fill the rows below.</p><a href="../proc/mfi_sgbtrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sgbtrs.html'>mfi_sgbtrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gbtrs.html">f77_gbtrs</a>.
+See also: <a href="../interface/mfi_gbtrs.html">mfi_gbtrs</a>, <a href="../interface/f77_gbtrs.html">f77_gbtrs</a>.
+Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the default), <script type="math/tex"> A^T X = B </script>
+(<code>trans='T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for
+complex types) using the factors from <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>.</p><a href="../proc/mfi_sgbtrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sgecon.html'>mfi_sgecon</a></td>
@@ -5113,6 +5160,16 @@ form: <code>ab</code> has at least <code>2*kl+ku+1</code> rows and <code>n = siz
 On entry the matrix is stored with the diagonal in row <code>kl+ku+1</code>; the
 first <code>kl</code> rows are scratch and are overwritten with the <code>U</code> factor,
 while the multipliers fill the rows below.</p><a href="../proc/mfi_zgbtrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zgbtrs.html'>mfi_zgbtrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gbtrs.html">f77_gbtrs</a>.
+See also: <a href="../interface/mfi_gbtrs.html">mfi_gbtrs</a>, <a href="../interface/f77_gbtrs.html">f77_gbtrs</a>.
+Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the default), <script type="math/tex"> A^T X = B </script>
+(<code>trans='T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for
+complex types) using the factors from <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>.</p><a href="../proc/mfi_zgbtrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zgecon.html'>mfi_zgecon</a></td>
