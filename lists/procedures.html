@@ -1053,6 +1053,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_trsv.html">mfi_trsv</a>, <a href="../interface/f77_trsv.html#proc-strsv">strsv</a>, <a href="../interface/f77_trsv.html#proc-dtrsv">dtrsv</a>, <a href="../interface/f77_trsv.html#proc-ctrsv">ctrsv</a>, <a href="../interface/f77_trsv.html#proc-ztrsv">ztrsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_trtri.html'>f77_trtri</a></td>
+                 <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for TRTRI.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_trtri.html">mfi_trtri</a>, <a href="../interface/f77_trtri.html#proc-strtri">strtri</a>, <a href="../interface/f77_trtri.html#proc-dtrtri">dtrtri</a>, <a href="../interface/f77_trtri.html#proc-ctrtri">ctrtri</a>, <a href="../interface/f77_trtri.html#proc-ztrtri">ztrtri</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_trtrs.html'>f77_trtrs</a></td>
                  <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
                  <td>Interface</td>
@@ -1772,6 +1780,16 @@ See also: <a href="../interface/mfi_trsm.html">mfi_trsm</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_trsv.html">f77_trsv</a>.
 See also: <a href="../interface/mfi_trsv.html">mfi_trsv</a>, <a href="../interface/f77_trsv.html">f77_trsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_ctrtri.html'>mfi_ctrtri</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_trtri.html">f77_trtri</a>.
+See also: <a href="../interface/mfi_trtri.html">mfi_trtri</a>, <a href="../interface/f77_trtri.html">f77_trtri</a>.
+Computes the inverse of a triangular matrix. <code>uplo</code> selects the stored
+triangle (default <code>'U'</code>) and <code>diag</code> whether the diagonal is unit
+(default <code>'N'</code>, i.e. non-unit).</p><a href="../proc/mfi_ctrtri.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_ctrtrs.html'>mfi_ctrtrs</a></td>
@@ -2590,6 +2608,16 @@ See also: <a href="../interface/mfi_trsm.html">mfi_trsm</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_trsv.html">f77_trsv</a>.
 See also: <a href="../interface/mfi_trsv.html">mfi_trsv</a>, <a href="../interface/f77_trsv.html">f77_trsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dtrtri.html'>mfi_dtrtri</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_trtri.html">f77_trtri</a>.
+See also: <a href="../interface/mfi_trtri.html">mfi_trtri</a>, <a href="../interface/f77_trtri.html">f77_trtri</a>.
+Computes the inverse of a triangular matrix. <code>uplo</code> selects the stored
+triangle (default <code>'U'</code>) and <code>diag</code> whether the diagonal is unit
+(default <code>'N'</code>, i.e. non-unit).</p><a href="../proc/mfi_dtrtri.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dtrtrs.html'>mfi_dtrtrs</a></td>
@@ -3997,6 +4025,16 @@ See also: <a href="../interface/mfi_trsm.html">mfi_trsm</a>, <a href="../interfa
 See also: <a href="../interface/mfi_trsv.html">mfi_trsv</a>, <a href="../interface/f77_trsv.html">f77_trsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_strtri.html'>mfi_strtri</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_trtri.html">f77_trtri</a>.
+See also: <a href="../interface/mfi_trtri.html">mfi_trtri</a>, <a href="../interface/f77_trtri.html">f77_trtri</a>.
+Computes the inverse of a triangular matrix. <code>uplo</code> selects the stored
+triangle (default <code>'U'</code>) and <code>diag</code> whether the diagonal is unit
+(default <code>'N'</code>, i.e. non-unit).</p><a href="../proc/mfi_strtri.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_strtrs.html'>mfi_strtrs</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Subroutine</td>
@@ -4165,6 +4203,15 @@ See also:
 Supports s, d, c, z.
 See also:
 <a href="../interface/f77_trsv.html#proc-strsv">strsv</a>, <a href="../interface/f77_trsv.html#proc-dtrsv">dtrsv</a>, <a href="../interface/f77_trsv.html#proc-ctrsv">ctrsv</a>, <a href="../interface/f77_trsv.html#proc-ztrsv">ztrsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_trtri.html'>mfi_trtri</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for TRTRI.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_trtri.html#proc-strtri">strtri</a>, <a href="../interface/f77_trtri.html#proc-dtrtri">dtrtri</a>, <a href="../interface/f77_trtri.html#proc-ctrtri">ctrtri</a>, <a href="../interface/f77_trtri.html#proc-ztrtri">ztrtri</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_trtrs.html'>mfi_trtrs</a></td>
@@ -4814,6 +4861,16 @@ See also: <a href="../interface/mfi_trsm.html">mfi_trsm</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_trsv.html">f77_trsv</a>.
 See also: <a href="../interface/mfi_trsv.html">mfi_trsv</a>, <a href="../interface/f77_trsv.html">f77_trsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_ztrtri.html'>mfi_ztrtri</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_trtri.html">f77_trtri</a>.
+See also: <a href="../interface/mfi_trtri.html">mfi_trtri</a>, <a href="../interface/f77_trtri.html">f77_trtri</a>.
+Computes the inverse of a triangular matrix. <code>uplo</code> selects the stored
+triangle (default <code>'U'</code>) and <code>diag</code> whether the diagonal is unit
+(default <code>'N'</code>, i.e. non-unit).</p><a href="../proc/mfi_ztrtri.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_ztrtrs.html'>mfi_ztrtrs</a></td>
