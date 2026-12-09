@@ -20,7 +20,7 @@ subroutine test_${f77 + suffix}$
     ! Tridiagonal matrix that forces row interchanges (|dl| > |d|)
     DL = -10.0_wp
     D = 1.0_wp
-    DU = 1.0_wp
+    DU = [1.0_wp, 2.0_wp, 3.0_wp]
 
     ! Test f77 interface (DU2 with a sentinel so a missing write is visible)
     DL_rf = DL
@@ -30,6 +30,7 @@ subroutine test_${f77 + suffix}$
     call ${f77}$(N, DL_rf, D_rf, DU_rf, DU2_rf, IPIV_rf, info_rf)
     call assert(info_rf == 0, "f77 ${f77}$ failed")
     call assert(any(IPIV_rf /= [(i, i=1,N)]), "reference did not pivot")
+    call assert(any(DU2_rf /= -1234.0_wp), "reference did not write DU2")
 
     ! Test mfi interface (ipiv omitted)
     DL_mfi = DL
@@ -72,12 +73,18 @@ subroutine test_${f77 + suffix}$
     ! Singular matrix reports info > 0
     block
         ${type(wp)}$ :: D0(2), DL0(1), DU0(1), DU20(0)
-        integer :: info0
+        ${type(wp)}$ :: D0_rf(2), DL0_rf(1), DU0_rf(1)
+        integer :: IPIV0(2), info0, info0_rf
         D0 = 0.0_wp
         DL0 = 0.0_wp
         DU0 = 0.0_wp
+        D0_rf = D0
+        DL0_rf = DL0
+        DU0_rf = DU0
+        call ${f77}$(2, DL0_rf, D0_rf, DU0_rf, DU20, IPIV0, info0_rf)
         call mfi_${f77}$(DL0, D0, DU0, DU20, info=info0)
-        call assert(info0 > 0, "singular matrix not reported by mfi_${f77}$")
+        call assert(info0 == info0_rf .and. info0 > 0, &
+            "singular matrix not reported by mfi_${f77}$")
     end block
 
     ! Short buffers must be rejected

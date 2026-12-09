@@ -112,7 +112,7 @@
     ('?gecon',  DEFAULT_TYPES, gecon),             &
     ('?gesv',   DEFAULT_TYPES, gesv),              &
     ('?gtsv',   DEFAULT_TYPES, gtsv),              &
-    ('?gttrf',  DEFAULT_TYPES, gttrf),              &
+    ('?gttrf',  DEFAULT_TYPES, gttrf),             &
     ('?hesv',   COMPLEX_TYPES, hesv),              &
     ('?posv',   DEFAULT_TYPES, posv),              &
     ('?ptsv',   DEFAULT_TYPES, ptsv),              &
