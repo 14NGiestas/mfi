@@ -3,9 +3,9 @@
 pure subroutine ${NAME}$(uplo, n, a, lda, info)
     import :: ${kind(wp)}$
 @:parameter(integer, wp=${kind(wp)}$)
-@:args(${type(wp)}$,  in, a(lda,*))
-@:args(character, in,  uplo)
-@:args(integer,   in,  n, lda)
-@:args(integer,   out, info)
+@:args(${type(wp)}$, inout, a(lda,*))
+@:args(character,    in, uplo)
+@:args(integer,      in, n, lda)
+@:args(integer,     out, info)
 end subroutine
 #:enddef

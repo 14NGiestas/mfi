@@ -117,6 +117,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gerq2 | RQ factorization (unblocked) |
 | :+1: | geqrf | QR factorization |
 | :+1: | gerqf | RQ factorization |
+| :+1: | getf2 | LU factorization (unblocked) |
 | :+1: | getrf | LU factorization |
 | :+1: | getri | Matrix inverse (from LU) |
 | :+1: | getrs | Solve with LU-factored matrix |
@@ -126,6 +127,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | hesv  | Solve linear system (Hermitian indefinite) |
 | :+1: | pocon | Condition number estimate (Cholesky) |
 | :+1: | posv  | Solve linear system (Cholesky) |
+| :+1: | potf2 | Cholesky factorization (unblocked) |
 | :+1: | potrf | Cholesky factorization |
 | :+1: | potri | Matrix inverse (from Cholesky) |
 | :+1: | potrs | Solve with Cholesky-factored matrix |
@@ -135,6 +137,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | sysv  | Solve linear system (symmetric indefinite) |
 | :+1: | trcon | Condition number estimate (triangular) |
 | :+1: | trtrs | Solve with triangular matrix |
+| :+1: | trti2 | Inverse of a triangular matrix (unblocked) |
 | :+1: | trtri | Inverse of a triangular matrix |
 
 </details>
