@@ -1,11 +1,14 @@
 #:def gbtrf(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
 !> Computes the LU factorization of a general band matrix stored in band
-!> form: `ab` has `2*kl+ku+1` rows and `n = size(ab,2)` columns.
+!> form: `ab` has at least `2*kl+ku+1` rows and `n = size(ab,2)` columns.
+!> On entry the matrix is stored with the diagonal in row `kl+ku+1`; the
+!> first `kl` rows are scratch and are overwritten with the `U` factor,
+!> while the multipliers fill the rows below.
 !>
 !> `m` defaults to `n`, `kl` to `(ldab-1)/3` and `ku` to `ldab-2*kl-1`
-!> (the LAPACK95 conventions), so a square band matrix with `kl == ku`
-!> needs no extra arguments. `ipiv` is optional.
+!> (LAPACK95-style inference), so a square band matrix with `kl == ku`
+!> needs no extra arguments. `ipiv` (optional) receives the pivots.
 !>
 !> `info` follows the LAPACK convention (`> 0`: U(i,i) is exactly zero);
 !> MFI's own errors are `-1000` (allocation failure) and `-1001` (invalid
@@ -29,7 +32,11 @@ pure subroutine ${MFI_NAME}$(ab, ipiv, m, kl, ku, info)
     minmn = min(l_m, n)
     local_info = 0
     allocation_status = 0
-    if (l_m < 0 .or. l_kl < 0 .or. l_ku < 0 .or. ldab < 2*l_kl+l_ku+1) then
+    if (n == 0) then
+        local_info = 0
+        goto 404
+    end if
+    if (l_m < 0 .or. l_kl < 0 .or. l_ku < 0 .or. size(ab,1) < 2*l_kl+l_ku+1) then
         local_info = -1001
         goto 404
     end if

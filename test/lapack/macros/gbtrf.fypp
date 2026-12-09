@@ -8,23 +8,24 @@ subroutine test_${f77 + suffix}$
     integer, parameter :: wp = ${kind(wp)}$
     integer, parameter :: M = 5, N = 5, KL = 1, KU = 1, LDAB = 2*KL+KU+1
     ${type(wp)}$ :: AB(LDAB,N), AB_rf(LDAB,N), AB_mfi(LDAB,N)
-    integer :: IPIV(M), IPIV_rf(M), IPIV_mfi(M)
+    integer :: IPIV(M), IPIV_rf(M), IPIV_mfi(M), i
     integer :: info_rf, info_mfi
 
 #:if suffix
     call mfi_force_gpu()
 #:endif
 
-    ! Tridiagonal band matrix (diag 4, super -2, sub -1)
+    ! Tridiagonal band matrix that forces row interchanges (|sub| > |diag|)
     AB = 0.0_wp
     AB(KL+KU+1,:) = 4.0_wp
-    AB(KU,2:N) = -2.0_wp
-    AB(KL+KU+2,1:N-1) = -1.0_wp
+    AB(KL+KU,2:N) = -2.0_wp
+    AB(KL+KU+2,1:N-1) = -10.0_wp
 
     ! Test f77 interface
     AB_rf = AB
     call ${f77}$(M, N, KL, KU, AB_rf, LDAB, IPIV_rf, info_rf)
     call assert(info_rf == 0, "f77 ${f77}$ failed")
+    call assert(any(IPIV_rf /= [(i, i=1,M)]), "reference did not pivot")
 
     ! Test mfi interface with explicit sizes
     AB_mfi = AB
@@ -34,7 +35,7 @@ subroutine test_${f77 + suffix}$
                 all(abs(AB_mfi - AB_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "different results for mfi_${f77}$")
 
-    ! Defaults (kl=(ldab-1)/3, ku=ldab-2kl-1, m=n) give the same result here
+    ! Defaults (kl=(ldab-1)/3, ku=ldab-2kl-1, m=n)
     AB_mfi = AB
     call mfi_${f77}$(AB_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
@@ -48,15 +49,66 @@ subroutine test_${f77 + suffix}$
                 all(abs(AB_mfi - AB_rf) < sqrt(epsilon(1.0_wp))), &
                 "generic results differ for ${mfi}$")
 
-    ! Invalid band parameters and short ipiv must be rejected
+    ! Rectangular case m < n
     block
-        integer :: IPIV_bad(1)
-        IPIV_bad = 0
+        ${type(wp)}$ :: A2(LDAB,N), A2_rf(LDAB,N)
+        integer :: IP2(3), IP2_rf(3), info2
+        A2 = AB
+        A2_rf = A2
+        call ${f77}$(3, N, KL, KU, A2_rf, LDAB, IP2_rf, info_rf)
+        call assert(info_rf == 0, "f77 ${f77}$ failed (m<n)")
+        call mfi_${f77}$(A2, IP2, m=3, kl=KL, ku=KU, info=info2)
+        call assert(info2 == info_rf .and. &
+                    all(abs(A2 - A2_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                    all(IP2 == IP2_rf), "m<n results differ for mfi_${f77}$")
+    end block
+
+    ! Wider lower bandwidth (kl=2, ku=1) so kl and ku cannot be swapped
+    block
+        integer, parameter :: KL2 = 2, KU2 = 1, LD2 = 2*KL2+KU2+1, N2 = 6
+        ${type(wp)}$ :: A3(LD2,N2), A3_rf(LD2,N2)
+        integer :: IP3(N2), IP3_rf(N2), info3
+        A3 = 0.0_wp
+        A3(KL2+KU2+1,:) = 4.0_wp
+        A3(KL2+KU2,2:N2) = -1.0_wp
+        A3(KL2+KU2+2,1:N2-1) = -2.0_wp
+        A3(KL2+KU2+3,1:N2-2) = -3.0_wp
+        A3_rf = A3
+        call ${f77}$(N2, N2, KL2, KU2, A3_rf, LD2, IP3_rf, info_rf)
+        call assert(info_rf == 0, "f77 ${f77}$ failed (kl=2)")
+        call mfi_${f77}$(A3, IP3, kl=KL2, ku=KU2, info=info3)
+        call assert(info3 == info_rf .and. &
+                    all(abs(A3 - A3_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                    all(IP3 == IP3_rf), "kl=2 results differ for mfi_${f77}$")
+    end block
+
+    ! Singular band reports info > 0 (same as the reference)
+    block
+        ${type(wp)}$ :: A4(LDAB,N), A4_rf(LDAB,N)
+        integer :: IP4(N), IP4_rf(N), info4
+        A4 = 0.0_wp
+        A4_rf = A4
+        call ${f77}$(N, N, KL, KU, A4_rf, LDAB, IP4_rf, info_rf)
+        call mfi_${f77}$(A4, IP4, kl=KL, ku=KU, info=info4)
+        call assert(info4 == info_rf .and. info4 > 0, &
+                    "singular band not reported by mfi_${f77}$")
+    end block
+
+    ! Error paths
+    block
+        ${type(wp)}$ :: A0(1,0), A_bad(0,2)
+        integer :: info0
+        call mfi_${f77}$(A0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+        call mfi_${f77}$(A_bad, info=info0)
+        call assert(info0 == -1001, "empty band not rejected by mfi_${f77}$")
         AB_mfi = AB
-        call mfi_${f77}$(AB_mfi, kl=2, ku=KU, info=info_mfi)
-        call assert(info_mfi == -1001, "oversized kl not rejected by mfi_${f77}$")
-        call mfi_${f77}$(AB_mfi, IPIV_bad, info=info_mfi)
-        call assert(info_mfi == -1001, "short ipiv not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AB_mfi, kl=-1, info=info0)
+        call assert(info0 == -1001, "negative kl not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AB_mfi, kl=2, ku=KU, info=info0)
+        call assert(info0 == -1001, "oversized kl not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AB_mfi, IPIV_rf(1:1), info=info0)
+        call assert(info0 == -1001, "short ipiv not rejected by mfi_${f77}$")
     end block
 
 #:if suffix
