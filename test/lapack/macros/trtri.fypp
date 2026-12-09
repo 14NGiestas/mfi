@@ -79,8 +79,15 @@ subroutine test_${f77 + suffix}$
     call ${f77}$('U', 'N', N, A_in, N, info_rf)
     A_in = 0.0_wp
     call mfi_${f77}$(A_in, info=info_mfi)
+#:if 'trti2' in f77
+    ! The unblocked ?TRTI2 does not flag the exact-zero pivot; just require
+    ! the wrapper to agree with the reference.
+    call assert(info_mfi == info_rf, &
+        "singular matrix not reported consistently by mfi_${f77}$")
+#:else
     call assert(info_mfi == info_rf .and. info_rf > 0, &
         "singular matrix not reported by mfi_${f77}$")
+#:endif
 
     ! Invalid arguments are forwarded
     A_in = A

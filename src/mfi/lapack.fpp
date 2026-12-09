@@ -56,6 +56,7 @@
     ('?geqrf',  DEFAULT_TYPES, geqrf_gerqf), &
     ('?gerqf',  DEFAULT_TYPES, geqrf_gerqf), &
     ('?getrf',  DEFAULT_TYPES, getrf),       &
+    ('?getf2',  DEFAULT_TYPES, getrf),       &
     ('?getri',  DEFAULT_TYPES, getri),       &
     ('?getrs',  DEFAULT_TYPES, getrs),       &
     ('?hetrf',  COMPLEX_TYPES, hetrf),       &
@@ -95,6 +96,7 @@
     ('?ormr2',  REAL_TYPES,    ormr2),       &
     ('?unmr2',  COMPLEX_TYPES, ormr2),       &
     ('?potrf',  DEFAULT_TYPES, potrf_potri), &
+    ('?potf2',  DEFAULT_TYPES, potrf_potri), &
     ('?pstrf',  DEFAULT_TYPES, pstrf),       &
     ('?potri',  DEFAULT_TYPES, potrf_potri), &
     ('?potrs',  DEFAULT_TYPES, potrs),       &
@@ -102,6 +104,7 @@
     ('?trtrs',  DEFAULT_TYPES, trtrs),       &
     ('?trcon',  DEFAULT_TYPES, trcon),       &
     ('?trtri',  DEFAULT_TYPES, trtri),       &
+    ('?trti2',  DEFAULT_TYPES, trtri),       &
     ('?sytrf',  REAL_TYPES,    sytrf),       &
     ('?gecon',  DEFAULT_TYPES, gecon),       &
     ('?gesv',   DEFAULT_TYPES, gesv),        &
