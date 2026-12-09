@@ -1,12 +1,15 @@
 #:def pbtrf(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
-!> Computes the Cholesky factorization \( A = U^T U \) (`uplo='U'`, the
-!> default) or \( A = L L^T \) (`uplo='L'`) of a positive definite band
-!> matrix stored in band form.
+!> Computes the Cholesky factorization \( A = U^H U \) (`uplo='U'`, the
+!> default) or \( A = L L^H \) (`uplo='L'`) of a symmetric/Hermitian
+!> positive definite band matrix.
+!>
+!> `ab` is the band matrix in LAPACK band storage, dimension `(kd+1, n)`;
+!> the bandwidth `kd` is taken as `size(ab,1) - 1`.
 !>
 !> `info` follows the LAPACK convention (`> 0`: the leading minor of that
-!> order is not positive definite); MFI's own error is `-1001` (empty band
-!> array with `n > 0`).
+!> order is not positive definite); MFI's own errors are `-1001` (invalid
+!> `uplo`, or an empty band array with `n > 0`).
 pure subroutine ${MFI_NAME}$(ab, uplo, info)
 @:args(${type(wp)}$, inout, ab(:,:))
 @:optional(character, in, uplo)
@@ -16,7 +19,9 @@ pure subroutine ${MFI_NAME}$(ab, uplo, info)
     kd = size(ab,1) - 1
     n = size(ab,2)
 @:defaults(uplo='U')
-    if (n == 0) then
+    if (index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+    else if (n == 0) then
         local_info = 0
     else if (kd < 0) then
         local_info = -1001

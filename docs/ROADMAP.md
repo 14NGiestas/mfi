@@ -1,6 +1,6 @@
 # LAPACK Coverage Roadmap
 
-Roadmap for MFI's LAPACK coverage, generated on 2026-12-08 by comparing the
+Roadmap for MFI's LAPACK coverage, generated on 2026-12-09 by comparing the
 Reference-LAPACK `SRC` file listing (994 source files) against the coverage
 tables in `docs/COVERAGE.md`. Base routine names are the file stems with the
 `.f`/`.f90` extension and one leading `s`/`d`/`c`/`z` type prefix removed

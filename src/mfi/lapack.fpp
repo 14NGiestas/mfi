@@ -101,7 +101,7 @@
     ('?ormr2',  REAL_TYPES,    ormr2),       &
     ('?unmr2',  COMPLEX_TYPES, ormr2),       &
     ('?potrf',  DEFAULT_TYPES, potrf_potri), &
-    ('?pbtrf',  DEFAULT_TYPES, pbtrf), &
+    ('?pbtrf',  DEFAULT_TYPES, pbtrf),       &
     ('?potf2',  DEFAULT_TYPES, potrf_potri), &
     ('?pstrf',  DEFAULT_TYPES, pstrf),       &
     ('?potri',  DEFAULT_TYPES, potrf_potri), &

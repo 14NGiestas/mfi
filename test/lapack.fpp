@@ -116,7 +116,7 @@
      ('?ormr2', REAL_TYPES,       ormr2),                                   &
      ('?pocon', DEFAULT_TYPES,    pocon),                                   &
      ('?potrf', DEFAULT_TYPES,    potrf_potri),                             &
-     ('?pbtrf', DEFAULT_TYPES,    pbtrf),                             &
+     ('?pbtrf', DEFAULT_TYPES,    pbtrf),                                   &
      ('?potf2', DEFAULT_TYPES,    potrf_potri),                             &
      ('?pstrf', DEFAULT_TYPES,    pstrf),                                   &
      ('?potrs', DEFAULT_TYPES,    potrs),                                   &

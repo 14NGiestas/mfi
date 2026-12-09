@@ -70,7 +70,7 @@
     ('?gesdd',  DEFAULT_TYPES, gesdd),             &
     ('?gesvd',  DEFAULT_TYPES, gesvd),             &
     ('?potrf',  DEFAULT_TYPES, potrf_potri),       &
-    ('?pbtrf',  DEFAULT_TYPES, pbtrf),       &
+    ('?pbtrf',  DEFAULT_TYPES, pbtrf),             &
     ('?potf2',  DEFAULT_TYPES, potrf_potri),       &
     ('?pstrf',  DEFAULT_TYPES, pstrf),             &
     ('?potri',  DEFAULT_TYPES, potrf_potri),       &
