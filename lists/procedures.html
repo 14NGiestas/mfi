@@ -877,6 +877,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_pttrf.html">mfi_pttrf</a>, <a href="../interface/f77_pttrf.html#proc-spttrf">spttrf</a>, <a href="../interface/f77_pttrf.html#proc-dpttrf">dpttrf</a>, <a href="../interface/f77_pttrf.html#proc-cpttrf">cpttrf</a>, <a href="../interface/f77_pttrf.html#proc-zpttrf">zpttrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_pttrs.html'>f77_pttrs</a></td>
+                 <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for PTTRS.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_pttrs.html">mfi_pttrs</a>, <a href="../interface/f77_pttrs.html#proc-spttrs">spttrs</a>, <a href="../interface/f77_pttrs.html#proc-dpttrs">dpttrs</a>, <a href="../interface/f77_pttrs.html#proc-cpttrs">cpttrs</a>, <a href="../interface/f77_pttrs.html#proc-zpttrs">zpttrs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_rot.html'>f77_rot</a></td>
                  <td><a href='../module/f77_blas_rot.html'>f77_blas_rot</a></td>
                  <td>Interface</td>
@@ -1825,6 +1833,16 @@ definite tridiagonal matrix: <code>d</code> holds the diagonal, <code>e</code> t
 subdiagonal (real for real types, complex for complex ones).</p><a href="../proc/mfi_cpttrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cpttrs.html'>mfi_cpttrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pttrs.html">f77_pttrs</a>.
+See also: <a href="../interface/mfi_pttrs.html">mfi_pttrs</a>, <a href="../interface/f77_pttrs.html">f77_pttrs</a>.
+Solves the tridiagonal system <script type="math/tex"> A X = B </script> using the factors from
+<a href="../interface/mfi_pttrf.html">mfi_pttrf</a>. <code>d</code> is real for all types, <code>e</code> real (s/d) or complex
+(c/z). For complex types <code>uplo</code> (default <code>'U'</code>) selects the factor form.</p><a href="../proc/mfi_cpttrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_crot.html'>mfi_crot</a></td>
                  <td><a href='../module/mfi_blas_rot.html'>mfi_blas_rot</a></td>
                  <td>Subroutine</td>
@@ -2651,6 +2669,16 @@ Computes the Cholesky factorization <script type="math/tex"> A = L D L^T </scrip
 complex types) of a positive
 definite tridiagonal matrix: <code>d</code> holds the diagonal, <code>e</code> the
 subdiagonal (real for real types, complex for complex ones).</p><a href="../proc/mfi_dpttrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dpttrs.html'>mfi_dpttrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pttrs.html">f77_pttrs</a>.
+See also: <a href="../interface/mfi_pttrs.html">mfi_pttrs</a>, <a href="../interface/f77_pttrs.html">f77_pttrs</a>.
+Solves the tridiagonal system <script type="math/tex"> A X = B </script> using the factors from
+<a href="../interface/mfi_pttrf.html">mfi_pttrf</a>. <code>d</code> is real for all types, <code>e</code> real (s/d) or complex
+(c/z). For complex types <code>uplo</code> (default <code>'U'</code>) selects the factor form.</p><a href="../proc/mfi_dpttrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_drot.html'>mfi_drot</a></td>
@@ -3668,6 +3696,15 @@ See also:
 <a href="../interface/f77_pttrf.html#proc-spttrf">spttrf</a>, <a href="../interface/f77_pttrf.html#proc-dpttrf">dpttrf</a>, <a href="../interface/f77_pttrf.html#proc-cpttrf">cpttrf</a>, <a href="../interface/f77_pttrf.html#proc-zpttrf">zpttrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_pttrs.html'>mfi_pttrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for PTTRS.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_pttrs.html#proc-spttrs">spttrs</a>, <a href="../interface/f77_pttrs.html#proc-dpttrs">dpttrs</a>, <a href="../interface/f77_pttrs.html#proc-cpttrs">cpttrs</a>, <a href="../interface/f77_pttrs.html#proc-zpttrs">zpttrs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_rot.html'>mfi_rot</a></td>
                  <td><a href='../module/mfi_blas_rot.html'>mfi_blas_rot</a></td>
                  <td>Interface</td>
@@ -4218,6 +4255,16 @@ Computes the Cholesky factorization <script type="math/tex"> A = L D L^T </scrip
 complex types) of a positive
 definite tridiagonal matrix: <code>d</code> holds the diagonal, <code>e</code> the
 subdiagonal (real for real types, complex for complex ones).</p><a href="../proc/mfi_spttrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_spttrs.html'>mfi_spttrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pttrs.html">f77_pttrs</a>.
+See also: <a href="../interface/mfi_pttrs.html">mfi_pttrs</a>, <a href="../interface/f77_pttrs.html">f77_pttrs</a>.
+Solves the tridiagonal system <script type="math/tex"> A X = B </script> using the factors from
+<a href="../interface/mfi_pttrf.html">mfi_pttrf</a>. <code>d</code> is real for all types, <code>e</code> real (s/d) or complex
+(c/z). For complex types <code>uplo</code> (default <code>'U'</code>) selects the factor form.</p><a href="../proc/mfi_spttrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_srot.html'>mfi_srot</a></td>
@@ -5296,6 +5343,16 @@ Computes the Cholesky factorization <script type="math/tex"> A = L D L^T </scrip
 complex types) of a positive
 definite tridiagonal matrix: <code>d</code> holds the diagonal, <code>e</code> the
 subdiagonal (real for real types, complex for complex ones).</p><a href="../proc/mfi_zpttrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zpttrs.html'>mfi_zpttrs</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pttrs.html">f77_pttrs</a>.
+See also: <a href="../interface/mfi_pttrs.html">mfi_pttrs</a>, <a href="../interface/f77_pttrs.html">f77_pttrs</a>.
+Solves the tridiagonal system <script type="math/tex"> A X = B </script> using the factors from
+<a href="../interface/mfi_pttrf.html">mfi_pttrf</a>. <code>d</code> is real for all types, <code>e</code> real (s/d) or complex
+(c/z). For complex types <code>uplo</code> (default <code>'U'</code>) selects the factor form.</p><a href="../proc/mfi_zpttrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zrot.html'>mfi_zrot</a></td>
