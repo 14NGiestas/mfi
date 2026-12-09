@@ -123,7 +123,7 @@
      ('?potrf', DEFAULT_TYPES,    potrf_potri),                             &
      ('?pbtrf', DEFAULT_TYPES,    pbtrf),                                   &
      ('?pbtrs', DEFAULT_TYPES,    pbtrs),                                   &
-     ('?pbsv', DEFAULT_TYPES,    pbsv),                                   &
+     ('?pbsv', DEFAULT_TYPES,    pbsv),                                     &
      ('?gbtrf', DEFAULT_TYPES,    gbtrf),                                   &
      ('?gbtrs', DEFAULT_TYPES,    gbtrs),                                   &
      ('?gbsv', DEFAULT_TYPES,    gbsv),                                   &
