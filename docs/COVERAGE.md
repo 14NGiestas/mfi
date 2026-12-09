@@ -110,10 +110,10 @@ LAPACK coverage is growing — routines are implemented as needed.
 | Status | Name  | Description |
 |--------|-------|-------------|
 | :+1: | gecon | Condition number estimate (general) |
+| :+1: | gelqf | LQ factorization |
 | :+1: | geqp3 | QR factorization with column pivoting |
 | :+1: | geqr2 | QR factorization (unblocked) |
 | :+1: | gerq2 | RQ factorization (unblocked) |
-| :+1: | gelqf | LQ factorization |
 | :+1: | geqrf | QR factorization |
 | :+1: | gerqf | RQ factorization |
 | :+1: | getrf | LU factorization |

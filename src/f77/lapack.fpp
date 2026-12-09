@@ -3,7 +3,6 @@
 #:include "src/f77/lapack/lartg.fypp"
 #:include "src/f77/lapack/geqp3.fypp"
 #:include "src/f77/lapack/geqr2_gerq2.fypp"
-#:include "src/f77/lapack/gelqf.fypp"
 #:include "src/f77/lapack/geqrf_gerqf.fypp"
 #:include "src/f77/lapack/geev.fypp"
 #:include "src/f77/lapack/ggev.fypp"
@@ -50,7 +49,7 @@
     ('?geqp3',  DEFAULT_TYPES, geqp3),             &
     ('?geqr2',  DEFAULT_TYPES, geqr2_gerq2),       &
     ('?gerq2',  DEFAULT_TYPES, geqr2_gerq2),       &
-    ('?gelqf',  DEFAULT_TYPES, gelqf),             &
+    ('?gelqf',  DEFAULT_TYPES, geqrf_gerqf),       &
     ('?geqrf',  DEFAULT_TYPES, geqrf_gerqf),       &
     ('?gerqf',  DEFAULT_TYPES, geqrf_gerqf),       &
     ('?getrf',  DEFAULT_TYPES, getrf),             &

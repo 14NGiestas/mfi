@@ -59,6 +59,12 @@ subroutine test_${f77 + suffix}$
     call assert(all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. all(abs(tau_in - tau_rf) < sqrt(epsilon(1.0_wp))) .and. info_mfi == info_rf, &
                 "different results for ${mfi}$")
 
+    ! tau omitted (allocated internally)
+    A_in = A
+    call mfi_${f77}$(A_in, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$ without tau")
+
     call mfi_force_cpu()
 end subroutine
 #:enddef

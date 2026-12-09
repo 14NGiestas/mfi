@@ -12,7 +12,7 @@ Regenerate the source listing with:
 gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | grep -E '\.(f|f90)$'
 ```
 
-**Summary:** 697 LAPACK base routines · 65 covered by MFI · 632 missing · 233 of the missing are auxiliary helpers.
+**Summary:** 697 LAPACK base routines · 66 covered by MFI · 631 missing · 233 of the missing are auxiliary helpers.
 
 (`docs/COVERAGE.md` also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
 
@@ -39,7 +39,7 @@ drivers.
 
 | Family | Missing routines |
 |--------|------------------|
-| Tall-skinny QR (TSQR) | ?gelq, ?gelqf, ?gelqt, ?gemqr, ?gemqrt, ?geqr, ?geqrt, ?getsqrhrt, ?orgtsqr, ?ungtsqr |
+| Tall-skinny QR (TSQR) | ?gelq, ?gelqt, ?gemqr, ?gemqrt, ?geqr, ?geqrt, ?getsqrhrt, ?orgtsqr, ?ungtsqr |
 | Pivoted QR | ?geqp3rk |
 | Hessenberg/Schur | ?gehrd, ?hseqr, ?hsein, ?hgeqz |
 | Eigenvectors / invariant subspaces | ?trevc, ?trsna, ?trsen, ?trsyl, ?tgevc, ?tgsen, ?tgsyl |
@@ -71,3 +71,4 @@ implementation details and are not planned for wrapping.
 - `?trtri` triangular inverse.
 - `?gecon` condition number estimate.
 - `?trcon` triangular condition number estimate.
+- `?gelqf` LQ factorization.

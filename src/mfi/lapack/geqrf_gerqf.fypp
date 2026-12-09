@@ -12,6 +12,10 @@ pure subroutine ${MFI_NAME}$(a, tau, info)
     n = size(a,2)
     allocation_status = 0
     if (present(tau)) then
+        if (size(tau) < min(m,n)) then
+            local_info = -1001
+            goto 404
+        end if
         local_tau => tau
     else
         allocate(local_tau(min(m,n)), stat=allocation_status)
