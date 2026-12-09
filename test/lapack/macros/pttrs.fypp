@@ -38,7 +38,6 @@ subroutine test_${f77 + suffix}$
 
     ! MFI: factor with the wrapper, then solve with the specific and generic
     D_mfi = D
-    E = -1.0_wp
     call mfi_pttrf(D_mfi, E, info=info_mfi)
     call assert(info_mfi == 0, "mfi_pttrf failed")
     B_mfi = B
@@ -64,6 +63,27 @@ subroutine test_${f77 + suffix}$
         call assert(info_mfi == -1001, "short e not rejected by mfi_${f77}$")
         call mfi_${f77}$(D_mfi, E, B_bad, info=info_mfi)
         call assert(info_mfi == -1001, "short b not rejected by mfi_${f77}$")
+    end block
+
+    ! n=1 (empty E) is valid
+    block
+        ${real(wp)}$ :: D1(1), D1_rf(1)
+        ${type(wp)}$ :: E0(0), B1(1,NRHS), B1_rf(1,NRHS)
+        integer :: info1
+        D1 = 2.0_wp
+        B1 = 1.0_wp
+        D1_rf = D1
+        B1_rf = B1
+        call ${wp}$pttrf(1, D1_rf, E0, info1)
+#:if wp in ['c','z']
+        call ${f77}$('U', 1, NRHS, D1_rf, E0, B1_rf, 1, info1)
+#:else
+        call ${f77}$(1, NRHS, D1_rf, E0, B1_rf, 1, info1)
+#:endif
+        call mfi_pttrf(D1, E0, info=info1)
+        call mfi_${f77}$(D1, E0, B1, info=info1)
+        call assert(all(abs(B1 - B1_rf) < sqrt(epsilon(1.0_wp))), &
+            "n=1 results differ for mfi_${f77}$")
     end block
 
 #:if suffix

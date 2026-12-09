@@ -11,7 +11,6 @@ pure subroutine ${MFI_NAME}$(d, e, b, uplo, info)
 #:else
 pure subroutine ${MFI_NAME}$(d, e, b, info)
 #:endif
-@:parameter(integer, wp=${kind(wp)}$)
 @:args(${real(wp)}$,  in, d(:))
 @:args(${type(wp)}$,  in, e(:))
 @:args(${type(wp)}$, inout, b(:,:))
@@ -20,6 +19,9 @@ pure subroutine ${MFI_NAME}$(d, e, b, info)
 #:endif
 @:optional(integer, out, info)
     integer :: n, nrhs, ldb
+#:if wp in ['c','z']
+@:defaults(uplo='U')
+#:endif
     n = size(d)
     nrhs = size(b,2)
     ldb = max(1,size(b,1))
@@ -27,7 +29,6 @@ pure subroutine ${MFI_NAME}$(d, e, b, info)
         local_info = -1001
     else
 #:if wp in ['c','z']
-@:defaults(uplo='U')
         call ${F77_NAME}$(local_uplo, n, nrhs, d, e, b, ldb, local_info)
 #:else
         call ${F77_NAME}$(n, nrhs, d, e, b, ldb, local_info)
