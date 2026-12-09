@@ -75,8 +75,12 @@
     ('?gesdd',  DEFAULT_TYPES, gesdd),       &
     ('?gesvd',  DEFAULT_TYPES, gesvd),       &
     ('?orgqr',  REAL_TYPES,    orgqr),       &
+    ('?orglq',  REAL_TYPES,    orgqr),       &
+    ('?orgql',  REAL_TYPES,    orgqr),       &
     ('?orgrq',  REAL_TYPES,    orgqr),       &
     ('?ungqr',  COMPLEX_TYPES, orgqr),       &
+    ('?unglq',  COMPLEX_TYPES, orgqr),       &
+    ('?ungql',  COMPLEX_TYPES, orgqr),       &
     ('?ungrq',  COMPLEX_TYPES, orgqr),       &
     ('?ormqr',  REAL_TYPES,    ormqr),       &
     ('?ormrq',  REAL_TYPES,    ormqr),       &

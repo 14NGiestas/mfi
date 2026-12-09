@@ -3,7 +3,7 @@
 subroutine test_${f77 + suffix}$
     use f77_lapack, only: ${f77}$, ${f90}$
     use mfi_blas
-    use mfi_lapack, only: ${mfi}$, mfi_${f77}$, mfi_geqrf, mfi_gerqf
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$, mfi_geqrf, mfi_gerqf, mfi_gelqf, mfi_geqlf
 
 
     integer, parameter :: wp = ${kind(wp)}$
@@ -28,6 +28,18 @@ subroutine test_${f77 + suffix}$
     ! Compute RQ factorization first for RQ routines
     A_in = A
     call mfi_gerqf(A_in, tau_in, info=info)
+    if (info /= 0) return
+    A_rf = A_in  ! Store factorized matrix
+    #:elif 'lq' in f77
+    ! Compute LQ factorization first for LQ routines
+    A_in = A
+    call mfi_gelqf(A_in, tau_in, info=info)
+    if (info /= 0) return
+    A_rf = A_in  ! Store factorized matrix
+    #:elif 'ql' in f77
+    ! Compute QL factorization first for QL routines
+    A_in = A
+    call mfi_geqlf(A_in, tau_in, info=info)
     if (info /= 0) return
     A_rf = A_in  ! Store factorized matrix
     #:else
@@ -66,6 +78,12 @@ subroutine test_${f77 + suffix}$
     ! RQ factorization for RQ routines
     call mfi_gerqf(A_in, tau_in, info=info)
     if (info /= 0) return
+    #:elif 'lq' in f77
+    call mfi_gelqf(A_in, tau_in, info=info)
+    if (info /= 0) return
+    #:elif 'ql' in f77
+    call mfi_geqlf(A_in, tau_in, info=info)
+    if (info /= 0) return
     #:else
     ! QR factorization for QR routines
     call mfi_geqrf(A_in, tau_in, info=info)
@@ -80,6 +98,12 @@ subroutine test_${f77 + suffix}$
     #:if 'rq' in f77
     ! RQ factorization for RQ routines
     call mfi_gerqf(A_in, tau_in, info=info)
+    if (info /= 0) return
+    #:elif 'lq' in f77
+    call mfi_gelqf(A_in, tau_in, info=info)
+    if (info /= 0) return
+    #:elif 'ql' in f77
+    call mfi_geqlf(A_in, tau_in, info=info)
     if (info /= 0) return
     #:else
     ! QR factorization for QR routines
