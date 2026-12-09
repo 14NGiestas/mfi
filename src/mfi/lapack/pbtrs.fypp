@@ -4,7 +4,8 @@
 !> [[mfi_pbtrf]]. `ab` is the band storage `(kd+1, n)` of the factors.
 !>
 !> `info` follows the LAPACK convention; MFI's own error is `-1001`
-!> (invalid `uplo` or `b` with fewer than `n` rows).
+!> (invalid `uplo`, `b` with fewer than `n` rows, or an empty band with
+!> `n > 0`).
 pure subroutine ${MFI_NAME}$(ab, b, uplo, info)
 @:args(${type(wp)}$, in, ab(:,:))
 @:args(${type(wp)}$, inout, b(:,:))
@@ -17,9 +18,11 @@ pure subroutine ${MFI_NAME}$(ab, b, uplo, info)
     ldab = max(1,size(ab,1))
     ldb = max(1,size(b,1))
 @:defaults(uplo='U')
-    if (index('UuLl', local_uplo) == 0 .or. nrhs < 0 .or. size(b,1) < max(1,n)) then
+    if (index('UuLl', local_uplo) == 0 .or. size(b,1) < max(1,n)) then
         local_info = -1001
-    else if (n > 0 .and. kd < 0) then
+    else if (n == 0) then
+        local_info = 0
+    else if (kd < 0) then
         local_info = -1001
     else
         call ${F77_NAME}$(local_uplo, n, kd, nrhs, ab, ldab, b, ldb, local_info)
