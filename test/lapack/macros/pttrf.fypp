@@ -1,0 +1,75 @@
+#:def pttrf(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4
+    ${real(wp)}$ :: D(N), D_rf(N), D_mfi(N)
+    ${type(wp)}$ :: E(N-1), E_rf(N-1), E_mfi(N-1)
+    integer :: info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Positive definite tridiagonal matrix (d=4, e=-1)
+    D = 4.0_wp
+    E = -1.0_wp
+
+    ! Test f77 interface
+    D_rf = D
+    E_rf = E
+    call ${f77}$(N, D_rf, E_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface
+    D_mfi = D
+    E_mfi = E
+    call mfi_${f77}$(D_mfi, E_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(D_mfi - D_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(E_mfi - E_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Test the generic entry point
+    D_mfi = D
+    E_mfi = E
+    call ${mfi}$(D_mfi, E_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(D_mfi - D_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(E_mfi - E_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+
+    ! n=1 (empty E) is valid and a non-positive-definite matrix reports info > 0
+    block
+        ${real(wp)}$ :: D1(1), D_neg(N)
+        ${type(wp)}$ :: E0(0), E_neg(N-1)
+        integer :: info1
+        D1 = 2.0_wp
+        call mfi_${f77}$(D1, E0, info=info1)
+        call assert(info1 == 0 .and. abs(D1(1) - 2.0_wp) < sqrt(epsilon(1.0_wp)), &
+            "n=1 results differ for mfi_${f77}$")
+        D_neg = -1.0_wp
+        E_neg = 0.0_wp
+        call mfi_${f77}$(D_neg, E_neg, info=info1)
+        call assert(info1 > 0, "non-positive-definite matrix not reported by mfi_${f77}$")
+    end block
+
+    ! Short E must be rejected
+    block
+        ${real(wp)}$ :: D_bad(N)
+        ${type(wp)}$ :: E_bad(1)
+        D_bad = D
+        E_bad = 0.0_wp
+        call mfi_${f77}$(D_bad, E_bad, info=info_mfi)
+        call assert(info_mfi == -1001, "short e not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

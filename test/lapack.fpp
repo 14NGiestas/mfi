@@ -14,6 +14,7 @@
 #:include "test/lapack/macros/hesv.fypp"
 #:include "test/lapack/macros/posv.fypp"
 #:include "test/lapack/macros/ptsv.fypp"
+#:include "test/lapack/macros/pttrf.fypp"
 #:include "test/lapack/macros/sysv.fypp"
 #:include "test/lapack/macros/stev.fypp"
 #:include "test/lapack/macros/syev_heev.fypp"
@@ -78,6 +79,7 @@
      ('?hesv',  COMPLEX_TYPES,    hesv),                                    &
      ('?posv',  DEFAULT_TYPES,    posv),                                    &
      ('?ptsv',  DEFAULT_TYPES,    ptsv),                                    &
+     ('?pttrf', DEFAULT_TYPES,    pttrf),                                    &
      ('?sysv',  DEFAULT_TYPES,    sysv),                                    &
      ('?stev',  REAL_TYPES,       stev),                                    &
      ('?syev',  REAL_TYPES,       syev_heev),                               &

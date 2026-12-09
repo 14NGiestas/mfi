@@ -1,0 +1,28 @@
+#:def pttrf(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes the Cholesky factorization \( A = L D L^T \) ( \( L D L^H \) for
+!> complex types) of a positive
+!> definite tridiagonal matrix: `d` holds the diagonal, `e` the
+!> subdiagonal (real for real types, complex for complex ones).
+!>
+!> `info` follows the LAPACK convention (`> 0`: the leading minor of that
+!> order is not positive definite); MFI's own error is `-1001` when `e` has
+!> fewer than `max(0, n-1)` elements.
+pure subroutine ${MFI_NAME}$(d, e, info)
+@:args(${real(wp)}$, inout, d(:))
+@:args(${type(wp)}$, inout, e(:))
+@:optional(integer, out, info)
+    integer :: n
+    n = size(d)
+    if (size(e) < max(0,n-1)) then
+        local_info = -1001
+    else
+        call ${F77_NAME}$(n, d, e, local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef
