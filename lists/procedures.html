@@ -845,6 +845,14 @@ Supports s, d.
 See also: <a href="../interface/mfi_ormrq.html">mfi_ormrq</a>, <a href="../interface/f77_ormrq.html#proc-sormrq">sormrq</a>, <a href="../interface/f77_ormrq.html#proc-dormrq">dormrq</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_pbsv.html'>f77_pbsv</a></td>
+                 <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for PBSV.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_pbsv.html">mfi_pbsv</a>, <a href="../interface/f77_pbsv.html#proc-spbsv">spbsv</a>, <a href="../interface/f77_pbsv.html#proc-dpbsv">dpbsv</a>, <a href="../interface/f77_pbsv.html#proc-cpbsv">cpbsv</a>, <a href="../interface/f77_pbsv.html#proc-zpbsv">zpbsv</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_pbtrf.html'>f77_pbtrf</a></td>
                  <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
                  <td>Interface</td>
@@ -1865,6 +1873,16 @@ See also:
 <a href="../interface/f77_copy.html#proc-scopy">scopy</a>, <a href="../interface/f77_copy.html#proc-dcopy">dcopy</a>, <a href="../interface/f77_copy.html#proc-ccopy">ccopy</a>, <a href="../interface/f77_copy.html#proc-zcopy">zcopy</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cpbsv.html'>mfi_cpbsv</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbsv.html">f77_pbsv</a>.
+See also: <a href="../interface/mfi_pbsv.html">mfi_pbsv</a>, <a href="../interface/f77_pbsv.html">f77_pbsv</a>.
+Solves the positive definite banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the
+band storage <code>(kd+1, n)</code> with <code>kd = size(ab,1)-1</code> and is overwritten
+with the Cholesky factor.</p><a href="../proc/mfi_cpbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cpbtrf.html'>mfi_cpbtrf</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Subroutine</td>
@@ -2773,6 +2791,16 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_dotu.html#proc-cdotu">cdotu</a>, <a href="../interface/f77_dotu.html#proc-zdotu">zdotu</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dpbsv.html'>mfi_dpbsv</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbsv.html">f77_pbsv</a>.
+See also: <a href="../interface/mfi_pbsv.html">mfi_pbsv</a>, <a href="../interface/f77_pbsv.html">f77_pbsv</a>.
+Solves the positive definite banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the
+band storage <code>(kd+1, n)</code> with <code>kd = size(ab,1)-1</code> and is overwritten
+with the Cholesky factor.</p><a href="../proc/mfi_dpbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dpbtrf.html'>mfi_dpbtrf</a></td>
@@ -3860,6 +3888,15 @@ See also:
 <a href="../interface/f77_ormrq.html#proc-sormrq">sormrq</a>, <a href="../interface/f77_ormrq.html#proc-dormrq">dormrq</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_pbsv.html'>mfi_pbsv</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for PBSV.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_pbsv.html#proc-spbsv">spbsv</a>, <a href="../interface/f77_pbsv.html#proc-dpbsv">dpbsv</a>, <a href="../interface/f77_pbsv.html#proc-cpbsv">cpbsv</a>, <a href="../interface/f77_pbsv.html#proc-zpbsv">zpbsv</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_pbtrf.html'>mfi_pbtrf</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Interface</td>
@@ -4458,6 +4495,16 @@ Multiplies a real matrix by the orthogonal matrix Q formed by gerq2</p></td>
                  <td><p>Modern interface for <a href="../interface/f77_ormrq.html">f77_ormrq</a>.
 See also: <a href="../interface/mfi_ormrq.html">mfi_ormrq</a>, <a href="../interface/f77_ormrq.html">f77_ormrq</a>.
 Multiplies a matrix by the orthogonal matrix Q from geqrf</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_spbsv.html'>mfi_spbsv</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbsv.html">f77_pbsv</a>.
+See also: <a href="../interface/mfi_pbsv.html">mfi_pbsv</a>, <a href="../interface/f77_pbsv.html">f77_pbsv</a>.
+Solves the positive definite banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the
+band storage <code>(kd+1, n)</code> with <code>kd = size(ab,1)-1</code> and is overwritten
+with the Cholesky factor.</p><a href="../proc/mfi_spbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_spbtrf.html'>mfi_spbtrf</a></td>
@@ -5654,6 +5701,16 @@ Generates a plane rotation so that
 <script type="math/tex"> \begin{pmatrix} c & s \\ -\bar{s} & c \end{pmatrix}
    \begin{pmatrix} f \\ g \end{pmatrix} =
    \begin{pmatrix} r \\ 0 \end{pmatrix} </script>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zpbsv.html'>mfi_zpbsv</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbsv.html">f77_pbsv</a>.
+See also: <a href="../interface/mfi_pbsv.html">mfi_pbsv</a>, <a href="../interface/f77_pbsv.html">f77_pbsv</a>.
+Solves the positive definite banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the
+band storage <code>(kd+1, n)</code> with <code>kd = size(ab,1)-1</code> and is overwritten
+with the Cholesky factor.</p><a href="../proc/mfi_zpbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zpbtrf.html'>mfi_zpbtrf</a></td>
