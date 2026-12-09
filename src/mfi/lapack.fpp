@@ -113,7 +113,7 @@
     ('?hesv',   COMPLEX_TYPES, hesv),        &
     ('?posv',   DEFAULT_TYPES, posv),        &
     ('?ptsv',   DEFAULT_TYPES, ptsv),        &
-    ('?pttrf',   DEFAULT_TYPES, pttrf),        &
+    ('?pttrf',  DEFAULT_TYPES, pttrf),        &
     ('?sysv',   DEFAULT_TYPES, sysv),        &
     ('?stev',   REAL_TYPES,    stev),        &
     ('?syev',   REAL_TYPES,    syev_heev),    &

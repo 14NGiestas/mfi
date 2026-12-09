@@ -39,8 +39,24 @@ subroutine test_${f77 + suffix}$
     E_mfi = E
     call ${mfi}$(D_mfi, E_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
-                all(abs(D_mfi - D_rf) < sqrt(epsilon(1.0_wp))), &
+                all(abs(D_mfi - D_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(E_mfi - E_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for ${mfi}$")
+
+    ! n=1 (empty E) is valid and a non-positive-definite matrix reports info > 0
+    block
+        ${real(wp)}$ :: D1(1), D_neg(N)
+        ${type(wp)}$ :: E0(0), E_neg(N-1)
+        integer :: info1
+        D1 = 2.0_wp
+        call mfi_${f77}$(D1, E0, info=info1)
+        call assert(info1 == 0 .and. abs(D1(1) - 2.0_wp) < sqrt(epsilon(1.0_wp)), &
+            "n=1 results differ for mfi_${f77}$")
+        D_neg = -1.0_wp
+        E_neg = 0.0_wp
+        call mfi_${f77}$(D_neg, E_neg, info=info1)
+        call assert(info1 > 0, "non-positive-definite matrix not reported by mfi_${f77}$")
+    end block
 
     ! Short E must be rejected
     block
