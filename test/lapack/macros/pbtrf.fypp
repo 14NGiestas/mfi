@@ -14,7 +14,7 @@ subroutine test_${f77 + suffix}$
     call mfi_force_gpu()
 #:endif
 
-    ! Positive definite band matrix: diagonal 4, off-diagonal -1 (UPLO='U')
+    ! Positive definite band matrix: diagonal 4, off-diagonal -cmplx(1, 0.5) (UPLO='U')
     AB = 0.0_wp
     AB(KD+1,:) = 4.0_wp
     AB(KD,2:N) = -cmplx(1.0_wp, 0.5_wp, wp)
@@ -74,6 +74,8 @@ subroutine test_${f77 + suffix}$
         call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
         call mfi_${f77}$(AB_bad, info=info0)
         call assert(info0 == -1001, "empty band with n>0 not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AB0, uplo='X', info=info0)
+        call assert(info0 == -1001, "invalid uplo not rejected by mfi_${f77}$")
     end block
 
 #:if suffix

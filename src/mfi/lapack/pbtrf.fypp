@@ -5,7 +5,8 @@
 !> positive definite band matrix.
 !>
 !> `ab` is the band matrix in LAPACK band storage, dimension `(kd+1, n)`;
-!> the bandwidth `kd` is taken as `size(ab,1) - 1`.
+!> the bandwidth `kd` is taken as `size(ab,1) - 1`. Only the triangle selected
+!> by `uplo` is referenced.
 !>
 !> `info` follows the LAPACK convention (`> 0`: the leading minor of that
 !> order is not positive definite); MFI's own errors are `-1001` (invalid
