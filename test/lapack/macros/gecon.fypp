@@ -1,0 +1,63 @@
+#:def gecon(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3
+    ${type(wp)}$ :: A(N,N)
+    ${type(wp)}$ :: work(4*N)
+    ${real(wp)}$ :: anorm, rcond_rf, rcond_mfi
+#:if wp in ['c','z']
+    ${real(wp)}$ :: rwork(2*N)
+#:else
+    integer :: iwork(N)
+#:endif
+    integer :: info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! General matrix, then its LU factorization (gecon works on the factors)
+    A = reshape([4.0_wp, 2.0_wp, 1.0_wp, &
+                 2.0_wp, 5.0_wp, 3.0_wp, &
+                 1.0_wp, 3.0_wp, 6.0_wp], [N,N])
+    anorm = maxval(sum(abs(A), dim=1))   ! 1-norm of the original matrix
+    block
+        integer :: ipiv(N), info
+        call ${wp}$getrf(N, N, A, N, ipiv, info)
+        call assert(info == 0, "${wp}$getrf failed")
+    end block
+
+    ! Test f77 interface
+#:if wp in ['c','z']
+    call ${f77}$('1', N, A, N, anorm, rcond_rf, work, rwork, info_rf)
+#:else
+    call ${f77}$('1', N, A, N, anorm, rcond_rf, work, iwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface (default norm)
+    call mfi_${f77}$(A, anorm, rcond_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
+                "different results for mfi_${f77}$")
+
+    ! Test mfi interface (norm='I')
+    anorm = maxval(sum(abs(A), dim=2))
+#:if wp in ['c','z']
+    call ${f77}$('I', N, A, N, anorm, rcond_rf, work, rwork, info_rf)
+#:else
+    call ${f77}$('I', N, A, N, anorm, rcond_rf, work, iwork, info_rf)
+#:endif
+    call mfi_${f77}$(A, anorm, rcond_mfi, norm='I', info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
+                "different results for infinity norm mfi_${f77}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

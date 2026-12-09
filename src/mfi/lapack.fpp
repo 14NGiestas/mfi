@@ -34,6 +34,7 @@
 #:include "src/mfi/lapack/ormr2.fypp"
 #:include "src/mfi/lapack/gels.fypp"
 #:include "src/mfi/lapack/gelsy.fypp"
+#:include "src/mfi/lapack/gecon.fypp"
 #:include "src/mfi/lapack/gesv.fypp"
 #:include "src/mfi/lapack/gtsv.fypp"
 #:include "src/mfi/lapack/hesv.fypp"
@@ -94,6 +95,7 @@
     ('?trtrs',  DEFAULT_TYPES, trtrs),       &
     ('?trtri',  DEFAULT_TYPES, trtri),       &
     ('?sytrf',  REAL_TYPES,    sytrf),       &
+    ('?gecon',  DEFAULT_TYPES, gecon),       &
     ('?gesv',   DEFAULT_TYPES, gesv),        &
     ('?gtsv',   DEFAULT_TYPES, gtsv),        &
     ('?hesv',   COMPLEX_TYPES, hesv),        &

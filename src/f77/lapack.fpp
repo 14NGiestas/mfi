@@ -33,6 +33,7 @@
 #:include "src/f77/lapack/trtrs.fypp"
 #:include "src/f77/lapack/trtri.fypp"
 #:include "src/f77/lapack/sytrf.fypp"
+#:include "src/f77/lapack/gecon.fypp"
 #:include "src/f77/lapack/gesv.fypp"
 #:include "src/f77/lapack/gtsv.fypp"
 #:include "src/f77/lapack/hesv.fypp"
@@ -94,6 +95,7 @@
     ('?trtrs',  DEFAULT_TYPES, trtrs),             &
     ('?trtri',  DEFAULT_TYPES, trtri),             &
     ('?sytrf',  REAL_TYPES,    sytrf),             &
+    ('?gecon',  DEFAULT_TYPES, gecon),             &
     ('?gesv',   DEFAULT_TYPES, gesv),              &
     ('?gtsv',   DEFAULT_TYPES, gtsv),              &
     ('?hesv',   COMPLEX_TYPES, hesv),              &

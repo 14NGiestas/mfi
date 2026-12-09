@@ -118,6 +118,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | getri | Matrix inverse (from LU) |
 | :+1: | getrs | Solve with LU-factored matrix |
 | :+1: | gesv  | Solve linear system (LU + solve) |
+| :+1: | gecon | Condition number estimate (general) |
 | :+1: | gtsv  | Solve tridiagonal system |
 | :+1: | hetrf | Bunch-Kaufman factorization (Hermitian) |
 | :+1: | hesv  | Solve linear system (Hermitian indefinite) |

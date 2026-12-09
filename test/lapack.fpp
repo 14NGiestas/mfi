@@ -6,6 +6,7 @@
 #:include "test/lapack/macros/gels.fypp"
 #:include "test/lapack/macros/gelss.fypp"
 #:include "test/lapack/macros/gelsy.fypp"
+#:include "test/lapack/macros/gecon.fypp"
 #:include "test/lapack/macros/gesv.fypp"
 #:include "test/lapack/macros/ggglm.fypp"
 #:include "test/lapack/macros/gglse.fypp"
@@ -68,6 +69,7 @@
      ('?ggev',  DEFAULT_TYPES,    ggev),                                    &
      ('?gesdd', DEFAULT_TYPES,    gesdd),                                   &
      ('?gesvd', DEFAULT_TYPES,    gesvd),                                   &
+     ('?gecon', DEFAULT_TYPES,    gecon),                                   &
      ('?gesv',  DEFAULT_TYPES,    gesv),                                    &
      ('?gtsv',  DEFAULT_TYPES,    gtsv),                                    &
      ('?hesv',  COMPLEX_TYPES,    hesv),                                    &
