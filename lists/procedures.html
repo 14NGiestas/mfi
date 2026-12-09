@@ -1045,6 +1045,14 @@ Supports s, d.
 See also: <a href="../interface/mfi_spr2.html">mfi_spr2</a>, <a href="../interface/f77_spr2.html#proc-sspr2">sspr2</a>, <a href="../interface/f77_spr2.html#proc-dspr2">dspr2</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_spsv.html'>f77_spsv</a></td>
+                 <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for SPSV.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_spsv.html">mfi_spsv</a>, <a href="../interface/f77_spsv.html#proc-sspsv">sspsv</a>, <a href="../interface/f77_spsv.html#proc-dspsv">dspsv</a>, <a href="../interface/f77_spsv.html#proc-cspsv">cspsv</a>, <a href="../interface/f77_spsv.html#proc-zspsv">zspsv</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_stev.html'>f77_stev</a></td>
                  <td><a href='../module/f77_lapack.html'>f77_lapack</a></td>
                  <td>Interface</td>
@@ -2021,6 +2029,16 @@ Solves the tridiagonal system <script type="math/tex"> A X = B </script> using t
                  <td><p>Modern interface for <a href="../interface/f77_scal.html">f77_scal</a>.
 See also: <a href="../interface/mfi_scal.html">mfi_scal</a>, <a href="../interface/f77_scal.html">f77_scal</a>.
 MFI_CSCAL scales a vector by a constant.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_cspsv.html'>mfi_cspsv</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_spsv.html">f77_spsv</a>.
+See also: <a href="../interface/mfi_spsv.html">mfi_spsv</a>, <a href="../interface/f77_spsv.html">f77_spsv</a>.
+Solves the symmetric indefinite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
+storage (<code>ap</code>, <code>n(n+1)/2</code> elements and <code>n</code> derived from it, as in
+LAPACK95).</p><a href="../proc/mfi_cspsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_csrot.html'>mfi_csrot</a></td>
@@ -3004,6 +3022,16 @@ See also: <a href="../interface/mfi_spr.html">mfi_spr</a>, <a href="../interface
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_spr2.html">f77_spr2</a>.
 See also: <a href="../interface/mfi_spr2.html">mfi_spr2</a>, <a href="../interface/f77_spr2.html">f77_spr2</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dspsv.html'>mfi_dspsv</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_spsv.html">f77_spsv</a>.
+See also: <a href="../interface/mfi_spsv.html">mfi_spsv</a>, <a href="../interface/f77_spsv.html">f77_spsv</a>.
+Solves the symmetric indefinite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
+storage (<code>ap</code>, <code>n(n+1)/2</code> elements and <code>n</code> derived from it, as in
+LAPACK95).</p><a href="../proc/mfi_dspsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dstev.html'>mfi_dstev</a></td>
@@ -4663,6 +4691,15 @@ symmetric/Hermitian positive semidefinite matrix:
 uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../proc/mfi_spstrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_spsv.html'>mfi_spsv</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for SPSV.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_spsv.html#proc-sspsv">sspsv</a>, <a href="../interface/f77_spsv.html#proc-dspsv">dspsv</a>, <a href="../interface/f77_spsv.html#proc-cspsv">cspsv</a>, <a href="../interface/f77_spsv.html#proc-zspsv">zspsv</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_sptsv.html'>mfi_sptsv</a></td>
                  <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
                  <td>Subroutine</td>
@@ -4762,6 +4799,16 @@ See also: <a href="../interface/mfi_spr.html">mfi_spr</a>, <a href="../interface
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_spr2.html">f77_spr2</a>.
 See also: <a href="../interface/mfi_spr2.html">mfi_spr2</a>, <a href="../interface/f77_spr2.html">f77_spr2</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sspsv.html'>mfi_sspsv</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_spsv.html">f77_spsv</a>.
+See also: <a href="../interface/mfi_spsv.html">mfi_spsv</a>, <a href="../interface/f77_spsv.html">f77_spsv</a>.
+Solves the symmetric indefinite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
+storage (<code>ap</code>, <code>n(n+1)/2</code> elements and <code>n</code> derived from it, as in
+LAPACK95).</p><a href="../proc/mfi_sspsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sstev.html'>mfi_sstev</a></td>
@@ -5887,6 +5934,16 @@ Solves the tridiagonal system <script type="math/tex"> A X = B </script> using t
                  <td><p>Modern interface for <a href="../interface/f77_scal.html">f77_scal</a>.
 See also: <a href="../interface/mfi_scal.html">mfi_scal</a>, <a href="../interface/f77_scal.html">f77_scal</a>.
 MFI_ZSCAL scales a vector by a constant.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zspsv.html'>mfi_zspsv</a></td>
+                 <td><a href='../module/mfi_lapack.html'>mfi_lapack</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_spsv.html">f77_spsv</a>.
+See also: <a href="../interface/mfi_spsv.html">mfi_spsv</a>, <a href="../interface/f77_spsv.html">f77_spsv</a>.
+Solves the symmetric indefinite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
+storage (<code>ap</code>, <code>n(n+1)/2</code> elements and <code>n</code> derived from it, as in
+LAPACK95).</p><a href="../proc/mfi_zspsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zswap.html'>mfi_zswap</a></td>
