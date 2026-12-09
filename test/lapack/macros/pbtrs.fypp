@@ -69,7 +69,7 @@ subroutine test_${f77 + suffix}$
 
     ! Empty problems
     block
-        ${type(wp)}$ :: AB0(1,0), AB_bad(0,2), B0(1,0)
+        ${type(wp)}$ :: AB0(0,0), AB_bad(0,2), B0(1,0)
         ${type(wp)}$ :: B_N0(N,0)
         integer :: info0
         call mfi_${f77}$(AB0, B0, info=info0)
