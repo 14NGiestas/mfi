@@ -51,6 +51,7 @@
 #:include "test/lapack/macros/potrf_potri.fypp"
 #:include "test/lapack/macros/pbtrf.fypp"
 #:include "test/lapack/macros/pbtrs.fypp"
+#:include "test/lapack/macros/gbtrf.fypp"
 #:include "test/lapack/macros/pstrf.fypp"
 #:include "test/lapack/macros/potrs.fypp"
 #:include "test/lapack/macros/sytrf.fypp"
@@ -119,6 +120,7 @@
      ('?potrf', DEFAULT_TYPES,    potrf_potri),                             &
      ('?pbtrf', DEFAULT_TYPES,    pbtrf),                                   &
      ('?pbtrs', DEFAULT_TYPES,    pbtrs),                                   &
+     ('?gbtrf', DEFAULT_TYPES,    gbtrf),                                   &
      ('?potf2', DEFAULT_TYPES,    potrf_potri),                             &
      ('?pstrf', DEFAULT_TYPES,    pstrf),                                   &
      ('?potrs', DEFAULT_TYPES,    potrs),                                   &

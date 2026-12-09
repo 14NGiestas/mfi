@@ -19,6 +19,7 @@
 #:include "src/f77/lapack/potrf_potri.fypp"
 #:include "src/f77/lapack/pbtrf.fypp"
 #:include "src/f77/lapack/pbtrs.fypp"
+#:include "src/f77/lapack/gbtrf.fypp"
 #:include "src/f77/lapack/pstrf.fypp"
 #:include "src/f77/lapack/potrs.fypp"
 #:include "src/f77/lapack/pocon.fypp"
@@ -73,6 +74,7 @@
     ('?potrf',  DEFAULT_TYPES, potrf_potri),       &
     ('?pbtrf',  DEFAULT_TYPES, pbtrf),             &
     ('?pbtrs',  DEFAULT_TYPES, pbtrs),             &
+    ('?gbtrf',  DEFAULT_TYPES, gbtrf),             &
     ('?potf2',  DEFAULT_TYPES, potrf_potri),       &
     ('?pstrf',  DEFAULT_TYPES, pstrf),             &
     ('?potri',  DEFAULT_TYPES, potrf_potri),       &

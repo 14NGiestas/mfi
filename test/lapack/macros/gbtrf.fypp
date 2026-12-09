@@ -1,0 +1,66 @@
+#:def gbtrf(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 5, N = 5, KL = 1, KU = 1, LDAB = 2*KL+KU+1
+    ${type(wp)}$ :: AB(LDAB,N), AB_rf(LDAB,N), AB_mfi(LDAB,N)
+    integer :: IPIV(M), IPIV_rf(M), IPIV_mfi(M)
+    integer :: info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Tridiagonal band matrix (diag 4, super -2, sub -1)
+    AB = 0.0_wp
+    AB(KL+KU+1,:) = 4.0_wp
+    AB(KU,2:N) = -2.0_wp
+    AB(KL+KU+2,1:N-1) = -1.0_wp
+
+    ! Test f77 interface
+    AB_rf = AB
+    call ${f77}$(M, N, KL, KU, AB_rf, LDAB, IPIV_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface with explicit sizes
+    AB_mfi = AB
+    IPIV_mfi = 0
+    call mfi_${f77}$(AB_mfi, IPIV_mfi, m=M, kl=KL, ku=KU, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(AB_mfi - AB_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(IPIV_mfi == IPIV_rf), "different results for mfi_${f77}$")
+
+    ! Defaults (kl=(ldab-1)/3, ku=ldab-2kl-1, m=n) give the same result here
+    AB_mfi = AB
+    call mfi_${f77}$(AB_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(AB_mfi - AB_rf) < sqrt(epsilon(1.0_wp))), &
+                "default arguments differ for mfi_${f77}$")
+
+    ! Generic entry point
+    AB_mfi = AB
+    call ${mfi}$(AB_mfi, kl=KL, ku=KU, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(AB_mfi - AB_rf) < sqrt(epsilon(1.0_wp))), &
+                "generic results differ for ${mfi}$")
+
+    ! Invalid band parameters and short ipiv must be rejected
+    block
+        integer :: IPIV_bad(1)
+        IPIV_bad = 0
+        AB_mfi = AB
+        call mfi_${f77}$(AB_mfi, kl=2, ku=KU, info=info_mfi)
+        call assert(info_mfi == -1001, "oversized kl not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AB_mfi, IPIV_bad, info=info_mfi)
+        call assert(info_mfi == -1001, "short ipiv not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

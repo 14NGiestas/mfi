@@ -1,0 +1,61 @@
+#:def gbtrf(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes the LU factorization of a general band matrix stored in band
+!> form: `ab` has `2*kl+ku+1` rows and `n = size(ab,2)` columns.
+!>
+!> `m` defaults to `n`, `kl` to `(ldab-1)/3` and `ku` to `ldab-2*kl-1`
+!> (the LAPACK95 conventions), so a square band matrix with `kl == ku`
+!> needs no extra arguments. `ipiv` is optional.
+!>
+!> `info` follows the LAPACK convention (`> 0`: U(i,i) is exactly zero);
+!> MFI's own errors are `-1000` (allocation failure) and `-1001` (invalid
+!> sizes or `ipiv` too short).
+pure subroutine ${MFI_NAME}$(ab, ipiv, m, kl, ku, info)
+@:args(${type(wp)}$, inout, ab(:,:))
+    integer, intent(out), optional, target :: ipiv(:)
+@:optional(integer, in, m, kl, ku)
+@:optional(integer, out, info)
+    integer :: l_m, n, ldab, l_kl, l_ku, minmn, allocation_status, deallocation_status
+    integer, pointer :: local_ipiv(:)
+    local_ipiv => null()
+    ldab = max(1,size(ab,1))
+    n = size(ab,2)
+    l_m = n
+    if (present(m)) l_m = m
+    l_kl = (ldab-1)/3
+    if (present(kl)) l_kl = kl
+    l_ku = ldab-2*l_kl-1
+    if (present(ku)) l_ku = ku
+    minmn = min(l_m, n)
+    local_info = 0
+    allocation_status = 0
+    if (l_m < 0 .or. l_kl < 0 .or. l_ku < 0 .or. ldab < 2*l_kl+l_ku+1) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(ipiv)) then
+        if (size(ipiv) < minmn) then
+            local_info = -1001
+            goto 404
+        end if
+        local_ipiv => ipiv
+    else
+        allocate(local_ipiv(minmn), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+    end if
+    call ${F77_NAME}$(l_m, n, l_kl, l_ku, ab, ldab, local_ipiv, local_info)
+
+    ! Error handling
+ 404 continue
+    if (.not. present(ipiv) .and. associated(local_ipiv)) &
+        deallocate(local_ipiv, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef
