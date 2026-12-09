@@ -49,6 +49,7 @@
     ('?geqp3',  DEFAULT_TYPES, geqp3),             &
     ('?geqr2',  DEFAULT_TYPES, geqr2_gerq2),       &
     ('?gerq2',  DEFAULT_TYPES, geqr2_gerq2),       &
+    ('?gelqf',  DEFAULT_TYPES, geqrf_gerqf),       &
     ('?geqrf',  DEFAULT_TYPES, geqrf_gerqf),       &
     ('?gerqf',  DEFAULT_TYPES, geqrf_gerqf),       &
     ('?getrf',  DEFAULT_TYPES, getrf),             &
