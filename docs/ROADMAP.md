@@ -85,3 +85,4 @@ implementation details and are not planned for wrapping.
 - `?gbtrs` banded LU solve.
 - `?gbsv` banded linear solve driver.
 - `?pbsv` banded SPD solve driver.
+- `?ppsv` packed SPD solve driver.

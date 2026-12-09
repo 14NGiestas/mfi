@@ -1,27 +1,37 @@
 #:def ppsv(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
 !> Solves the positive definite system \( A X = B \) with `A` in packed
-!> storage (`ap`, `n(n+1)/2` elements) and `n = size(b,1)`.
+!> storage (`ap`, `n(n+1)/2` elements).
+!>
+!> Like LAPACK95, `n` is derived from `ap` (the largest `n` with
+!> `n(n+1)/2 <= size(ap)`), so `b` may have more than `n` rows.
 !>
 !> `ap` is overwritten with the Cholesky factor. `info` follows the LAPACK
 !> convention (`> 0`: the leading minor is not positive definite); MFI's
-!> own errors are `-1001` (invalid `uplo`, short `ap`/`b`).
+!> own errors are `-1001` (invalid `uplo` or `b` with fewer than `n` rows).
 pure subroutine ${MFI_NAME}$(ap, b, uplo, info)
+@:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, inout, ap(:))
 @:args(${type(wp)}$, inout, b(:,:))
 @:optional(character, in, uplo)
 @:optional(integer, out, info)
-    integer :: n, nrhs, ldb
-    n = size(b,1)
+    integer :: n, nrhs, ldb, apn
+    apn = size(ap)
+    ! Largest n with n(n+1)/2 <= size(ap), corrected for rounding
+    n = int((-1.0_wp + sqrt(1.0_wp + 8.0_wp*real(apn, wp)))/2.0_wp)
+    do while (n > 0 .and. int(n,int64)*(int(n,int64)+1)/2 > int(apn,int64))
+        n = n - 1
+    end do
+    do while (int(n+1,int64)*(int(n+2,int64))/2 <= int(apn,int64))
+        n = n + 1
+    end do
     nrhs = size(b,2)
     ldb = max(1,size(b,1))
 @:defaults(uplo='U')
-    if (index('UuLl', local_uplo) == 0) then
+    if (index('UuLl', local_uplo) == 0 .or. size(b,1) < n) then
         local_info = -1001
     else if (n == 0) then
         local_info = 0
-    else if (int(size(ap),int64) < int(n,int64)*(int(n,int64)+1)/2) then
-        local_info = -1001
     else
         call ${F77_NAME}$(local_uplo, n, nrhs, ap, b, ldb, local_info)
     end if
