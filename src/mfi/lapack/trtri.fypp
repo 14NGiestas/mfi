@@ -5,7 +5,7 @@
 !> (default `'N'`, i.e. non-unit).
 !>
 !> `info < 0` reports an illegal argument (LAPACK numbering) and
-#:if 'trti2' in F77_NAME
+#:if F77_NAME.endswith('trti2')
 !> the unblocked `?trti2` never returns positive `info`: an exactly singular
 !> matrix yields non-finite entries instead. `-1001` is returned when `a`
 !> has fewer than `n` rows.
