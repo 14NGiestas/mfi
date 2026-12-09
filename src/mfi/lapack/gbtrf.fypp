@@ -32,11 +32,15 @@ pure subroutine ${MFI_NAME}$(ab, ipiv, m, kl, ku, info)
     minmn = min(l_m, n)
     local_info = 0
     allocation_status = 0
+    if (l_m < 0 .or. l_kl < 0 .or. l_ku < 0) then
+        local_info = -1001
+        goto 404
+    end if
     if (n == 0) then
         local_info = 0
         goto 404
     end if
-    if (l_m < 0 .or. l_kl < 0 .or. l_ku < 0 .or. size(ab,1) < 2*l_kl+l_ku+1) then
+    if (size(ab,1) < 2*l_kl+l_ku+1) then
         local_info = -1001
         goto 404
     end if

@@ -100,6 +100,8 @@ subroutine test_${f77 + suffix}$
         integer :: info0
         call mfi_${f77}$(A0, info=info0)
         call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+        call mfi_${f77}$(A0, m=-1, info=info0)
+        call assert(info0 == -1001, "negative m not rejected for n=0 by mfi_${f77}$")
         call mfi_${f77}$(A_bad, info=info0)
         call assert(info0 == -1001, "empty band not rejected by mfi_${f77}$")
         AB_mfi = AB
