@@ -148,6 +148,9 @@ jobs:
     - name: Check docs coverage
       run: python3 ci/check_docs.py
 
+    - name: Check interface ergonomics
+      run: python3 ci/check_interfaces.py
+
   deploy-artifacts:
     needs: [exhaustive-test, consumer-test, docs-check]
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/impl/'))
