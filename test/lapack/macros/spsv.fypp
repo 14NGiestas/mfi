@@ -16,8 +16,7 @@ subroutine test_${f77 + suffix}$
     call mfi_force_gpu()
 #:endif
 
-    ! Packed upper triangle of a symmetric indefinite matrix
-    ! [[2,1,0],[1,0,1],[0,1,2]]
+    ! Packed upper triangle of an indefinite matrix (Hermitian for complex types)
     AP = 0.0_wp
     AP(1) = 2.0_wp; AP(2) = cmplx(1.0_wp, 0.5_wp, wp); AP(3) = 0.0_wp
     AP(4) = 0.0_wp; AP(5) = cmplx(1.0_wp, -0.5_wp, wp); AP(6) = 2.0_wp
@@ -53,9 +52,14 @@ subroutine test_${f77 + suffix}$
     ! Lower triangle
     block
         ${type(wp)}$ :: AP_L(NP), AP_L_rf(NP), B_L(N,NRHS), B_L_rf(N,NRHS)
+        ! Same matrix as the upper block, in lower packed storage
         AP_L = 0.0_wp
-        AP_L(1) = 2.0_wp; AP_L(2) = cmplx(1.0_wp, 0.5_wp, wp); AP_L(3) = 0.0_wp
-        AP_L(4) = 0.0_wp; AP_L(5) = cmplx(1.0_wp, -0.5_wp, wp); AP_L(6) = 2.0_wp
+        AP_L(1) = 2.0_wp; AP_L(3) = 0.0_wp; AP_L(4) = 0.0_wp; AP_L(6) = 2.0_wp
+#:if wp in ['c','z']
+        AP_L(2) = conjg(AP(2)); AP_L(5) = conjg(AP(5))
+#:else
+        AP_L(2) = AP(2); AP_L(5) = AP(5)
+#:endif
         AP_L_rf = AP_L
         B_L_rf = B
         call ${f77}$('L', N, NRHS, AP_L_rf, IPIV_rf, B_L_rf, N, info_rf)

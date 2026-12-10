@@ -1,6 +1,10 @@
 #:def spsv(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
+#:if 'hp' in F77_NAME
+!> Solves the Hermitian indefinite system \( A X = B \) with `A` in packed
+#:else
 !> Solves the symmetric indefinite system \( A X = B \) with `A` in packed
+#:endif
 !> storage (`ap`, `n(n+1)/2` elements and `n` derived from it, as in
 !> LAPACK95).
 !>

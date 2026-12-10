@@ -1,7 +1,12 @@
 #:def spsv(NAME,pfxs)
 #:set wp=pfxs[0]
+#:if 'hp' in NAME
+!> ${NAME.upper()}$ solves a Hermitian indefinite system of linear equations
+!> in packed storage.
+#:else
 !> ${NAME.upper()}$ solves a symmetric indefinite system of linear equations
 !> in packed storage.
+#:endif
 pure subroutine ${NAME}$(uplo, n, nrhs, ap, ipiv, b, ldb, info)
     import :: ${kind(wp)}$
 @:parameter(integer, wp=${kind(wp)}$)
