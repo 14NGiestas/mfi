@@ -1,0 +1,67 @@
+#:def sptrs(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$, ${wp}$sptrf
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$, mfi_sptrf
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3, NP = N*(N+1)/2, NRHS = 2
+    ${type(wp)}$ :: AP(NP), AP_rf(NP), AP_mfi(NP)
+    ${type(wp)}$ :: B(N,NRHS), B_rf(N,NRHS), B_mfi(N,NRHS)
+    integer :: IPIV(N), IPIV_rf(N), IPIV_mfi(N), i
+    integer :: info, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Packed symmetric indefinite matrix [[2,1,0],[1,0,1],[0,1,2]]
+    AP = 0.0_wp
+    AP(1) = 2.0_wp; AP(2) = cmplx(1.0_wp, 0.5_wp, wp); AP(3) = 0.0_wp
+    AP(4) = 0.0_wp; AP(5) = cmplx(1.0_wp, -0.5_wp, wp); AP(6) = 2.0_wp
+    B = reshape([cmplx(1.0_wp, 1.0_wp, wp), cmplx(2.0_wp, -1.0_wp, wp), &
+                 cmplx(3.0_wp, 0.5_wp, wp), cmplx(-1.0_wp, 0.0_wp, wp), &
+                 cmplx(0.5_wp, 1.0_wp, wp), cmplx(2.0_wp, -0.5_wp, wp)], [N,NRHS])
+
+    ! Reference: f77 factorization then f77 solve
+    AP_rf = AP
+    call ${wp}$sptrf('U', N, AP_rf, IPIV_rf, info)
+    call assert(info == 0, "f77 ${wp}$sptrf failed")
+    call assert(any(IPIV_rf /= [(i, i=1,N)]), "reference did not pivot")
+    B_rf = B
+    call ${f77}$('U', N, NRHS, AP_rf, IPIV_rf, B_rf, N, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! MFI: factor with the wrapper, then solve
+    AP_mfi = AP
+    call mfi_sptrf(AP_mfi, IPIV_mfi, info=info_mfi)
+    call assert(info_mfi == 0, "mfi_sptrf failed")
+    B_mfi = B
+    call mfi_${f77}$(AP_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry point
+    B_mfi = B
+    call ${mfi}$(AP_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+
+    ! Short ipiv and short b must be rejected
+    block
+        integer :: IPIV_bad(1), info0
+        ${type(wp)}$ :: B_bad(1,NRHS)
+        IPIV_bad = 0
+        B_bad = 0.0_wp
+        call mfi_${f77}$(AP_mfi, IPIV_bad, B_mfi, info=info0)
+        call assert(info0 == -1001, "short ipiv not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AP_mfi, IPIV_mfi, B_bad, info=info0)
+        call assert(info0 == -1001, "short b not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
