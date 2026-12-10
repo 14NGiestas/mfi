@@ -26,6 +26,10 @@ pure subroutine ${MFI_NAME}$(ab, anorm, rcond, uplo, info)
     ldab = max(1,size(ab,1))
 @:defaults(uplo='U')
     allocation_status = 0
+    if (index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
     if (n == 0) then
         rcond = 1.0_wp
         local_info = 0

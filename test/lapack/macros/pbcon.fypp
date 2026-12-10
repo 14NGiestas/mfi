@@ -76,6 +76,7 @@ subroutine test_${f77 + suffix}$
         call assert(info == 0, "f77 ${wp}$pbtrf failed (uplo='L')")
 #:if wp in ['c','z']
         call ${f77}$('L', N, KD, AB_L, KD+1, anorm, rcond_rf, work, rwork, info_rf)
+        call assert(rcond_rf > 0.0_wp .and. rcond_rf <= 1.0_wp, "unexpected rcond from f77 ${f77}$ (uplo='L')")
 #:else
         call ${f77}$('L', N, KD, AB_L, KD+1, anorm, rcond_rf, work, iwork, info_rf)
 #:endif
@@ -87,10 +88,10 @@ subroutine test_${f77 + suffix}$
 
     ! n=0
     block
-        ${type(wp)}$ :: AB0(KD+1,0)
+        ${type(wp)}$ :: AB0(0,0)
         integer :: info0
         call mfi_${f77}$(AB0, 0.0_wp, rcond_mfi, info=info0)
-        call assert(info0 == 0 .and. rcond_mfi == 1.0_wp, "n=0 should succeed for mfi_${f77}$")
+        call assert(info0 == 0 .and. abs(rcond_mfi - 1.0_wp) < epsilon(1.0_wp), "n=0 should succeed for mfi_${f77}$")
     end block
 
 #:if suffix
