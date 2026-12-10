@@ -25,6 +25,7 @@
 #:include "src/mfi/lapack/pbtrs.fypp"
 #:include "src/mfi/lapack/pbsv.fypp"
 #:include "src/mfi/lapack/gbtrf.fypp"
+#:include "src/mfi/lapack/gbcon.fypp"
 #:include "src/mfi/lapack/gbtrs.fypp"
 #:include "src/mfi/lapack/gbsv.fypp"
 #:include "src/mfi/lapack/pstrf.fypp"
@@ -121,6 +122,7 @@
     ('?pbtrs',  DEFAULT_TYPES, pbtrs),       &
     ('?pbsv',  DEFAULT_TYPES, pbsv),         &
     ('?gbtrf',  DEFAULT_TYPES, gbtrf),       &
+    ('?gbcon',  DEFAULT_TYPES, gbcon),       &
     ('?gbtrs',  DEFAULT_TYPES, gbtrs),       &
     ('?gbsv',  DEFAULT_TYPES, gbsv),       &
     ('?potf2',  DEFAULT_TYPES, potrf_potri), &
