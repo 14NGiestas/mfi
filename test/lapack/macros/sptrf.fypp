@@ -1,0 +1,105 @@
+#:def sptrf(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3, NP = N*(N+1)/2
+    ${type(wp)}$ :: AP(NP), AP_rf(NP), AP_mfi(NP)
+    integer :: IPIV_rf(N), IPIV_mfi(N), i
+    integer :: info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Packed upper triangle of a symmetric indefinite matrix
+    AP = 0.0_wp
+    AP(1) = 2.0_wp; AP(2) = cmplx(1.0_wp, 0.5_wp, wp); AP(3) = 0.0_wp
+    AP(4) = 0.0_wp; AP(5) = cmplx(1.0_wp, -0.5_wp, wp); AP(6) = 2.0_wp
+
+    ! Test f77 interface
+    AP_rf = AP
+    call ${f77}$('U', N, AP_rf, IPIV_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    call assert(any(IPIV_rf /= [(i, i=1,N)]), "reference did not pivot")
+
+    ! Test mfi interface (ipiv present)
+    AP_mfi = AP
+    IPIV_mfi = 0
+    call mfi_${f77}$(AP_mfi, IPIV_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(IPIV_mfi == IPIV_rf), "different results for mfi_${f77}$")
+
+    ! ipiv omitted
+    AP_mfi = AP
+    call ${mfi}$(AP_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$ without ipiv")
+
+    ! Lower triangle
+    block
+        ${type(wp)}$ :: AP_L(NP), AP_L_rf(NP)
+        integer :: IPIV_L(N), IPIV_L_mfi(N), info_L
+        AP_L(1) = 2.0_wp; AP_L(2) = AP(2); AP_L(3) = 0.0_wp
+        AP_L(4) = 0.0_wp; AP_L(5) = AP(5); AP_L(6) = 2.0_wp
+        AP_L_rf = AP_L
+        call ${f77}$('L', N, AP_L_rf, IPIV_L, info_L)
+        call assert(info_L == 0, "f77 ${f77}$ failed (uplo='L')")
+        call mfi_${f77}$(AP_L, IPIV_L_mfi, uplo='L', info=info_mfi)
+        call assert(info_mfi == info_L .and. &
+                    all(abs(AP_L - AP_L_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                    all(IPIV_L_mfi == IPIV_L), "uplo='L' results differ for mfi_${f77}$")
+    end block
+
+    ! n derivation edges
+    block
+        ${type(wp)}$ :: AP0(0), AP1(1), AP1_rf(1), AP_extra(NP+1)
+        integer :: IPIV1(1), IPIV1_rf(1), info0, info1_rf
+        call mfi_${f77}$(AP0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+        AP1 = 4.0_wp
+        AP1_rf = AP1
+        call ${f77}$('U', 1, AP1_rf, IPIV1_rf, info1_rf)
+        call mfi_${f77}$(AP1, IPIV1, info=info0)
+        call assert(info0 == info1_rf .and. abs(AP1(1) - AP1_rf(1)) < sqrt(epsilon(1.0_wp)) .and. &
+                    all(IPIV1 == IPIV1_rf), "n=1 results differ for mfi_${f77}$")
+        AP_extra = -99.0_wp
+        AP_extra(1:NP) = AP
+        call mfi_${f77}$(AP_extra, info=info0)
+        call assert(info0 == 0 .and. all(abs(AP_extra(1:NP) - AP_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                    abs(AP_extra(NP+1) - (-99.0_wp)) < sqrt(epsilon(1.0_wp)), &
+                    "extra ap capacity mishandled by mfi_${f77}$")
+    end block
+
+    ! Singular factor reports info > 0 (same as the reference)
+    block
+        ${type(wp)}$ :: AP_s(NP), AP_s_rf(NP)
+        integer :: IP_s(N), IP_s_rf(N), info_s, info_s_rf
+        AP_s = 0.0_wp
+        AP_s_rf = AP_s
+        call ${f77}$('U', N, AP_s_rf, IP_s_rf, info_s_rf)
+        call mfi_${f77}$(AP_s, IP_s, info=info_s)
+        call assert(info_s == info_s_rf .and. info_s > 0, &
+            "singular factor not reported by mfi_${f77}$")
+    end block
+
+    ! Short ipiv and invalid uplo must be rejected
+    block
+        integer :: IPIV_bad(1), info0
+        IPIV_bad = 0
+        AP_mfi = AP
+        call mfi_${f77}$(AP_mfi, IPIV_bad, info=info0)
+        call assert(info0 == -1001, "short ipiv not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AP_mfi, uplo='X', info=info0)
+        call assert(info0 == -1001, "invalid uplo not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

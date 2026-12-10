@@ -1,0 +1,13 @@
+#:def sptrf(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the Bunch-Kaufman factorization of a symmetric
+!> indefinite matrix in packed storage.
+pure subroutine ${NAME}$(uplo, n, ap, ipiv, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo)
+@:args(${type(wp)}$, inout, ap(*))
+@:args(integer, out, ipiv(*), info)
+@:args(integer, in, n)
+end subroutine
+#:enddef
