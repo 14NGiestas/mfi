@@ -22,12 +22,13 @@ contains
 !> Solves the general banded system \( A X = B \). `ab` is the band
 !> storage with at least `2*kl+ku+1` rows and `n = size(ab,2)` columns;
 !> `kl` defaults to `(ldab-1)/3` and `ku` to `ldab-2*kl-1` (as in
-!> [[mfi_gbtrf]]). `ipiv` is optional.
+!> [[mfi_gbtrf]]). `ipiv` is optional, follows `kl`/`ku` so `b` can
+!> always be passed positionally, and receives the pivots.
 !>
 !> `info` follows the LAPACK convention (`> 0`: U(i,i) is exactly zero);
 !> MFI's own errors are `-1000` (allocation failure) and `-1001` (invalid
 !> sizes or `ipiv`/`b` too short).
-pure subroutine mfi_sgbsv(ab, ipiv, b, kl, ku, info)
+pure subroutine mfi_sgbsv(ab, b, kl, ku, ipiv, info)
     real(REAL32), intent(inout) :: ab(:,:)
     real(REAL32), intent(inout) :: b(:,:)
     integer, intent(out), optional, target :: ipiv(:)
@@ -93,12 +94,13 @@ end subroutine
 !> Solves the general banded system \( A X = B \). `ab` is the band
 !> storage with at least `2*kl+ku+1` rows and `n = size(ab,2)` columns;
 !> `kl` defaults to `(ldab-1)/3` and `ku` to `ldab-2*kl-1` (as in
-!> [[mfi_gbtrf]]). `ipiv` is optional.
+!> [[mfi_gbtrf]]). `ipiv` is optional, follows `kl`/`ku` so `b` can
+!> always be passed positionally, and receives the pivots.
 !>
 !> `info` follows the LAPACK convention (`> 0`: U(i,i) is exactly zero);
 !> MFI's own errors are `-1000` (allocation failure) and `-1001` (invalid
 !> sizes or `ipiv`/`b` too short).
-pure subroutine mfi_dgbsv(ab, ipiv, b, kl, ku, info)
+pure subroutine mfi_dgbsv(ab, b, kl, ku, ipiv, info)
     real(REAL64), intent(inout) :: ab(:,:)
     real(REAL64), intent(inout) :: b(:,:)
     integer, intent(out), optional, target :: ipiv(:)
@@ -164,12 +166,13 @@ end subroutine
 !> Solves the general banded system \( A X = B \). `ab` is the band
 !> storage with at least `2*kl+ku+1` rows and `n = size(ab,2)` columns;
 !> `kl` defaults to `(ldab-1)/3` and `ku` to `ldab-2*kl-1` (as in
-!> [[mfi_gbtrf]]). `ipiv` is optional.
+!> [[mfi_gbtrf]]). `ipiv` is optional, follows `kl`/`ku` so `b` can
+!> always be passed positionally, and receives the pivots.
 !>
 !> `info` follows the LAPACK convention (`> 0`: U(i,i) is exactly zero);
 !> MFI's own errors are `-1000` (allocation failure) and `-1001` (invalid
 !> sizes or `ipiv`/`b` too short).
-pure subroutine mfi_cgbsv(ab, ipiv, b, kl, ku, info)
+pure subroutine mfi_cgbsv(ab, b, kl, ku, ipiv, info)
     complex(REAL32), intent(inout) :: ab(:,:)
     complex(REAL32), intent(inout) :: b(:,:)
     integer, intent(out), optional, target :: ipiv(:)
@@ -235,12 +238,13 @@ end subroutine
 !> Solves the general banded system \( A X = B \). `ab` is the band
 !> storage with at least `2*kl+ku+1` rows and `n = size(ab,2)` columns;
 !> `kl` defaults to `(ldab-1)/3` and `ku` to `ldab-2*kl-1` (as in
-!> [[mfi_gbtrf]]). `ipiv` is optional.
+!> [[mfi_gbtrf]]). `ipiv` is optional, follows `kl`/`ku` so `b` can
+!> always be passed positionally, and receives the pivots.
 !>
 !> `info` follows the LAPACK convention (`> 0`: U(i,i) is exactly zero);
 !> MFI's own errors are `-1000` (allocation failure) and `-1001` (invalid
 !> sizes or `ipiv`/`b` too short).
-pure subroutine mfi_zgbsv(ab, ipiv, b, kl, ku, info)
+pure subroutine mfi_zgbsv(ab, b, kl, ku, ipiv, info)
     complex(REAL64), intent(inout) :: ab(:,:)
     complex(REAL64), intent(inout) :: b(:,:)
     integer, intent(out), optional, target :: ipiv(:)

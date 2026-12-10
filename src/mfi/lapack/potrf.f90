@@ -19,7 +19,7 @@ contains
 
 !> Modern interface for [[f77_potrf:f77_potrf]].
 !> See also: [[mfi_potrf]], [[f77_potrf]].
-pure subroutine mfi_spotrf(a, info, uplo)
+pure subroutine mfi_spotrf(a, uplo, info)
     integer, parameter :: wp = REAL32
     real(REAL32), intent(inout) :: a(:,:)
     character, intent(in), optional :: uplo
@@ -43,7 +43,7 @@ pure subroutine mfi_spotrf(a, info, uplo)
 end subroutine
 !> Modern interface for [[f77_potrf:f77_potrf]].
 !> See also: [[mfi_potrf]], [[f77_potrf]].
-pure subroutine mfi_dpotrf(a, info, uplo)
+pure subroutine mfi_dpotrf(a, uplo, info)
     integer, parameter :: wp = REAL64
     real(REAL64), intent(inout) :: a(:,:)
     character, intent(in), optional :: uplo
@@ -67,7 +67,7 @@ pure subroutine mfi_dpotrf(a, info, uplo)
 end subroutine
 !> Modern interface for [[f77_potrf:f77_potrf]].
 !> See also: [[mfi_potrf]], [[f77_potrf]].
-pure subroutine mfi_cpotrf(a, info, uplo)
+pure subroutine mfi_cpotrf(a, uplo, info)
     integer, parameter :: wp = REAL32
     complex(REAL32), intent(inout) :: a(:,:)
     character, intent(in), optional :: uplo
@@ -91,7 +91,7 @@ pure subroutine mfi_cpotrf(a, info, uplo)
 end subroutine
 !> Modern interface for [[f77_potrf:f77_potrf]].
 !> See also: [[mfi_potrf]], [[f77_potrf]].
-pure subroutine mfi_zpotrf(a, info, uplo)
+pure subroutine mfi_zpotrf(a, uplo, info)
     integer, parameter :: wp = REAL64
     complex(REAL64), intent(inout) :: a(:,:)
     character, intent(in), optional :: uplo

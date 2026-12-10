@@ -198,16 +198,16 @@ subroutine test_sgbsv
     AB_mfi = AB
     B_mfi = B
     IPIV_mfi = 0
-    call mfi_sgbsv(AB_mfi, IPIV_mfi, B_mfi, kl=KL, ku=KU, info=info_mfi)
+    call mfi_sgbsv(AB_mfi, B_mfi, KL, KU, IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(abs(AB_mfi - AB_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "different results for mfi_sgbsv")
 
-    ! ipiv omitted (internal allocation; b must be a keyword argument)
+    ! ipiv omitted (internal allocation)
     AB_mfi = AB
     B_mfi = B
-    call mfi_sgbsv(AB_mfi, b=B_mfi, kl=KL, ku=KU, info=info_mfi)
+    call mfi_sgbsv(AB_mfi, B_mfi, KL, KU, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_sgbsv without ipiv")
 
@@ -215,7 +215,7 @@ subroutine test_sgbsv
     AB_mfi = AB
     B_mfi = B
     IPIV_mfi = 0
-    call mfi_sgbsv(AB_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+    call mfi_sgbsv(AB_mfi, B_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "default arguments differ for mfi_sgbsv")
 
@@ -223,7 +223,7 @@ subroutine test_sgbsv
     AB_mfi = AB
     B_mfi = B
     IPIV_mfi = 0
-    call mfi_gbsv(AB_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+    call mfi_gbsv(AB_mfi, B_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "generic results differ for mfi_gbsv")
 
@@ -242,7 +242,7 @@ subroutine test_sgbsv
         call sgbsv(N, KL2, KU2, NRHS, A3_rf, LD2, IP3_rf, B3_rf, N, info_rf)
         call assert(info_rf == 0, "f77 sgbsv failed (kl=2)")
         B3 = B
-        call mfi_sgbsv(A3, IP3, B3, kl=KL2, ku=KU2, info=info3)
+        call mfi_sgbsv(A3, B3, KL2, KU2, IP3, info=info3)
         call assert(info3 == info_rf .and. all(abs(B3 - B3_rf) < sqrt(epsilon(1.0_wp))) .and. &
             all(IP3 == IP3_rf), "kl=2 results differ for mfi_sgbsv")
     end block
@@ -256,7 +256,7 @@ subroutine test_sgbsv
         B4 = B
         B4_rf = B
         call sgbsv(N, KL, KU, NRHS, A4_rf, LDAB, IP4_rf, B4_rf, N, info_rf)
-        call mfi_sgbsv(A4, IP4, B4, info=info4)
+        call mfi_sgbsv(A4, B4, ipiv=IP4, info=info4)
         call assert(info4 == info_rf .and. info4 > 0, &
             "singular band not reported by mfi_sgbsv")
     end block
@@ -266,10 +266,10 @@ subroutine test_sgbsv
         real(REAL32) :: AB0(LDAB,0), B0(0,NRHS), B_N0(N,0)
         integer :: IP0(N), info0
         IP0 = 0
-        call mfi_sgbsv(AB0, IP0, B0, info=info0)
+        call mfi_sgbsv(AB0, B0, ipiv=IP0, info=info0)
         call assert(info0 == 0, "n=0 should succeed for mfi_sgbsv")
         AB_mfi = AB
-        call mfi_sgbsv(AB_mfi, IP0, B_N0, info=info0)
+        call mfi_sgbsv(AB_mfi, B_N0, ipiv=IP0, info=info0)
         call assert(info0 == 0, "nrhs=0 should succeed for mfi_sgbsv")
     end block
 
@@ -280,11 +280,11 @@ subroutine test_sgbsv
         B_bad = 0.0_wp
         IPIV_bad = 0
         AB_mfi = AB
-        call mfi_sgbsv(AB_mfi, IPIV_bad, B_mfi, info=info0)
+        call mfi_sgbsv(AB_mfi, B_mfi, ipiv=IPIV_bad, info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_sgbsv")
-        call mfi_sgbsv(AB_mfi, IPIV_mfi, B_bad, info=info0)
+        call mfi_sgbsv(AB_mfi, B_bad, ipiv=IPIV_mfi, info=info0)
         call assert(info0 == -1001, "short b not rejected by mfi_sgbsv")
-        call mfi_sgbsv(AB_mfi, IPIV_mfi, B_mfi, kl=huge(0), info=info0)
+        call mfi_sgbsv(AB_mfi, B_mfi, kl=huge(0), ipiv=IPIV_mfi, info=info0)
         call assert(info0 == -1001, "overflowing kl not rejected by mfi_sgbsv")
     end block
 
@@ -323,16 +323,16 @@ subroutine test_dgbsv
     AB_mfi = AB
     B_mfi = B
     IPIV_mfi = 0
-    call mfi_dgbsv(AB_mfi, IPIV_mfi, B_mfi, kl=KL, ku=KU, info=info_mfi)
+    call mfi_dgbsv(AB_mfi, B_mfi, KL, KU, IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(abs(AB_mfi - AB_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "different results for mfi_dgbsv")
 
-    ! ipiv omitted (internal allocation; b must be a keyword argument)
+    ! ipiv omitted (internal allocation)
     AB_mfi = AB
     B_mfi = B
-    call mfi_dgbsv(AB_mfi, b=B_mfi, kl=KL, ku=KU, info=info_mfi)
+    call mfi_dgbsv(AB_mfi, B_mfi, KL, KU, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_dgbsv without ipiv")
 
@@ -340,7 +340,7 @@ subroutine test_dgbsv
     AB_mfi = AB
     B_mfi = B
     IPIV_mfi = 0
-    call mfi_dgbsv(AB_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+    call mfi_dgbsv(AB_mfi, B_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "default arguments differ for mfi_dgbsv")
 
@@ -348,7 +348,7 @@ subroutine test_dgbsv
     AB_mfi = AB
     B_mfi = B
     IPIV_mfi = 0
-    call mfi_gbsv(AB_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+    call mfi_gbsv(AB_mfi, B_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "generic results differ for mfi_gbsv")
 
@@ -367,7 +367,7 @@ subroutine test_dgbsv
         call dgbsv(N, KL2, KU2, NRHS, A3_rf, LD2, IP3_rf, B3_rf, N, info_rf)
         call assert(info_rf == 0, "f77 dgbsv failed (kl=2)")
         B3 = B
-        call mfi_dgbsv(A3, IP3, B3, kl=KL2, ku=KU2, info=info3)
+        call mfi_dgbsv(A3, B3, KL2, KU2, IP3, info=info3)
         call assert(info3 == info_rf .and. all(abs(B3 - B3_rf) < sqrt(epsilon(1.0_wp))) .and. &
             all(IP3 == IP3_rf), "kl=2 results differ for mfi_dgbsv")
     end block
@@ -381,7 +381,7 @@ subroutine test_dgbsv
         B4 = B
         B4_rf = B
         call dgbsv(N, KL, KU, NRHS, A4_rf, LDAB, IP4_rf, B4_rf, N, info_rf)
-        call mfi_dgbsv(A4, IP4, B4, info=info4)
+        call mfi_dgbsv(A4, B4, ipiv=IP4, info=info4)
         call assert(info4 == info_rf .and. info4 > 0, &
             "singular band not reported by mfi_dgbsv")
     end block
@@ -391,10 +391,10 @@ subroutine test_dgbsv
         real(REAL64) :: AB0(LDAB,0), B0(0,NRHS), B_N0(N,0)
         integer :: IP0(N), info0
         IP0 = 0
-        call mfi_dgbsv(AB0, IP0, B0, info=info0)
+        call mfi_dgbsv(AB0, B0, ipiv=IP0, info=info0)
         call assert(info0 == 0, "n=0 should succeed for mfi_dgbsv")
         AB_mfi = AB
-        call mfi_dgbsv(AB_mfi, IP0, B_N0, info=info0)
+        call mfi_dgbsv(AB_mfi, B_N0, ipiv=IP0, info=info0)
         call assert(info0 == 0, "nrhs=0 should succeed for mfi_dgbsv")
     end block
 
@@ -405,11 +405,11 @@ subroutine test_dgbsv
         B_bad = 0.0_wp
         IPIV_bad = 0
         AB_mfi = AB
-        call mfi_dgbsv(AB_mfi, IPIV_bad, B_mfi, info=info0)
+        call mfi_dgbsv(AB_mfi, B_mfi, ipiv=IPIV_bad, info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_dgbsv")
-        call mfi_dgbsv(AB_mfi, IPIV_mfi, B_bad, info=info0)
+        call mfi_dgbsv(AB_mfi, B_bad, ipiv=IPIV_mfi, info=info0)
         call assert(info0 == -1001, "short b not rejected by mfi_dgbsv")
-        call mfi_dgbsv(AB_mfi, IPIV_mfi, B_mfi, kl=huge(0), info=info0)
+        call mfi_dgbsv(AB_mfi, B_mfi, kl=huge(0), ipiv=IPIV_mfi, info=info0)
         call assert(info0 == -1001, "overflowing kl not rejected by mfi_dgbsv")
     end block
 
@@ -448,16 +448,16 @@ subroutine test_cgbsv
     AB_mfi = AB
     B_mfi = B
     IPIV_mfi = 0
-    call mfi_cgbsv(AB_mfi, IPIV_mfi, B_mfi, kl=KL, ku=KU, info=info_mfi)
+    call mfi_cgbsv(AB_mfi, B_mfi, KL, KU, IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(abs(AB_mfi - AB_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "different results for mfi_cgbsv")
 
-    ! ipiv omitted (internal allocation; b must be a keyword argument)
+    ! ipiv omitted (internal allocation)
     AB_mfi = AB
     B_mfi = B
-    call mfi_cgbsv(AB_mfi, b=B_mfi, kl=KL, ku=KU, info=info_mfi)
+    call mfi_cgbsv(AB_mfi, B_mfi, KL, KU, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_cgbsv without ipiv")
 
@@ -465,7 +465,7 @@ subroutine test_cgbsv
     AB_mfi = AB
     B_mfi = B
     IPIV_mfi = 0
-    call mfi_cgbsv(AB_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+    call mfi_cgbsv(AB_mfi, B_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "default arguments differ for mfi_cgbsv")
 
@@ -473,7 +473,7 @@ subroutine test_cgbsv
     AB_mfi = AB
     B_mfi = B
     IPIV_mfi = 0
-    call mfi_gbsv(AB_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+    call mfi_gbsv(AB_mfi, B_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "generic results differ for mfi_gbsv")
 
@@ -492,7 +492,7 @@ subroutine test_cgbsv
         call cgbsv(N, KL2, KU2, NRHS, A3_rf, LD2, IP3_rf, B3_rf, N, info_rf)
         call assert(info_rf == 0, "f77 cgbsv failed (kl=2)")
         B3 = B
-        call mfi_cgbsv(A3, IP3, B3, kl=KL2, ku=KU2, info=info3)
+        call mfi_cgbsv(A3, B3, KL2, KU2, IP3, info=info3)
         call assert(info3 == info_rf .and. all(abs(B3 - B3_rf) < sqrt(epsilon(1.0_wp))) .and. &
             all(IP3 == IP3_rf), "kl=2 results differ for mfi_cgbsv")
     end block
@@ -506,7 +506,7 @@ subroutine test_cgbsv
         B4 = B
         B4_rf = B
         call cgbsv(N, KL, KU, NRHS, A4_rf, LDAB, IP4_rf, B4_rf, N, info_rf)
-        call mfi_cgbsv(A4, IP4, B4, info=info4)
+        call mfi_cgbsv(A4, B4, ipiv=IP4, info=info4)
         call assert(info4 == info_rf .and. info4 > 0, &
             "singular band not reported by mfi_cgbsv")
     end block
@@ -516,10 +516,10 @@ subroutine test_cgbsv
         complex(REAL32) :: AB0(LDAB,0), B0(0,NRHS), B_N0(N,0)
         integer :: IP0(N), info0
         IP0 = 0
-        call mfi_cgbsv(AB0, IP0, B0, info=info0)
+        call mfi_cgbsv(AB0, B0, ipiv=IP0, info=info0)
         call assert(info0 == 0, "n=0 should succeed for mfi_cgbsv")
         AB_mfi = AB
-        call mfi_cgbsv(AB_mfi, IP0, B_N0, info=info0)
+        call mfi_cgbsv(AB_mfi, B_N0, ipiv=IP0, info=info0)
         call assert(info0 == 0, "nrhs=0 should succeed for mfi_cgbsv")
     end block
 
@@ -530,11 +530,11 @@ subroutine test_cgbsv
         B_bad = 0.0_wp
         IPIV_bad = 0
         AB_mfi = AB
-        call mfi_cgbsv(AB_mfi, IPIV_bad, B_mfi, info=info0)
+        call mfi_cgbsv(AB_mfi, B_mfi, ipiv=IPIV_bad, info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_cgbsv")
-        call mfi_cgbsv(AB_mfi, IPIV_mfi, B_bad, info=info0)
+        call mfi_cgbsv(AB_mfi, B_bad, ipiv=IPIV_mfi, info=info0)
         call assert(info0 == -1001, "short b not rejected by mfi_cgbsv")
-        call mfi_cgbsv(AB_mfi, IPIV_mfi, B_mfi, kl=huge(0), info=info0)
+        call mfi_cgbsv(AB_mfi, B_mfi, kl=huge(0), ipiv=IPIV_mfi, info=info0)
         call assert(info0 == -1001, "overflowing kl not rejected by mfi_cgbsv")
     end block
 
@@ -573,16 +573,16 @@ subroutine test_zgbsv
     AB_mfi = AB
     B_mfi = B
     IPIV_mfi = 0
-    call mfi_zgbsv(AB_mfi, IPIV_mfi, B_mfi, kl=KL, ku=KU, info=info_mfi)
+    call mfi_zgbsv(AB_mfi, B_mfi, KL, KU, IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(abs(AB_mfi - AB_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "different results for mfi_zgbsv")
 
-    ! ipiv omitted (internal allocation; b must be a keyword argument)
+    ! ipiv omitted (internal allocation)
     AB_mfi = AB
     B_mfi = B
-    call mfi_zgbsv(AB_mfi, b=B_mfi, kl=KL, ku=KU, info=info_mfi)
+    call mfi_zgbsv(AB_mfi, B_mfi, KL, KU, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_zgbsv without ipiv")
 
@@ -590,7 +590,7 @@ subroutine test_zgbsv
     AB_mfi = AB
     B_mfi = B
     IPIV_mfi = 0
-    call mfi_zgbsv(AB_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+    call mfi_zgbsv(AB_mfi, B_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "default arguments differ for mfi_zgbsv")
 
@@ -598,7 +598,7 @@ subroutine test_zgbsv
     AB_mfi = AB
     B_mfi = B
     IPIV_mfi = 0
-    call mfi_gbsv(AB_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+    call mfi_gbsv(AB_mfi, B_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "generic results differ for mfi_gbsv")
 
@@ -617,7 +617,7 @@ subroutine test_zgbsv
         call zgbsv(N, KL2, KU2, NRHS, A3_rf, LD2, IP3_rf, B3_rf, N, info_rf)
         call assert(info_rf == 0, "f77 zgbsv failed (kl=2)")
         B3 = B
-        call mfi_zgbsv(A3, IP3, B3, kl=KL2, ku=KU2, info=info3)
+        call mfi_zgbsv(A3, B3, KL2, KU2, IP3, info=info3)
         call assert(info3 == info_rf .and. all(abs(B3 - B3_rf) < sqrt(epsilon(1.0_wp))) .and. &
             all(IP3 == IP3_rf), "kl=2 results differ for mfi_zgbsv")
     end block
@@ -631,7 +631,7 @@ subroutine test_zgbsv
         B4 = B
         B4_rf = B
         call zgbsv(N, KL, KU, NRHS, A4_rf, LDAB, IP4_rf, B4_rf, N, info_rf)
-        call mfi_zgbsv(A4, IP4, B4, info=info4)
+        call mfi_zgbsv(A4, B4, ipiv=IP4, info=info4)
         call assert(info4 == info_rf .and. info4 > 0, &
             "singular band not reported by mfi_zgbsv")
     end block
@@ -641,10 +641,10 @@ subroutine test_zgbsv
         complex(REAL64) :: AB0(LDAB,0), B0(0,NRHS), B_N0(N,0)
         integer :: IP0(N), info0
         IP0 = 0
-        call mfi_zgbsv(AB0, IP0, B0, info=info0)
+        call mfi_zgbsv(AB0, B0, ipiv=IP0, info=info0)
         call assert(info0 == 0, "n=0 should succeed for mfi_zgbsv")
         AB_mfi = AB
-        call mfi_zgbsv(AB_mfi, IP0, B_N0, info=info0)
+        call mfi_zgbsv(AB_mfi, B_N0, ipiv=IP0, info=info0)
         call assert(info0 == 0, "nrhs=0 should succeed for mfi_zgbsv")
     end block
 
@@ -655,11 +655,11 @@ subroutine test_zgbsv
         B_bad = 0.0_wp
         IPIV_bad = 0
         AB_mfi = AB
-        call mfi_zgbsv(AB_mfi, IPIV_bad, B_mfi, info=info0)
+        call mfi_zgbsv(AB_mfi, B_mfi, ipiv=IPIV_bad, info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_zgbsv")
-        call mfi_zgbsv(AB_mfi, IPIV_mfi, B_bad, info=info0)
+        call mfi_zgbsv(AB_mfi, B_bad, ipiv=IPIV_mfi, info=info0)
         call assert(info0 == -1001, "short b not rejected by mfi_zgbsv")
-        call mfi_zgbsv(AB_mfi, IPIV_mfi, B_mfi, kl=huge(0), info=info0)
+        call mfi_zgbsv(AB_mfi, B_mfi, kl=huge(0), ipiv=IPIV_mfi, info=info0)
         call assert(info0 == -1001, "overflowing kl not rejected by mfi_zgbsv")
     end block
 
