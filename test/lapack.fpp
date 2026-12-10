@@ -114,7 +114,7 @@
      ('?heevx', COMPLEX_TYPES,    heevx),                                   &
      ('?hegv',  COMPLEX_TYPES,    hegv),                                    &
      ('?hetrf', COMPLEX_TYPES,    hetrf),                                   &
-     ('?hecon', COMPLEX_TYPES,    sycon_hecon),                                   &
+     ('?hecon', COMPLEX_TYPES,    sycon_hecon),                             &
      ('?org2r', REAL_TYPES,       org2r),                                   &
      ('?orgqr', REAL_TYPES,       orgqr),                                   &
      ('?orglq', REAL_TYPES,       orgqr),                                   &
@@ -138,7 +138,7 @@
      ('?potrs', DEFAULT_TYPES,    potrs),                                   &
      ('?potri', DEFAULT_TYPES,    potrf_potri),                             &
      ('?sytrf', REAL_TYPES,       sytrf),                                   &
-     ('?sycon', REAL_TYPES,       sycon_hecon),                                   &
+     ('?sycon', REAL_TYPES,       sycon_hecon),                             &
      ('?trtrs', DEFAULT_TYPES,    trtrs),                                   &
      ('?trcon', DEFAULT_TYPES,    trcon),                                   &
      ('?trtri', DEFAULT_TYPES,    trtri),                                   &

@@ -37,7 +37,7 @@ pure subroutine ${MFI_NAME}$(a, ipiv, anorm, rcond, uplo, info)
     else
         local_info = -1000
     end if
-    deallocate(work, stat=deallocation_status)
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
 #:if wp in ['s','d']
     if (allocated(iwork)) deallocate(iwork, stat=deallocation_status)
 #:endif

@@ -129,13 +129,12 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gttrf | LU factorization (tridiagonal) |
 | :+1: | gttrs | Solve with tridiagonal LU factors |
 | :+1: | hetrf | Bunch-Kaufman factorization (Hermitian) |
+| :+1: | hecon | Condition number estimate (Hermitian) |
 | :+1: | hesv  | Solve linear system (Hermitian indefinite) |
 | :+1: | pbsv  | Solve banded system (Cholesky) |
 | :+1: | pbtrf | Cholesky factorization (banded) |
 | :+1: | pbtrs | Solve with banded Cholesky factors |
 | :+1: | pocon | Condition number estimate (Cholesky) |
-| :+1: | sycon | Condition number estimate (symmetric) |
-| :+1: | hecon | Condition number estimate (Hermitian) |
 | :+1: | posv  | Solve linear system (Cholesky) |
 | :+1: | ppsv  | Solve linear system (packed Cholesky) |
 | :+1: | spsv  | Solve linear system (packed symmetric indefinite) |
@@ -148,6 +147,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | pttrf | Cholesky factorization (tridiagonal) |
 | :+1: | pttrs | Solve with tridiagonal Cholesky-factored matrix |
 | :+1: | sytrf | Bunch-Kaufman factorization (symmetric) |
+| :+1: | sycon | Condition number estimate (symmetric) |
 | :+1: | sysv  | Solve linear system (symmetric indefinite) |
 | :+1: | trcon | Condition number estimate (triangular) |
 | :+1: | trtrs | Solve with triangular matrix |

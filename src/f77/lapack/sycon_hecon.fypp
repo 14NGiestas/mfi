@@ -1,8 +1,11 @@
 #:def sycon_hecon(NAME,pfxs)
 #:set wp=pfxs[0]
 !> ${NAME.upper()}$ estimates the reciprocal condition number of a
-!> symmetric/Hermitian matrix using the factorization from
-!> ?sytrf/?hetrf.
+#:if 'sycon' in NAME
+!> symmetric matrix using the factorization from ?sytrf.
+#:else
+!> Hermitian matrix using the factorization from ?hetrf.
+#:endif
 #:if wp in ['c','z']
 pure subroutine ${NAME}$(uplo, n, a, lda, ipiv, anorm, rcond, work, info)
 #:else

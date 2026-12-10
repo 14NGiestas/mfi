@@ -3,7 +3,7 @@
 #:set f77_trf = f77.replace('con','trf')
 #:set extra = ', iwork' if wp in ['s','d'] else ''
 subroutine test_${f77 + suffix}$
-    use f77_lapack, only: ${f77}$, ${f90}$, ${f77_trf}$
+    use f77_lapack, only: ${f77}$, ${f77_trf}$
     use mfi_blas
     use mfi_lapack, only: ${mfi}$, mfi_${f77}$
 
@@ -15,19 +15,17 @@ subroutine test_${f77 + suffix}$
 #:if wp in ['s','d']
     integer :: iwork(N)
 #:endif
-    integer :: IPIV(N), IPIV_mfi(N), info_trf, info_rf, info_mfi, lwork
+    integer :: IPIV(N), IPIV_mfi(N), info_trf, info_rf, info_mfi, lwork, i
     ${real(wp)}$ :: anorm, rcond_rf, rcond_mfi
 
 #:if suffix
     call mfi_force_gpu()
 #:endif
 
-    ! Hermitian positive definite matrix
+    ! Hermitian indefinite matrix with a zero leading diagonal (forces pivoting)
     A = 0.0_wp
-    A(1,1) = 4.0_wp; A(2,2) = 3.0_wp; A(3,3) = 2.0_wp
     A(1,2) = cmplx(1.0_wp, 1.0_wp, wp); A(2,1) = cmplx(1.0_wp, -1.0_wp, wp)
-    A(1,3) = cmplx(1.0_wp, 0.0_wp, wp); A(3,1) = cmplx(1.0_wp, 0.0_wp, wp)
-    A(2,3) = cmplx(1.0_wp, -1.0_wp, wp); A(3,2) = cmplx(1.0_wp, 1.0_wp, wp)
+    A(3,3) = 1.0_wp
     anorm = maxval(sum(abs(A), dim=1))
 
     ! Factorize (f77) - the condition estimator works on the factors
@@ -42,6 +40,7 @@ subroutine test_${f77 + suffix}$
     A_fact = A
     call ${f77_trf}$('U', N, A_fact, N, IPIV, work_trf, lwork, info_trf)
     call assert(info_trf == 0, "f77 ${f77_trf}$ failed")
+    call assert(any(IPIV /= [(i, i=1,N)]), "reference did not pivot")
     deallocate(work_trf)
 
     ! Test f77 interface
@@ -59,7 +58,6 @@ subroutine test_${f77 + suffix}$
     block
         ${type(wp)}$ :: A_L(N,N), A_L_rf(N,N)
         integer :: IPIV_L(N), info_L
-        A_L = A
         A_L_rf = A
         allocate(work_trf(max(1, lwork)))
         call ${f77_trf}$('L', N, A_L_rf, N, IPIV_L, work_trf, lwork, info_trf)
