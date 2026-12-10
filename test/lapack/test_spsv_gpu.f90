@@ -178,8 +178,7 @@ subroutine test_sspsv_gpu
 
     call mfi_force_gpu()
 
-    ! Packed upper triangle of a symmetric indefinite matrix
-    ! [[2,1,0],[1,0,1],[0,1,2]]
+    ! Packed upper triangle of an indefinite matrix (Hermitian for complex types)
     AP = 0.0_wp
     AP(1) = 2.0_wp; AP(2) = cmplx(1.0_wp, 0.5_wp, wp); AP(3) = 0.0_wp
     AP(4) = 0.0_wp; AP(5) = cmplx(1.0_wp, -0.5_wp, wp); AP(6) = 2.0_wp
@@ -215,9 +214,10 @@ subroutine test_sspsv_gpu
     ! Lower triangle
     block
         real(REAL32) :: AP_L(NP), AP_L_rf(NP), B_L(N,NRHS), B_L_rf(N,NRHS)
+        ! Same matrix as the upper block, in lower packed storage
         AP_L = 0.0_wp
-        AP_L(1) = 2.0_wp; AP_L(2) = cmplx(1.0_wp, 0.5_wp, wp); AP_L(3) = 0.0_wp
-        AP_L(4) = 0.0_wp; AP_L(5) = cmplx(1.0_wp, -0.5_wp, wp); AP_L(6) = 2.0_wp
+        AP_L(1) = 2.0_wp; AP_L(3) = 0.0_wp; AP_L(4) = 0.0_wp; AP_L(6) = 2.0_wp
+        AP_L(2) = AP(2); AP_L(5) = AP(5)
         AP_L_rf = AP_L
         B_L_rf = B
         call sspsv('L', N, NRHS, AP_L_rf, IPIV_rf, B_L_rf, N, info_rf)
@@ -327,8 +327,7 @@ subroutine test_dspsv_gpu
 
     call mfi_force_gpu()
 
-    ! Packed upper triangle of a symmetric indefinite matrix
-    ! [[2,1,0],[1,0,1],[0,1,2]]
+    ! Packed upper triangle of an indefinite matrix (Hermitian for complex types)
     AP = 0.0_wp
     AP(1) = 2.0_wp; AP(2) = cmplx(1.0_wp, 0.5_wp, wp); AP(3) = 0.0_wp
     AP(4) = 0.0_wp; AP(5) = cmplx(1.0_wp, -0.5_wp, wp); AP(6) = 2.0_wp
@@ -364,9 +363,10 @@ subroutine test_dspsv_gpu
     ! Lower triangle
     block
         real(REAL64) :: AP_L(NP), AP_L_rf(NP), B_L(N,NRHS), B_L_rf(N,NRHS)
+        ! Same matrix as the upper block, in lower packed storage
         AP_L = 0.0_wp
-        AP_L(1) = 2.0_wp; AP_L(2) = cmplx(1.0_wp, 0.5_wp, wp); AP_L(3) = 0.0_wp
-        AP_L(4) = 0.0_wp; AP_L(5) = cmplx(1.0_wp, -0.5_wp, wp); AP_L(6) = 2.0_wp
+        AP_L(1) = 2.0_wp; AP_L(3) = 0.0_wp; AP_L(4) = 0.0_wp; AP_L(6) = 2.0_wp
+        AP_L(2) = AP(2); AP_L(5) = AP(5)
         AP_L_rf = AP_L
         B_L_rf = B
         call dspsv('L', N, NRHS, AP_L_rf, IPIV_rf, B_L_rf, N, info_rf)
@@ -476,8 +476,7 @@ subroutine test_cspsv_gpu
 
     call mfi_force_gpu()
 
-    ! Packed upper triangle of a symmetric indefinite matrix
-    ! [[2,1,0],[1,0,1],[0,1,2]]
+    ! Packed upper triangle of an indefinite matrix (Hermitian for complex types)
     AP = 0.0_wp
     AP(1) = 2.0_wp; AP(2) = cmplx(1.0_wp, 0.5_wp, wp); AP(3) = 0.0_wp
     AP(4) = 0.0_wp; AP(5) = cmplx(1.0_wp, -0.5_wp, wp); AP(6) = 2.0_wp
@@ -513,9 +512,10 @@ subroutine test_cspsv_gpu
     ! Lower triangle
     block
         complex(REAL32) :: AP_L(NP), AP_L_rf(NP), B_L(N,NRHS), B_L_rf(N,NRHS)
+        ! Same matrix as the upper block, in lower packed storage
         AP_L = 0.0_wp
-        AP_L(1) = 2.0_wp; AP_L(2) = cmplx(1.0_wp, 0.5_wp, wp); AP_L(3) = 0.0_wp
-        AP_L(4) = 0.0_wp; AP_L(5) = cmplx(1.0_wp, -0.5_wp, wp); AP_L(6) = 2.0_wp
+        AP_L(1) = 2.0_wp; AP_L(3) = 0.0_wp; AP_L(4) = 0.0_wp; AP_L(6) = 2.0_wp
+        AP_L(2) = conjg(AP(2)); AP_L(5) = conjg(AP(5))
         AP_L_rf = AP_L
         B_L_rf = B
         call cspsv('L', N, NRHS, AP_L_rf, IPIV_rf, B_L_rf, N, info_rf)
@@ -625,8 +625,7 @@ subroutine test_zspsv_gpu
 
     call mfi_force_gpu()
 
-    ! Packed upper triangle of a symmetric indefinite matrix
-    ! [[2,1,0],[1,0,1],[0,1,2]]
+    ! Packed upper triangle of an indefinite matrix (Hermitian for complex types)
     AP = 0.0_wp
     AP(1) = 2.0_wp; AP(2) = cmplx(1.0_wp, 0.5_wp, wp); AP(3) = 0.0_wp
     AP(4) = 0.0_wp; AP(5) = cmplx(1.0_wp, -0.5_wp, wp); AP(6) = 2.0_wp
@@ -662,9 +661,10 @@ subroutine test_zspsv_gpu
     ! Lower triangle
     block
         complex(REAL64) :: AP_L(NP), AP_L_rf(NP), B_L(N,NRHS), B_L_rf(N,NRHS)
+        ! Same matrix as the upper block, in lower packed storage
         AP_L = 0.0_wp
-        AP_L(1) = 2.0_wp; AP_L(2) = cmplx(1.0_wp, 0.5_wp, wp); AP_L(3) = 0.0_wp
-        AP_L(4) = 0.0_wp; AP_L(5) = cmplx(1.0_wp, -0.5_wp, wp); AP_L(6) = 2.0_wp
+        AP_L(1) = 2.0_wp; AP_L(3) = 0.0_wp; AP_L(4) = 0.0_wp; AP_L(6) = 2.0_wp
+        AP_L(2) = conjg(AP(2)); AP_L(5) = conjg(AP(5))
         AP_L_rf = AP_L
         B_L_rf = B
         call zspsv('L', N, NRHS, AP_L_rf, IPIV_rf, B_L_rf, N, info_rf)

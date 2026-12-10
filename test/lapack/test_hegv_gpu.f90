@@ -120,7 +120,7 @@ subroutine test_chegv_gpu
     ! Test f77 interface - workspace query
     A_in = A
     B_in = B
-    allocate(rwork(max(1, 3*N-2)))  ! hegv requires RWORK >= max(1, 3*N-2)
+    allocate(rwork(max(1, 3*N-2)))  ! complex hegv requires RWORK >= max(1, 3*N-2)
     allocate(work(1))   ! For complex workspace needed by hegv
     lwork = -1  ! Workspace query
     call chegv(itype, 'N', 'U', N, A_in, N, B_in, N, W, work, lwork, rwork, info)
@@ -141,7 +141,8 @@ subroutine test_chegv_gpu
         deallocate(work)
     else
         ! If workspace query failed, skip this test
-        deallocate(work, rwork)
+        deallocate(work)
+        deallocate(rwork)
         return
     end if
     deallocate(rwork)
@@ -194,7 +195,7 @@ subroutine test_zhegv_gpu
     ! Test f77 interface - workspace query
     A_in = A
     B_in = B
-    allocate(rwork(max(1, 3*N-2)))  ! hegv requires RWORK >= max(1, 3*N-2)
+    allocate(rwork(max(1, 3*N-2)))  ! complex hegv requires RWORK >= max(1, 3*N-2)
     allocate(work(1))   ! For complex workspace needed by hegv
     lwork = -1  ! Workspace query
     call zhegv(itype, 'N', 'U', N, A_in, N, B_in, N, W, work, lwork, rwork, info)
@@ -215,7 +216,8 @@ subroutine test_zhegv_gpu
         deallocate(work)
     else
         ! If workspace query failed, skip this test
-        deallocate(work, rwork)
+        deallocate(work)
+        deallocate(rwork)
         return
     end if
     deallocate(rwork)
