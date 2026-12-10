@@ -12,6 +12,7 @@ module f77_lapack
     use f77_lapack_getri
     use f77_lapack_getrs
     use f77_lapack_hetrf
+    use f77_lapack_hecon
     use f77_lapack_hegv
     use f77_lapack_heevd
     use f77_lapack_geev
@@ -66,6 +67,7 @@ module f77_lapack
     use f77_lapack_trtri
     use f77_lapack_trti2
     use f77_lapack_sytrf
+    use f77_lapack_sycon
     use f77_lapack_gecon
     use f77_lapack_gesv
     use f77_lapack_gtsv
