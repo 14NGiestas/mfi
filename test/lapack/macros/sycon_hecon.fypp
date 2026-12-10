@@ -1,0 +1,77 @@
+#:def sycon_hecon(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+#:set f77_trf = f77.replace('con','trf')
+#:set extra = ', iwork' if wp in ['s','d'] else ''
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f77_trf}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3
+    ${type(wp)}$ :: A(N,N), A_fact(N,N), A_mfi(N,N)
+    ${type(wp)}$ :: work(2*N)
+    ${type(wp)}$, allocatable :: work_trf(:)
+#:if wp in ['s','d']
+    integer :: iwork(N)
+#:endif
+    integer :: IPIV(N), IPIV_mfi(N), info_trf, info_rf, info_mfi, lwork, i
+    ${real(wp)}$ :: anorm, rcond_rf, rcond_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Hermitian indefinite matrix with a zero leading diagonal (forces pivoting)
+    A = 0.0_wp
+    A(1,2) = cmplx(1.0_wp, 1.0_wp, wp); A(2,1) = cmplx(1.0_wp, -1.0_wp, wp)
+    A(3,3) = 1.0_wp
+    anorm = maxval(sum(abs(A), dim=1))
+
+    ! Factorize (f77) - the condition estimator works on the factors
+    A_fact = A
+    allocate(work_trf(1))
+    lwork = -1
+    call ${f77_trf}$('U', N, A_fact, N, IPIV, work_trf, lwork, info_trf)
+    call assert(info_trf == 0, "workspace query failed for ${f77_trf}$")
+    lwork = int(real(work_trf(1), wp))
+    deallocate(work_trf)
+    allocate(work_trf(max(1, lwork)))
+    A_fact = A
+    call ${f77_trf}$('U', N, A_fact, N, IPIV, work_trf, lwork, info_trf)
+    call assert(info_trf == 0, "f77 ${f77_trf}$ failed")
+    call assert(any(IPIV /= [(i, i=1,N)]), "reference did not pivot")
+    deallocate(work_trf)
+
+    ! Test f77 interface
+    call ${f77}$('U', N, A_fact, N, IPIV, anorm, rcond_rf, work${extra}$, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface
+    A_mfi = A_fact
+    IPIV_mfi = IPIV
+    call mfi_${f77}$(A_mfi, IPIV_mfi, anorm, rcond_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
+                "different results for mfi_${f77}$")
+
+    ! Lower triangle via the generic entry point
+    block
+        ${type(wp)}$ :: A_L(N,N), A_L_rf(N,N)
+        integer :: IPIV_L(N), info_L
+        A_L_rf = A
+        allocate(work_trf(max(1, lwork)))
+        call ${f77_trf}$('L', N, A_L_rf, N, IPIV_L, work_trf, lwork, info_trf)
+        deallocate(work_trf)
+        call assert(info_trf == 0, "f77 ${f77_trf}$ failed (uplo='L')")
+        A_L = A_L_rf
+        call ${f77}$('L', N, A_L_rf, N, IPIV_L, anorm, rcond_rf, work${extra}$, info_rf)
+        call ${mfi}$(A_L, IPIV_L, anorm, rcond_mfi, uplo='L', info=info_mfi)
+        call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
+                    "uplo='L' results differ for ${mfi}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
