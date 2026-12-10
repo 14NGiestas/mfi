@@ -77,6 +77,7 @@ module f77_lapack
     use f77_lapack_hesv
     use f77_lapack_posv
     use f77_lapack_ppsv
+    use f77_lapack_pptri
     use f77_lapack_spsv
     use f77_lapack_hpsv
     use f77_lapack_ptsv
