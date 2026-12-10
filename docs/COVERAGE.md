@@ -201,6 +201,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | heev  | Hermitian eigenvalues |
 | :+1: | heevd | Hermitian eigenvalues (divide & conquer) |
 | :+1: | hegv  | Generalized Hermitian eigenproblem |
+| :+1: | sygv  | Generalized symmetric eigenproblem |
 | :+1: | heevr | Hermitian eigenvalues (relatively robust) |
 | f77 | heevx | Hermitian eigenvalues (expert) |
 | :+1: | hpev  | Hermitian packed eigenvalues |

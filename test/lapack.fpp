@@ -113,6 +113,7 @@
      ('?heevr', COMPLEX_TYPES,    heevr),                                   &
      ('?heevx', COMPLEX_TYPES,    heevx),                                   &
      ('?hegv',  COMPLEX_TYPES,    hegv),                                    &
+     ('?sygv',  REAL_TYPES,    hegv),                                    &
      ('?hetrf', COMPLEX_TYPES,    hetrf),                                   &
      ('?hecon', COMPLEX_TYPES,    sycon_hecon),                             &
      ('?org2r', REAL_TYPES,       org2r),                                   &
