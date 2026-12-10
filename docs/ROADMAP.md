@@ -87,4 +87,5 @@ implementation details and are not planned for wrapping.
 - `?pbsv` banded SPD solve driver.
 - `?ppsv` packed SPD solve driver.
 - `?spsv` packed symmetric solve driver.
+- `?hpsv` packed Hermitian solve driver.
 - `?sycon`/`?hecon` condition estimators.
