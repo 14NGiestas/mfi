@@ -585,6 +585,14 @@ Supports c, z.
 See also: <a href="../interface/mfi_hbmv.html">mfi_hbmv</a>, <a href="../interface/f77_hbmv.html#proc-chbmv">chbmv</a>, <a href="../interface/f77_hbmv.html#proc-zhbmv">zhbmv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_hecon.html'>f77_hecon</a></td>
+                 <td><a href='../module/f77_lapack_hecon.html'>f77_lapack_hecon</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for HECON.
+Supports c, z.
+See also: <a href="../interface/mfi_hecon.html">mfi_hecon</a>, <a href="../interface/f77_hecon.html#proc-checon">checon</a>, <a href="../interface/f77_hecon.html#proc-zhecon">zhecon</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_heev.html'>f77_heev</a></td>
                  <td><a href='../module/f77_lapack_heev.html'>f77_lapack_heev</a></td>
                  <td>Interface</td>
@@ -1067,6 +1075,14 @@ See also: <a href="../interface/mfi_stev.html">mfi_stev</a>, <a href="../interfa
                  <td><p>Generic old style interface for SWAP.
 Supports s, d, c, z.
 See also: <a href="../interface/mfi_swap.html">mfi_swap</a>, <a href="../interface/f77_swap.html#proc-sswap">sswap</a>, <a href="../interface/f77_swap.html#proc-dswap">dswap</a>, <a href="../interface/f77_swap.html#proc-cswap">cswap</a>, <a href="../interface/f77_swap.html#proc-zswap">zswap</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_sycon.html'>f77_sycon</a></td>
+                 <td><a href='../module/f77_lapack_sycon.html'>f77_lapack_sycon</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for SYCON.
+Supports s, d.
+See also: <a href="../interface/mfi_sycon.html">mfi_sycon</a>, <a href="../interface/f77_sycon.html#proc-ssycon">ssycon</a>, <a href="../interface/f77_sycon.html#proc-dsycon">dsycon</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_syev.html'>f77_syev</a></td>
@@ -1738,6 +1754,18 @@ symmetric/Hermitian band matrix.</p></td>
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_hbmv.html">f77_hbmv</a>.
 See also: <a href="../interface/mfi_hbmv.html">mfi_hbmv</a>, <a href="../interface/f77_hbmv.html">f77_hbmv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_checon.html'>mfi_checon</a></td>
+                 <td><a href='../module/mfi_lapack_hecon.html'>mfi_lapack_hecon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hecon.html">f77_hecon</a>.
+See also: <a href="../interface/mfi_hecon.html">mfi_hecon</a>, <a href="../interface/f77_hecon.html">f77_hecon</a>.
+Estimates the reciprocal condition number of a symmetric/Hermitian
+matrix using the factorization from <code>?sytrf</code>/<code>?hetrf</code> (<code>a</code> and <code>ipiv</code>
+are its outputs). <code>anorm</code> is the 1-norm (or infinity-norm) of the
+original matrix before factorization; <code>?sycon</code>/<code>?hecon</code> have no norm
+argument of their own.</p><a href="../proc/mfi_checon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_cheev.html'>mfi_cheev</a></td>
@@ -3050,6 +3078,18 @@ symmetric tridiagonal matrix.</p></td>
 See also: <a href="../interface/mfi_swap.html">mfi_swap</a>, <a href="../interface/f77_swap.html">f77_swap</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dsycon.html'>mfi_dsycon</a></td>
+                 <td><a href='../module/mfi_lapack_sycon.html'>mfi_lapack_sycon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sycon.html">f77_sycon</a>.
+See also: <a href="../interface/mfi_sycon.html">mfi_sycon</a>, <a href="../interface/f77_sycon.html">f77_sycon</a>.
+Estimates the reciprocal condition number of a symmetric/Hermitian
+matrix using the factorization from <code>?sytrf</code>/<code>?hetrf</code> (<code>a</code> and <code>ipiv</code>
+are its outputs). <code>anorm</code> is the 1-norm (or infinity-norm) of the
+original matrix before factorization; <code>?sycon</code>/<code>?hecon</code> have no norm
+argument of their own.</p><a href="../proc/mfi_dsycon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dsyev.html'>mfi_dsyev</a></td>
                  <td><a href='../module/mfi_lapack_syev.html'>mfi_lapack_syev</a></td>
                  <td>Subroutine</td>
@@ -3596,6 +3636,15 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_hbmv.html#proc-chbmv">chbmv</a>, <a href="../interface/f77_hbmv.html#proc-zhbmv">zhbmv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_hecon.html'>mfi_hecon</a></td>
+                 <td><a href='../module/mfi_lapack_hecon.html'>mfi_lapack_hecon</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for HECON.
+Supports c, z.
+See also:
+<a href="../interface/f77_hecon.html#proc-checon">checon</a>, <a href="../interface/f77_hecon.html#proc-zhecon">zhecon</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_heev.html'>mfi_heev</a></td>
@@ -4827,6 +4876,18 @@ symmetric tridiagonal matrix.</p></td>
 See also: <a href="../interface/mfi_swap.html">mfi_swap</a>, <a href="../interface/f77_swap.html">f77_swap</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_ssycon.html'>mfi_ssycon</a></td>
+                 <td><a href='../module/mfi_lapack_sycon.html'>mfi_lapack_sycon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sycon.html">f77_sycon</a>.
+See also: <a href="../interface/mfi_sycon.html">mfi_sycon</a>, <a href="../interface/f77_sycon.html">f77_sycon</a>.
+Estimates the reciprocal condition number of a symmetric/Hermitian
+matrix using the factorization from <code>?sytrf</code>/<code>?hetrf</code> (<code>a</code> and <code>ipiv</code>
+are its outputs). <code>anorm</code> is the 1-norm (or infinity-norm) of the
+original matrix before factorization; <code>?sycon</code>/<code>?hecon</code> have no norm
+argument of their own.</p><a href="../proc/mfi_ssycon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_ssyev.html'>mfi_ssyev</a></td>
                  <td><a href='../module/mfi_lapack_syev.html'>mfi_lapack_syev</a></td>
                  <td>Subroutine</td>
@@ -5005,6 +5066,15 @@ Solves a triangular linear system with multiple right-hand sides:</p><a href="..
 Supports s, d, c, z.
 See also:
 <a href="../interface/f77_swap.html#proc-sswap">sswap</a>, <a href="../interface/f77_swap.html#proc-dswap">dswap</a>, <a href="../interface/f77_swap.html#proc-cswap">cswap</a>, <a href="../interface/f77_swap.html#proc-zswap">zswap</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_sycon.html'>mfi_sycon</a></td>
+                 <td><a href='../module/mfi_lapack_sycon.html'>mfi_lapack_sycon</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for SYCON.
+Supports s, d.
+See also:
+<a href="../interface/f77_sycon.html#proc-ssycon">ssycon</a>, <a href="../interface/f77_sycon.html#proc-dsycon">dsycon</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_syev.html'>mfi_syev</a></td>
@@ -5652,6 +5722,18 @@ symmetric/Hermitian band matrix.</p></td>
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_hbmv.html">f77_hbmv</a>.
 See also: <a href="../interface/mfi_hbmv.html">mfi_hbmv</a>, <a href="../interface/f77_hbmv.html">f77_hbmv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zhecon.html'>mfi_zhecon</a></td>
+                 <td><a href='../module/mfi_lapack_hecon.html'>mfi_lapack_hecon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hecon.html">f77_hecon</a>.
+See also: <a href="../interface/mfi_hecon.html">mfi_hecon</a>, <a href="../interface/f77_hecon.html">f77_hecon</a>.
+Estimates the reciprocal condition number of a symmetric/Hermitian
+matrix using the factorization from <code>?sytrf</code>/<code>?hetrf</code> (<code>a</code> and <code>ipiv</code>
+are its outputs). <code>anorm</code> is the 1-norm (or infinity-norm) of the
+original matrix before factorization; <code>?sycon</code>/<code>?hecon</code> have no norm
+argument of their own.</p><a href="../proc/mfi_zhecon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zheev.html'>mfi_zheev</a></td>
