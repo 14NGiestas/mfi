@@ -71,6 +71,8 @@ module mfi_lapack
     use mfi_lapack_trtri
     use mfi_lapack_trti2
     use mfi_lapack_sytrf
+    use mfi_lapack_sytrd
+    use mfi_lapack_hetrd
     use mfi_lapack_sycon
     use mfi_lapack_gecon
     use mfi_lapack_gesv
