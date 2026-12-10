@@ -6,7 +6,6 @@
 #:else
 !> ${NAME.upper()}$ solves a symmetric indefinite system of linear equations
 !> in packed storage.
-#:endif
 !> in packed storage.
 pure subroutine ${NAME}$(uplo, n, nrhs, ap, ipiv, b, ldb, info)
     import :: ${kind(wp)}$
