@@ -87,6 +87,7 @@ implementation details and are not planned for wrapping.
 - `?pbsv` banded SPD solve driver.
 - `?ppsv` packed SPD solve driver.
 - `?pptri` packed Cholesky inverse.
+- `?pptrs` packed Cholesky solve.
 - `?sptrf` packed symmetric indefinite factorization.
 - `?sptrs` packed symmetric solve.
 - `?spsv` packed symmetric solve driver.

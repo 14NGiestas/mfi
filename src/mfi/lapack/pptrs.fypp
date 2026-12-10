@@ -1,7 +1,11 @@
 #:def pptrs(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
 !> Solves the positive definite system \( A X = B \) in packed storage
-!> using the Cholesky factors from [[mfi_pptrf]] (or [[mfi_ppsv]]).
+!> using the Cholesky factors from `?pptrf` (or [[mfi_ppsv]]).
+!>
+!> `n` is derived from `ap` (the largest `n` with `n(n+1)/2 <= size(ap)`;
+!> extra elements are ignored and `b` may have more than `n` rows). `ap` is
+!> not modified and `b` is overwritten with the solution.
 !>
 !> `info` follows the LAPACK convention; MFI's own error is `-1001`
 !> (invalid `uplo` or short `b`).
