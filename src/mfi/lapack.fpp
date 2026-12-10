@@ -137,6 +137,7 @@
     ('?posv',   DEFAULT_TYPES, posv),        &
     ('?ppsv',   DEFAULT_TYPES, ppsv),        &
     ('?spsv',   DEFAULT_TYPES, spsv),        &
+    ('?hpsv',   COMPLEX_TYPES, spsv),        &
     ('?ptsv',   DEFAULT_TYPES, ptsv),        &
     ('?pttrf',  DEFAULT_TYPES, pttrf),        &
     ('?pttrs',  DEFAULT_TYPES, pttrs),        &
