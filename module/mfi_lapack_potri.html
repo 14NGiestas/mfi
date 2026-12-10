@@ -98,7 +98,7 @@
       <div class="col">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb justify-content-end mb-0">
-                <li class="breadcrumb-item"><a href='../sourcefile/potri.f90~2.html'>potri.f90</a></li>
+                <li class="breadcrumb-item"><a href='../sourcefile/potri.f90.html'>potri.f90</a></li>
             <li class="breadcrumb-item active" aria-current="page">mfi_lapack_potri</li>
           </ol>
         </nav>
@@ -179,8 +179,8 @@
             <li class="list-group-item">
               <ul class="list-inline">
                   <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
-                  <li class="list-inline-item"><a href='f77_lapack.html'>f77_lapack</a></li>
                   <li class="list-inline-item"><a href='mfi_lapack_util.html'>mfi_lapack_util</a></li>
+                  <li class="list-inline-item"><a href='f77_lapack.html'>f77_lapack</a></li>
               </ul>
             </li>
         </ul>
@@ -210,7 +210,7 @@ See also:
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_spotri.html'>mfi_spotri</a>(a, info, uplo)  
+    public pure subroutine <a href='../proc/mfi_spotri.html'>mfi_spotri</a>(a, uplo, info)  
 
     </h3>
     
@@ -230,7 +230,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~371"></span>
+              <span class="anchor" id="variable-a~317"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -245,22 +245,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~357"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~247"></span>
+              <span class="anchor" id="variable-uplo~207"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -273,6 +258,21 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
 
             </td>
         </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~318"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+
+            </td>
+        </tr>
     </tbody>
   </table>
 
@@ -280,7 +280,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_dpotri.html'>mfi_dpotri</a>(a, info, uplo)  
+    public pure subroutine <a href='../proc/mfi_dpotri.html'>mfi_dpotri</a>(a, uplo, info)  
 
     </h3>
     
@@ -300,7 +300,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~372"></span>
+              <span class="anchor" id="variable-a~318"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -315,22 +315,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~358"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~248"></span>
+              <span class="anchor" id="variable-uplo~208"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -343,6 +328,21 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
 
             </td>
         </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~319"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+
+            </td>
+        </tr>
     </tbody>
   </table>
 
@@ -350,7 +350,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_cpotri.html'>mfi_cpotri</a>(a, info, uplo)  
+    public pure subroutine <a href='../proc/mfi_cpotri.html'>mfi_cpotri</a>(a, uplo, info)  
 
     </h3>
     
@@ -370,7 +370,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~373"></span>
+              <span class="anchor" id="variable-a~319"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -385,22 +385,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~359"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~249"></span>
+              <span class="anchor" id="variable-uplo~209"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -413,6 +398,21 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
 
             </td>
         </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~320"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+
+            </td>
+        </tr>
     </tbody>
   </table>
 
@@ -420,7 +420,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_zpotri.html'>mfi_zpotri</a>(a, info, uplo)  
+    public pure subroutine <a href='../proc/mfi_zpotri.html'>mfi_zpotri</a>(a, uplo, info)  
 
     </h3>
     
@@ -440,7 +440,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~374"></span>
+              <span class="anchor" id="variable-a~320"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -455,22 +455,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~360"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~250"></span>
+              <span class="anchor" id="variable-uplo~210"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -479,6 +464,21 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
             </td>
             <td>::</td>
             <td><strong>uplo</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~321"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
             <td>
 
             </td>
@@ -500,7 +500,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
         <section>
           <h2>Subroutines</h2>
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_spotri"></span> <h3>public pure subroutine <a href='../proc/mfi_spotri.html'>mfi_spotri</a>(a, info, uplo)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_spotri"></span> <h3>public pure subroutine <a href='../proc/mfi_spotri.html'>mfi_spotri</a>(a, uplo, info)  
 </h3></div>
     <div class="card-body">
           
@@ -520,7 +520,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~371"></span>
+              <span class="anchor" id="variable-a~317"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -535,22 +535,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~357"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~247"></span>
+              <span class="anchor" id="variable-uplo~207"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -563,6 +548,21 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
 
             </td>
         </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~318"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+
+            </td>
+        </tr>
     </tbody>
   </table>
 
@@ -571,7 +571,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dpotri"></span> <h3>public pure subroutine <a href='../proc/mfi_dpotri.html'>mfi_dpotri</a>(a, info, uplo)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dpotri"></span> <h3>public pure subroutine <a href='../proc/mfi_dpotri.html'>mfi_dpotri</a>(a, uplo, info)  
 </h3></div>
     <div class="card-body">
           
@@ -591,7 +591,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~372"></span>
+              <span class="anchor" id="variable-a~318"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -606,22 +606,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~358"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~248"></span>
+              <span class="anchor" id="variable-uplo~208"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -634,6 +619,21 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
 
             </td>
         </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~319"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+
+            </td>
+        </tr>
     </tbody>
   </table>
 
@@ -642,7 +642,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_cpotri"></span> <h3>public pure subroutine <a href='../proc/mfi_cpotri.html'>mfi_cpotri</a>(a, info, uplo)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_cpotri"></span> <h3>public pure subroutine <a href='../proc/mfi_cpotri.html'>mfi_cpotri</a>(a, uplo, info)  
 </h3></div>
     <div class="card-body">
           
@@ -662,7 +662,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~373"></span>
+              <span class="anchor" id="variable-a~319"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -677,22 +677,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~359"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~249"></span>
+              <span class="anchor" id="variable-uplo~209"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -705,6 +690,21 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
 
             </td>
         </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~320"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+
+            </td>
+        </tr>
     </tbody>
   </table>
 
@@ -713,7 +713,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zpotri"></span> <h3>public pure subroutine <a href='../proc/mfi_zpotri.html'>mfi_zpotri</a>(a, info, uplo)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zpotri"></span> <h3>public pure subroutine <a href='../proc/mfi_zpotri.html'>mfi_zpotri</a>(a, uplo, info)  
 </h3></div>
     <div class="card-body">
           
@@ -733,7 +733,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~374"></span>
+              <span class="anchor" id="variable-a~320"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -748,22 +748,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~360"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~250"></span>
+              <span class="anchor" id="variable-uplo~210"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -772,6 +757,21 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
             </td>
             <td>::</td>
             <td><strong>uplo</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~321"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
             <td>
 
             </td>

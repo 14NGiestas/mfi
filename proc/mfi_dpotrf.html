@@ -147,7 +147,7 @@
     </div>
     
     <div class="col-md-9" id='text'>
-    <h2>public pure subroutine mfi_dpotrf(a, info, uplo)  
+    <h2>public pure subroutine mfi_dpotrf(a, uplo, info)  
 </h2>
     
 
@@ -168,7 +168,7 @@ See also: <a href="../interface/mfi_potrf.html">mfi_potrf</a>, <a href="../inter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~558"></span>
+              <span class="anchor" id="variable-a~584"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -183,22 +183,7 @@ See also: <a href="../interface/mfi_potrf.html">mfi_potrf</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~529"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~350"></span>
+              <span class="anchor" id="variable-uplo~368"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -207,6 +192,21 @@ See also: <a href="../interface/mfi_potrf.html">mfi_potrf</a>, <a href="../inter
             </td>
             <td>::</td>
             <td><strong>uplo</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~562"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
             <td>
                 
             </td>

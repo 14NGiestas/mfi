@@ -171,7 +171,7 @@ See also:
 
         <h2>Module Procedures</h2>
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_spotf2"></span> <h3>public pure subroutine <a href='../proc/mfi_spotf2.html'>mfi_spotf2</a>(a, info, uplo)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_spotf2"></span> <h3>public pure subroutine <a href='../proc/mfi_spotf2.html'>mfi_spotf2</a>(a, uplo, info)  
 </h3></div>
     <div class="card-body">
           
@@ -191,7 +191,7 @@ See also: <a href="../interface/mfi_potf2.html">mfi_potf2</a>, <a href="../inter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~467"></span>
+              <span class="anchor" id="variable-a~523"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -206,22 +206,7 @@ See also: <a href="../interface/mfi_potf2.html">mfi_potf2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~433"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~303"></span>
+              <span class="anchor" id="variable-uplo~319"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -234,6 +219,21 @@ See also: <a href="../interface/mfi_potf2.html">mfi_potf2</a>, <a href="../inter
 
             </td>
         </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~489"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+
+            </td>
+        </tr>
     </tbody>
   </table>
 
@@ -242,7 +242,7 @@ See also: <a href="../interface/mfi_potf2.html">mfi_potf2</a>, <a href="../inter
   </div>
 
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dpotf2"></span> <h3>public pure subroutine <a href='../proc/mfi_dpotf2.html'>mfi_dpotf2</a>(a, info, uplo)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dpotf2"></span> <h3>public pure subroutine <a href='../proc/mfi_dpotf2.html'>mfi_dpotf2</a>(a, uplo, info)  
 </h3></div>
     <div class="card-body">
           
@@ -262,7 +262,7 @@ See also: <a href="../interface/mfi_potf2.html">mfi_potf2</a>, <a href="../inter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~468"></span>
+              <span class="anchor" id="variable-a~524"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -277,22 +277,7 @@ See also: <a href="../interface/mfi_potf2.html">mfi_potf2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~434"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~304"></span>
+              <span class="anchor" id="variable-uplo~320"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -305,6 +290,21 @@ See also: <a href="../interface/mfi_potf2.html">mfi_potf2</a>, <a href="../inter
 
             </td>
         </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~490"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+
+            </td>
+        </tr>
     </tbody>
   </table>
 
@@ -313,7 +313,7 @@ See also: <a href="../interface/mfi_potf2.html">mfi_potf2</a>, <a href="../inter
   </div>
 
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_cpotf2"></span> <h3>public pure subroutine <a href='../proc/mfi_cpotf2.html'>mfi_cpotf2</a>(a, info, uplo)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_cpotf2"></span> <h3>public pure subroutine <a href='../proc/mfi_cpotf2.html'>mfi_cpotf2</a>(a, uplo, info)  
 </h3></div>
     <div class="card-body">
           
@@ -333,7 +333,7 @@ See also: <a href="../interface/mfi_potf2.html">mfi_potf2</a>, <a href="../inter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~469"></span>
+              <span class="anchor" id="variable-a~525"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -348,22 +348,7 @@ See also: <a href="../interface/mfi_potf2.html">mfi_potf2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~435"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~305"></span>
+              <span class="anchor" id="variable-uplo~321"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -376,6 +361,21 @@ See also: <a href="../interface/mfi_potf2.html">mfi_potf2</a>, <a href="../inter
 
             </td>
         </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~491"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+
+            </td>
+        </tr>
     </tbody>
   </table>
 
@@ -384,7 +384,7 @@ See also: <a href="../interface/mfi_potf2.html">mfi_potf2</a>, <a href="../inter
   </div>
 
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zpotf2"></span> <h3>public pure subroutine <a href='../proc/mfi_zpotf2.html'>mfi_zpotf2</a>(a, info, uplo)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zpotf2"></span> <h3>public pure subroutine <a href='../proc/mfi_zpotf2.html'>mfi_zpotf2</a>(a, uplo, info)  
 </h3></div>
     <div class="card-body">
           
@@ -404,7 +404,7 @@ See also: <a href="../interface/mfi_potf2.html">mfi_potf2</a>, <a href="../inter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~470"></span>
+              <span class="anchor" id="variable-a~526"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -419,22 +419,7 @@ See also: <a href="../interface/mfi_potf2.html">mfi_potf2</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~436"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~306"></span>
+              <span class="anchor" id="variable-uplo~322"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -443,6 +428,21 @@ See also: <a href="../interface/mfi_potf2.html">mfi_potf2</a>, <a href="../inter
             </td>
             <td>::</td>
             <td><strong>uplo</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~492"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
             <td>
 
             </td>

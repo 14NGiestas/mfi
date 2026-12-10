@@ -98,7 +98,7 @@
       <div class="col">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb justify-content-end mb-0">
-                <li class="breadcrumb-item"><a href='../sourcefile/potri.f90~2.html'>potri.f90</a></li>
+                <li class="breadcrumb-item"><a href='../sourcefile/potri.f90.html'>potri.f90</a></li>
                 <li class="breadcrumb-item"><a href='../module/mfi_lapack_potri.html'>mfi_lapack_potri</a></li>
             <li class="breadcrumb-item active" aria-current="page">mfi_spotri</li>
           </ol>
@@ -147,7 +147,7 @@
     </div>
     
     <div class="col-md-9" id='text'>
-    <h2>public pure subroutine mfi_spotri(a, info, uplo)  
+    <h2>public pure subroutine mfi_spotri(a, uplo, info)  
 </h2>
     
 
@@ -168,7 +168,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~371"></span>
+              <span class="anchor" id="variable-a~317"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -183,22 +183,7 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~357"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~247"></span>
+              <span class="anchor" id="variable-uplo~207"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -207,6 +192,21 @@ See also: <a href="../interface/mfi_potri.html">mfi_potri</a>, <a href="../inter
             </td>
             <td>::</td>
             <td><strong>uplo</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~318"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
             <td>
                 
             </td>

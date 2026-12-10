@@ -1480,7 +1480,8 @@ See also: <a href="../interface/mfi_gbsv.html">mfi_gbsv</a>, <a href="../interfa
 Solves the general banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the band
 storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code> columns;
 <code>kl</code> defaults to <code>(ldab-1)/3</code> and <code>ku</code> to <code>ldab-2*kl-1</code> (as in
-<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional.</p><a href="../proc/mfi_cgbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional, follows <code>kl</code>/<code>ku</code> so <code>b</code> can
+always be passed positionally, and receives the pivots.</p><a href="../proc/mfi_cgbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_cgbtrf.html'>mfi_cgbtrf</a></td>
@@ -2501,7 +2502,8 @@ See also: <a href="../interface/mfi_gbsv.html">mfi_gbsv</a>, <a href="../interfa
 Solves the general banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the band
 storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code> columns;
 <code>kl</code> defaults to <code>(ldab-1)/3</code> and <code>ku</code> to <code>ldab-2*kl-1</code> (as in
-<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional.</p><a href="../proc/mfi_dgbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional, follows <code>kl</code>/<code>ku</code> so <code>b</code> can
+always be passed positionally, and receives the pivots.</p><a href="../proc/mfi_dgbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dgbtrf.html'>mfi_dgbtrf</a></td>
@@ -4326,7 +4328,8 @@ See also: <a href="../interface/mfi_gbsv.html">mfi_gbsv</a>, <a href="../interfa
 Solves the general banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the band
 storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code> columns;
 <code>kl</code> defaults to <code>(ldab-1)/3</code> and <code>ku</code> to <code>ldab-2*kl-1</code> (as in
-<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional.</p><a href="../proc/mfi_sgbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional, follows <code>kl</code>/<code>ku</code> so <code>b</code> can
+always be passed positionally, and receives the pivots.</p><a href="../proc/mfi_sgbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sgbtrf.html'>mfi_sgbtrf</a></td>
@@ -5568,7 +5571,8 @@ See also: <a href="../interface/mfi_gbsv.html">mfi_gbsv</a>, <a href="../interfa
 Solves the general banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the band
 storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code> columns;
 <code>kl</code> defaults to <code>(ldab-1)/3</code> and <code>ku</code> to <code>ldab-2*kl-1</code> (as in
-<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional.</p><a href="../proc/mfi_zgbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional, follows <code>kl</code>/<code>ku</code> so <code>b</code> can
+always be passed positionally, and receives the pivots.</p><a href="../proc/mfi_zgbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zgbtrf.html'>mfi_zgbtrf</a></td>

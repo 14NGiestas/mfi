@@ -19,7 +19,7 @@ contains
 
 !> Modern interface for [[f77_potf2:f77_potf2]].
 !> See also: [[mfi_potf2]], [[f77_potf2]].
-pure subroutine mfi_spotf2(a, info, uplo)
+pure subroutine mfi_spotf2(a, uplo, info)
     integer, parameter :: wp = REAL32
     real(REAL32), intent(inout) :: a(:,:)
     character, intent(in), optional :: uplo
@@ -43,7 +43,7 @@ pure subroutine mfi_spotf2(a, info, uplo)
 end subroutine
 !> Modern interface for [[f77_potf2:f77_potf2]].
 !> See also: [[mfi_potf2]], [[f77_potf2]].
-pure subroutine mfi_dpotf2(a, info, uplo)
+pure subroutine mfi_dpotf2(a, uplo, info)
     integer, parameter :: wp = REAL64
     real(REAL64), intent(inout) :: a(:,:)
     character, intent(in), optional :: uplo
@@ -67,7 +67,7 @@ pure subroutine mfi_dpotf2(a, info, uplo)
 end subroutine
 !> Modern interface for [[f77_potf2:f77_potf2]].
 !> See also: [[mfi_potf2]], [[f77_potf2]].
-pure subroutine mfi_cpotf2(a, info, uplo)
+pure subroutine mfi_cpotf2(a, uplo, info)
     integer, parameter :: wp = REAL32
     complex(REAL32), intent(inout) :: a(:,:)
     character, intent(in), optional :: uplo
@@ -91,7 +91,7 @@ pure subroutine mfi_cpotf2(a, info, uplo)
 end subroutine
 !> Modern interface for [[f77_potf2:f77_potf2]].
 !> See also: [[mfi_potf2]], [[f77_potf2]].
-pure subroutine mfi_zpotf2(a, info, uplo)
+pure subroutine mfi_zpotf2(a, uplo, info)
     integer, parameter :: wp = REAL64
     complex(REAL64), intent(inout) :: a(:,:)
     character, intent(in), optional :: uplo

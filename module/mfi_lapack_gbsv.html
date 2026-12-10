@@ -98,7 +98,7 @@
       <div class="col">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb justify-content-end mb-0">
-                <li class="breadcrumb-item"><a href='../sourcefile/gbsv.f90.html'>gbsv.f90</a></li>
+                <li class="breadcrumb-item"><a href='../sourcefile/gbsv.f90~2.html'>gbsv.f90</a></li>
             <li class="breadcrumb-item active" aria-current="page">mfi_lapack_gbsv</li>
           </ol>
         </nav>
@@ -179,8 +179,8 @@
             <li class="list-group-item">
               <ul class="list-inline">
                   <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
-                  <li class="list-inline-item"><a href='f77_lapack.html'>f77_lapack</a></li>
                   <li class="list-inline-item"><a href='mfi_lapack_util.html'>mfi_lapack_util</a></li>
+                  <li class="list-inline-item"><a href='f77_lapack.html'>f77_lapack</a></li>
               </ul>
             </li>
         </ul>
@@ -210,7 +210,7 @@ See also:
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_sgbsv.html'>mfi_sgbsv</a>(ab, ipiv, b, kl, ku, info)  
+    public pure subroutine <a href='../proc/mfi_sgbsv.html'>mfi_sgbsv</a>(ab, b, kl, ku, ipiv, info)  
 
     </h3>
     
@@ -219,7 +219,8 @@ See also: <a href="../interface/mfi_gbsv.html">mfi_gbsv</a>, <a href="../interfa
 Solves the general banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the band
 storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code> columns;
 <code>kl</code> defaults to <code>(ldab-1)/3</code> and <code>ku</code> to <code>ldab-2*kl-1</code> (as in
-<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional.</p>
+<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional, follows <code>kl</code>/<code>ku</code> so <code>b</code> can
+always be passed positionally, and receives the pivots.</p>
 <p><code>info</code> follows the LAPACK convention (<code>&gt; 0</code>: U(i,i) is exactly zero);
 MFI's own errors are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid
 sizes or <code>ipiv</code>/<code>b</code> too short).</p>
@@ -237,7 +238,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~9"></span>
+              <span class="anchor" id="variable-ab~33"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -252,22 +253,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~59"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-b~101"></span>
+              <span class="anchor" id="variable-b~179"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -282,7 +268,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~13"></span>
+              <span class="anchor" id="variable-kl~17"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -297,7 +283,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~13"></span>
+              <span class="anchor" id="variable-ku~17"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -312,7 +298,22 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~197"></span>
+              <span class="anchor" id="variable-ipiv~63"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~332"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -332,7 +333,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_dgbsv.html'>mfi_dgbsv</a>(ab, ipiv, b, kl, ku, info)  
+    public pure subroutine <a href='../proc/mfi_dgbsv.html'>mfi_dgbsv</a>(ab, b, kl, ku, ipiv, info)  
 
     </h3>
     
@@ -341,7 +342,8 @@ See also: <a href="../interface/mfi_gbsv.html">mfi_gbsv</a>, <a href="../interfa
 Solves the general banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the band
 storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code> columns;
 <code>kl</code> defaults to <code>(ldab-1)/3</code> and <code>ku</code> to <code>ldab-2*kl-1</code> (as in
-<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional.</p>
+<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional, follows <code>kl</code>/<code>ku</code> so <code>b</code> can
+always be passed positionally, and receives the pivots.</p>
 <p><code>info</code> follows the LAPACK convention (<code>&gt; 0</code>: U(i,i) is exactly zero);
 MFI's own errors are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid
 sizes or <code>ipiv</code>/<code>b</code> too short).</p>
@@ -359,7 +361,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~10"></span>
+              <span class="anchor" id="variable-ab~34"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -374,22 +376,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~60"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-b~102"></span>
+              <span class="anchor" id="variable-b~180"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -404,7 +391,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~14"></span>
+              <span class="anchor" id="variable-kl~18"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -419,7 +406,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~14"></span>
+              <span class="anchor" id="variable-ku~18"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -434,7 +421,22 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~198"></span>
+              <span class="anchor" id="variable-ipiv~64"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~333"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -454,7 +456,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_cgbsv.html'>mfi_cgbsv</a>(ab, ipiv, b, kl, ku, info)  
+    public pure subroutine <a href='../proc/mfi_cgbsv.html'>mfi_cgbsv</a>(ab, b, kl, ku, ipiv, info)  
 
     </h3>
     
@@ -463,7 +465,8 @@ See also: <a href="../interface/mfi_gbsv.html">mfi_gbsv</a>, <a href="../interfa
 Solves the general banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the band
 storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code> columns;
 <code>kl</code> defaults to <code>(ldab-1)/3</code> and <code>ku</code> to <code>ldab-2*kl-1</code> (as in
-<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional.</p>
+<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional, follows <code>kl</code>/<code>ku</code> so <code>b</code> can
+always be passed positionally, and receives the pivots.</p>
 <p><code>info</code> follows the LAPACK convention (<code>&gt; 0</code>: U(i,i) is exactly zero);
 MFI's own errors are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid
 sizes or <code>ipiv</code>/<code>b</code> too short).</p>
@@ -481,7 +484,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~11"></span>
+              <span class="anchor" id="variable-ab~35"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -496,22 +499,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~61"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-b~103"></span>
+              <span class="anchor" id="variable-b~181"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -526,7 +514,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~15"></span>
+              <span class="anchor" id="variable-kl~19"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -541,7 +529,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~15"></span>
+              <span class="anchor" id="variable-ku~19"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -556,7 +544,22 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~199"></span>
+              <span class="anchor" id="variable-ipiv~65"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~334"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -576,7 +579,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_zgbsv.html'>mfi_zgbsv</a>(ab, ipiv, b, kl, ku, info)  
+    public pure subroutine <a href='../proc/mfi_zgbsv.html'>mfi_zgbsv</a>(ab, b, kl, ku, ipiv, info)  
 
     </h3>
     
@@ -585,7 +588,8 @@ See also: <a href="../interface/mfi_gbsv.html">mfi_gbsv</a>, <a href="../interfa
 Solves the general banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the band
 storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code> columns;
 <code>kl</code> defaults to <code>(ldab-1)/3</code> and <code>ku</code> to <code>ldab-2*kl-1</code> (as in
-<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional.</p>
+<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional, follows <code>kl</code>/<code>ku</code> so <code>b</code> can
+always be passed positionally, and receives the pivots.</p>
 <p><code>info</code> follows the LAPACK convention (<code>&gt; 0</code>: U(i,i) is exactly zero);
 MFI's own errors are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid
 sizes or <code>ipiv</code>/<code>b</code> too short).</p>
@@ -603,7 +607,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~12"></span>
+              <span class="anchor" id="variable-ab~36"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -618,22 +622,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~62"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-b~104"></span>
+              <span class="anchor" id="variable-b~182"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -648,7 +637,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~16"></span>
+              <span class="anchor" id="variable-kl~20"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -663,7 +652,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~16"></span>
+              <span class="anchor" id="variable-ku~20"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -678,7 +667,22 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~200"></span>
+              <span class="anchor" id="variable-ipiv~66"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~335"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -708,7 +712,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         <section>
           <h2>Subroutines</h2>
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_sgbsv"></span> <h3>public pure subroutine <a href='../proc/mfi_sgbsv.html'>mfi_sgbsv</a>(ab, ipiv, b, kl, ku, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_sgbsv"></span> <h3>public pure subroutine <a href='../proc/mfi_sgbsv.html'>mfi_sgbsv</a>(ab, b, kl, ku, ipiv, info)  
 </h3></div>
     <div class="card-body">
           
@@ -717,7 +721,8 @@ See also: <a href="../interface/mfi_gbsv.html">mfi_gbsv</a>, <a href="../interfa
 Solves the general banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the band
 storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code> columns;
 <code>kl</code> defaults to <code>(ldab-1)/3</code> and <code>ku</code> to <code>ldab-2*kl-1</code> (as in
-<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional.</p><a href="../proc/mfi_sgbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional, follows <code>kl</code>/<code>ku</code> so <code>b</code> can
+always be passed positionally, and receives the pivots.</p><a href="../proc/mfi_sgbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -732,7 +737,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~9"></span>
+              <span class="anchor" id="variable-ab~33"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -747,22 +752,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~59"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-b~101"></span>
+              <span class="anchor" id="variable-b~179"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -777,7 +767,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~13"></span>
+              <span class="anchor" id="variable-kl~17"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -792,7 +782,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~13"></span>
+              <span class="anchor" id="variable-ku~17"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -807,7 +797,22 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~197"></span>
+              <span class="anchor" id="variable-ipiv~63"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~332"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -828,7 +833,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dgbsv"></span> <h3>public pure subroutine <a href='../proc/mfi_dgbsv.html'>mfi_dgbsv</a>(ab, ipiv, b, kl, ku, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dgbsv"></span> <h3>public pure subroutine <a href='../proc/mfi_dgbsv.html'>mfi_dgbsv</a>(ab, b, kl, ku, ipiv, info)  
 </h3></div>
     <div class="card-body">
           
@@ -837,7 +842,8 @@ See also: <a href="../interface/mfi_gbsv.html">mfi_gbsv</a>, <a href="../interfa
 Solves the general banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the band
 storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code> columns;
 <code>kl</code> defaults to <code>(ldab-1)/3</code> and <code>ku</code> to <code>ldab-2*kl-1</code> (as in
-<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional.</p><a href="../proc/mfi_dgbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional, follows <code>kl</code>/<code>ku</code> so <code>b</code> can
+always be passed positionally, and receives the pivots.</p><a href="../proc/mfi_dgbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -852,7 +858,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~10"></span>
+              <span class="anchor" id="variable-ab~34"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -867,22 +873,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~60"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-b~102"></span>
+              <span class="anchor" id="variable-b~180"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -897,7 +888,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~14"></span>
+              <span class="anchor" id="variable-kl~18"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -912,7 +903,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~14"></span>
+              <span class="anchor" id="variable-ku~18"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -927,7 +918,22 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~198"></span>
+              <span class="anchor" id="variable-ipiv~64"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~333"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -948,7 +954,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_cgbsv"></span> <h3>public pure subroutine <a href='../proc/mfi_cgbsv.html'>mfi_cgbsv</a>(ab, ipiv, b, kl, ku, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_cgbsv"></span> <h3>public pure subroutine <a href='../proc/mfi_cgbsv.html'>mfi_cgbsv</a>(ab, b, kl, ku, ipiv, info)  
 </h3></div>
     <div class="card-body">
           
@@ -957,7 +963,8 @@ See also: <a href="../interface/mfi_gbsv.html">mfi_gbsv</a>, <a href="../interfa
 Solves the general banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the band
 storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code> columns;
 <code>kl</code> defaults to <code>(ldab-1)/3</code> and <code>ku</code> to <code>ldab-2*kl-1</code> (as in
-<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional.</p><a href="../proc/mfi_cgbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional, follows <code>kl</code>/<code>ku</code> so <code>b</code> can
+always be passed positionally, and receives the pivots.</p><a href="../proc/mfi_cgbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -972,7 +979,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~11"></span>
+              <span class="anchor" id="variable-ab~35"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -987,22 +994,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~61"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-b~103"></span>
+              <span class="anchor" id="variable-b~181"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -1017,7 +1009,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~15"></span>
+              <span class="anchor" id="variable-kl~19"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1032,7 +1024,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~15"></span>
+              <span class="anchor" id="variable-ku~19"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1047,7 +1039,22 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~199"></span>
+              <span class="anchor" id="variable-ipiv~65"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~334"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -1068,7 +1075,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zgbsv"></span> <h3>public pure subroutine <a href='../proc/mfi_zgbsv.html'>mfi_zgbsv</a>(ab, ipiv, b, kl, ku, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zgbsv"></span> <h3>public pure subroutine <a href='../proc/mfi_zgbsv.html'>mfi_zgbsv</a>(ab, b, kl, ku, ipiv, info)  
 </h3></div>
     <div class="card-body">
           
@@ -1077,7 +1084,8 @@ See also: <a href="../interface/mfi_gbsv.html">mfi_gbsv</a>, <a href="../interfa
 Solves the general banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the band
 storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code> columns;
 <code>kl</code> defaults to <code>(ldab-1)/3</code> and <code>ku</code> to <code>ldab-2*kl-1</code> (as in
-<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional.</p><a href="../proc/mfi_zgbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional, follows <code>kl</code>/<code>ku</code> so <code>b</code> can
+always be passed positionally, and receives the pivots.</p><a href="../proc/mfi_zgbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -1092,7 +1100,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~12"></span>
+              <span class="anchor" id="variable-ab~36"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -1107,22 +1115,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~62"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-b~104"></span>
+              <span class="anchor" id="variable-b~182"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -1137,7 +1130,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~16"></span>
+              <span class="anchor" id="variable-kl~20"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1152,7 +1145,7 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~16"></span>
+              <span class="anchor" id="variable-ku~20"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1167,7 +1160,22 @@ storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~200"></span>
+              <span class="anchor" id="variable-ipiv~66"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~335"></span>
               integer,
             </td>
 <td>intent(out),</td>

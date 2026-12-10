@@ -98,7 +98,7 @@
       <div class="col">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb justify-content-end mb-0">
-                <li class="breadcrumb-item"><a href='../sourcefile/gbsv.f90.html'>gbsv.f90</a></li>
+                <li class="breadcrumb-item"><a href='../sourcefile/gbsv.f90~2.html'>gbsv.f90</a></li>
                 <li class="breadcrumb-item"><a href='../module/mfi_lapack_gbsv.html'>mfi_lapack_gbsv</a></li>
             <li class="breadcrumb-item active" aria-current="page">mfi_dgbsv</li>
           </ol>
@@ -147,7 +147,7 @@
     </div>
     
     <div class="col-md-9" id='text'>
-    <h2>public pure subroutine mfi_dgbsv(ab, ipiv, b, kl, ku, info)  
+    <h2>public pure subroutine mfi_dgbsv(ab, b, kl, ku, ipiv, info)  
 </h2>
     
 
@@ -156,7 +156,8 @@ See also: <a href="../interface/mfi_gbsv.html">mfi_gbsv</a>, <a href="../interfa
 Solves the general banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the band
 storage with at least <code>2*kl+ku+1</code> rows and <code>n = size(ab,2)</code> columns;
 <code>kl</code> defaults to <code>(ldab-1)/3</code> and <code>ku</code> to <code>ldab-2*kl-1</code> (as in
-<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional.</p>
+<a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>). <code>ipiv</code> is optional, follows <code>kl</code>/<code>ku</code> so <code>b</code> can
+always be passed positionally, and receives the pivots.</p>
 <p><code>info</code> follows the LAPACK convention (<code>&gt; 0</code>: U(i,i) is exactly zero);
 MFI's own errors are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid
 sizes or <code>ipiv</code>/<code>b</code> too short).</p>
@@ -175,7 +176,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~10"></span>
+              <span class="anchor" id="variable-ab~34"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -190,22 +191,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~60"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-b~102"></span>
+              <span class="anchor" id="variable-b~180"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -220,7 +206,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~14"></span>
+              <span class="anchor" id="variable-kl~18"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -235,7 +221,7 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~14"></span>
+              <span class="anchor" id="variable-ku~18"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -250,7 +236,22 @@ sizes or <code>ipiv</code>/<code>b</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~198"></span>
+              <span class="anchor" id="variable-ipiv~64"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~333"></span>
               integer,
             </td>
 <td>intent(out),</td>
