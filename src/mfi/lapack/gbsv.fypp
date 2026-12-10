@@ -3,7 +3,8 @@
 !> Solves the general banded system \( A X = B \). `ab` is the band
 !> storage with at least `2*kl+ku+1` rows and `n = size(ab,2)` columns;
 !> `kl` defaults to `(ldab-1)/3` and `ku` to `ldab-2*kl-1` (as in
-!> [[mfi_gbtrf]]). `ipiv` is optional.
+!> [[mfi_gbtrf]]). `ipiv` is optional, follows `kl`/`ku` so `b` can
+!> always be passed positionally, and receives the pivots.
 !>
 !> `info` follows the LAPACK convention (`> 0`: U(i,i) is exactly zero);
 !> MFI's own errors are `-1000` (allocation failure) and `-1001` (invalid
