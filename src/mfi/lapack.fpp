@@ -21,6 +21,7 @@
 #:include "src/mfi/lapack/heevx.fypp"
 #:include "src/mfi/lapack/potrf_potri.fypp"
 #:include "src/mfi/lapack/pbtrf.fypp"
+#:include "src/mfi/lapack/pbcon.fypp"
 #:include "src/mfi/lapack/pbtrs.fypp"
 #:include "src/mfi/lapack/pbsv.fypp"
 #:include "src/mfi/lapack/gbtrf.fypp"
@@ -116,6 +117,7 @@
     ('?unmr2',  COMPLEX_TYPES, ormr2),       &
     ('?potrf',  DEFAULT_TYPES, potrf_potri), &
     ('?pbtrf',  DEFAULT_TYPES, pbtrf),       &
+    ('?pbcon',  DEFAULT_TYPES, pbcon),       &
     ('?pbtrs',  DEFAULT_TYPES, pbtrs),       &
     ('?pbsv',  DEFAULT_TYPES, pbsv),         &
     ('?gbtrf',  DEFAULT_TYPES, gbtrf),       &
