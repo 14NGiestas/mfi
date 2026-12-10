@@ -8,7 +8,7 @@
 !> `info` follows the LAPACK convention (`> 0`: U(i,i) is exactly zero);
 !> MFI's own errors are `-1000` (allocation failure) and `-1001` (invalid
 !> sizes or `ipiv`/`b` too short).
-pure subroutine ${MFI_NAME}$(ab, ipiv, b, kl, ku, info)
+pure subroutine ${MFI_NAME}$(ab, b, kl, ku, ipiv, info)
 @:args(${type(wp)}$, inout, ab(:,:))
 @:args(${type(wp)}$, inout, b(:,:))
     integer, intent(out), optional, target :: ipiv(:)
