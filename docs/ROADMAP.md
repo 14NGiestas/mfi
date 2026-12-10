@@ -81,6 +81,7 @@ implementation details and are not planned for wrapping.
 - `?gttrs` tridiagonal LU solve.
 - `?pbtrf` banded Cholesky factorization.
 - `?pbtrs` banded Cholesky solve.
+- `?pbcon` banded Cholesky condition estimate.
 - `?gbtrf` banded LU factorization.
 - `?gbtrs` banded LU solve.
 - `?gbsv` banded linear solve driver.

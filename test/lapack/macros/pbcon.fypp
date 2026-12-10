@@ -1,5 +1,6 @@
 #:def pbcon(f77,f90,mfi,pfxs,suffix='')
 #:set wp = pfxs[0]
+#:set nw = 2 if wp in ['c','z'] else 3
 subroutine test_${f77 + suffix}$
     use f77_lapack, only: ${f77}$, ${wp}$pbtrf
     use mfi_blas
@@ -8,7 +9,7 @@ subroutine test_${f77 + suffix}$
     integer, parameter :: wp = ${kind(wp)}$
     integer, parameter :: N = 4, KD = 1
     ${type(wp)}$ :: A(N,N), AB(KD+1,N), AB_f(KD+1,N)
-    ${type(wp)}$ :: work(3*N)
+    ${type(wp)}$ :: work(${nw}$*N)
 #:if wp in ['c','z']
     ${real(wp)}$ :: rwork(N)
 #:else
@@ -25,8 +26,13 @@ subroutine test_${f77 + suffix}$
     A = 0.0_wp
     do i = 1, N
         A(i,i) = 4.0_wp
+#:if wp in ['c','z']
         if (i < N) A(i,i+1) = -cmplx(1.0_wp, 0.5_wp, wp)
         if (i < N) A(i+1,i) = -cmplx(1.0_wp, -0.5_wp, wp)
+#:else
+        if (i < N) A(i,i+1) = -1.0_wp
+        if (i < N) A(i+1,i) = -1.0_wp
+#:endif
     end do
     anorm = maxval(sum(abs(A), dim=1))
 
@@ -49,6 +55,7 @@ subroutine test_${f77 + suffix}$
     call ${f77}$('U', N, KD, AB_f, KD+1, anorm, rcond_rf, work, iwork, info_rf)
 #:endif
     call assert(info_rf == 0, "f77 ${f77}$ failed")
+    call assert(rcond_rf > 0.0_wp .and. rcond_rf <= 1.0_wp, "unexpected rcond from f77 ${f77}$")
 
     ! Test mfi interface
     call mfi_${f77}$(AB_f, anorm, rcond_mfi, info=info_mfi)
@@ -60,7 +67,13 @@ subroutine test_${f77 + suffix}$
         ${type(wp)}$ :: AB_L(KD+1,N)
         AB_L = 0.0_wp
         AB_L(1,:) = 4.0_wp
+#:if wp in ['c','z']
         AB_L(2,1:N-1) = -cmplx(1.0_wp, -0.5_wp, wp)
+#:else
+        AB_L(2,1:N-1) = -1.0_wp
+#:endif
+        call ${wp}$pbtrf('L', N, KD, AB_L, KD+1, info)
+        call assert(info == 0, "f77 ${wp}$pbtrf failed (uplo='L')")
 #:if wp in ['c','z']
         call ${f77}$('L', N, KD, AB_L, KD+1, anorm, rcond_rf, work, rwork, info_rf)
 #:else
@@ -77,7 +90,7 @@ subroutine test_${f77 + suffix}$
         ${type(wp)}$ :: AB0(KD+1,0)
         integer :: info0
         call mfi_${f77}$(AB0, 0.0_wp, rcond_mfi, info=info0)
-        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+        call assert(info0 == 0 .and. rcond_mfi == 1.0_wp, "n=0 should succeed for mfi_${f77}$")
     end block
 
 #:if suffix
