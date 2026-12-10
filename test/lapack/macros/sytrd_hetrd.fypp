@@ -1,0 +1,71 @@
+#:def sytrd_hetrd(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3
+    ${type(wp)}$ :: A(N,N), A_rf(N,N), A_in(N,N)
+    ${type(wp)}$ :: TAU(N), TAU_rf(N), TAU_mfi(N)
+    ${real(wp)}$ :: D(N), D_rf(N), D_mfi(N), E(N-1), E_rf(N-1), E_mfi(N-1)
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: info, info_rf, info_mfi, lwork
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Symmetric/Hermitian matrix
+    A = reshape([4.0_wp, 1.0_wp, 1.0_wp, &
+                 1.0_wp, 3.0_wp, 2.0_wp, &
+                 1.0_wp, 2.0_wp, 5.0_wp], [N,N])
+
+    ! Test f77 interface - workspace query and actual call
+    A_in = A
+    allocate(work(1))
+    lwork = -1
+    call ${f77}$('U', N, A_in, N, D, E, TAU, work, lwork, info)
+    call assert(info == 0, "workspace query failed for ${f77}$")
+    lwork = int(real(work(1), wp))
+    deallocate(work)
+    allocate(work(max(1, lwork)))
+    A_in = A
+    call ${f77}$('U', N, A_in, N, D_rf, E_rf, TAU_rf, work, lwork, info_rf)
+    A_rf = A_in
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    deallocate(work)
+
+    ! Test mfi interface (tau present)
+    A_in = A
+    call mfi_${f77}$(A_in, D_mfi, E_mfi, tau=TAU_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(D_mfi - D_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(E_mfi - E_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(TAU_mfi - TAU_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry, tau omitted
+    A_in = A
+    call ${mfi}$(A_in, D_mfi, E_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(D_mfi - D_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$ without tau")
+
+    ! Short d/e must be rejected
+    block
+        ${real(wp)}$ :: D_short(1), E_short(0)
+        integer :: info0
+        D_short = 0.0_wp
+        A_in = A
+        call mfi_${f77}$(A_in, D_short, E_short, info=info0)
+        call assert(info0 == -1001, "short d/e not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

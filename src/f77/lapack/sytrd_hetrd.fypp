@@ -1,0 +1,13 @@
+#:def sytrd_hetrd(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ reduces a symmetric/Hermitian matrix to tridiagonal form.
+pure subroutine ${NAME}$(uplo, n, a, lda, d, e, tau, work, lwork, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo)
+@:args(${type(wp)}$, inout, a(lda,*), tau(*), work(*))
+@:args(${real(wp)}$, out, d(*), e(*))
+@:args(integer, out, info)
+@:args(integer, in, n, lda, lwork)
+end subroutine
+#:enddef
