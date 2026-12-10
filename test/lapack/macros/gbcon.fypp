@@ -1,0 +1,127 @@
+#:def gbcon(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+#:set nw = 2 if wp in ['c','z'] else 3
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$, ${wp}$gbtrf
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 5, KL = 1, KU = 1, LDAB = 2*KL+KU+1
+    ${type(wp)}$ :: F(N,N), AB(LDAB,N), AB_f(LDAB,N)
+    ${type(wp)}$ :: work(${nw}$*N)
+#:if wp in ['c','z']
+    ${real(wp)}$ :: rwork(N)
+#:else
+    integer :: iwork(N)
+#:endif
+    integer :: IPIV(N), info, info_rf, info_mfi, i, j
+    ${real(wp)}$ :: anorm, anorm1, rcond_rf, rcond_mfi, rcond1_rf
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Full symmetric positive definite matrix with dominant diagonal
+    F = 0.0_wp
+    do i = 1, N
+        F(i,i) = 100.0_wp
+        if (i < N) then
+#:if wp in ['c','z']
+            F(i,i+1) = cmplx(real(i, wp), 0.5_wp, wp)
+            F(i+1,i) = cmplx(-real(i, wp)**2, -0.5_wp, wp)
+#:else
+            F(i,i+1) = real(i, wp)
+            F(i+1,i) = -real(i, wp)**2
+#:endif
+        end if
+    end do
+    anorm1 = maxval(sum(abs(F), dim=1))
+    anorm = anorm1
+
+    ! Band storage of F
+    AB = 0.0_wp
+    do j = 1, N
+        do i = max(1,j-KU), min(N,j+KL)
+            AB(KL+KU+1+i-j, j) = F(i,j)
+        end do
+    end do
+
+    ! Factorize
+    AB_f = AB
+    call ${wp}$gbtrf(N, N, KL, KU, AB_f, LDAB, IPIV, info)
+    call assert(info == 0, "f77 ${wp}$gbtrf failed")
+
+    ! Test f77 interface
+#:if wp in ['c','z']
+    call ${f77}$('1', N, KL, KU, AB_f, LDAB, IPIV, anorm, rcond_rf, work, rwork, info_rf)
+#:else
+    call ${f77}$('1', N, KL, KU, AB_f, LDAB, IPIV, anorm, rcond_rf, work, iwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    call assert(rcond_rf > 0.0_wp .and. rcond_rf <= 1.0_wp, "unexpected rcond from f77 ${f77}$")
+    rcond1_rf = rcond_rf
+
+    ! Test mfi interface
+    call mfi_${f77}$(AB_f, IPIV, anorm, rcond_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry point with the infinity norm
+    anorm = maxval(sum(abs(F), dim=2))
+#:if wp in ['c','z']
+    call ${f90}$('I', N, KL, KU, AB_f, LDAB, IPIV, anorm, rcond_rf, work, rwork, info_rf)
+#:else
+    call ${f90}$('I', N, KL, KU, AB_f, LDAB, IPIV, anorm, rcond_rf, work, iwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed for infinity norm")
+    call assert(abs(anorm - anorm1) > 0.0_wp .and. abs(rcond_rf - rcond1_rf) > 0.0_wp, &
+        "the infinity-norm case is indistinguishable from the 1-norm case")
+    call ${mfi}$(AB_f, IPIV, anorm, rcond_mfi, norm='I', info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
+                "infinity-norm results differ for ${mfi}$")
+
+    ! n=0 and error paths
+    block
+        ${type(wp)}$ :: AB0(0,0), AB_bad(0,2), AB2(6,N), AB2_rf(6,N)
+        integer :: IP0(0), IP1(1), IP2(2), IP_bad(1), info0
+        ${real(wp)}$ :: rc2, rc2_rf
+        IP0 = 0
+        IP1 = 0
+        IP2 = 0
+        IP_bad = 0
+        call mfi_${f77}$(AB0, IP0, 0.0_wp, rcond_mfi, info=info0)
+        call assert(info0 == 0 .and. abs(rcond_mfi - 1.0_wp) < epsilon(1.0_wp), &
+            "n=0 should succeed for mfi_${f77}$")
+        call mfi_${f77}$(AB_bad, IP2, 0.0_wp, rcond_mfi, info=info0)
+        call assert(info0 == -1001, "empty band not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AB_f, IPIV, anorm, rcond_mfi, norm='X', info=info0)
+        call assert(info0 == -1001, "invalid norm not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AB_f, IPIV, anorm, rcond_mfi, kl=-1, info=info0)
+        call assert(info0 == -1001, "negative kl not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AB_f, IPIV, anorm, rcond_mfi, kl=2, info=info0)
+        call assert(info0 == -1001, "oversized kl not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AB_f, IP_bad, anorm, rcond_mfi, info=info0)
+        call assert(info0 == -1001, "short ipiv not rejected by mfi_${f77}$")
+
+        ! kl=2, ku=1 explicit
+        AB2 = 0.0_wp
+        do j = 1, N
+            do i = max(1,j-1), min(N,j+2)
+                AB2(2+1+1+i-j, j) = F(i,j)   ! kl=2, ku=1 -> ldab=6
+            end do
+        end do
+        AB2_rf = AB2
+        call ${wp}$gbtrf(N, N, 2, 1, AB2_rf, 6, IPIV, info)
+        call assert(info == 0, "f77 ${wp}$gbtrf failed (kl=2)")
+        call ${f77}$('1', N, 2, 1, AB2_rf, 6, IPIV, anorm1, rc2_rf, work, ${'rwork' if wp in ['c','z'] else 'iwork'}$, info)
+        call mfi_${f77}$(AB2_rf, IPIV, anorm1, rc2, kl=2, ku=1, info=info0)
+        call assert(info0 == info .and. abs(rc2 - rc2_rf) < sqrt(epsilon(1.0_wp)), &
+            "kl=2 results differ for mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
