@@ -1,6 +1,10 @@
 #:def hegv(NAME,pfxs)
 #:set wp=pfxs[0]
+#:if wp in ['c','z']
 pure subroutine ${NAME}$(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, rwork, info)
+#:else
+pure subroutine ${NAME}$(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, info)
+#:endif
     import :: ${kind(wp)}$
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$,  inout, a(lda,*))
@@ -10,6 +14,8 @@ pure subroutine ${NAME}$(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, r
 @:args(character, in,    jobz, uplo)
 @:args(integer,   in,    n, itype, lda, ldb, lwork)
 @:args(${type(wp)}$,  inout, work(*))
+#:if wp in ['c','z']
 @:args(${real(wp)}$, in, rwork(*))
+#:endif
 end subroutine
 #:enddef
