@@ -54,6 +54,7 @@ module mfi_lapack
     use mfi_lapack_unmr2
     use mfi_lapack_potrf
     use mfi_lapack_pbtrf
+    use mfi_lapack_pbcon
     use mfi_lapack_pbtrs
     use mfi_lapack_pbsv
     use mfi_lapack_gbtrf
