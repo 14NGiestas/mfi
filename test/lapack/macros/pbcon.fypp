@@ -1,0 +1,87 @@
+#:def pbcon(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${wp}$pbtrf
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, KD = 1
+    ${type(wp)}$ :: A(N,N), AB(KD+1,N), AB_f(KD+1,N)
+    ${type(wp)}$ :: work(3*N)
+#:if wp in ['c','z']
+    ${real(wp)}$ :: rwork(N)
+#:else
+    integer :: iwork(N)
+#:endif
+    ${real(wp)}$ :: anorm, rcond_rf, rcond_mfi
+    integer :: info, info_rf, info_mfi, i
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Symmetric/Hermitian positive definite tridiagonal matrix
+    A = 0.0_wp
+    do i = 1, N
+        A(i,i) = 4.0_wp
+        if (i < N) A(i,i+1) = -cmplx(1.0_wp, 0.5_wp, wp)
+        if (i < N) A(i+1,i) = -cmplx(1.0_wp, -0.5_wp, wp)
+    end do
+    anorm = maxval(sum(abs(A), dim=1))
+
+    ! Band storage of the upper triangle
+    AB = 0.0_wp
+    do i = 1, N
+        AB(KD+1,i) = A(i,i)
+        if (i < N) AB(KD,i+1) = A(i,i+1)
+    end do
+
+    ! Factorize the band storage
+    AB_f = AB
+    call ${wp}$pbtrf('U', N, KD, AB_f, KD+1, info)
+    call assert(info == 0, "f77 ${wp}$pbtrf failed (band)")
+
+    ! Test f77 interface
+#:if wp in ['c','z']
+    call ${f77}$('U', N, KD, AB_f, KD+1, anorm, rcond_rf, work, rwork, info_rf)
+#:else
+    call ${f77}$('U', N, KD, AB_f, KD+1, anorm, rcond_rf, work, iwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface
+    call mfi_${f77}$(AB_f, anorm, rcond_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry point, lower triangle
+    block
+        ${type(wp)}$ :: AB_L(KD+1,N)
+        AB_L = 0.0_wp
+        AB_L(1,:) = 4.0_wp
+        AB_L(2,1:N-1) = -cmplx(1.0_wp, -0.5_wp, wp)
+#:if wp in ['c','z']
+        call ${f77}$('L', N, KD, AB_L, KD+1, anorm, rcond_rf, work, rwork, info_rf)
+#:else
+        call ${f77}$('L', N, KD, AB_L, KD+1, anorm, rcond_rf, work, iwork, info_rf)
+#:endif
+        call assert(info_rf == 0, "f77 ${f77}$ failed (uplo='L')")
+        call ${mfi}$(AB_L, anorm, rcond_mfi, uplo='L', info=info_mfi)
+        call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
+                    "uplo='L' results differ for ${mfi}$")
+    end block
+
+    ! n=0
+    block
+        ${type(wp)}$ :: AB0(KD+1,0)
+        integer :: info0
+        call mfi_${f77}$(AB0, 0.0_wp, rcond_mfi, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

@@ -56,6 +56,7 @@
 #:include "test/lapack/macros/pocon.fypp"
 #:include "test/lapack/macros/potrf_potri.fypp"
 #:include "test/lapack/macros/pbtrf.fypp"
+#:include "test/lapack/macros/pbcon.fypp"
 #:include "test/lapack/macros/pbtrs.fypp"
 #:include "test/lapack/macros/pbsv.fypp"
 #:include "test/lapack/macros/gbtrf.fypp"
@@ -138,6 +139,7 @@
      ('?pocon', DEFAULT_TYPES,    pocon),                                   &
      ('?potrf', DEFAULT_TYPES,    potrf_potri),                             &
      ('?pbtrf', DEFAULT_TYPES,    pbtrf),                                   &
+     ('?pbcon', DEFAULT_TYPES,    pbcon),                                   &
      ('?pbtrs', DEFAULT_TYPES,    pbtrs),                                   &
      ('?pbsv', DEFAULT_TYPES,    pbsv),                                     &
      ('?gbtrf', DEFAULT_TYPES,    gbtrf),                                   &
