@@ -1,0 +1,71 @@
+module f77_lapack_unm2r
+    use iso_fortran_env
+    implicit none
+
+!> Generic old style interface for UNM2R.
+!> Supports c, z.
+!> See also: [[mfi_unm2r]], [[cunm2r]], [[zunm2r]].
+interface f77_unm2r
+!> Original interface for CUNM2R
+!> See also: [[mfi_unm2r]], [[unm2r]].
+!> This routine overwrites the general complex \(M \times N\) matrix \( C \) with
+!>```fortran
+!>                 SIDE = 'L'     SIDE = 'R'
+!> TRANS = 'N':      Q * C          C * Q
+!> TRANS = 'C':      Q**H * C       C * Q**H
+!>```
+!> where Q is a complex unitary matrix defined as the product of k
+!> elementary reflectors
+!>
+!> \( Q = H(1) H(2) \cdots H(k) \)
+!> as returned by [[f77_geqrf:cgeqrf]].
+!> \( Q \) is of order \( M \) if `SIDE = 'L'`
+!> and of order \( N \) if `SIDE = 'R'`.
+pure subroutine cunm2r(side, trans, m, n, k, a, lda, tau, c, ldc, work, info)
+    import :: REAL32
+    character, intent(in) :: side
+    character, intent(in) :: trans
+    complex(REAL32), intent(inout) :: a(lda,*)
+    complex(REAL32), intent(inout) :: c(ldc,*)
+    complex(REAL32), intent(out) :: work(*)
+    complex(REAL32), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldc
+    integer, intent(out) :: info
+end subroutine
+!> Original interface for ZUNM2R
+!> See also: [[mfi_unm2r]], [[unm2r]].
+!> This routine overwrites the general complex \(M \times N\) matrix \( C \) with
+!>```fortran
+!>                 SIDE = 'L'     SIDE = 'R'
+!> TRANS = 'N':      Q * C          C * Q
+!> TRANS = 'C':      Q**H * C       C * Q**H
+!>```
+!> where Q is a complex unitary matrix defined as the product of k
+!> elementary reflectors
+!>
+!> \( Q = H(1) H(2) \cdots H(k) \)
+!> as returned by [[f77_geqrf:zgeqrf]].
+!> \( Q \) is of order \( M \) if `SIDE = 'L'`
+!> and of order \( N \) if `SIDE = 'R'`.
+pure subroutine zunm2r(side, trans, m, n, k, a, lda, tau, c, ldc, work, info)
+    import :: REAL64
+    character, intent(in) :: side
+    character, intent(in) :: trans
+    complex(REAL64), intent(inout) :: a(lda,*)
+    complex(REAL64), intent(inout) :: c(ldc,*)
+    complex(REAL64), intent(out) :: work(*)
+    complex(REAL64), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldc
+    integer, intent(out) :: info
+end subroutine
+end interface
+end module
+
