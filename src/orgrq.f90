@@ -1,49 +1,111 @@
-module f77_lapack_orgrq
+module mfi_lapack_orgrq
     use iso_fortran_env
+    use f77_lapack
+    use mfi_lapack_util
     implicit none
 
-!> Generic old style interface for ORGRQ.
+!> Generic modern interface for ORGRQ.
 !> Supports s, d.
-!> See also: [[mfi_orgrq]], [[sorgrq]], [[dorgrq]].
-interface f77_orgrq
-!> Original interface for SORGRQ
-!> See also: [[mfi_orgrq]], [[orgrq]].
-!> This routine generates an \(M \times N \) real(REAL32) matrix \( Q \).
-!> It has orthonormal rows and is defined as the last \( M \) rows of
-!> a product of \( K \) elementary reflectors of order \( N \):
-!> \( Q  =  H(1)^\dagger H(2)^\dagger . . . H(k)^\dagger \)
-!> as returned by [[f77_gerqf:sgerqf]].
-pure subroutine sorgrq(m, n, k, a, lda, tau, work, lwork, info)
-    import :: REAL32
-    real(REAL32), intent(inout) :: a(lda,*)
-    real(REAL32), intent(out) :: work(*)
-    real(REAL32), intent(in) :: tau(*)
-    integer, intent(in) :: m
-    integer, intent(in) :: n
-    integer, intent(in) :: k
-    integer, intent(in) :: lda
-    integer, intent(in) :: lwork
-    integer, intent(out) :: info
-end subroutine
-!> Original interface for DORGRQ
-!> See also: [[mfi_orgrq]], [[orgrq]].
-!> This routine generates an \(M \times N \) real(REAL64) matrix \( Q \).
-!> It has orthonormal rows and is defined as the last \( M \) rows of
-!> a product of \( K \) elementary reflectors of order \( N \):
-!> \( Q  =  H(1)^\dagger H(2)^\dagger . . . H(k)^\dagger \)
-!> as returned by [[f77_gerqf:dgerqf]].
-pure subroutine dorgrq(m, n, k, a, lda, tau, work, lwork, info)
-    import :: REAL64
-    real(REAL64), intent(inout) :: a(lda,*)
-    real(REAL64), intent(out) :: work(*)
-    real(REAL64), intent(in) :: tau(*)
-    integer, intent(in) :: m
-    integer, intent(in) :: n
-    integer, intent(in) :: k
-    integer, intent(in) :: lda
-    integer, intent(in) :: lwork
-    integer, intent(out) :: info
-end subroutine
+!> See also:
+!> [[f77_orgrq:sorgrq]], [[f77_orgrq:dorgrq]].
+interface mfi_orgrq
+    module procedure :: mfi_sorgrq
+    module procedure :: mfi_dorgrq
 end interface
+
+contains
+
+!> Modern interface for [[f77_orgrq:f77_orgrq]].
+!> See also: [[mfi_orgrq]], [[f77_orgrq]].
+!> Generates the real orthogonal matrix Q of the QR factorization
+pure subroutine mfi_sorgrq(a, tau, k, info)
+    integer, parameter :: wp = REAL32
+    real(REAL32), intent(inout) :: a(:,:)
+    real(REAL32), intent(in) :: tau(:)
+    integer, intent(in), optional :: k
+    integer :: local_k
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: m, n, lda, lwork, allocation_status, deallocation_status
+    real(REAL32), target  :: s_work(1)
+    real(REAL32), pointer :: work(:)
+    work => null()
+    if (present(k)) then
+        local_k = k
+    else
+        local_k = size(tau)
+    end if
+    lda = max(1, size(a,1))
+    m = size(a, 1)
+    n = size(a, 2)
+
+    ! Query workspace size
+    lwork = -1
+    call f77_orgrq(m, n, local_k, a, lda, tau, s_work, lwork, local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_orgrq(m, n, local_k, a, lda, tau, work, lwork, local_info)
+    else
+        local_info = -1000
+    end if
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+
+    ! Error handling
+404 continue
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('f77_orgrq', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_orgrq:f77_orgrq]].
+!> See also: [[mfi_orgrq]], [[f77_orgrq]].
+!> Generates the real orthogonal matrix Q of the QR factorization
+pure subroutine mfi_dorgrq(a, tau, k, info)
+    integer, parameter :: wp = REAL64
+    real(REAL64), intent(inout) :: a(:,:)
+    real(REAL64), intent(in) :: tau(:)
+    integer, intent(in), optional :: k
+    integer :: local_k
+    integer, intent(out), optional :: info
+    integer :: local_info
+    integer :: m, n, lda, lwork, allocation_status, deallocation_status
+    real(REAL64), target  :: s_work(1)
+    real(REAL64), pointer :: work(:)
+    work => null()
+    if (present(k)) then
+        local_k = k
+    else
+        local_k = size(tau)
+    end if
+    lda = max(1, size(a,1))
+    m = size(a, 1)
+    n = size(a, 2)
+
+    ! Query workspace size
+    lwork = -1
+    call f77_orgrq(m, n, local_k, a, lda, tau, s_work, lwork, local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_orgrq(m, n, local_k, a, lda, tau, work, lwork, local_info)
+    else
+        local_info = -1000
+    end if
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+
+    ! Error handling
+404 continue
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('f77_orgrq', local_info)
+    end if
+end subroutine
 end module
 

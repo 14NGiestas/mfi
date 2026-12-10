@@ -949,6 +949,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_pptri.html">mfi_pptri</a>, <a href="../interface/f77_pptri.html#proc-spptri">spptri</a>, <a href="../interface/f77_pptri.html#proc-dpptri">dpptri</a>, <a href="../interface/f77_pptri.html#proc-cpptri">cpptri</a>, <a href="../interface/f77_pptri.html#proc-zpptri">zpptri</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_pptrs.html'>f77_pptrs</a></td>
+                 <td><a href='../module/f77_lapack_pptrs.html'>f77_lapack_pptrs</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for PPTRS.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_pptrs.html">mfi_pptrs</a>, <a href="../interface/f77_pptrs.html#proc-spptrs">spptrs</a>, <a href="../interface/f77_pptrs.html#proc-dpptrs">dpptrs</a>, <a href="../interface/f77_pptrs.html#proc-cpptrs">cpptrs</a>, <a href="../interface/f77_pptrs.html#proc-zpptrs">zpptrs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_pstrf.html'>f77_pstrf</a></td>
                  <td><a href='../module/f77_lapack_pstrf.html'>f77_lapack_pstrf</a></td>
                  <td>Interface</td>
@@ -2061,6 +2069,15 @@ Computes the inverse of a positive definite matrix in packed storage
 using the Cholesky factorization from <code>?pptrf</code> (or <code>?ppsv</code>).</p><a href="../proc/mfi_cpptri.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cpptrs.html'>mfi_cpptrs</a></td>
+                 <td><a href='../module/mfi_lapack_pptrs.html'>mfi_lapack_pptrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pptrs.html">f77_pptrs</a>.
+See also: <a href="../interface/mfi_pptrs.html">mfi_pptrs</a>, <a href="../interface/f77_pptrs.html">f77_pptrs</a>.
+Solves the positive definite system <script type="math/tex"> A X = B </script> in packed storage
+using the Cholesky factors from <code>?pptrf</code> (or <a href="../interface/mfi_ppsv.html">mfi_ppsv</a>).</p><a href="../proc/mfi_cpptrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cpstrf.html'>mfi_cpstrf</a></td>
                  <td><a href='../module/mfi_lapack_pstrf.html'>mfi_lapack_pstrf</a></td>
                  <td>Subroutine</td>
@@ -3028,6 +3045,15 @@ See also: <a href="../interface/mfi_pptri.html">mfi_pptri</a>, <a href="../inter
 Computes the inverse of a positive definite matrix in packed storage
 (<code>ap</code>, <code>n(n+1)/2</code> elements with <code>n</code> derived from it, as in LAPACK95),
 using the Cholesky factorization from <code>?pptrf</code> (or <code>?ppsv</code>).</p><a href="../proc/mfi_dpptri.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dpptrs.html'>mfi_dpptrs</a></td>
+                 <td><a href='../module/mfi_lapack_pptrs.html'>mfi_lapack_pptrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pptrs.html">f77_pptrs</a>.
+See also: <a href="../interface/mfi_pptrs.html">mfi_pptrs</a>, <a href="../interface/f77_pptrs.html">f77_pptrs</a>.
+Solves the positive definite system <script type="math/tex"> A X = B </script> in packed storage
+using the Cholesky factors from <code>?pptrf</code> (or <a href="../interface/mfi_ppsv.html">mfi_ppsv</a>).</p><a href="../proc/mfi_dpptrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dpstrf.html'>mfi_dpstrf</a></td>
@@ -4216,6 +4242,15 @@ See also:
 <a href="../interface/f77_pptri.html#proc-spptri">spptri</a>, <a href="../interface/f77_pptri.html#proc-dpptri">dpptri</a>, <a href="../interface/f77_pptri.html#proc-cpptri">cpptri</a>, <a href="../interface/f77_pptri.html#proc-zpptri">zpptri</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_pptrs.html'>mfi_pptrs</a></td>
+                 <td><a href='../module/mfi_lapack_pptrs.html'>mfi_lapack_pptrs</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for PPTRS.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_pptrs.html#proc-spptrs">spptrs</a>, <a href="../interface/f77_pptrs.html#proc-dpptrs">dpptrs</a>, <a href="../interface/f77_pptrs.html#proc-cpptrs">cpptrs</a>, <a href="../interface/f77_pptrs.html#proc-zpptrs">zpptrs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_pstrf.html'>mfi_pstrf</a></td>
                  <td><a href='../module/mfi_lapack_pstrf.html'>mfi_lapack_pstrf</a></td>
                  <td>Interface</td>
@@ -4854,6 +4889,15 @@ See also: <a href="../interface/mfi_pptri.html">mfi_pptri</a>, <a href="../inter
 Computes the inverse of a positive definite matrix in packed storage
 (<code>ap</code>, <code>n(n+1)/2</code> elements with <code>n</code> derived from it, as in LAPACK95),
 using the Cholesky factorization from <code>?pptrf</code> (or <code>?ppsv</code>).</p><a href="../proc/mfi_spptri.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_spptrs.html'>mfi_spptrs</a></td>
+                 <td><a href='../module/mfi_lapack_pptrs.html'>mfi_lapack_pptrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pptrs.html">f77_pptrs</a>.
+See also: <a href="../interface/mfi_pptrs.html">mfi_pptrs</a>, <a href="../interface/f77_pptrs.html">f77_pptrs</a>.
+Solves the positive definite system <script type="math/tex"> A X = B </script> in packed storage
+using the Cholesky factors from <code>?pptrf</code> (or <a href="../interface/mfi_ppsv.html">mfi_ppsv</a>).</p><a href="../proc/mfi_spptrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_spr.html'>mfi_spr</a></td>
@@ -6177,6 +6221,15 @@ See also: <a href="../interface/mfi_pptri.html">mfi_pptri</a>, <a href="../inter
 Computes the inverse of a positive definite matrix in packed storage
 (<code>ap</code>, <code>n(n+1)/2</code> elements with <code>n</code> derived from it, as in LAPACK95),
 using the Cholesky factorization from <code>?pptrf</code> (or <code>?ppsv</code>).</p><a href="../proc/mfi_zpptri.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zpptrs.html'>mfi_zpptrs</a></td>
+                 <td><a href='../module/mfi_lapack_pptrs.html'>mfi_lapack_pptrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pptrs.html">f77_pptrs</a>.
+See also: <a href="../interface/mfi_pptrs.html">mfi_pptrs</a>, <a href="../interface/f77_pptrs.html">f77_pptrs</a>.
+Solves the positive definite system <script type="math/tex"> A X = B </script> in packed storage
+using the Cholesky factors from <code>?pptrf</code> (or <a href="../interface/mfi_ppsv.html">mfi_ppsv</a>).</p><a href="../proc/mfi_zpptrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zpstrf.html'>mfi_zpstrf</a></td>
