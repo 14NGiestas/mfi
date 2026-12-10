@@ -39,6 +39,8 @@ pure subroutine ${MFI_NAME}$(ab, ipiv, anorm, rcond, norm, kl, ku, info)
     else if (n == 0) then
         rcond = 1.0_wp
         local_info = 0
+    else if (size(ab,1) < 2*l_kl+l_ku+1) then
+        local_info = -1001
     else
         allocation_status = 0
 #:if wp in ['c','z']
