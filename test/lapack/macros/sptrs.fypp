@@ -34,15 +34,12 @@ subroutine test_${f77 + suffix}$
     call assert(info_rf == 0, "f77 ${f77}$ failed")
 
     ! MFI: factor with the wrapper, then solve
-    AP = 0.0_wp
-    AP(1) = 2.0_wp; AP(2) = cmplx(1.0_wp, 0.5_wp, wp); AP(3) = 0.0_wp
-    AP(4) = 0.0_wp; AP(5) = cmplx(1.0_wp, -0.5_wp, wp); AP(6) = 2.0_wp
     call mfi_sptrf(AP, IPIV_mfi, info=info_mfi)
     call assert(info_mfi == 0, "mfi_sptrf failed")
     B_mfi = B
     call mfi_${f77}$(AP, IPIV_mfi, B_mfi, info=info_mfi)
-    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
-                "different results for mfi_${f77}$")
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(IPIV_mfi == IPIV_rf), "different results for mfi_${f77}$")
 
     ! Generic entry point
     B_mfi = B
@@ -95,12 +92,14 @@ subroutine test_${f77 + suffix}$
             "n=1 results differ for mfi_${f77}$")
         AP_extra = -99.0_wp
         AP_extra(1:NP) = AP_rf
+        B_mfi = B
         call mfi_${f77}$(AP_extra, IPIV_rf, B_mfi, info=info0)
-        call assert(info0 == 0 .and. abs(AP_extra(NP+1) - (-99.0_wp)) < sqrt(epsilon(1.0_wp)), &
+        call assert(info0 == 0 .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
+            abs(AP_extra(NP+1) - (-99.0_wp)) < sqrt(epsilon(1.0_wp)), &
             "extra ap capacity mishandled by mfi_${f77}$")
     end block
 
-    ! Singular factors: info > 0 is forwarded
+    ! Singular factor: agreement with the reference
     block
         ${type(wp)}$ :: AP_s(NP), AP_s_rf(NP), B_s(N,NRHS), B_s_rf(N,NRHS)
         integer :: IP_s(N), IP_s_rf(N), info_s, info_s_rf
@@ -116,7 +115,7 @@ subroutine test_${f77 + suffix}$
         call mfi_${f77}$(AP_s, IP_s, B_s, info=info_s)
         ! ?sptrs does not flag an exactly singular factor (it returns
         ! non-finite results), so only require agreement with the reference.
-        call assert(info_s == info_s_rf, &
+        call assert(info_s == info_s_rf .and. info_s == 0, &
             "singular-factor info differs for mfi_${f77}$")
     end block
 

@@ -4,7 +4,8 @@
 !> using the factors from [[mfi_sptrf]] (`ap` and `ipiv` are its outputs).
 !>
 !> `ap` is not modified and `b` is overwritten with the solution.
-!> `info` follows the LAPACK convention (`> 0`: D(i,i) is exactly zero);
+!> `info` follows the LAPACK convention (negative: invalid argument;
+!> ?sptrs does not flag singular factors, which yield non-finite results);
 !> MFI's own error is `-1001` (invalid `uplo` or short `b`/`ipiv`). The
 !> argument order is data-first: factors, pivots, right-hand side, options.
 pure subroutine ${MFI_NAME}$(ap, ipiv, b, uplo, info)
