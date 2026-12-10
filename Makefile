@@ -17,7 +17,7 @@ src_split: src/mfi/blas.fpp src/f77/blas.fpp
 	csplit -s -f .mfi_blas_ .mfi_blas.tmp '/^module /' '{*}'
 	@for f in .mfi_blas_*; do \
 		mod=$$(head -1 $$f | sed -n 's/^module \([^ ]*\).*/\1/p'); \
-		[ -z "$$mod" ] && continue; \
+		[ -z "$$mod" ] && { rm -f "$$f"; continue; }; \
 		if [ "$$mod" = "mfi_blas" ]; then \
 			mv "$$f" "src/mfi/blas.f90"; \
 		else \
@@ -29,7 +29,7 @@ src_split: src/mfi/blas.fpp src/f77/blas.fpp
 	csplit -s -f .f77_blas_ .f77_blas.tmp '/^module /' '{*}'
 	@for f in .f77_blas_*; do \
 		mod=$$(head -1 $$f | sed -n 's/^module \([^ ]*\).*/\1/p'); \
-		[ -z "$$mod" ] && continue; \
+		[ -z "$$mod" ] && { rm -f "$$f"; continue; }; \
 		if [ "$$mod" = "f77_blas" ]; then \
 			mv "$$f" "src/f77/blas.f90"; \
 		else \
@@ -47,7 +47,7 @@ lapack_split: src/mfi/lapack.fpp src/f77/lapack.fpp
 	csplit -s -f .mfi_lapack_ .mfi_lapack.tmp '/^module /' '{*}'
 	@for f in .mfi_lapack_*; do \
 		mod=$$(head -1 $$f | sed -n 's/^module \([^ ]*\).*/\1/p'); \
-		[ -z "$$mod" ] && continue; \
+		[ -z "$$mod" ] && { rm -f "$$f"; continue; }; \
 		if [ "$$mod" = "mfi_lapack" ]; then \
 			mv "$$f" "src/mfi/lapack.f90"; \
 		else \
@@ -59,7 +59,7 @@ lapack_split: src/mfi/lapack.fpp src/f77/lapack.fpp
 	csplit -s -f .f77_lapack_ .f77_lapack.tmp '/^module /' '{*}'
 	@for f in .f77_lapack_*; do \
 		mod=$$(head -1 $$f | sed -n 's/^module \([^ ]*\).*/\1/p'); \
-		[ -z "$$mod" ] && continue; \
+		[ -z "$$mod" ] && { rm -f "$$f"; continue; }; \
 		if [ "$$mod" = "f77_lapack" ]; then \
 			mv "$$f" "src/f77/lapack.f90"; \
 		else \
@@ -77,7 +77,7 @@ test_blas_split: test/blas.fpp
 	csplit -s -z -f test/blas/xx .test_blas.tmp '/^ *program /' '{*}'
 	@for f in test/blas/xx*; do \
 		name=$$(head -1 $$f | sed -n 's/.*program \([^ ]*\).*/\1/p'); \
-		[ -z "$$name" ] && continue; \
+		[ -z "$$name" ] && { rm -f "$$f"; continue; }; \
 		mv "$$f" "test/blas/$$name.f90"; \
 	done
 	@rm -f .test_blas.tmp test/blas.f90
@@ -89,7 +89,7 @@ test_lapack_split: test/lapack.fpp
 	csplit -s -z -f test/lapack/xx .test_lapack.tmp '/^ *program /' '{*}'
 	@for f in test/lapack/xx*; do \
 		name=$$(head -1 $$f | sed -n 's/.*program \([^ ]*\).*/\1/p'); \
-		[ -z "$$name" ] && continue; \
+		[ -z "$$name" ] && { rm -f "$$f"; continue; }; \
 		mv "$$f" "test/lapack/$$name.f90"; \
 	done
 	@rm -f .test_lapack.tmp test/lapack.f90
