@@ -1,0 +1,74 @@
+#:def pptri(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$, ${wp}$ppsv, ${wp}$pptri
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NP = N*(N+1)/2
+    ${type(wp)}$ :: AP(NP), AP_f(NP), AP_rf(NP), AP_mfi(NP)
+    ${type(wp)}$ :: B(N,1)
+    integer :: info, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Packed upper triangle of the SPD matrix (diagonal 4, off-diagonal -1)
+    AP = 0.0_wp
+    AP(1) = 4.0_wp; AP(2) = -1.0_wp; AP(3) = 4.0_wp
+    AP(4) = 0.0_wp; AP(5) = -1.0_wp; AP(6) = 4.0_wp
+    AP(7) = 0.0_wp; AP(8) = 0.0_wp; AP(9) = -1.0_wp; AP(10) = 4.0_wp
+
+    ! Factorize with the f77 driver (AP_f holds the Cholesky factor)
+    AP_f = AP
+    B = 1.0_wp
+    call ${wp}$ppsv('U', N, 1, AP_f, B, N, info)
+    call assert(info == 0, "f77 ${wp}$ppsv failed")
+
+    ! Test f77 interface
+    AP_rf = AP_f
+    call ${wp}$pptri('U', N, AP_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${wp}$pptri failed")
+
+    ! Test mfi interface
+    AP_mfi = AP_f
+    call mfi_${f77}$(AP_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry point
+    AP_mfi = AP_f
+    call ${mfi}$(AP_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+
+    ! Lower triangle
+    block
+        ${type(wp)}$ :: AP_L(NP), AP_L_rf(NP), B_L(N,1)
+        AP_L = 0.0_wp
+        AP_L(1) = 4.0_wp; AP_L(2) = -1.0_wp; AP_L(3) = 0.0_wp; AP_L(4) = 0.0_wp
+        AP_L(5) = 4.0_wp; AP_L(6) = -1.0_wp; AP_L(7) = 0.0_wp
+        AP_L(8) = 4.0_wp; AP_L(9) = -1.0_wp; AP_L(10) = 4.0_wp
+        B_L = 1.0_wp
+        call ${wp}$ppsv('L', N, 1, AP_L, B_L, N, info)
+        call assert(info == 0, "f77 ${wp}$ppsv failed (uplo='L')")
+        AP_L_rf = AP_L
+        call ${wp}$pptri('L', N, AP_L_rf, info_rf)
+        call assert(info_rf == 0, "f77 ${wp}$pptri failed (uplo='L')")
+        call mfi_${f77}$(AP_L, uplo='L', info=info_mfi)
+        call assert(info_mfi == info_rf .and. all(abs(AP_L - AP_L_rf) < sqrt(epsilon(1.0_wp))), &
+                    "uplo='L' results differ for mfi_${f77}$")
+    end block
+
+    ! Invalid uplo must be rejected
+    AP_mfi = AP_f
+    call mfi_${f77}$(AP_mfi, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid uplo not rejected by mfi_${f77}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
