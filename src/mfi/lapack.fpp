@@ -146,26 +146,44 @@
     ('?hpev',   COMPLEX_TYPES, spev_hpev),    &
 ]
 #:endmute
-!> Modern fortran interfaces for LAPACK
-module mfi_lapack
-use iso_fortran_env
-use f77_lapack
-implicit none
+#:set _modname = lambda name: name.replace('?','')
 
-#:for name, supported_types, code in COLLECT
-$:mfi_interface(name, supported_types)
-#:endfor
-
+#! Error helper shared by the wrappers
+module mfi_lapack_util
+    use f77_lapack
+    implicit none
 contains
-
-#:for name, supported_types, code in COLLECT
-$:mfi_implement(name, supported_types, code)
-#:endfor
-
     pure subroutine mfi_error(name, info)
         character(*), intent(in) :: name
         integer, intent(in) :: info
         call f77_xerbla(name, abs(info))
     end subroutine
+end module
 
+#! Per-routine modern interface modules
+#:for name, supported_types, code in COLLECT
+module mfi_lapack_${_modname(name)}$
+    use iso_fortran_env
+    use f77_lapack
+    use mfi_lapack_util
+    implicit none
+
+$:mfi_interface(name, supported_types)
+
+contains
+
+$:mfi_implement(name, supported_types, code)
+end module
+
+#:endfor
+
+!> Umbrella module - re-exports all per-routine interfaces
+module mfi_lapack
+    use iso_fortran_env
+    use f77_lapack
+    use mfi_lapack_util
+#:for name, supported_types, code in COLLECT
+    use mfi_lapack_${_modname(name)}$
+#:endfor
+    implicit none
 end module

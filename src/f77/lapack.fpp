@@ -146,14 +146,26 @@
     ('?hpev',   COMPLEX_TYPES, spev_hpev),          &
 ]
 #:endmute
-!> Improved and original F77 interfaces for LAPACK
-module f77_lapack
-use iso_fortran_env
-implicit none
+#:set _modname = lambda name: name.replace('?','')
 
+#! Per-routine F77 interface modules
 #:for name, supported_types, code in COLLECT
+module f77_lapack_${_modname(name)}$
+    use iso_fortran_env
+    implicit none
+
 $:f77_original(name, supported_types, code)
+end module
+
 #:endfor
+
+!> Umbrella module - re-exports all per-routine interfaces
+module f77_lapack
+    use iso_fortran_env
+#:for name, supported_types, code in COLLECT
+    use f77_lapack_${_modname(name)}$
+#:endfor
+    implicit none
 
     interface f77_xerbla
         pure subroutine xerbla(name,info)
