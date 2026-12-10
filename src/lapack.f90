@@ -22,6 +22,7 @@ module f77_lapack
     use f77_lapack_gesvd
     use f77_lapack_potrf
     use f77_lapack_pbtrf
+    use f77_lapack_pbcon
     use f77_lapack_pbtrs
     use f77_lapack_pbsv
     use f77_lapack_gbtrf

@@ -861,6 +861,14 @@ Supports s, d.
 See also: <a href="../interface/mfi_ormrq.html">mfi_ormrq</a>, <a href="../interface/f77_ormrq.html#proc-sormrq">sormrq</a>, <a href="../interface/f77_ormrq.html#proc-dormrq">dormrq</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_pbcon.html'>f77_pbcon</a></td>
+                 <td><a href='../module/f77_lapack_pbcon.html'>f77_lapack_pbcon</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for PBCON.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_pbcon.html">mfi_pbcon</a>, <a href="../interface/f77_pbcon.html#proc-spbcon">spbcon</a>, <a href="../interface/f77_pbcon.html#proc-dpbcon">dpbcon</a>, <a href="../interface/f77_pbcon.html#proc-cpbcon">cpbcon</a>, <a href="../interface/f77_pbcon.html#proc-zpbcon">zpbcon</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_pbsv.html'>f77_pbsv</a></td>
                  <td><a href='../module/f77_lapack_pbsv.html'>f77_lapack_pbsv</a></td>
                  <td>Interface</td>
@@ -1976,6 +1984,17 @@ See also:
 <a href="../interface/f77_copy.html#proc-scopy">scopy</a>, <a href="../interface/f77_copy.html#proc-dcopy">dcopy</a>, <a href="../interface/f77_copy.html#proc-ccopy">ccopy</a>, <a href="../interface/f77_copy.html#proc-zcopy">zcopy</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cpbcon.html'>mfi_cpbcon</a></td>
+                 <td><a href='../module/mfi_lapack_pbcon.html'>mfi_lapack_pbcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbcon.html">f77_pbcon</a>.
+See also: <a href="../interface/mfi_pbcon.html">mfi_pbcon</a>, <a href="../interface/f77_pbcon.html">f77_pbcon</a>.
+Estimates the reciprocal condition number of a positive definite band
+matrix (in the 1-norm) from its Cholesky factors (<code>ab</code>, band storage
+<code>(kd+1, n)</code> with <code>kd = size(ab,1)-1</code>, as produced by <a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>).
+<code>anorm</code> is the 1-norm of the original matrix.</p><a href="../proc/mfi_cpbcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cpbsv.html'>mfi_cpbsv</a></td>
                  <td><a href='../module/mfi_lapack_pbsv.html'>mfi_lapack_pbsv</a></td>
                  <td>Subroutine</td>
@@ -2952,6 +2971,17 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_dotu.html#proc-cdotu">cdotu</a>, <a href="../interface/f77_dotu.html#proc-zdotu">zdotu</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dpbcon.html'>mfi_dpbcon</a></td>
+                 <td><a href='../module/mfi_lapack_pbcon.html'>mfi_lapack_pbcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbcon.html">f77_pbcon</a>.
+See also: <a href="../interface/mfi_pbcon.html">mfi_pbcon</a>, <a href="../interface/f77_pbcon.html">f77_pbcon</a>.
+Estimates the reciprocal condition number of a positive definite band
+matrix (in the 1-norm) from its Cholesky factors (<code>ab</code>, band storage
+<code>(kd+1, n)</code> with <code>kd = size(ab,1)-1</code>, as produced by <a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>).
+<code>anorm</code> is the 1-norm of the original matrix.</p><a href="../proc/mfi_dpbcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dpbsv.html'>mfi_dpbsv</a></td>
@@ -4143,6 +4173,15 @@ See also:
 <a href="../interface/f77_ormrq.html#proc-sormrq">sormrq</a>, <a href="../interface/f77_ormrq.html#proc-dormrq">dormrq</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_pbcon.html'>mfi_pbcon</a></td>
+                 <td><a href='../module/mfi_lapack_pbcon.html'>mfi_lapack_pbcon</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for PBCON.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_pbcon.html#proc-spbcon">spbcon</a>, <a href="../interface/f77_pbcon.html#proc-dpbcon">dpbcon</a>, <a href="../interface/f77_pbcon.html#proc-cpbcon">cpbcon</a>, <a href="../interface/f77_pbcon.html#proc-zpbcon">zpbcon</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_pbsv.html'>mfi_pbsv</a></td>
                  <td><a href='../module/mfi_lapack_pbsv.html'>mfi_lapack_pbsv</a></td>
                  <td>Interface</td>
@@ -4778,6 +4817,17 @@ Multiplies a real matrix by the orthogonal matrix Q formed by gerq2</p></td>
                  <td><p>Modern interface for <a href="../interface/f77_ormrq.html">f77_ormrq</a>.
 See also: <a href="../interface/mfi_ormrq.html">mfi_ormrq</a>, <a href="../interface/f77_ormrq.html">f77_ormrq</a>.
 Multiplies a matrix by the orthogonal matrix Q from geqrf</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_spbcon.html'>mfi_spbcon</a></td>
+                 <td><a href='../module/mfi_lapack_pbcon.html'>mfi_lapack_pbcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbcon.html">f77_pbcon</a>.
+See also: <a href="../interface/mfi_pbcon.html">mfi_pbcon</a>, <a href="../interface/f77_pbcon.html">f77_pbcon</a>.
+Estimates the reciprocal condition number of a positive definite band
+matrix (in the 1-norm) from its Cholesky factors (<code>ab</code>, band storage
+<code>(kd+1, n)</code> with <code>kd = size(ab,1)-1</code>, as produced by <a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>).
+<code>anorm</code> is the 1-norm of the original matrix.</p><a href="../proc/mfi_spbcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_spbsv.html'>mfi_spbsv</a></td>
@@ -6128,6 +6178,17 @@ Generates a plane rotation so that
 <script type="math/tex"> \begin{pmatrix} c & s \\ -\bar{s} & c \end{pmatrix}
    \begin{pmatrix} f \\ g \end{pmatrix} =
    \begin{pmatrix} r \\ 0 \end{pmatrix} </script>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zpbcon.html'>mfi_zpbcon</a></td>
+                 <td><a href='../module/mfi_lapack_pbcon.html'>mfi_lapack_pbcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbcon.html">f77_pbcon</a>.
+See also: <a href="../interface/mfi_pbcon.html">mfi_pbcon</a>, <a href="../interface/f77_pbcon.html">f77_pbcon</a>.
+Estimates the reciprocal condition number of a positive definite band
+matrix (in the 1-norm) from its Cholesky factors (<code>ab</code>, band storage
+<code>(kd+1, n)</code> with <code>kd = size(ab,1)-1</code>, as produced by <a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>).
+<code>anorm</code> is the 1-norm of the original matrix.</p><a href="../proc/mfi_zpbcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zpbsv.html'>mfi_zpbsv</a></td>
