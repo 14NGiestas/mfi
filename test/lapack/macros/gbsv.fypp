@@ -62,7 +62,7 @@ subroutine test_${f77 + suffix}$
     AB_mfi = AB
     B_mfi = B
     IPIV_mfi = 0
-    call ${mfi}$(AB_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+    call ${mfi}$(AB_mfi, B_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "generic results differ for ${mfi}$")
 
