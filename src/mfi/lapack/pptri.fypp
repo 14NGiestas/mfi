@@ -23,6 +23,8 @@ pure subroutine ${MFI_NAME}$(ap, uplo, info)
 @:defaults(uplo='U')
     if (index('UuLl', local_uplo) == 0) then
         local_info = -1001
+    else if (n == 0) then
+        local_info = 0
     else
         call ${F77_NAME}$(local_uplo, n, ap, local_info)
     end if

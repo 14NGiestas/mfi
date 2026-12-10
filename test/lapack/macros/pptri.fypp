@@ -1,7 +1,7 @@
 #:def pptri(f77,f90,mfi,pfxs,suffix='')
 #:set wp = pfxs[0]
 subroutine test_${f77 + suffix}$
-    use f77_lapack, only: ${f77}$, ${f90}$, ${wp}$ppsv, ${wp}$pptri
+    use f77_lapack, only: ${f77}$, ${wp}$ppsv
     use mfi_blas
     use mfi_lapack, only: ${mfi}$, mfi_${f77}$
 
@@ -17,9 +17,9 @@ subroutine test_${f77 + suffix}$
 
     ! Packed upper triangle of the SPD matrix (diagonal 4, off-diagonal -1)
     AP = 0.0_wp
-    AP(1) = 4.0_wp; AP(2) = -1.0_wp; AP(3) = 4.0_wp
-    AP(4) = 0.0_wp; AP(5) = -1.0_wp; AP(6) = 4.0_wp
-    AP(7) = 0.0_wp; AP(8) = 0.0_wp; AP(9) = -1.0_wp; AP(10) = 4.0_wp
+    AP(1) = 4.0_wp; AP(2) = cmplx(-1.0_wp, 0.5_wp, wp); AP(3) = 4.0_wp
+    AP(4) = 0.0_wp; AP(5) = cmplx(-1.0_wp, -0.5_wp, wp); AP(6) = 4.0_wp
+    AP(7) = 0.0_wp; AP(8) = 0.0_wp; AP(9) = cmplx(-1.0_wp, 0.5_wp, wp); AP(10) = 4.0_wp
 
     ! Factorize with the f77 driver (AP_f holds the Cholesky factor)
     AP_f = AP
@@ -48,18 +48,55 @@ subroutine test_${f77 + suffix}$
     block
         ${type(wp)}$ :: AP_L(NP), AP_L_rf(NP), B_L(N,1)
         AP_L = 0.0_wp
-        AP_L(1) = 4.0_wp; AP_L(2) = -1.0_wp; AP_L(3) = 0.0_wp; AP_L(4) = 0.0_wp
-        AP_L(5) = 4.0_wp; AP_L(6) = -1.0_wp; AP_L(7) = 0.0_wp
-        AP_L(8) = 4.0_wp; AP_L(9) = -1.0_wp; AP_L(10) = 4.0_wp
+#:if wp in ['c','z']
+        AP_L(1) = 4.0_wp; AP_L(2) = conjg(AP(2)); AP_L(3) = 0.0_wp; AP_L(4) = 0.0_wp
+        AP_L(5) = 4.0_wp; AP_L(6) = conjg(AP(5)); AP_L(7) = 0.0_wp
+        AP_L(8) = 4.0_wp; AP_L(9) = conjg(AP(9)); AP_L(10) = 4.0_wp
+#:else
+        AP_L(1) = 4.0_wp; AP_L(2) = AP(2); AP_L(3) = 0.0_wp; AP_L(4) = 0.0_wp
+        AP_L(5) = 4.0_wp; AP_L(6) = AP(5); AP_L(7) = 0.0_wp
+        AP_L(8) = 4.0_wp; AP_L(9) = AP(9); AP_L(10) = 4.0_wp
+#:endif
         B_L = 1.0_wp
         call ${wp}$ppsv('L', N, 1, AP_L, B_L, N, info)
         call assert(info == 0, "f77 ${wp}$ppsv failed (uplo='L')")
         AP_L_rf = AP_L
         call ${wp}$pptri('L', N, AP_L_rf, info_rf)
         call assert(info_rf == 0, "f77 ${wp}$pptri failed (uplo='L')")
-        call mfi_${f77}$(AP_L, uplo='L', info=info_mfi)
+        call ${mfi}$(AP_L, uplo='L', info=info_mfi)
         call assert(info_mfi == info_rf .and. all(abs(AP_L - AP_L_rf) < sqrt(epsilon(1.0_wp))), &
                     "uplo='L' results differ for mfi_${f77}$")
+    end block
+
+    ! Singular factor reports info > 0 (same as the reference)
+    block
+        ${type(wp)}$ :: AP_s(NP), AP_s_rf(NP)
+        integer :: info_s, info_s_rf
+        AP_s = AP_f
+        AP_s(1) = 0.0_wp
+        AP_s_rf = AP_s
+        call ${wp}$pptri('U', N, AP_s_rf, info_s_rf)
+        call mfi_${f77}$(AP_s, info=info_s)
+        call assert(info_s == info_s_rf .and. info_s > 0, &
+            "singular factor not reported by mfi_${f77}$")
+    end block
+
+    ! n-derivation edges
+    block
+        ${type(wp)}$ :: AP0(0), AP1(1), AP1_rf(1), AP_extra(NP+1)
+        integer :: info0, info1_rf
+        call mfi_${f77}$(AP0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+        AP1 = 4.0_wp
+        AP1_rf = AP1
+        call ${wp}$pptri('U', 1, AP1_rf, info1_rf)
+        call mfi_${f77}$(AP1, info=info0)
+        call assert(info0 == info1_rf .and. abs(AP1(1) - AP1_rf(1)) < sqrt(epsilon(1.0_wp)), &
+            "n=1 inverse wrong for mfi_${f77}$")
+        AP_extra = 0.0_wp
+        AP_extra(1:NP) = AP_f
+        call mfi_${f77}$(AP_extra, info=info0)
+        call assert(info0 == 0, "extra ap capacity failed for mfi_${f77}$")
     end block
 
     ! Invalid uplo must be rejected

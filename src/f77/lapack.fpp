@@ -137,7 +137,7 @@
     ('?hesv',   COMPLEX_TYPES, hesv),              &
     ('?posv',   DEFAULT_TYPES, posv),              &
     ('?ppsv',   DEFAULT_TYPES, ppsv),              &
-    ('?pptri',   DEFAULT_TYPES, pptri),              &
+    ('?pptri',   DEFAULT_TYPES, pptri),            &
     ('?spsv',   DEFAULT_TYPES, spsv),              &
     ('?hpsv',   COMPLEX_TYPES, spsv),              &
     ('?ptsv',   DEFAULT_TYPES, ptsv),              &
