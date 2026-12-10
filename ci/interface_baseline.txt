@@ -1,0 +1,21 @@
+# Known MFI interface ergonomics violations, tracked in issue #67.
+# One file:rule:argument per line. Remove entries as they are fixed.
+src/mfi/lapack/gbtrf.fypp:R1:ipiv
+src/mfi/lapack/gelss.fypp:R1:s
+src/mfi/lapack/gesdd.fypp:R1:u
+src/mfi/lapack/gesdd.fypp:R1:vt
+src/mfi/lapack/gesvd.fypp:R1:u
+src/mfi/lapack/gesvd.fypp:R1:vt
+src/mfi/lapack/gesvd.fypp:R1:ww
+src/mfi/lapack/heevx.fypp:R1:ifail
+src/mfi/lapack/heevx.fypp:R1:m
+src/mfi/lapack/heevx.fypp:R1:z
+src/mfi/lapack/hesv.fypp:R1:ipiv
+src/mfi/lapack/pstrf.fypp:R1:piv
+src/mfi/lapack/pstrf.fypp:R1:rank
+src/mfi/lapack/sbev_hbev.fypp:R1:z
+src/mfi/lapack/spev_hpev.fypp:R1:z
+src/mfi/lapack/spsv.fypp:R1:ipiv
+src/mfi/lapack/sptrf.fypp:R1:ipiv
+src/mfi/lapack/stev.fypp:R1:z
+src/mfi/lapack/sysv.fypp:R1:ipiv

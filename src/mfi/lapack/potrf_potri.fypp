@@ -1,6 +1,6 @@
 #:def potrf_potri(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
-pure subroutine ${MFI_NAME}$(a, info, uplo)
+pure subroutine ${MFI_NAME}$(a, uplo, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, inout, a(:,:))
 @:optional(character, in, uplo)
