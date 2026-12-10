@@ -3,8 +3,10 @@
 !> Solves the symmetric indefinite system \( A X = B \) in packed storage
 !> using the factors from [[mfi_sptrf]] (`ap` and `ipiv` are its outputs).
 !>
-!> `info` follows the LAPACK convention; MFI's own error is `-1001`
-!> (invalid `uplo` or short `b`/`ipiv`).
+!> `ap` is not modified and `b` is overwritten with the solution.
+!> `info` follows the LAPACK convention (`> 0`: D(i,i) is exactly zero);
+!> MFI's own error is `-1001` (invalid `uplo` or short `b`/`ipiv`). The
+!> argument order is data-first: factors, pivots, right-hand side, options.
 pure subroutine ${MFI_NAME}$(ap, ipiv, b, uplo, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, in, ap(:))

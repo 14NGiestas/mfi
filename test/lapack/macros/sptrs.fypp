@@ -1,13 +1,13 @@
 #:def sptrs(f77,f90,mfi,pfxs,suffix='')
 #:set wp = pfxs[0]
 subroutine test_${f77 + suffix}$
-    use f77_lapack, only: ${f77}$, ${f90}$, ${wp}$sptrf
+    use f77_lapack, only: ${f77}$, ${wp}$sptrf
     use mfi_blas
     use mfi_lapack, only: ${mfi}$, mfi_${f77}$, mfi_sptrf
 
     integer, parameter :: wp = ${kind(wp)}$
     integer, parameter :: N = 3, NP = N*(N+1)/2, NRHS = 2
-    ${type(wp)}$ :: AP(NP), AP_rf(NP), AP_mfi(NP)
+    ${type(wp)}$ :: AP(NP), AP_rf(NP)
     ${type(wp)}$ :: B(N,NRHS), B_rf(N,NRHS), B_mfi(N,NRHS)
     integer :: IPIV(N), IPIV_rf(N), IPIV_mfi(N), i
     integer :: info, info_rf, info_mfi
@@ -34,19 +34,91 @@ subroutine test_${f77 + suffix}$
     call assert(info_rf == 0, "f77 ${f77}$ failed")
 
     ! MFI: factor with the wrapper, then solve
-    AP_mfi = AP
-    call mfi_sptrf(AP_mfi, IPIV_mfi, info=info_mfi)
+    AP = 0.0_wp
+    AP(1) = 2.0_wp; AP(2) = cmplx(1.0_wp, 0.5_wp, wp); AP(3) = 0.0_wp
+    AP(4) = 0.0_wp; AP(5) = cmplx(1.0_wp, -0.5_wp, wp); AP(6) = 2.0_wp
+    call mfi_sptrf(AP, IPIV_mfi, info=info_mfi)
     call assert(info_mfi == 0, "mfi_sptrf failed")
     B_mfi = B
-    call mfi_${f77}$(AP_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+    call mfi_${f77}$(AP, IPIV_mfi, B_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_${f77}$")
 
     ! Generic entry point
     B_mfi = B
-    call ${mfi}$(AP_mfi, IPIV_mfi, B_mfi, info=info_mfi)
+    call ${mfi}$(AP, IPIV_mfi, B_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for ${mfi}$")
+
+    ! Lower triangle (symmetric: no conjg for complex types)
+    block
+        ${type(wp)}$ :: AP_L(NP), AP_L_rf(NP), B_L(N,NRHS), B_L_rf(N,NRHS)
+        integer :: IPIV_L(N), IPIV_L_mfi(N), info_L, info_L_rf
+        AP_L(1) = 2.0_wp; AP_L(2) = cmplx(1.0_wp, 0.5_wp, wp); AP_L(3) = 0.0_wp
+        AP_L(4) = 0.0_wp; AP_L(5) = cmplx(1.0_wp, -0.5_wp, wp); AP_L(6) = 2.0_wp
+        AP_L_rf = AP_L
+        call ${wp}$sptrf('L', N, AP_L_rf, IPIV_L, info_L)
+        call assert(info_L == 0, "f77 ${wp}$sptrf failed (uplo='L')")
+        B_L_rf = B
+        call ${f77}$('L', N, NRHS, AP_L_rf, IPIV_L, B_L_rf, N, info_L_rf)
+        call assert(info_L_rf == 0, "f77 ${f77}$ failed (uplo='L')")
+        call mfi_sptrf(AP_L, IPIV_L_mfi, uplo='L', info=info_L)
+        B_L = B
+        call mfi_${f77}$(AP_L, IPIV_L_mfi, B_L, uplo='L', info=info_L)
+        call assert(info_L == info_L_rf .and. &
+                    all(abs(B_L - B_L_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                    all(IPIV_L_mfi == IPIV_L), "uplo='L' results differ for mfi_${f77}$")
+    end block
+
+    ! ldb > n: only the leading n rows are written
+    block
+        ${type(wp)}$ :: B_big(5,NRHS)
+        B_big = -999.0_wp
+        B_big(1:N,:) = B
+        call mfi_${f77}$(AP_rf, IPIV_rf, B_big, info=info_mfi)
+        call assert(info_mfi == info_rf .and. &
+                    all(abs(B_big(1:N,:) - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                    all(B_big(N+1:,:) == -999.0_wp), "ldb>n results differ for mfi_${f77}$")
+    end block
+
+    ! n-derivation edges
+    block
+        ${type(wp)}$ :: AP0(0), AP1(1), AP_extra(NP+1), B0(0,NRHS), B1(1,NRHS)
+        integer :: IP0(0), IP1(1), info0
+        call mfi_${f77}$(AP0, IP0, B0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+        AP1 = 4.0_wp
+        IP1 = 1
+        B1 = 2.0_wp
+        call mfi_${f77}$(AP1, IP1, B1, info=info0)
+        call assert(info0 == 0 .and. all(abs(B1 - 0.5_wp) < sqrt(epsilon(1.0_wp))), &
+            "n=1 results differ for mfi_${f77}$")
+        AP_extra = -99.0_wp
+        AP_extra(1:NP) = AP_rf
+        call mfi_${f77}$(AP_extra, IPIV_rf, B_mfi, info=info0)
+        call assert(info0 == 0 .and. abs(AP_extra(NP+1) - (-99.0_wp)) < sqrt(epsilon(1.0_wp)), &
+            "extra ap capacity mishandled by mfi_${f77}$")
+    end block
+
+    ! Singular factors: info > 0 is forwarded
+    block
+        ${type(wp)}$ :: AP_s(NP), AP_s_rf(NP), B_s(N,NRHS), B_s_rf(N,NRHS)
+        integer :: IP_s(N), IP_s_rf(N), info_s, info_s_rf
+        AP_s = 0.0_wp
+        AP_s_rf = AP_s
+        call ${wp}$sptrf('U', N, AP_s_rf, IP_s_rf, info_s_rf)
+        call assert(info_s_rf > 0, "reference factorization of a zero matrix should fail")
+        AP_s = AP_s_rf
+        IP_s = IP_s_rf
+        B_s = B
+        B_s_rf = B
+        call ${f77}$('U', N, NRHS, AP_s_rf, IP_s_rf, B_s_rf, N, info_s_rf)
+        call mfi_${f77}$(AP_s, IP_s, B_s, info=info_s)
+        ! ?sptrs does not flag an exactly singular factor (it returns
+        ! non-finite results), so only require agreement with the reference.
+        call assert(info_s == info_s_rf, &
+            "singular-factor info differs for mfi_${f77}$")
+    end block
 
     ! Short ipiv and short b must be rejected
     block
@@ -54,9 +126,9 @@ subroutine test_${f77 + suffix}$
         ${type(wp)}$ :: B_bad(1,NRHS)
         IPIV_bad = 0
         B_bad = 0.0_wp
-        call mfi_${f77}$(AP_mfi, IPIV_bad, B_mfi, info=info0)
+        call mfi_${f77}$(AP, IPIV_bad, B_mfi, info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_${f77}$")
-        call mfi_${f77}$(AP_mfi, IPIV_mfi, B_bad, info=info0)
+        call mfi_${f77}$(AP, IPIV_mfi, B_bad, info=info0)
         call assert(info0 == -1001, "short b not rejected by mfi_${f77}$")
     end block
 
