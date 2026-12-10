@@ -7,8 +7,9 @@
 !> extra elements are ignored and `b` may have more than `n` rows). `ap` is
 !> not modified and `b` is overwritten with the solution.
 !>
-!> `info` follows the LAPACK convention; MFI's own error is `-1001`
-!> (invalid `uplo` or short `b`).
+!> `info` follows the LAPACK convention (negative: invalid argument;
+!> ?pptrs does not flag singular factors, which yield non-finite results);
+!> MFI's own error is `-1001` (invalid `uplo` or short `b`).
 pure subroutine ${MFI_NAME}$(ap, b, uplo, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, in, ap(:))

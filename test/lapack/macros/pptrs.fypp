@@ -87,7 +87,8 @@ subroutine test_${f77 + suffix}$
         call assert(info0 == 0, "nrhs=0 should succeed for mfi_${f77}$")
     end block
 
-    ! Singular factors: info forwarded
+    ! Singular factors: ?pptrs does not flag them (it returns non-finite
+    ! results), so only require agreement with the reference.
     block
         ${type(wp)}$ :: AP_s(NP), B_s(N,NRHS)
         integer :: info_s, info_s_rf
@@ -96,7 +97,8 @@ subroutine test_${f77 + suffix}$
         call ${f77}$('U', N, NRHS, AP_s, B_s, N, info_s_rf)
         B_s = B
         call mfi_${f77}$(AP_s, B_s, info=info_s)
-        call assert(info_s == info_s_rf, "singular-factor info differs for mfi_${f77}$")
+        call assert(info_s == info_s_rf .and. info_s == 0, &
+            "singular-factor info differs for mfi_${f77}$")
     end block
 
     ! Short b and invalid uplo must be rejected
