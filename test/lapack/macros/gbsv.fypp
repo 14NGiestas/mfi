@@ -43,7 +43,7 @@ subroutine test_${f77 + suffix}$
                 all(abs(AB_mfi - AB_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "different results for mfi_${f77}$")
 
-    ! ipiv omitted (internal allocation; b must be a keyword argument)
+    ! ipiv omitted (internal allocation)
     AB_mfi = AB
     B_mfi = B
     call mfi_${f77}$(AB_mfi, B_mfi, KL, KU, info=info_mfi)
