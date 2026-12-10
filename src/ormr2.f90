@@ -1,115 +1,71 @@
-module mfi_lapack_ormr2
+module f77_lapack_ormr2
     use iso_fortran_env
-    use f77_lapack
-    use mfi_lapack_util
     implicit none
 
-!> Generic modern interface for ORMR2.
+!> Generic old style interface for ORMR2.
 !> Supports s, d.
-!> See also:
-!> [[f77_ormr2:sormr2]], [[f77_ormr2:dormr2]].
-interface mfi_ormr2
-    module procedure :: mfi_sormr2
-    module procedure :: mfi_dormr2
+!> See also: [[mfi_ormr2]], [[sormr2]], [[dormr2]].
+interface f77_ormr2
+!> Original interface for SORMR2
+!> See also: [[mfi_ormr2]], [[ormr2]].
+!> This routine overwrites the general complex \(M \times N\) matrix \( C \) with
+!>```fortran
+!>                 SIDE = 'L'     SIDE = 'R'
+!> TRANS = 'N':      Q * C          C * Q
+!> TRANS = 'C':      Q**H * C       C * Q**H
+!>```
+!> where Q is a complex unitary matrix defined as the product of k
+!> elementary reflectors
+!>
+!> \( Q = H(1)^\dagger H(2)^\dagger \cdots H(k)^\dagger \)
+!> as returned by [[f77_gerqf:sgerqf]].
+!> \( Q \) is of order \( M \) if `SIDE = 'L'`
+!> and of order \( N \) if `SIDE = 'R'`.
+pure subroutine sormr2(side, trans, m, n, k, a, lda, tau, c, ldc, work, info)
+    import :: REAL32
+    character, intent(in) :: side
+    character, intent(in) :: trans
+    real(REAL32), intent(inout) :: a(lda,*)
+    real(REAL32), intent(inout) :: c(ldc,*)
+    real(REAL32), intent(out) :: work(*)
+    real(REAL32), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldc
+    integer, intent(out) :: info
+end subroutine
+!> Original interface for DORMR2
+!> See also: [[mfi_ormr2]], [[ormr2]].
+!> This routine overwrites the general complex \(M \times N\) matrix \( C \) with
+!>```fortran
+!>                 SIDE = 'L'     SIDE = 'R'
+!> TRANS = 'N':      Q * C          C * Q
+!> TRANS = 'C':      Q**H * C       C * Q**H
+!>```
+!> where Q is a complex unitary matrix defined as the product of k
+!> elementary reflectors
+!>
+!> \( Q = H(1)^\dagger H(2)^\dagger \cdots H(k)^\dagger \)
+!> as returned by [[f77_gerqf:dgerqf]].
+!> \( Q \) is of order \( M \) if `SIDE = 'L'`
+!> and of order \( N \) if `SIDE = 'R'`.
+pure subroutine dormr2(side, trans, m, n, k, a, lda, tau, c, ldc, work, info)
+    import :: REAL64
+    character, intent(in) :: side
+    character, intent(in) :: trans
+    real(REAL64), intent(inout) :: a(lda,*)
+    real(REAL64), intent(inout) :: c(ldc,*)
+    real(REAL64), intent(out) :: work(*)
+    real(REAL64), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldc
+    integer, intent(out) :: info
+end subroutine
 end interface
-
-contains
-
-!> Modern interface for [[f77_ormr2:f77_ormr2]].
-!> See also: [[mfi_ormr2]], [[f77_ormr2]].
-!> Multiplies a real matrix by the orthogonal matrix Q formed by gerq2
-pure subroutine mfi_sormr2(a, tau, c, side, trans, info)
-    integer, parameter :: wp = REAL32
-    character, intent(in), optional :: side
-    character :: local_side
-    character, intent(in), optional :: trans
-    character :: local_trans
-    integer, intent(out), optional :: info
-    integer :: local_info
-    real(REAL32), intent(inout) :: a(:,:)
-    real(REAL32), intent(in) :: tau(:)
-    real(REAL32), intent(inout) :: c(:,:)
-    integer :: m, n, k, lda, ldc
-    real(REAL32), allocatable :: work(:)
-    if (present(side)) then
-        local_side = side
-    else
-        local_side = 'L'
-    end if
-    if (present(trans)) then
-        local_trans = trans
-    else
-        local_trans = 'N'
-    end if
-    lda = max(1, size(a, 1))
-    ldc = max(1, size(c, 1))
-    m = size(c, 1)
-    n = size(c, 2)
-
-    if (local_side == 'L' .or. local_side == 'l') then
-        k = size(tau, 1)
-    else
-        k = size(tau, 1)
-    end if
-
-    allocate(work(m*n)) ! Allocate sufficient workspace
-    call f77_ormr2(local_side, local_trans, m, n, k, a, lda, tau, c, ldc, work, local_info)
-    deallocate(work)
-
-    ! Error handling
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_ormr2', local_info)
-    end if
-end subroutine
-!> Modern interface for [[f77_ormr2:f77_ormr2]].
-!> See also: [[mfi_ormr2]], [[f77_ormr2]].
-!> Multiplies a real matrix by the orthogonal matrix Q formed by gerq2
-pure subroutine mfi_dormr2(a, tau, c, side, trans, info)
-    integer, parameter :: wp = REAL64
-    character, intent(in), optional :: side
-    character :: local_side
-    character, intent(in), optional :: trans
-    character :: local_trans
-    integer, intent(out), optional :: info
-    integer :: local_info
-    real(REAL64), intent(inout) :: a(:,:)
-    real(REAL64), intent(in) :: tau(:)
-    real(REAL64), intent(inout) :: c(:,:)
-    integer :: m, n, k, lda, ldc
-    real(REAL64), allocatable :: work(:)
-    if (present(side)) then
-        local_side = side
-    else
-        local_side = 'L'
-    end if
-    if (present(trans)) then
-        local_trans = trans
-    else
-        local_trans = 'N'
-    end if
-    lda = max(1, size(a, 1))
-    ldc = max(1, size(c, 1))
-    m = size(c, 1)
-    n = size(c, 2)
-
-    if (local_side == 'L' .or. local_side == 'l') then
-        k = size(tau, 1)
-    else
-        k = size(tau, 1)
-    end if
-
-    allocate(work(m*n)) ! Allocate sufficient workspace
-    call f77_ormr2(local_side, local_trans, m, n, k, a, lda, tau, c, ldc, work, local_info)
-    deallocate(work)
-
-    ! Error handling
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_ormr2', local_info)
-    end if
-end subroutine
 end module
 
