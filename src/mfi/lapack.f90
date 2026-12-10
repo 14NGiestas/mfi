@@ -58,6 +58,7 @@ module mfi_lapack
     use mfi_lapack_pbtrs
     use mfi_lapack_pbsv
     use mfi_lapack_gbtrf
+    use mfi_lapack_gbcon
     use mfi_lapack_gbtrs
     use mfi_lapack_gbsv
     use mfi_lapack_potf2
