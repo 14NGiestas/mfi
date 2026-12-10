@@ -1,131 +1,73 @@
-module mfi_lapack_unmrq
+module f77_lapack_unmrq
     use iso_fortran_env
-    use f77_lapack
-    use mfi_lapack_util
     implicit none
 
-!> Generic modern interface for UNMRQ.
+!> Generic old style interface for UNMRQ.
 !> Supports c, z.
-!> See also:
-!> [[f77_unmrq:cunmrq]], [[f77_unmrq:zunmrq]].
-interface mfi_unmrq
-    module procedure :: mfi_cunmrq
-    module procedure :: mfi_zunmrq
+!> See also: [[mfi_unmrq]], [[cunmrq]], [[zunmrq]].
+interface f77_unmrq
+!> Original interface for CUNMRQ
+!> See also: [[mfi_unmrq]], [[unmrq]].
+!> This routine overwrites the general complex \(M \times N\) matrix \( C \) with
+!>```fortran
+!>                 SIDE = 'L'     SIDE = 'R'
+!> TRANS = 'N':      Q * C          C * Q
+!> TRANS = 'C':      Q**H * C       C * Q**H
+!>```
+!> where Q is a complex unitary matrix defined as the product of k
+!> elementary reflectors
+!>
+!> \( Q = H(1)^\dagger H(2)^\dagger \cdots H(k)^\dagger \)
+!> as returned by [[f77_gerqf:cgerqf]].
+!> \( Q \) is of order \( M \) if `SIDE = 'L'`
+!> and of order \( N \) if `SIDE = 'R'`.
+pure subroutine cunmrq(side, trans, m, n, k, a, lda, tau, c, ldc, work, lwork, info)
+    import :: REAL32
+    character, intent(in) :: side
+    character, intent(in) :: trans
+    complex(REAL32), intent(inout) :: a(lda,*)
+    complex(REAL32), intent(inout) :: c(ldc,*)
+    complex(REAL32), intent(out) :: work(*)
+    complex(REAL32), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldc
+    integer, intent(in) :: lwork
+    integer, intent(out) :: info
+end subroutine
+!> Original interface for ZUNMRQ
+!> See also: [[mfi_unmrq]], [[unmrq]].
+!> This routine overwrites the general complex \(M \times N\) matrix \( C \) with
+!>```fortran
+!>                 SIDE = 'L'     SIDE = 'R'
+!> TRANS = 'N':      Q * C          C * Q
+!> TRANS = 'C':      Q**H * C       C * Q**H
+!>```
+!> where Q is a complex unitary matrix defined as the product of k
+!> elementary reflectors
+!>
+!> \( Q = H(1)^\dagger H(2)^\dagger \cdots H(k)^\dagger \)
+!> as returned by [[f77_gerqf:zgerqf]].
+!> \( Q \) is of order \( M \) if `SIDE = 'L'`
+!> and of order \( N \) if `SIDE = 'R'`.
+pure subroutine zunmrq(side, trans, m, n, k, a, lda, tau, c, ldc, work, lwork, info)
+    import :: REAL64
+    character, intent(in) :: side
+    character, intent(in) :: trans
+    complex(REAL64), intent(inout) :: a(lda,*)
+    complex(REAL64), intent(inout) :: c(ldc,*)
+    complex(REAL64), intent(out) :: work(*)
+    complex(REAL64), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldc
+    integer, intent(in) :: lwork
+    integer, intent(out) :: info
+end subroutine
 end interface
-
-contains
-
-!> Modern interface for [[f77_unmrq:f77_unmrq]].
-!> See also: [[mfi_unmrq]], [[f77_unmrq]].
-!> Multiplies a matrix by the orthogonal matrix Q from geqrf
-pure subroutine mfi_cunmrq(a, tau, c, side, trans, info)
-    integer, parameter :: wp = REAL32
-    character, intent(in), optional :: side
-    character :: local_side
-    character, intent(in), optional :: trans
-    character :: local_trans
-    integer, intent(out), optional :: info
-    integer :: local_info
-    complex(REAL32), intent(inout) :: a(:,:)
-    complex(REAL32), intent(in) :: tau(:)
-    complex(REAL32), intent(inout) :: c(:,:)
-    integer :: m, n, k, lda, ldc, lwork, allocation_status, deallocation_status
-    complex(REAL32), target  :: s_work(1)
-    complex(REAL32), pointer :: work(:)
-    work => null()
-    if (present(side)) then
-        local_side = side
-    else
-        local_side = 'L'
-    end if
-    if (present(trans)) then
-        local_trans = trans
-    else
-        local_trans = 'N'
-    end if
-    lda = max(1, size(a, 1))
-    ldc = max(1, size(c, 1))
-    m = size(c, 1)
-    n = size(c, 2)
-    k = size(tau)
-
-    ! Query workspace size
-    lwork = -1
-    call f77_unmrq(local_side, local_trans, m, n, k, a, lda, tau, c, ldc, s_work, lwork, local_info)
-    if (local_info /= 0) goto 404
-
-    lwork = max(1, int(real(s_work(1), wp)))
-    allocate(work(lwork), stat=allocation_status)
-    if (allocation_status == 0) then
-        call f77_unmrq(local_side, local_trans, m, n, k, a, lda, tau, c, ldc, work, lwork, local_info)
-    else
-        local_info = -1000
-    end if
-    if (associated(work)) deallocate(work, stat=deallocation_status)
-
-    ! Error handling
-404 continue
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_unmrq', local_info)
-    end if
-end subroutine
-!> Modern interface for [[f77_unmrq:f77_unmrq]].
-!> See also: [[mfi_unmrq]], [[f77_unmrq]].
-!> Multiplies a matrix by the orthogonal matrix Q from geqrf
-pure subroutine mfi_zunmrq(a, tau, c, side, trans, info)
-    integer, parameter :: wp = REAL64
-    character, intent(in), optional :: side
-    character :: local_side
-    character, intent(in), optional :: trans
-    character :: local_trans
-    integer, intent(out), optional :: info
-    integer :: local_info
-    complex(REAL64), intent(inout) :: a(:,:)
-    complex(REAL64), intent(in) :: tau(:)
-    complex(REAL64), intent(inout) :: c(:,:)
-    integer :: m, n, k, lda, ldc, lwork, allocation_status, deallocation_status
-    complex(REAL64), target  :: s_work(1)
-    complex(REAL64), pointer :: work(:)
-    work => null()
-    if (present(side)) then
-        local_side = side
-    else
-        local_side = 'L'
-    end if
-    if (present(trans)) then
-        local_trans = trans
-    else
-        local_trans = 'N'
-    end if
-    lda = max(1, size(a, 1))
-    ldc = max(1, size(c, 1))
-    m = size(c, 1)
-    n = size(c, 2)
-    k = size(tau)
-
-    ! Query workspace size
-    lwork = -1
-    call f77_unmrq(local_side, local_trans, m, n, k, a, lda, tau, c, ldc, s_work, lwork, local_info)
-    if (local_info /= 0) goto 404
-
-    lwork = max(1, int(real(s_work(1), wp)))
-    allocate(work(lwork), stat=allocation_status)
-    if (allocation_status == 0) then
-        call f77_unmrq(local_side, local_trans, m, n, k, a, lda, tau, c, ldc, work, lwork, local_info)
-    else
-        local_info = -1000
-    end if
-    if (associated(work)) deallocate(work, stat=deallocation_status)
-
-    ! Error handling
-404 continue
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_unmrq', local_info)
-    end if
-end subroutine
 end module
 

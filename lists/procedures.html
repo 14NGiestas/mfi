@@ -729,6 +729,14 @@ Supports c, z.
 See also: <a href="../interface/mfi_hpr2.html">mfi_hpr2</a>, <a href="../interface/f77_hpr2.html#proc-chpr2">chpr2</a>, <a href="../interface/f77_hpr2.html#proc-zhpr2">zhpr2</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_hpsv.html'>f77_hpsv</a></td>
+                 <td><a href='../module/f77_lapack_hpsv.html'>f77_lapack_hpsv</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for HPSV.
+Supports c, z.
+See also: <a href="../interface/mfi_hpsv.html">mfi_hpsv</a>, <a href="../interface/f77_hpsv.html#proc-chpsv">chpsv</a>, <a href="../interface/f77_hpsv.html#proc-zhpsv">zhpsv</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_iamax.html'>f77_iamax</a></td>
                  <td><a href='../module/f77_blas_iamax.html'>f77_blas_iamax</a></td>
                  <td>Interface</td>
@@ -1903,6 +1911,16 @@ See also: <a href="../interface/mfi_hpr.html">mfi_hpr</a>, <a href="../interface
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_hpr2.html">f77_hpr2</a>.
 See also: <a href="../interface/mfi_hpr2.html">mfi_hpr2</a>, <a href="../interface/f77_hpr2.html">f77_hpr2</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_chpsv.html'>mfi_chpsv</a></td>
+                 <td><a href='../module/mfi_lapack_hpsv.html'>mfi_lapack_hpsv</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hpsv.html">f77_hpsv</a>.
+See also: <a href="../interface/mfi_hpsv.html">mfi_hpsv</a>, <a href="../interface/f77_hpsv.html">f77_hpsv</a>.
+Solves the Hermitian indefinite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
+storage (<code>ap</code>, <code>n(n+1)/2</code> elements and <code>n</code> derived from it, as in
+LAPACK95).</p><a href="../proc/mfi_chpsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_clartg.html'>mfi_clartg</a></td>
@@ -3813,6 +3831,15 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_hpr2.html#proc-chpr2">chpr2</a>, <a href="../interface/f77_hpr2.html#proc-zhpr2">zhpr2</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_hpsv.html'>mfi_hpsv</a></td>
+                 <td><a href='../module/mfi_lapack_hpsv.html'>mfi_lapack_hpsv</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for HPSV.
+Supports c, z.
+See also:
+<a href="../interface/f77_hpsv.html#proc-chpsv">chpsv</a>, <a href="../interface/f77_hpsv.html#proc-zhpsv">zhpsv</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_iamax.html'>mfi_iamax</a></td>
@@ -5894,6 +5921,16 @@ See also: <a href="../interface/mfi_hpr.html">mfi_hpr</a>, <a href="../interface
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_hpr2.html">f77_hpr2</a>.
 See also: <a href="../interface/mfi_hpr2.html">mfi_hpr2</a>, <a href="../interface/f77_hpr2.html">f77_hpr2</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zhpsv.html'>mfi_zhpsv</a></td>
+                 <td><a href='../module/mfi_lapack_hpsv.html'>mfi_lapack_hpsv</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hpsv.html">f77_hpsv</a>.
+See also: <a href="../interface/mfi_hpsv.html">mfi_hpsv</a>, <a href="../interface/f77_hpsv.html">f77_hpsv</a>.
+Solves the Hermitian indefinite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
+storage (<code>ap</code>, <code>n(n+1)/2</code> elements and <code>n</code> derived from it, as in
+LAPACK95).</p><a href="../proc/mfi_zhpsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zlartg.html'>mfi_zlartg</a></td>
