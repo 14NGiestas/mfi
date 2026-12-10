@@ -19,6 +19,7 @@
 #:include "test/lapack/macros/pptri.fypp"
 #:include "test/lapack/macros/spsv.fypp"
 #:include "test/lapack/macros/sptrf.fypp"
+#:include "test/lapack/macros/sptrs.fypp"
 #:include "test/lapack/macros/ptsv.fypp"
 #:include "test/lapack/macros/pttrf.fypp"
 #:include "test/lapack/macros/pttrs.fypp"
@@ -98,6 +99,7 @@
      ('?pptri',  DEFAULT_TYPES,    pptri),                                  &
      ('?spsv',  DEFAULT_TYPES,    spsv),                                    &
      ('?sptrf',  DEFAULT_TYPES,    sptrf),                                    &
+     ('?sptrs',  DEFAULT_TYPES,    sptrs),                                    &
      ('?hpsv',  COMPLEX_TYPES,    spsv),                                    &
      ('?ptsv',  DEFAULT_TYPES,    ptsv),                                    &
      ('?pttrf', DEFAULT_TYPES,    pttrf),                                    &
