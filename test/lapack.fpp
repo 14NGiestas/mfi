@@ -66,6 +66,7 @@
 #:include "test/lapack/macros/pstrf.fypp"
 #:include "test/lapack/macros/potrs.fypp"
 #:include "test/lapack/macros/sytrf.fypp"
+#:include "test/lapack/macros/sytrd_hetrd.fypp"
 #:include "test/lapack/macros/sycon_hecon.fypp"
 #:include "test/lapack/macros/trtrs.fypp"
 #:include "test/lapack/macros/trcon.fypp"
@@ -152,6 +153,8 @@
      ('?potrs', DEFAULT_TYPES,    potrs),                                   &
      ('?potri', DEFAULT_TYPES,    potrf_potri),                             &
      ('?sytrf', REAL_TYPES,       sytrf),                                   &
+     ('?sytrd', REAL_TYPES,       sytrd_hetrd),                             &
+     ('?hetrd', COMPLEX_TYPES,       sytrd_hetrd),                          &
      ('?sycon', REAL_TYPES,       sycon_hecon),                             &
      ('?trtrs', DEFAULT_TYPES,    trtrs),                                   &
      ('?trcon', DEFAULT_TYPES,    trcon),                                   &

@@ -153,6 +153,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | ptsv  | Solve tridiagonal system (positive definite) |
 | :+1: | pttrf | Cholesky factorization (tridiagonal) |
 | :+1: | pttrs | Solve with tridiagonal Cholesky-factored matrix |
+| :+1: | hetrd | Tridiagonal reduction (Hermitian) |
+| :+1: | sytrd | Tridiagonal reduction (symmetric) |
 | :+1: | sytrf | Bunch-Kaufman factorization (symmetric) |
 | :+1: | sycon | Condition number estimate (symmetric) |
 | :+1: | sysv  | Solve linear system (symmetric indefinite) |
