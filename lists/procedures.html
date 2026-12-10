@@ -273,6 +273,14 @@ Supports c, z.
 See also: <a href="../interface/mfi_dotu.html">mfi_dotu</a>, <a href="../interface/f77_dotu.html#proc-cdotu">cdotu</a>, <a href="../interface/f77_dotu.html#proc-zdotu">zdotu</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_gbcon.html'>f77_gbcon</a></td>
+                 <td><a href='../module/f77_lapack_gbcon.html'>f77_lapack_gbcon</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GBCON.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_gbcon.html">mfi_gbcon</a>, <a href="../interface/f77_gbcon.html#proc-sgbcon">sgbcon</a>, <a href="../interface/f77_gbcon.html#proc-dgbcon">dgbcon</a>, <a href="../interface/f77_gbcon.html#proc-cgbcon">cgbcon</a>, <a href="../interface/f77_gbcon.html#proc-zgbcon">zgbcon</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_gbmv.html'>f77_gbmv</a></td>
                  <td><a href='../module/f77_blas_gbmv.html'>f77_blas_gbmv</a></td>
                  <td>Interface</td>
@@ -1489,6 +1497,16 @@ See also: <a href="../interface/mfi_dotc.html">mfi_dotc</a>, <a href="../interfa
 See also: <a href="../interface/mfi_dotu.html">mfi_dotu</a>, <a href="../interface/f77_dotu.html">f77_dotu</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cgbcon.html'>mfi_cgbcon</a></td>
+                 <td><a href='../module/mfi_lapack_gbcon.html'>mfi_lapack_gbcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gbcon.html">f77_gbcon</a>.
+See also: <a href="../interface/mfi_gbcon.html">mfi_gbcon</a>, <a href="../interface/f77_gbcon.html">f77_gbcon</a>.
+Estimates the reciprocal condition number of a general band matrix
+from the LU factors (<code>ab</code> and <code>ipiv</code> as produced by <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>).
+<code>anorm</code> is the 1-norm (or infinity-norm) of the original matrix.</p><a href="../proc/mfi_cgbcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cgbmv.html'>mfi_cgbmv</a></td>
                  <td><a href='../module/mfi_blas_gbmv.html'>mfi_blas_gbmv</a></td>
                  <td>Subroutine</td>
@@ -2540,6 +2558,16 @@ See also: <a href="../interface/mfi_copy.html">mfi_copy</a>, <a href="../interfa
 See also: <a href="../interface/mfi_dot.html">mfi_dot</a>, <a href="../interface/f77_dot.html">f77_dot</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dgbcon.html'>mfi_dgbcon</a></td>
+                 <td><a href='../module/mfi_lapack_gbcon.html'>mfi_lapack_gbcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gbcon.html">f77_gbcon</a>.
+See also: <a href="../interface/mfi_gbcon.html">mfi_gbcon</a>, <a href="../interface/f77_gbcon.html">f77_gbcon</a>.
+Estimates the reciprocal condition number of a general band matrix
+from the LU factors (<code>ab</code> and <code>ipiv</code> as produced by <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>).
+<code>anorm</code> is the 1-norm (or infinity-norm) of the original matrix.</p><a href="../proc/mfi_dgbcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dgbmv.html'>mfi_dgbmv</a></td>
                  <td><a href='../module/mfi_blas_gbmv.html'>mfi_blas_gbmv</a></td>
                  <td>Subroutine</td>
@@ -3467,6 +3495,15 @@ See also: <a href="../interface/mfi_nrm2.html">mfi_nrm2</a>, <a href="../interfa
                  <td><a href='../module/mfi_blas_extensions.html'>mfi_blas_extensions</a></td>
                  <td>Subroutine</td>
                  <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_gbcon.html'>mfi_gbcon</a></td>
+                 <td><a href='../module/mfi_lapack_gbcon.html'>mfi_lapack_gbcon</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GBCON.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_gbcon.html#proc-sgbcon">sgbcon</a>, <a href="../interface/f77_gbcon.html#proc-dgbcon">dgbcon</a>, <a href="../interface/f77_gbcon.html#proc-cgbcon">cgbcon</a>, <a href="../interface/f77_gbcon.html#proc-zgbcon">zgbcon</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_gbmv.html'>mfi_gbmv</a></td>
@@ -4411,6 +4448,16 @@ See also: <a href="../interface/mfi_copy.html">mfi_copy</a>, <a href="../interfa
                  <td>Function</td>
                  <td><p>Modern interface for <a href="../interface/f77_dot.html">f77_dot</a>.
 See also: <a href="../interface/mfi_dot.html">mfi_dot</a>, <a href="../interface/f77_dot.html">f77_dot</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sgbcon.html'>mfi_sgbcon</a></td>
+                 <td><a href='../module/mfi_lapack_gbcon.html'>mfi_lapack_gbcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gbcon.html">f77_gbcon</a>.
+See also: <a href="../interface/mfi_gbcon.html">mfi_gbcon</a>, <a href="../interface/f77_gbcon.html">f77_gbcon</a>.
+Estimates the reciprocal condition number of a general band matrix
+from the LU factors (<code>ab</code> and <code>ipiv</code> as produced by <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>).
+<code>anorm</code> is the 1-norm (or infinity-norm) of the original matrix.</p><a href="../proc/mfi_sgbcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sgbmv.html'>mfi_sgbmv</a></td>
@@ -5692,6 +5739,16 @@ See also: <a href="../interface/mfi_dotu.html">mfi_dotu</a>, <a href="../interfa
                  <td><p>Modern interface for <a href="../interface/f77_scal.html">f77_scal</a>.
 See also: <a href="../interface/mfi_scal.html">mfi_scal</a>, <a href="../interface/f77_scal.html">f77_scal</a>.
 MFI_ZDSCAL scales a vector by a constant.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zgbcon.html'>mfi_zgbcon</a></td>
+                 <td><a href='../module/mfi_lapack_gbcon.html'>mfi_lapack_gbcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gbcon.html">f77_gbcon</a>.
+See also: <a href="../interface/mfi_gbcon.html">mfi_gbcon</a>, <a href="../interface/f77_gbcon.html">f77_gbcon</a>.
+Estimates the reciprocal condition number of a general band matrix
+from the LU factors (<code>ab</code> and <code>ipiv</code> as produced by <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>).
+<code>anorm</code> is the 1-norm (or infinity-norm) of the original matrix.</p><a href="../proc/mfi_zgbcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zgbmv.html'>mfi_zgbmv</a></td>
