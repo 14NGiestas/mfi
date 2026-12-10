@@ -154,6 +154,7 @@
      ('?potri', DEFAULT_TYPES,    potrf_potri),                             &
      ('?sytrf', REAL_TYPES,       sytrf),                                   &
      ('?sytrd', REAL_TYPES,       sytrd_hetrd),                             &
+     ('?hetrd', COMPLEX_TYPES,       sytrd_hetrd),                          &
      ('?sycon', REAL_TYPES,       sycon_hecon),                             &
      ('?trtrs', DEFAULT_TYPES,    trtrs),                                   &
      ('?trcon', DEFAULT_TYPES,    trcon),                                   &

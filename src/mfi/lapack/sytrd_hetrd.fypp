@@ -23,12 +23,16 @@ pure subroutine ${MFI_NAME}$(a, d, e, uplo, tau, info)
     lda = max(1,size(a,1))
     n = size(a,2)
 @:defaults(uplo='U')
+    if (index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
     if (size(d) < n .or. size(e) < max(0,n-1)) then
         local_info = -1001
         goto 404
     end if
     if (present(tau)) then
-        if (size(tau) < n) then
+        if (size(tau) < max(0,n-1)) then
             local_info = -1001
             goto 404
         end if

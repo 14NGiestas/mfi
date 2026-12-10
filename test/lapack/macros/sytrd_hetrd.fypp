@@ -32,6 +32,7 @@ subroutine test_${f77 + suffix}$
     deallocate(work)
     allocate(work(max(1, lwork)))
     A_in = A
+    TAU_rf = 0.0_wp
     call ${f77}$('U', N, A_in, N, D_rf, E_rf, TAU_rf, work, lwork, info_rf)
     A_rf = A_in
     call assert(info_rf == 0, "f77 ${f77}$ failed")
@@ -39,6 +40,7 @@ subroutine test_${f77 + suffix}$
 
     ! Test mfi interface (tau present)
     A_in = A
+    TAU_mfi = 0.0_wp
     call mfi_${f77}$(A_in, D_mfi, E_mfi, tau=TAU_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(D_mfi - D_rf) < sqrt(epsilon(1.0_wp))) .and. &
@@ -51,17 +53,46 @@ subroutine test_${f77 + suffix}$
     A_in = A
     call ${mfi}$(A_in, D_mfi, E_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
-                all(abs(D_mfi - D_rf) < sqrt(epsilon(1.0_wp))), &
+                all(abs(D_mfi - D_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(E_mfi - E_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for ${mfi}$ without tau")
 
-    ! Short d/e must be rejected
+    ! Lower triangle
     block
-        ${real(wp)}$ :: D_short(1), E_short(0)
+        ${real(wp)}$ :: D_L(N), E_L(N-1)
+        integer :: info_L
+        A_in = A
+        allocate(work(max(1, lwork)))
+        call ${f77}$('L', N, A_in, N, D_L, E_L, TAU_rf, work, lwork, info_L)
+        deallocate(work)
+        call assert(info_L == 0, "f77 ${f77}$ failed (uplo='L')")
+        A_in = A
+        call mfi_${f77}$(A_in, D_mfi, E_mfi, uplo='L', info=info_mfi)
+        call assert(info_mfi == info_L .and. &
+                    all(abs(D_mfi - D_L) < sqrt(epsilon(1.0_wp))) .and. &
+                    all(abs(E_mfi - E_L) < sqrt(epsilon(1.0_wp))), &
+                    "uplo='L' results differ for mfi_${f77}$")
+    end block
+
+    ! Short d, e and tau must be rejected
+    block
+        ${real(wp)}$ :: D_short(1), E_short(0), E_full(N-1)
+        ${type(wp)}$ :: TAU_short(1)
         integer :: info0
         D_short = 0.0_wp
+        E_short = 0.0_wp
+        E_full = 0.0_wp
+        TAU_short = 0.0_wp
         A_in = A
-        call mfi_${f77}$(A_in, D_short, E_short, info=info0)
-        call assert(info0 == -1001, "short d/e not rejected by mfi_${f77}$")
+        call mfi_${f77}$(A_in, D_short, E_full, info=info0)
+        call assert(info0 == -1001, "short d not rejected by mfi_${f77}$")
+        A_in = A
+        call mfi_${f77}$(A_in, D_mfi, E_short, info=info0)
+        call assert(info0 == -1001, "short e not rejected by mfi_${f77}$")
+        A_in = A
+        call mfi_${f77}$(A_in, D_mfi, E_mfi, tau=TAU_short, info=info0)
+        call assert(info0 == -1001, "short tau not rejected by mfi_${f77}$")
     end block
 
 #:if suffix

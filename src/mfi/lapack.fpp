@@ -137,6 +137,7 @@
     ('?trti2',  DEFAULT_TYPES, trtri),       &
     ('?sytrf',  REAL_TYPES,    sytrf),       &
     ('?sytrd',  REAL_TYPES,    sytrd_hetrd), &
+    ('?hetrd',  COMPLEX_TYPES,    sytrd_hetrd),&
     ('?sycon',  REAL_TYPES,    sycon_hecon), &
     ('?gecon',  DEFAULT_TYPES, gecon),       &
     ('?gesv',   DEFAULT_TYPES, gesv),        &
