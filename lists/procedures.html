@@ -697,6 +697,14 @@ Supports c, z.
 See also: <a href="../interface/mfi_hesv.html">mfi_hesv</a>, <a href="../interface/f77_hesv.html#proc-chesv">chesv</a>, <a href="../interface/f77_hesv.html#proc-zhesv">zhesv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_hetrd.html'>f77_hetrd</a></td>
+                 <td><a href='../module/f77_lapack_hetrd.html'>f77_lapack_hetrd</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for HETRD.
+Supports c, z.
+See also: <a href="../interface/mfi_hetrd.html">mfi_hetrd</a>, <a href="../interface/f77_hetrd.html#proc-chetrd">chetrd</a>, <a href="../interface/f77_hetrd.html#proc-zhetrd">zhetrd</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_hetrf.html'>f77_hetrf</a></td>
                  <td><a href='../module/f77_lapack_hetrf.html'>f77_lapack_hetrf</a></td>
                  <td>Interface</td>
@@ -1211,6 +1219,14 @@ See also: <a href="../interface/mfi_syrk.html">mfi_syrk</a>, <a href="../interfa
                  <td><p>Generic old style interface for SYSV.
 Supports s, d, c, z.
 See also: <a href="../interface/mfi_sysv.html">mfi_sysv</a>, <a href="../interface/f77_sysv.html#proc-ssysv">ssysv</a>, <a href="../interface/f77_sysv.html#proc-dsysv">dsysv</a>, <a href="../interface/f77_sysv.html#proc-csysv">csysv</a>, <a href="../interface/f77_sysv.html#proc-zsysv">zsysv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_sytrd.html'>f77_sytrd</a></td>
+                 <td><a href='../module/f77_lapack_sytrd.html'>f77_lapack_sytrd</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for SYTRD.
+Supports s, d.
+See also: <a href="../interface/mfi_sytrd.html">mfi_sytrd</a>, <a href="../interface/f77_sytrd.html#proc-ssytrd">ssytrd</a>, <a href="../interface/f77_sytrd.html#proc-dsytrd">dsytrd</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_sytrf.html'>f77_sytrf</a></td>
@@ -1931,6 +1947,17 @@ See also: <a href="../interface/mfi_herk.html">mfi_herk</a>, <a href="../interfa
                  <td><p>Modern interface for <a href="../interface/f77_hesv.html">f77_hesv</a>.
 See also: <a href="../interface/mfi_hesv.html">mfi_hesv</a>, <a href="../interface/f77_hesv.html">f77_hesv</a>.
 Solves the linear system <script type="math/tex"> A X = B </script> for a Hermitian indefinite matrix A.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_chetrd.html'>mfi_chetrd</a></td>
+                 <td><a href='../module/mfi_lapack_hetrd.html'>mfi_lapack_hetrd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hetrd.html">f77_hetrd</a>.
+See also: <a href="../interface/mfi_hetrd.html">mfi_hetrd</a>, <a href="../interface/f77_hetrd.html">f77_hetrd</a>.
+Reduces a symmetric/Hermitian matrix <code>a</code> to tridiagonal form:
+<code>d</code> receives the diagonal, <code>e</code> the subdiagonal (real for all types) and
+<code>tau</code> (optional) the Householder scalars. <code>a</code> is overwritten with the
+reflectors.</p><a href="../proc/mfi_chetrd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_chetrf.html'>mfi_chetrf</a></td>
@@ -3350,6 +3377,17 @@ See also: <a href="../interface/mfi_sysv.html">mfi_sysv</a>, <a href="../interfa
 Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric indefinite matrix A.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dsytrd.html'>mfi_dsytrd</a></td>
+                 <td><a href='../module/mfi_lapack_sytrd.html'>mfi_lapack_sytrd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sytrd.html">f77_sytrd</a>.
+See also: <a href="../interface/mfi_sytrd.html">mfi_sytrd</a>, <a href="../interface/f77_sytrd.html">f77_sytrd</a>.
+Reduces a symmetric/Hermitian matrix <code>a</code> to tridiagonal form:
+<code>d</code> receives the diagonal, <code>e</code> the subdiagonal (real for all types) and
+<code>tau</code> (optional) the Householder scalars. <code>a</code> is overwritten with the
+reflectors.</p><a href="../proc/mfi_dsytrd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dsytrf.html'>mfi_dsytrf</a></td>
                  <td><a href='../module/mfi_lapack_sytrf.html'>mfi_lapack_sytrf</a></td>
                  <td>Subroutine</td>
@@ -3963,6 +4001,15 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_hesv.html#proc-chesv">chesv</a>, <a href="../interface/f77_hesv.html#proc-zhesv">zhesv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_hetrd.html'>mfi_hetrd</a></td>
+                 <td><a href='../module/mfi_lapack_hetrd.html'>mfi_lapack_hetrd</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for HETRD.
+Supports c, z.
+See also:
+<a href="../interface/f77_hetrd.html#proc-chetrd">chetrd</a>, <a href="../interface/f77_hetrd.html#proc-zhetrd">zhetrd</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_hetrf.html'>mfi_hetrf</a></td>
@@ -5278,6 +5325,17 @@ See also: <a href="../interface/mfi_sysv.html">mfi_sysv</a>, <a href="../interfa
 Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric indefinite matrix A.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_ssytrd.html'>mfi_ssytrd</a></td>
+                 <td><a href='../module/mfi_lapack_sytrd.html'>mfi_lapack_sytrd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sytrd.html">f77_sytrd</a>.
+See also: <a href="../interface/mfi_sytrd.html">mfi_sytrd</a>, <a href="../interface/f77_sytrd.html">f77_sytrd</a>.
+Reduces a symmetric/Hermitian matrix <code>a</code> to tridiagonal form:
+<code>d</code> receives the diagonal, <code>e</code> the subdiagonal (real for all types) and
+<code>tau</code> (optional) the Householder scalars. <code>a</code> is overwritten with the
+reflectors.</p><a href="../proc/mfi_ssytrd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_ssytrf.html'>mfi_ssytrf</a></td>
                  <td><a href='../module/mfi_lapack_sytrf.html'>mfi_lapack_sytrf</a></td>
                  <td>Subroutine</td>
@@ -5487,6 +5545,15 @@ See also:
 Supports s, d, c, z.
 See also:
 <a href="../interface/f77_sysv.html#proc-ssysv">ssysv</a>, <a href="../interface/f77_sysv.html#proc-dsysv">dsysv</a>, <a href="../interface/f77_sysv.html#proc-csysv">csysv</a>, <a href="../interface/f77_sysv.html#proc-zsysv">zsysv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_sytrd.html'>mfi_sytrd</a></td>
+                 <td><a href='../module/mfi_lapack_sytrd.html'>mfi_lapack_sytrd</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for SYTRD.
+Supports s, d.
+See also:
+<a href="../interface/f77_sytrd.html#proc-ssytrd">ssytrd</a>, <a href="../interface/f77_sytrd.html#proc-dsytrd">dsytrd</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_sytrf.html'>mfi_sytrf</a></td>
@@ -6175,6 +6242,17 @@ See also: <a href="../interface/mfi_herk.html">mfi_herk</a>, <a href="../interfa
                  <td><p>Modern interface for <a href="../interface/f77_hesv.html">f77_hesv</a>.
 See also: <a href="../interface/mfi_hesv.html">mfi_hesv</a>, <a href="../interface/f77_hesv.html">f77_hesv</a>.
 Solves the linear system <script type="math/tex"> A X = B </script> for a Hermitian indefinite matrix A.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zhetrd.html'>mfi_zhetrd</a></td>
+                 <td><a href='../module/mfi_lapack_hetrd.html'>mfi_lapack_hetrd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hetrd.html">f77_hetrd</a>.
+See also: <a href="../interface/mfi_hetrd.html">mfi_hetrd</a>, <a href="../interface/f77_hetrd.html">f77_hetrd</a>.
+Reduces a symmetric/Hermitian matrix <code>a</code> to tridiagonal form:
+<code>d</code> receives the diagonal, <code>e</code> the subdiagonal (real for all types) and
+<code>tau</code> (optional) the Householder scalars. <code>a</code> is overwritten with the
+reflectors.</p><a href="../proc/mfi_zhetrd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zhetrf.html'>mfi_zhetrf</a></td>
