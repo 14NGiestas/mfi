@@ -34,6 +34,8 @@ pure subroutine mfi_chegv(a, b, w, itype, jobz, uplo, info)
     real(REAL32), pointer :: rwork(:)
     complex(REAL32) :: s_work(1)
     integer :: n, lda, ldb, lwork, allocation_status, deallocation_status
+    work => null()
+    rwork => null()
     if (present(itype)) then
         local_itype = itype
     else
@@ -53,7 +55,7 @@ pure subroutine mfi_chegv(a, b, w, itype, jobz, uplo, info)
     ldb = max(1,size(b,1))
     n = size(a,2)
     allocation_status = 0
-    allocate(rwork(max(1,3*N-2)), stat=allocation_status)
+    allocate(rwork(max(1,3*n-2)), stat=allocation_status)
     lwork = -1
     call f77_hegv(local_itype,local_jobz,local_uplo,n,a,lda,b,ldb,w,s_work,lwork,rwork,local_info)
     if (local_info /= 0) goto 404
@@ -66,9 +68,11 @@ pure subroutine mfi_chegv(a, b, w, itype, jobz, uplo, info)
     else
         local_info = -1000
     end if
-    deallocate(work, stat=deallocation_status)
-404 continue
-    deallocate(rwork, stat=deallocation_status)
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
     if (present(info)) then
         info = local_info
     else if (local_info <= -1000) then
@@ -94,6 +98,8 @@ pure subroutine mfi_zhegv(a, b, w, itype, jobz, uplo, info)
     real(REAL64), pointer :: rwork(:)
     complex(REAL64) :: s_work(1)
     integer :: n, lda, ldb, lwork, allocation_status, deallocation_status
+    work => null()
+    rwork => null()
     if (present(itype)) then
         local_itype = itype
     else
@@ -113,7 +119,7 @@ pure subroutine mfi_zhegv(a, b, w, itype, jobz, uplo, info)
     ldb = max(1,size(b,1))
     n = size(a,2)
     allocation_status = 0
-    allocate(rwork(max(1,3*N-2)), stat=allocation_status)
+    allocate(rwork(max(1,3*n-2)), stat=allocation_status)
     lwork = -1
     call f77_hegv(local_itype,local_jobz,local_uplo,n,a,lda,b,ldb,w,s_work,lwork,rwork,local_info)
     if (local_info /= 0) goto 404
@@ -126,9 +132,11 @@ pure subroutine mfi_zhegv(a, b, w, itype, jobz, uplo, info)
     else
         local_info = -1000
     end if
-    deallocate(work, stat=deallocation_status)
-404 continue
-    deallocate(rwork, stat=deallocation_status)
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
     if (present(info)) then
         info = local_info
     else if (local_info <= -1000) then
