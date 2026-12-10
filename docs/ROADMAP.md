@@ -72,6 +72,7 @@ implementation details and are not planned for wrapping.
 - `?gecon` condition number estimate.
 - `?trcon` triangular condition number estimate.
 - `?gelqf` LQ factorization.
+- `?sytrd`/`?hetrd` tridiagonal reduction.
 - `?geqlf` QL factorization.
 - `?orglq`, `?orgql`, `?unglq`, `?ungql` Q generation from LQ/QL.
 - `?getf2`, `?potf2`, `?trti2` unblocked factorizations / triangular inverse.
