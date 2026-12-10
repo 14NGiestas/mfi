@@ -1085,6 +1085,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_sptrf.html">mfi_sptrf</a>, <a href="../interface/f77_sptrf.html#proc-ssptrf">ssptrf</a>, <a href="../interface/f77_sptrf.html#proc-dsptrf">dsptrf</a>, <a href="../interface/f77_sptrf.html#proc-csptrf">csptrf</a>, <a href="../interface/f77_sptrf.html#proc-zsptrf">zsptrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_sptrs.html'>f77_sptrs</a></td>
+                 <td><a href='../module/f77_lapack_sptrs.html'>f77_lapack_sptrs</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for SPTRS.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_sptrs.html">mfi_sptrs</a>, <a href="../interface/f77_sptrs.html#proc-ssptrs">ssptrs</a>, <a href="../interface/f77_sptrs.html#proc-dsptrs">dsptrs</a>, <a href="../interface/f77_sptrs.html#proc-csptrs">csptrs</a>, <a href="../interface/f77_sptrs.html#proc-zsptrs">zsptrs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_stev.html'>f77_stev</a></td>
                  <td><a href='../module/f77_lapack_stev.html'>f77_lapack_stev</a></td>
                  <td>Interface</td>
@@ -2132,6 +2140,15 @@ matrix in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code
 it, as in LAPACK95).</p><a href="../proc/mfi_csptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_csptrs.html'>mfi_csptrs</a></td>
+                 <td><a href='../module/mfi_lapack_sptrs.html'>mfi_lapack_sptrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sptrs.html">f77_sptrs</a>.
+See also: <a href="../interface/mfi_sptrs.html">mfi_sptrs</a>, <a href="../interface/f77_sptrs.html">f77_sptrs</a>.
+Solves the symmetric indefinite system <script type="math/tex"> A X = B </script> in packed storage
+using the factors from <a href="../interface/mfi_sptrf.html">mfi_sptrf</a> (<code>ap</code> and <code>ipiv</code> are its outputs).</p><a href="../proc/mfi_csptrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_csrot.html'>mfi_csrot</a></td>
                  <td><a href='../module/mfi_blas_rot.html'>mfi_blas_rot</a></td>
                  <td>Subroutine</td>
@@ -3144,6 +3161,15 @@ See also: <a href="../interface/mfi_sptrf.html">mfi_sptrf</a>, <a href="../inter
 Computes the Bunch-Kaufman factorization of a symmetric indefinite
 matrix in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code>n</code> is derived from
 it, as in LAPACK95).</p><a href="../proc/mfi_dsptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dsptrs.html'>mfi_dsptrs</a></td>
+                 <td><a href='../module/mfi_lapack_sptrs.html'>mfi_lapack_sptrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sptrs.html">f77_sptrs</a>.
+See also: <a href="../interface/mfi_sptrs.html">mfi_sptrs</a>, <a href="../interface/f77_sptrs.html">f77_sptrs</a>.
+Solves the symmetric indefinite system <script type="math/tex"> A X = B </script> in packed storage
+using the factors from <a href="../interface/mfi_sptrf.html">mfi_sptrf</a> (<code>ap</code> and <code>ipiv</code> are its outputs).</p><a href="../proc/mfi_dsptrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dstev.html'>mfi_dstev</a></td>
@@ -4878,6 +4904,15 @@ See also:
 <a href="../interface/f77_sptrf.html#proc-ssptrf">ssptrf</a>, <a href="../interface/f77_sptrf.html#proc-dsptrf">dsptrf</a>, <a href="../interface/f77_sptrf.html#proc-csptrf">csptrf</a>, <a href="../interface/f77_sptrf.html#proc-zsptrf">zsptrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_sptrs.html'>mfi_sptrs</a></td>
+                 <td><a href='../module/mfi_lapack_sptrs.html'>mfi_lapack_sptrs</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for SPTRS.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_sptrs.html#proc-ssptrs">ssptrs</a>, <a href="../interface/f77_sptrs.html#proc-dsptrs">dsptrs</a>, <a href="../interface/f77_sptrs.html#proc-csptrs">csptrs</a>, <a href="../interface/f77_sptrs.html#proc-zsptrs">zsptrs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_sptsv.html'>mfi_sptsv</a></td>
                  <td><a href='../module/mfi_lapack_ptsv.html'>mfi_lapack_ptsv</a></td>
                  <td>Subroutine</td>
@@ -4997,6 +5032,15 @@ See also: <a href="../interface/mfi_sptrf.html">mfi_sptrf</a>, <a href="../inter
 Computes the Bunch-Kaufman factorization of a symmetric indefinite
 matrix in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code>n</code> is derived from
 it, as in LAPACK95).</p><a href="../proc/mfi_ssptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_ssptrs.html'>mfi_ssptrs</a></td>
+                 <td><a href='../module/mfi_lapack_sptrs.html'>mfi_lapack_sptrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sptrs.html">f77_sptrs</a>.
+See also: <a href="../interface/mfi_sptrs.html">mfi_sptrs</a>, <a href="../interface/f77_sptrs.html">f77_sptrs</a>.
+Solves the symmetric indefinite system <script type="math/tex"> A X = B </script> in packed storage
+using the factors from <a href="../interface/mfi_sptrf.html">mfi_sptrf</a> (<code>ap</code> and <code>ipiv</code> are its outputs).</p><a href="../proc/mfi_ssptrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sstev.html'>mfi_sstev</a></td>
@@ -6212,6 +6256,15 @@ See also: <a href="../interface/mfi_sptrf.html">mfi_sptrf</a>, <a href="../inter
 Computes the Bunch-Kaufman factorization of a symmetric indefinite
 matrix in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code>n</code> is derived from
 it, as in LAPACK95).</p><a href="../proc/mfi_zsptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zsptrs.html'>mfi_zsptrs</a></td>
+                 <td><a href='../module/mfi_lapack_sptrs.html'>mfi_lapack_sptrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sptrs.html">f77_sptrs</a>.
+See also: <a href="../interface/mfi_sptrs.html">mfi_sptrs</a>, <a href="../interface/f77_sptrs.html">f77_sptrs</a>.
+Solves the symmetric indefinite system <script type="math/tex"> A X = B </script> in packed storage
+using the factors from <a href="../interface/mfi_sptrf.html">mfi_sptrf</a> (<code>ap</code> and <code>ipiv</code> are its outputs).</p><a href="../proc/mfi_zsptrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zswap.html'>mfi_zswap</a></td>
