@@ -1,0 +1,77 @@
+#:def pptrs(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${wp}$ppsv
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NP = N*(N+1)/2, NRHS = 2
+    ${type(wp)}$ :: AP(NP), AP_f(NP), AP_mfi(NP)
+    ${type(wp)}$ :: B(N,NRHS), B_rf(N,NRHS), B_mfi(N,NRHS)
+    integer :: info, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Packed upper triangle of the SPD matrix (diagonal 4, off-diagonal -cmplx(1,0.5))
+    AP = 0.0_wp
+    AP(1) = 4.0_wp; AP(2) = -cmplx(1.0_wp, 0.5_wp, wp); AP(3) = 4.0_wp
+    AP(4) = 0.0_wp; AP(5) = -cmplx(1.0_wp, -0.5_wp, wp); AP(6) = 4.0_wp
+    AP(7) = 0.0_wp; AP(8) = 0.0_wp; AP(9) = -cmplx(1.0_wp, 0.5_wp, wp); AP(10) = 4.0_wp
+    B = reshape([cmplx(1.0_wp, 1.0_wp, wp), cmplx(2.0_wp, -1.0_wp, wp), &
+                 cmplx(3.0_wp, 0.5_wp, wp), cmplx(4.0_wp, 0.0_wp, wp), &
+                 cmplx(-1.0_wp, 0.0_wp, wp), cmplx(0.5_wp, 1.0_wp, wp), &
+                 cmplx(2.0_wp, -0.5_wp, wp), cmplx(1.0_wp, 0.0_wp, wp)], [N,NRHS])
+
+    ! Factorize with the f77 driver, then solve with the reference
+    AP_f = AP
+    B_rf = B
+    call ${wp}$ppsv('U', N, NRHS, AP_f, B_rf, N, info)
+    call assert(info == 0, "f77 ${wp}$ppsv failed")
+    B_rf = B
+    call ${f77}$('U', N, NRHS, AP_f, B_rf, N, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! MFI solve with the same factors
+    B_mfi = B
+    call mfi_${f77}$(AP_f, B_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry, lower triangle (factor first)
+    block
+        ${type(wp)}$ :: AP_L(NP), B_L(N,NRHS), B_L_rf(N,NRHS)
+        AP_L = 0.0_wp
+        AP_L(1) = 4.0_wp; AP_L(2) = -cmplx(1.0_wp, -0.5_wp, wp)
+        AP_L(3) = 0.0_wp; AP_L(4) = 0.0_wp
+        AP_L(5) = 4.0_wp; AP_L(6) = -cmplx(1.0_wp, -0.5_wp, wp); AP_L(7) = 0.0_wp
+        AP_L(8) = 4.0_wp; AP_L(9) = -cmplx(1.0_wp, -0.5_wp, wp); AP_L(10) = 4.0_wp
+        B_L_rf = B
+        call ${wp}$ppsv('L', N, NRHS, AP_L, B_L_rf, N, info)
+        call assert(info == 0, "f77 ${wp}$ppsv failed (uplo='L')")
+        B_L_rf = B
+        call ${f77}$('L', N, NRHS, AP_L, B_L_rf, N, info_rf)
+        B_L = B
+        call ${mfi}$(AP_L, B_L, uplo='L', info=info_mfi)
+        call assert(info_mfi == info_rf .and. all(abs(B_L - B_L_rf) < sqrt(epsilon(1.0_wp))), &
+                    "uplo='L' results differ for ${mfi}$")
+    end block
+
+    ! Short b and invalid uplo must be rejected
+    block
+        ${type(wp)}$ :: B_bad(1,NRHS)
+        integer :: info0
+        B_bad = 0.0_wp
+        call mfi_${f77}$(AP_f, B_bad, info=info0)
+        call assert(info0 == -1001, "short b not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AP_f, B_mfi, uplo='X', info=info0)
+        call assert(info0 == -1001, "invalid uplo not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

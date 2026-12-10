@@ -17,6 +17,7 @@
 #:include "test/lapack/macros/posv.fypp"
 #:include "test/lapack/macros/ppsv.fypp"
 #:include "test/lapack/macros/pptri.fypp"
+#:include "test/lapack/macros/pptrs.fypp"
 #:include "test/lapack/macros/spsv.fypp"
 #:include "test/lapack/macros/sptrf.fypp"
 #:include "test/lapack/macros/sptrs.fypp"
@@ -97,6 +98,7 @@
      ('?posv',  DEFAULT_TYPES,    posv),                                    &
      ('?ppsv',  DEFAULT_TYPES,    ppsv),                                    &
      ('?pptri',  DEFAULT_TYPES,    pptri),                                  &
+     ('?pptrs',  DEFAULT_TYPES,    pptrs),                                  &
      ('?spsv',  DEFAULT_TYPES,    spsv),                                    &
      ('?sptrf',  DEFAULT_TYPES,    sptrf),                                    &
      ('?sptrs',  DEFAULT_TYPES,    sptrs),                                    &

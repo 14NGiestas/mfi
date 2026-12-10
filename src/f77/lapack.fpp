@@ -50,6 +50,7 @@
 #:include "src/f77/lapack/posv.fypp"
 #:include "src/f77/lapack/ppsv.fypp"
 #:include "src/f77/lapack/pptri.fypp"
+#:include "src/f77/lapack/pptrs.fypp"
 #:include "src/f77/lapack/spsv.fypp"
 #:include "src/f77/lapack/sptrf.fypp"
 #:include "src/f77/lapack/sptrs.fypp"
@@ -140,6 +141,7 @@
     ('?posv',   DEFAULT_TYPES, posv),              &
     ('?ppsv',   DEFAULT_TYPES, ppsv),              &
     ('?pptri',   DEFAULT_TYPES, pptri),            &
+    ('?pptrs',   DEFAULT_TYPES, pptrs),            &
     ('?spsv',   DEFAULT_TYPES, spsv),              &
     ('?sptrf',   DEFAULT_TYPES, sptrf),              &
     ('?sptrs',   DEFAULT_TYPES, sptrs),              &

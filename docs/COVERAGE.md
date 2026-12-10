@@ -138,6 +138,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | posv  | Solve linear system (Cholesky) |
 | :+1: | ppsv  | Solve linear system (packed Cholesky) |
 | :+1: | pptri | Inverse (packed Cholesky) |
+| :+1: | pptrs | Solve with packed Cholesky factors |
 | :+1: | spsv  | Solve linear system (packed symmetric indefinite) |
 | :+1: | sptrf | Bunch-Kaufman factorization (packed symmetric) |
 | :+1: | sptrs | Solve with packed symmetric factors |
