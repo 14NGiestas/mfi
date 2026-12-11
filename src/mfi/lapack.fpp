@@ -39,6 +39,7 @@
 #:include "src/mfi/lapack/sycon_hecon.fypp"
 #:include "src/mfi/lapack/orgqr.fypp"
 #:include "src/mfi/lapack/orgtr_ungtr.fypp"
+#:include "src/mfi/lapack/ormtr_unmtr.fypp"
 #:include "src/mfi/lapack/ormqr.fypp"
 #:include "src/mfi/lapack/org2r.fypp"
 #:include "src/mfi/lapack/orm2r.fypp"
@@ -100,11 +101,13 @@
     ('?gesvd',  DEFAULT_TYPES, gesvd),       &
     ('?orgqr',  REAL_TYPES,    orgqr),       &
     ('?orgtr',  REAL_TYPES,    orgtr_ungtr), &
+    ('?ormtr',  REAL_TYPES,    ormtr_unmtr), &
     ('?orglq',  REAL_TYPES,    orgqr),       &
     ('?orgql',  REAL_TYPES,    orgqr),       &
     ('?orgrq',  REAL_TYPES,    orgqr),       &
     ('?ungqr',  COMPLEX_TYPES, orgqr),       &
     ('?ungtr',  COMPLEX_TYPES, orgtr_ungtr), &
+    ('?unmtr',  COMPLEX_TYPES, ormtr_unmtr), &
     ('?unglq',  COMPLEX_TYPES, orgqr),       &
     ('?ungql',  COMPLEX_TYPES, orgqr),       &
     ('?ungrq',  COMPLEX_TYPES, orgqr),       &
