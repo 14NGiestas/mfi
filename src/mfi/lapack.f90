@@ -34,11 +34,13 @@ module mfi_lapack
     use mfi_lapack_gesvd
     use mfi_lapack_orgqr
     use mfi_lapack_orgtr
+    use mfi_lapack_ormtr
     use mfi_lapack_orglq
     use mfi_lapack_orgql
     use mfi_lapack_orgrq
     use mfi_lapack_ungqr
     use mfi_lapack_ungtr
+    use mfi_lapack_unmtr
     use mfi_lapack_unglq
     use mfi_lapack_ungql
     use mfi_lapack_ungrq
