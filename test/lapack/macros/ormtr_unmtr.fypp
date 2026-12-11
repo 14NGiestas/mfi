@@ -61,6 +61,19 @@ subroutine test_${f77 + suffix}$
                 "different results for mfi_${f77}$")
 
     ! Reference and MFI: C*Q^T via the generic entry point
+    deallocate(work)
+    allocate(work(1))
+    lwork = -1
+    C_rf = C_orig
+#:if wp in ['c','z']
+    call ${f77}$('R', 'U', 'C', N, NRHS, A_in, N, TAU(1:N-1), C_rf, N, work, lwork, info)
+#:else
+    call ${f77}$('R', 'U', 'T', N, NRHS, A_in, N, TAU(1:N-1), C_rf, N, work, lwork, info)
+#:endif
+    call assert(info == 0, "workspace query failed for ${f77}$ (side='R')")
+    lwork = int(real(work(1), wp))
+    deallocate(work)
+    allocate(work(max(1, lwork)))
     C_rf = C_orig
 #:if wp in ['c','z']
     call ${f77}$('R', 'U', 'C', N, NRHS, A_in, N, TAU, C_rf, N, work, lwork, info_rf)
@@ -70,9 +83,9 @@ subroutine test_${f77 + suffix}$
     call assert(info_rf == 0, "f77 ${f77}$ failed (side='R')")
     C_mfi = C_orig
 #:if wp in ['c','z']
-    call ${mfi}$(A_in, TAU, C_mfi, side='R', trans='C', info=info_mfi)
+    call ${mfi}$(A_in, TAU(1:N-1), C_mfi, side='R', trans='C', info=info_mfi)
 #:else
-    call ${mfi}$(A_in, TAU, C_mfi, side='R', trans='T', info=info_mfi)
+    call ${mfi}$(A_in, TAU(1:N-1), C_mfi, side='R', trans='T', info=info_mfi)
 #:endif
     call assert(info_mfi == info_rf .and. all(abs(C_mfi - C_rf) < sqrt(epsilon(1.0_wp))), &
                 "side='R' results differ for ${mfi}$")
@@ -80,7 +93,7 @@ subroutine test_${f77 + suffix}$
 
     ! Invalid side and short tau must be rejected
     block
-        ${type(wp)}$ :: TAU_short(1)
+        ${type(wp)}$ :: TAU_short(1), TAU_empty(0)
         integer :: info0
         TAU_short = 0.0_wp
         C_mfi = C_orig
@@ -88,6 +101,14 @@ subroutine test_${f77 + suffix}$
         call assert(info0 == -1001, "invalid side not rejected by mfi_${f77}$")
         call mfi_${f77}$(A_in, TAU_short, C_mfi, info=info0)
         call assert(info0 == -1001, "short tau not rejected by mfi_${f77}$")
+        call mfi_${f77}$(A_in, TAU_empty, C_mfi, side='R', info=info0)
+        call assert(info0 == -1001, "short tau not rejected by mfi_${f77}$ (side='R')")
+#:if wp in ['c','z']
+        call mfi_${f77}$(A_in, TAU, C_mfi, trans='T', info=info0)
+#:else
+        call mfi_${f77}$(A_in, TAU, C_mfi, trans='C', info=info0)
+#:endif
+        call assert(info0 == -1001, "unsupported trans not rejected by mfi_${f77}$")
     end block
 
 #:if suffix

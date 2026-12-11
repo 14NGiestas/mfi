@@ -24,18 +24,29 @@ pure subroutine ${MFI_NAME}$(a, tau, c, side, uplo, trans, info)
     m = size(c,1)
     n = size(c,2)
 @:defaults(side='L', uplo='U', trans='N')
-    if (index('LlRr', local_side) == 0 .or. index('UuLl', local_uplo) == 0 .or. &
-        index('NnTtCc', local_trans) == 0) then
+    if (index('LlRr', local_side) == 0 .or. index('UuLl', local_uplo) == 0) then
         local_info = -1001
         goto 404
     end if
-    if ((local_side == 'L' .or. local_side == 'l') .and. size(tau) < min(m,n)) then
+#:if wp in ['c','z']
+    if (index('NnCc', local_trans) == 0) then
+#:else
+    if (index('NnTt', local_trans) == 0) then
+#:endif
         local_info = -1001
         goto 404
     end if
-    if ((local_side == 'R' .or. local_side == 'r') .and. size(tau) < min(m,n)) then
-        local_info = -1001
-        goto 404
+    ! Q has order m for side='L' and n for side='R', so tau needs m-1/n-1
+    if ((local_side == 'L' .or. local_side == 'l')) then
+        if (size(tau) < max(0,m-1)) then
+            local_info = -1001
+            goto 404
+        end if
+    else
+        if (size(tau) < max(0,n-1)) then
+            local_info = -1001
+            goto 404
+        end if
     end if
 
     ! Retrieve work array size
