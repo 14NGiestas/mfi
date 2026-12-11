@@ -9,6 +9,7 @@ module mfi_lapack
     use mfi_lapack_gelqf
     use mfi_lapack_geqlf
     use mfi_lapack_geqrf
+    use mfi_lapack_tzrzf
     use mfi_lapack_gerqf
     use mfi_lapack_getrf
     use mfi_lapack_getf2

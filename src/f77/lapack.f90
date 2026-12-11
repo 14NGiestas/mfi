@@ -6,6 +6,7 @@ module f77_lapack
     use f77_lapack_gelqf
     use f77_lapack_geqlf
     use f77_lapack_geqrf
+    use f77_lapack_tzrzf
     use f77_lapack_gerqf
     use f77_lapack_getrf
     use f77_lapack_getf2
