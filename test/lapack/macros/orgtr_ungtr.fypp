@@ -19,9 +19,11 @@ subroutine test_${f77 + suffix}$
 #:endif
 
     ! Symmetric/Hermitian matrix
-    A = reshape([4.0_wp, 1.0_wp, 1.0_wp, &
-                 1.0_wp, 3.0_wp, 2.0_wp, &
-                 1.0_wp, 2.0_wp, 5.0_wp], [N,N])
+    A = 0.0_wp
+    A(1,1) = 4.0_wp; A(2,2) = 3.0_wp; A(3,3) = 5.0_wp
+    A(1,2) = cmplx(1.0_wp, -1.0_wp, wp); A(2,1) = cmplx(1.0_wp, 1.0_wp, wp)
+    A(1,3) = cmplx(1.0_wp, 0.0_wp, wp); A(3,1) = cmplx(1.0_wp, 0.0_wp, wp)
+    A(2,3) = cmplx(2.0_wp, 0.5_wp, wp); A(3,2) = cmplx(2.0_wp, -0.5_wp, wp)
 
     ! Reduce to tridiagonal form (gives the reflectors and tau)
     A_in = A
@@ -54,6 +56,11 @@ subroutine test_${f77 + suffix}$
     TAU = 0.0_wp
     call mfi_${f77_trf}$(A_in, D, E, uplo='L', tau=TAU, info=info)
     call assert(info == 0, "mfi_${f77_trf}$ failed (uplo='L')")
+    allocate(work(1))
+    lwork = -1
+    call ${f77}$('L', N, A_rf, N, TAU, work, lwork, info)
+    lwork = int(real(work(1), wp))
+    deallocate(work)
     allocate(work(max(1, lwork)))
     A_rf = A_in
     call ${f77}$('L', N, A_rf, N, TAU, work, lwork, info_rf)
@@ -63,6 +70,24 @@ subroutine test_${f77 + suffix}$
     call ${mfi}$(A_mfi, TAU, uplo='L', info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "uplo='L' results differ for ${mfi}$")
+
+    ! n=0 is a valid empty problem
+    block
+        ${type(wp)}$ :: A0(0,0), TAU0(0)
+        integer :: info0
+        call mfi_${f77}$(A0, TAU0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+    end block
+
+    ! Invalid uplo and short tau must be rejected
+    block
+        ${type(wp)}$ :: TAU_short(1)
+        integer :: info1
+        TAU_short = 0.0_wp
+        A_mfi = A
+        call mfi_${f77}$(A_mfi, TAU, uplo='X', info=info1)
+        call assert(info1 == -1001, "invalid uplo not rejected by mfi_${f77}$")
+    end block
 
     ! Short tau must be rejected
     block

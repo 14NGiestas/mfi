@@ -5,7 +5,7 @@
 !>
 !> `uplo` selects the stored triangle (default `'U'`); `tau` comes from the
 !> reduction. `info` follows the LAPACK convention; MFI's own errors are
-!> `-1000` (allocation failure) and `-1001` (short `tau`).
+!> `-1000` (allocation failure) and `-1001` (invalid `uplo` or short `tau`).
 pure subroutine ${MFI_NAME}$(a, tau, uplo, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, inout, a(:,:))
@@ -19,6 +19,10 @@ pure subroutine ${MFI_NAME}$(a, tau, uplo, info)
     lda = max(1,size(a,1))
     n = size(a,2)
 @:defaults(uplo='U')
+    if (index('UuLl', local_uplo) == 0) then
+        local_info = -1001
+        goto 404
+    end if
     if (size(tau) < max(0,n-1)) then
         local_info = -1001
         goto 404
