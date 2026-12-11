@@ -12,7 +12,8 @@ pure subroutine ${NAME}$(compz, n, d, e, z, ldz, work, lwork, iwork, liwork, inf
     import :: ${kind(wp)}$
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(character, in, compz)
-@:args(${real(wp)}$, inout, d(*), e(*), work(*))
+@:args(${real(wp)}$, inout, d(*), e(*))
+@:args(${type(wp)}$, inout, work(*))
 #:if wp in ['c','z']
 @:args(${real(wp)}$, inout, rwork(*))
 #:endif

@@ -69,16 +69,20 @@ subroutine test_${f77 + suffix}$
     ! Larger case: exercises the actual divide-and-conquer path
     block
         integer, parameter :: N2 = 40
-        ${real(wp)}$ :: D2(N2), E2(N2-1), W2(N2)
+        ${real(wp)}$ :: D2(N2), E2(N2-1), W2(N2), Z2(N2,N2)
         integer :: info2, k
         D2 = 4.0_wp
         E2 = -1.0_wp
         W2 = D2
-        call mfi_${f77}$(W2, E2, info=info2)
+        Z2 = 0.0_wp
+        do k = 1, N2
+            Z2(k,k) = 1.0_wp
+        end do
+        call mfi_${f77}$(W2, E2, Z2, info=info2)
         call assert(info2 == 0, "mfi_${f77}$ failed (n=40)")
         do k = 1, N2
             call assert(abs(W2(k) - (4.0_wp - 2.0_wp*cos(real(k, wp)*acos(-1.0_wp)/real(N2+1, wp)))) &
-                < 1.0e-3_wp, "n=40 eigenvalue mismatch for mfi_${f77}$")
+                < 10.0_wp*sqrt(epsilon(1.0_wp)), "n=40 eigenvalue mismatch for mfi_${f77}$")
         end do
     end block
 
