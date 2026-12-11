@@ -1,0 +1,114 @@
+#:def ormhr_unmhr(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$, mfi_gehrd
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NRHS = 2
+    ${type(wp)}$ :: A(N,N), C(N,NRHS), C_rf(N,NRHS), C_mfi(N,NRHS), C_orig(N,NRHS)
+    ${type(wp)}$ :: TAU(N-1)
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: info, info_rf, info_mfi, lwork, i
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! General matrix to reduce, and a general C
+    A = reshape([1.0_wp, 3.0_wp, 2.0_wp, 0.5_wp, &
+                 4.0_wp, 2.0_wp, 1.0_wp, -1.0_wp, &
+                 2.0_wp, 5.0_wp, 3.0_wp, 1.0_wp, &
+                 -1.0_wp, 1.0_wp, 0.0_wp, 2.0_wp], [N,N])
+#:if wp in ['c','z']
+    C_orig = reshape([cmplx(1.0_wp, 1.0_wp, wp), cmplx(2.0_wp, -1.0_wp, wp), &
+                      cmplx(3.0_wp, 0.5_wp, wp), cmplx(4.0_wp, 0.0_wp, wp), &
+                      cmplx(-1.0_wp, 0.0_wp, wp), cmplx(0.5_wp, 1.0_wp, wp), &
+                      cmplx(2.0_wp, -0.5_wp, wp), cmplx(1.0_wp, 0.0_wp, wp)], [N,NRHS])
+#:else
+    C_orig = reshape([1.0_wp, 2.0_wp, 3.0_wp, 4.0_wp, &
+                      -1.0_wp, 0.5_wp, 2.0_wp, 1.0_wp], [N,NRHS])
+#:endif
+
+    ! Reduce to Hessenberg form (reflectors and tau)
+    TAU = 0.0_wp
+    call mfi_gehrd(A, tau=TAU, info=info)
+    call assert(info == 0, "mfi_gehrd failed")
+
+    ! Reference: Q*C
+    C_rf = C_orig
+    allocate(work(1))
+    lwork = -1
+    call ${f77}$('L', 'N', N, NRHS, 1, N, A, N, TAU, C_rf, N, work, lwork, info)
+    call assert(info == 0, "workspace query failed for ${f77}$")
+    lwork = int(real(work(1), wp))
+    deallocate(work)
+    allocate(work(max(1, lwork)))
+    C_rf = C_orig
+    call ${f77}$('L', 'N', N, NRHS, 1, N, A, N, TAU, C_rf, N, work, lwork, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! MFI: Q*C
+    C_mfi = C_orig
+    call mfi_${f77}$(A, TAU, C_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(C_mfi - C_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Square C for side='R' (Q's order must match C's second extent)
+    block
+        ${type(wp)}$ :: CR(N,N), CR_rf(N,N), CR_mfi(N,N), CR_orig(N,N)
+        integer :: lw, info_r
+        CR_orig = 0.0_wp
+        do i = 1, N
+            CR_orig(i,i) = real(i, wp)
+        end do
+        CR_rf = CR_orig
+        if (allocated(work)) deallocate(work)
+        allocate(work(1))
+        lw = -1
+#:if wp in ['c','z']
+        call ${f77}$('R', 'C', N, N, 1, N, A, N, TAU, CR_rf, N, work, lw, info)
+#:else
+        call ${f77}$('R', 'T', N, N, 1, N, A, N, TAU, CR_rf, N, work, lw, info)
+#:endif
+        call assert(info == 0, "workspace query failed for ${f77}$ (side='R')")
+        lw = int(real(work(1), wp))
+        deallocate(work)
+        allocate(work(max(1, lw)))
+        CR_rf = CR_orig
+#:if wp in ['c','z']
+        call ${f77}$('R', 'C', N, N, 1, N, A, N, TAU, CR_rf, N, work, lw, info_r)
+#:else
+        call ${f77}$('R', 'T', N, N, 1, N, A, N, TAU, CR_rf, N, work, lw, info_r)
+#:endif
+        call assert(info_r == 0, "f77 ${f77}$ failed (side='R')")
+        CR_mfi = CR_orig
+#:if wp in ['c','z']
+        call ${mfi}$(A, TAU, CR_mfi, side='R', trans='C', info=info_mfi)
+#:else
+        call ${mfi}$(A, TAU, CR_mfi, side='R', trans='T', info=info_mfi)
+#:endif
+        call assert(info_mfi == info_r .and. all(abs(CR_mfi - CR_rf) < sqrt(epsilon(1.0_wp))), &
+                    "side='R' results differ for ${mfi}$")
+        deallocate(work)
+    end block
+
+    ! Invalid arguments must be rejected
+    block
+        ${type(wp)}$ :: TAU_empty(0)
+        integer :: info0
+        C_mfi = C_orig
+        call mfi_${f77}$(A, TAU, C_mfi, side='X', info=info0)
+        call assert(info0 == -1001, "invalid side not rejected by mfi_${f77}$")
+        call mfi_${f77}$(A, TAU, C_mfi, ilo=0, info=info0)
+        call assert(info0 == -1001, "ilo=0 not rejected by mfi_${f77}$")
+        call mfi_${f77}$(A, TAU_empty, C_mfi, info=info0)
+        call assert(info0 == -1001, "short tau not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
