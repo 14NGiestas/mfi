@@ -208,6 +208,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | Status | Name  | Description |
 |--------|-------|-------------|
 | :+1: | geev  | General eigenvalues and eigenvectors |
+| :+1: | gehrd | Hessenberg reduction |
 | :+1: | gesdd | Singular value decomposition (divide & conquer) |
 | :+1: | gesvd | Singular value decomposition |
 | :+1: | ggev  | Generalized eigenvalues and eigenvectors |
