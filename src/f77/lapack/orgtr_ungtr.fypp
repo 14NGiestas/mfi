@@ -1,0 +1,14 @@
+#:def orgtr_ungtr(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ generates the orthogonal/unitary matrix Q from the
+!> tridiagonal reduction ?sytrd/?hetrd.
+pure subroutine ${NAME}$(uplo, n, a, lda, tau, work, lwork, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo)
+@:args(${type(wp)}$, inout, a(lda,*), work(*))
+@:args(${type(wp)}$, in, tau(*))
+@:args(integer, out, info)
+@:args(integer, in, n, lda, lwork)
+end subroutine
+#:enddef
