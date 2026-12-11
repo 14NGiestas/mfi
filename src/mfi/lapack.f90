@@ -98,6 +98,7 @@ module mfi_lapack
     use mfi_lapack_sysv
     use mfi_lapack_stev
     use mfi_lapack_steqr
+    use mfi_lapack_stedc
     use mfi_lapack_pteqr
     use mfi_lapack_sterf
     use mfi_lapack_syev
