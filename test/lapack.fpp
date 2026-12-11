@@ -86,6 +86,7 @@
      ('?gelqf', DEFAULT_TYPES,    geqrf_gerqf),                             &
      ('?geqlf', DEFAULT_TYPES,    geqrf_gerqf),                             &
      ('?geqrf', DEFAULT_TYPES,    geqrf_gerqf),                             &
+     ('?tzrzf', DEFAULT_TYPES,    geqrf_gerqf),                             &
      ('?gerqf', DEFAULT_TYPES,    geqrf_gerqf),                             &
      ('?gels',  DEFAULT_TYPES,    gels),                                    &
      ('?gelss', DEFAULT_TYPES,    gelss),                                   &

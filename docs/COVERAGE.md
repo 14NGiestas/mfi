@@ -117,6 +117,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gerq2 | RQ factorization (unblocked) |
 | :+1: | geqrf | QR factorization |
 | :+1: | gerqf | RQ factorization |
+| :+1: | tzrzf | RZ factorization |
 | :+1: | gbsv  | Solve banded system (LU) |
 | :+1: | gbcon | Condition number estimate (banded) |
 | :+1: | gbtrf | LU factorization (banded) |
