@@ -1005,6 +1005,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_pstrf.html">mfi_pstrf</a>, <a href="../interface/f77_pstrf.html#proc-spstrf">spstrf</a>, <a href="../interface/f77_pstrf.html#proc-dpstrf">dpstrf</a>, <a href="../interface/f77_pstrf.html#proc-cpstrf">cpstrf</a>, <a href="../interface/f77_pstrf.html#proc-zpstrf">zpstrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_pteqr.html'>f77_pteqr</a></td>
+                 <td><a href='../module/f77_lapack_pteqr.html'>f77_lapack_pteqr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for PTEQR.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_pteqr.html">mfi_pteqr</a>, <a href="../interface/f77_pteqr.html#proc-spteqr">spteqr</a>, <a href="../interface/f77_pteqr.html#proc-dpteqr">dpteqr</a>, <a href="../interface/f77_pteqr.html#proc-cpteqr">cpteqr</a>, <a href="../interface/f77_pteqr.html#proc-zpteqr">zpteqr</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_ptsv.html'>f77_ptsv</a></td>
                  <td><a href='../module/f77_lapack_ptsv.html'>f77_lapack_ptsv</a></td>
                  <td>Interface</td>
@@ -3243,6 +3251,16 @@ symmetric/Hermitian positive semidefinite matrix:
 uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../proc/mfi_dpstrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dpteqr.html'>mfi_dpteqr</a></td>
+                 <td><a href='../module/mfi_lapack_pteqr.html'>mfi_lapack_pteqr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pteqr.html">f77_pteqr</a>.
+See also: <a href="../interface/mfi_pteqr.html">mfi_pteqr</a>, <a href="../interface/f77_pteqr.html">f77_pteqr</a>.
+Computes all eigenvalues and, optionally, eigenvectors of a positive
+definite tridiagonal matrix (Cholesky <code>?pttrf</code> followed by the
+bidiagonal SVD <code>?bdsqr</code>).</p><a href="../proc/mfi_dpteqr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dptsv.html'>mfi_dptsv</a></td>
                  <td><a href='../module/mfi_lapack_ptsv.html'>mfi_lapack_ptsv</a></td>
                  <td>Subroutine</td>
@@ -4511,6 +4529,15 @@ See also:
 <a href="../interface/f77_pstrf.html#proc-spstrf">spstrf</a>, <a href="../interface/f77_pstrf.html#proc-dpstrf">dpstrf</a>, <a href="../interface/f77_pstrf.html#proc-cpstrf">cpstrf</a>, <a href="../interface/f77_pstrf.html#proc-zpstrf">zpstrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_pteqr.html'>mfi_pteqr</a></td>
+                 <td><a href='../module/mfi_lapack_pteqr.html'>mfi_lapack_pteqr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for PTEQR.
+Supports s, d.
+See also:
+<a href="../interface/f77_pteqr.html#proc-spteqr">spteqr</a>, <a href="../interface/f77_pteqr.html#proc-dpteqr">dpteqr</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_ptsv.html'>mfi_ptsv</a></td>
                  <td><a href='../module/mfi_lapack_ptsv.html'>mfi_lapack_ptsv</a></td>
                  <td>Interface</td>
@@ -5230,6 +5257,16 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
 Supports s, d, c, z.
 See also:
 <a href="../interface/f77_spsv.html#proc-sspsv">sspsv</a>, <a href="../interface/f77_spsv.html#proc-dspsv">dspsv</a>, <a href="../interface/f77_spsv.html#proc-cspsv">cspsv</a>, <a href="../interface/f77_spsv.html#proc-zspsv">zspsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_spteqr.html'>mfi_spteqr</a></td>
+                 <td><a href='../module/mfi_lapack_pteqr.html'>mfi_lapack_pteqr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pteqr.html">f77_pteqr</a>.
+See also: <a href="../interface/mfi_pteqr.html">mfi_pteqr</a>, <a href="../interface/f77_pteqr.html">f77_pteqr</a>.
+Computes all eigenvalues and, optionally, eigenvectors of a positive
+definite tridiagonal matrix (Cholesky <code>?pttrf</code> followed by the
+bidiagonal SVD <code>?bdsqr</code>).</p><a href="../proc/mfi_spteqr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_sptrf.html'>mfi_sptrf</a></td>

@@ -1,115 +1,71 @@
-module mfi_lapack_unm2r
+module f77_lapack_unm2r
     use iso_fortran_env
-    use f77_lapack
-    use mfi_lapack_util
     implicit none
 
-!> Generic modern interface for UNM2R.
+!> Generic old style interface for UNM2R.
 !> Supports c, z.
-!> See also:
-!> [[f77_unm2r:cunm2r]], [[f77_unm2r:zunm2r]].
-interface mfi_unm2r
-    module procedure :: mfi_cunm2r
-    module procedure :: mfi_zunm2r
+!> See also: [[mfi_unm2r]], [[cunm2r]], [[zunm2r]].
+interface f77_unm2r
+!> Original interface for CUNM2R
+!> See also: [[mfi_unm2r]], [[unm2r]].
+!> This routine overwrites the general complex \(M \times N\) matrix \( C \) with
+!>```fortran
+!>                 SIDE = 'L'     SIDE = 'R'
+!> TRANS = 'N':      Q * C          C * Q
+!> TRANS = 'C':      Q**H * C       C * Q**H
+!>```
+!> where Q is a complex unitary matrix defined as the product of k
+!> elementary reflectors
+!>
+!> \( Q = H(1) H(2) \cdots H(k) \)
+!> as returned by [[f77_geqrf:cgeqrf]].
+!> \( Q \) is of order \( M \) if `SIDE = 'L'`
+!> and of order \( N \) if `SIDE = 'R'`.
+pure subroutine cunm2r(side, trans, m, n, k, a, lda, tau, c, ldc, work, info)
+    import :: REAL32
+    character, intent(in) :: side
+    character, intent(in) :: trans
+    complex(REAL32), intent(inout) :: a(lda,*)
+    complex(REAL32), intent(inout) :: c(ldc,*)
+    complex(REAL32), intent(out) :: work(*)
+    complex(REAL32), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldc
+    integer, intent(out) :: info
+end subroutine
+!> Original interface for ZUNM2R
+!> See also: [[mfi_unm2r]], [[unm2r]].
+!> This routine overwrites the general complex \(M \times N\) matrix \( C \) with
+!>```fortran
+!>                 SIDE = 'L'     SIDE = 'R'
+!> TRANS = 'N':      Q * C          C * Q
+!> TRANS = 'C':      Q**H * C       C * Q**H
+!>```
+!> where Q is a complex unitary matrix defined as the product of k
+!> elementary reflectors
+!>
+!> \( Q = H(1) H(2) \cdots H(k) \)
+!> as returned by [[f77_geqrf:zgeqrf]].
+!> \( Q \) is of order \( M \) if `SIDE = 'L'`
+!> and of order \( N \) if `SIDE = 'R'`.
+pure subroutine zunm2r(side, trans, m, n, k, a, lda, tau, c, ldc, work, info)
+    import :: REAL64
+    character, intent(in) :: side
+    character, intent(in) :: trans
+    complex(REAL64), intent(inout) :: a(lda,*)
+    complex(REAL64), intent(inout) :: c(ldc,*)
+    complex(REAL64), intent(out) :: work(*)
+    complex(REAL64), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldc
+    integer, intent(out) :: info
+end subroutine
 end interface
-
-contains
-
-!> Modern interface for [[f77_unm2r:f77_unm2r]].
-!> See also: [[mfi_unm2r]], [[f77_unm2r]].
-!> Multiplies a real matrix by the orthogonal matrix Q formed by geqr2
-pure subroutine mfi_cunm2r(a, tau, c, side, trans, info)
-    integer, parameter :: wp = REAL32
-    character, intent(in), optional :: side
-    character :: local_side
-    character, intent(in), optional :: trans
-    character :: local_trans
-    integer, intent(out), optional :: info
-    integer :: local_info
-    complex(REAL32), intent(inout) :: a(:,:)
-    complex(REAL32), intent(in) :: tau(:)
-    complex(REAL32), intent(inout) :: c(:,:)
-    integer :: m, n, k, lda, ldc
-    complex(REAL32), allocatable :: work(:)
-    if (present(side)) then
-        local_side = side
-    else
-        local_side = 'L'
-    end if
-    if (present(trans)) then
-        local_trans = trans
-    else
-        local_trans = 'N'
-    end if
-    lda = max(1, size(a, 1))
-    ldc = max(1, size(c, 1))
-    m = size(c, 1)
-    n = size(c, 2)
-
-    if (local_side == 'L' .or. local_side == 'l') then
-        k = size(tau, 1)
-    else
-        k = size(tau, 1)
-    end if
-
-    allocate(work(m*n)) ! Allocate sufficient workspace
-    call f77_unm2r(local_side, local_trans, m, n, k, a, lda, tau, c, ldc, work, local_info)
-    deallocate(work)
-
-    ! Error handling
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_unm2r', local_info)
-    end if
-end subroutine
-!> Modern interface for [[f77_unm2r:f77_unm2r]].
-!> See also: [[mfi_unm2r]], [[f77_unm2r]].
-!> Multiplies a real matrix by the orthogonal matrix Q formed by geqr2
-pure subroutine mfi_zunm2r(a, tau, c, side, trans, info)
-    integer, parameter :: wp = REAL64
-    character, intent(in), optional :: side
-    character :: local_side
-    character, intent(in), optional :: trans
-    character :: local_trans
-    integer, intent(out), optional :: info
-    integer :: local_info
-    complex(REAL64), intent(inout) :: a(:,:)
-    complex(REAL64), intent(in) :: tau(:)
-    complex(REAL64), intent(inout) :: c(:,:)
-    integer :: m, n, k, lda, ldc
-    complex(REAL64), allocatable :: work(:)
-    if (present(side)) then
-        local_side = side
-    else
-        local_side = 'L'
-    end if
-    if (present(trans)) then
-        local_trans = trans
-    else
-        local_trans = 'N'
-    end if
-    lda = max(1, size(a, 1))
-    ldc = max(1, size(c, 1))
-    m = size(c, 1)
-    n = size(c, 2)
-
-    if (local_side == 'L' .or. local_side == 'l') then
-        k = size(tau, 1)
-    else
-        k = size(tau, 1)
-    end if
-
-    allocate(work(m*n)) ! Allocate sufficient workspace
-    call f77_unm2r(local_side, local_trans, m, n, k, a, lda, tau, c, ldc, work, local_info)
-    deallocate(work)
-
-    ! Error handling
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_unm2r', local_info)
-    end if
-end subroutine
 end module
 
