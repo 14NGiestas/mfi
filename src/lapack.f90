@@ -97,6 +97,7 @@ module f77_lapack
     use f77_lapack_sysv
     use f77_lapack_stev
     use f77_lapack_steqr
+    use f77_lapack_stedc
     use f77_lapack_pteqr
     use f77_lapack_sterf
     use f77_lapack_syev

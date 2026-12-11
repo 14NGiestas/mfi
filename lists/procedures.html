@@ -1149,6 +1149,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_sptrs.html">mfi_sptrs</a>, <a href="../interface/f77_sptrs.html#proc-ssptrs">ssptrs</a>, <a href="../interface/f77_sptrs.html#proc-dsptrs">dsptrs</a>, <a href="../interface/f77_sptrs.html#proc-csptrs">csptrs</a>, <a href="../interface/f77_sptrs.html#proc-zsptrs">zsptrs</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_stedc.html'>f77_stedc</a></td>
+                 <td><a href='../module/f77_lapack_stedc.html'>f77_lapack_stedc</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for STEDC.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_stedc.html">mfi_stedc</a>, <a href="../interface/f77_stedc.html#proc-sstedc">sstedc</a>, <a href="../interface/f77_stedc.html#proc-dstedc">dstedc</a>, <a href="../interface/f77_stedc.html#proc-cstedc">cstedc</a>, <a href="../interface/f77_stedc.html#proc-zstedc">zstedc</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_steqr.html'>f77_steqr</a></td>
                  <td><a href='../module/f77_lapack_steqr.html'>f77_lapack_steqr</a></td>
                  <td>Interface</td>
@@ -3391,6 +3399,16 @@ Solves the symmetric indefinite system <script type="math/tex"> A X = B </script
 using the factors from <a href="../interface/mfi_sptrf.html">mfi_sptrf</a> (<code>ap</code> and <code>ipiv</code> are its outputs).</p><a href="../proc/mfi_dsptrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dstedc.html'>mfi_dstedc</a></td>
+                 <td><a href='../module/mfi_lapack_stedc.html'>mfi_lapack_stedc</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_stedc.html">f77_stedc</a>.
+See also: <a href="../interface/mfi_stedc.html">mfi_stedc</a>, <a href="../interface/f77_stedc.html">f77_stedc</a>.
+Computes all eigenvalues and, optionally, eigenvectors of a real
+symmetric tridiagonal matrix with divide and conquer. <code>d</code> is the
+diagonal and <code>e</code> the subdiagonal (both real).</p><a href="../proc/mfi_dstedc.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dsteqr.html'>mfi_dsteqr</a></td>
                  <td><a href='../module/mfi_lapack_steqr.html'>mfi_lapack_steqr</a></td>
                  <td>Subroutine</td>
@@ -5417,6 +5435,16 @@ Solves the symmetric indefinite system <script type="math/tex"> A X = B </script
 using the factors from <a href="../interface/mfi_sptrf.html">mfi_sptrf</a> (<code>ap</code> and <code>ipiv</code> are its outputs).</p><a href="../proc/mfi_ssptrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_sstedc.html'>mfi_sstedc</a></td>
+                 <td><a href='../module/mfi_lapack_stedc.html'>mfi_lapack_stedc</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_stedc.html">f77_stedc</a>.
+See also: <a href="../interface/mfi_stedc.html">mfi_stedc</a>, <a href="../interface/f77_stedc.html">f77_stedc</a>.
+Computes all eigenvalues and, optionally, eigenvectors of a real
+symmetric tridiagonal matrix with divide and conquer. <code>d</code> is the
+diagonal and <code>e</code> the subdiagonal (both real).</p><a href="../proc/mfi_sstedc.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_ssteqr.html'>mfi_ssteqr</a></td>
                  <td><a href='../module/mfi_lapack_steqr.html'>mfi_lapack_steqr</a></td>
                  <td>Subroutine</td>
@@ -5562,6 +5590,15 @@ See also: <a href="../interface/mfi_tbmv.html">mfi_tbmv</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_tbsv.html">f77_tbsv</a>.
 See also: <a href="../interface/mfi_tbsv.html">mfi_tbsv</a>, <a href="../interface/f77_tbsv.html">f77_tbsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_stedc.html'>mfi_stedc</a></td>
+                 <td><a href='../module/mfi_lapack_stedc.html'>mfi_lapack_stedc</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for STEDC.
+Supports s, d.
+See also:
+<a href="../interface/f77_stedc.html#proc-sstedc">sstedc</a>, <a href="../interface/f77_stedc.html#proc-dstedc">dstedc</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_steqr.html'>mfi_steqr</a></td>
