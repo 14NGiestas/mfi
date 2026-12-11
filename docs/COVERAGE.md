@@ -221,6 +221,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | sbev  | Symmetric band eigenvalues |
 | :+1: | spev  | Symmetric packed eigenvalues |
 | :+1: | steqr | Eigenvalues/vectors of tridiagonal (QL/QR) |
+| :+1: | sterf | Eigenvalues of tridiagonal (no vectors) |
 | :+1: | stev  | Symmetric tridiagonal eigenvalues |
 | :+1: | syev  | Symmetric eigenvalues |
 
