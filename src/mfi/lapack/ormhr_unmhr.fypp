@@ -2,13 +2,14 @@
 #:set wp = pfxs[0]
 !> Multiplies `c` by the orthogonal/unitary \( Q \) from the Hessenberg
 !> reduction [[mfi_gehrd]]: `side` (`'L'` default) selects \( Q C \) or
-!> \( C Q \), `trans` (`'N'` default) whether \( Q \), \( Q^T \) (`'T'`) or
-!> \( Q^H \) (`'C'`, complex only) is applied, and `ilo`/`ihi` (optional,
-!> default `1`/`size(a,2)`) must match the reduction.
+!> \( C Q \), `trans` (`'N'` default) whether \( Q \), \( Q^T \) (`'T'`,
+!> real types only) or \( Q^H \) (`'C'`, complex types only) is applied,
+!> and `ilo`/`ihi` (optional, default `1`/`nq` where `nq = m` for `'L'` and
+!> `n` for `'R'`) must match the reduction.
 !>
 !> `info` follows the LAPACK convention; MFI's own errors are `-1000`
-!> (allocation failure) and `-1001` (invalid selector, range or short
-!> `tau`).
+!> (allocation failure) and `-1001` (invalid selector, range, `a` extent or
+!> short `tau`).
 pure subroutine ${MFI_NAME}$(a, tau, c, side, trans, ilo, ihi, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, in, a(:,:), tau(:))
@@ -17,6 +18,7 @@ pure subroutine ${MFI_NAME}$(a, tau, c, side, trans, ilo, ihi, info)
 @:optional(integer, in, ilo, ihi)
 @:optional(integer, out, info)
     integer :: m, n, nq, lda, ldc, lwork, allocation_status, deallocation_status
+    logical :: is_left
     ${type(wp)}$, pointer :: work(:)
     ${type(wp)}$ :: s_work(1)
     work => null()
@@ -24,8 +26,10 @@ pure subroutine ${MFI_NAME}$(a, tau, c, side, trans, ilo, ihi, info)
     ldc = max(1,size(c,1))
     m = size(c,1)
     n = size(c,2)
-    nq = size(a,2)
-@:defaults(side='L', trans='N', ilo=1, ihi=nq)
+@:defaults(side='L', trans='N')
+    is_left = local_side == 'L' .or. local_side == 'l'
+    nq = merge(m, n, is_left)
+@:defaults(ilo=1, ihi=nq)
     if (index('LlRr', local_side) == 0) then
         local_info = -1001
         goto 404
@@ -38,7 +42,7 @@ pure subroutine ${MFI_NAME}$(a, tau, c, side, trans, ilo, ihi, info)
         local_info = -1001
         goto 404
     end if
-    if (size(a,1) < nq) then
+    if (size(a,1) < max(1,nq) .or. size(a,2) < nq) then
         local_info = -1001
         goto 404
     end if
