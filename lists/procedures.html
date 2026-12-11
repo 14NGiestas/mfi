@@ -1149,6 +1149,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_steqr.html">mfi_steqr</a>, <a href="../interface/f77_steqr.html#proc-ssteqr">ssteqr</a>, <a href="../interface/f77_steqr.html#proc-dsteqr">dsteqr</a>, <a href="../interface/f77_steqr.html#proc-csteqr">csteqr</a>, <a href="../interface/f77_steqr.html#proc-zsteqr">zsteqr</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_sterf.html'>f77_sterf</a></td>
+                 <td><a href='../module/f77_lapack_sterf.html'>f77_lapack_sterf</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for STERF.
+Supports s, d.
+See also: <a href="../interface/mfi_sterf.html">mfi_sterf</a>, <a href="../interface/f77_sterf.html#proc-ssterf">ssterf</a>, <a href="../interface/f77_sterf.html#proc-dsterf">dsterf</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_stev.html'>f77_stev</a></td>
                  <td><a href='../module/f77_lapack_stev.html'>f77_lapack_stev</a></td>
                  <td>Interface</td>
@@ -3374,6 +3382,17 @@ Computes all eigenvalues and, optionally, eigenvectors of a real
 symmetric tridiagonal matrix (implicit QL/QR), like <a href="../interface/mfi_stev.html">mfi_stev</a>.</p><a href="../proc/mfi_dsteqr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dsterf.html'>mfi_dsterf</a></td>
+                 <td><a href='../module/mfi_lapack_sterf.html'>mfi_lapack_sterf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sterf.html">f77_sterf</a>.
+See also: <a href="../interface/mfi_sterf.html">mfi_sterf</a>, <a href="../interface/f77_sterf.html">f77_sterf</a>.
+Computes all eigenvalues of a real symmetric tridiagonal matrix
+(no eigenvectors). <code>d</code> is the diagonal (on exit the eigenvalues in
+ascending order); <code>e</code> is the subdiagonal and is used as workspace
+(destroyed on exit).</p><a href="../proc/mfi_dsterf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dstev.html'>mfi_dstev</a></td>
                  <td><a href='../module/mfi_lapack_stev.html'>mfi_lapack_stev</a></td>
                  <td>Subroutine</td>
@@ -5370,6 +5389,17 @@ Computes all eigenvalues and, optionally, eigenvectors of a real
 symmetric tridiagonal matrix (implicit QL/QR), like <a href="../interface/mfi_stev.html">mfi_stev</a>.</p><a href="../proc/mfi_ssteqr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_ssterf.html'>mfi_ssterf</a></td>
+                 <td><a href='../module/mfi_lapack_sterf.html'>mfi_lapack_sterf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sterf.html">f77_sterf</a>.
+See also: <a href="../interface/mfi_sterf.html">mfi_sterf</a>, <a href="../interface/f77_sterf.html">f77_sterf</a>.
+Computes all eigenvalues of a real symmetric tridiagonal matrix
+(no eigenvectors). <code>d</code> is the diagonal (on exit the eigenvalues in
+ascending order); <code>e</code> is the subdiagonal and is used as workspace
+(destroyed on exit).</p><a href="../proc/mfi_ssterf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_sstev.html'>mfi_sstev</a></td>
                  <td><a href='../module/mfi_lapack_stev.html'>mfi_lapack_stev</a></td>
                  <td>Subroutine</td>
@@ -5504,6 +5534,15 @@ See also: <a href="../interface/mfi_tbsv.html">mfi_tbsv</a>, <a href="../interfa
 Supports s, d.
 See also:
 <a href="../interface/f77_steqr.html#proc-ssteqr">ssteqr</a>, <a href="../interface/f77_steqr.html#proc-dsteqr">dsteqr</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_sterf.html'>mfi_sterf</a></td>
+                 <td><a href='../module/mfi_lapack_sterf.html'>mfi_lapack_sterf</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for STERF.
+Supports s, d.
+See also:
+<a href="../interface/f77_sterf.html#proc-ssterf">ssterf</a>, <a href="../interface/f77_sterf.html#proc-dsterf">dsterf</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_stev.html'>mfi_stev</a></td>
