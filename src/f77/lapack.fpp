@@ -65,6 +65,7 @@
 #:include "src/f77/lapack/sysv.fypp"
 #:include "src/f77/lapack/stev.fypp"
 #:include "src/f77/lapack/steqr.fypp"
+#:include "src/f77/lapack/stedc.fypp"
 #:include "src/f77/lapack/pteqr.fypp"
 #:include "src/f77/lapack/sterf.fypp"
 #:include "src/f77/lapack/syev_heev.fypp"
@@ -168,6 +169,7 @@
     ('?sysv',   DEFAULT_TYPES, sysv),              &
     ('?stev',   REAL_TYPES,    stev),               &
     ('?steqr',   DEFAULT_TYPES,    steqr),             &
+    ('?stedc',   DEFAULT_TYPES,    stedc),             &
 ('?pteqr',   DEFAULT_TYPES,    pteqr),             &
     ('?sterf',   REAL_TYPES,    sterf),             &
     ('?syev',   REAL_TYPES,    syev_heev),          &
