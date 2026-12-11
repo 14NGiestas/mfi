@@ -51,6 +51,7 @@ module f77_lapack
     use f77_lapack_ormqr
     use f77_lapack_ormrq
     use f77_lapack_orgqr
+    use f77_lapack_orgtr
     use f77_lapack_orglq
     use f77_lapack_orgql
     use f77_lapack_orgrq
@@ -61,6 +62,7 @@ module f77_lapack
     use f77_lapack_unmqr
     use f77_lapack_unmrq
     use f77_lapack_ungqr
+    use f77_lapack_ungtr
     use f77_lapack_unglq
     use f77_lapack_ungql
     use f77_lapack_ungrq
