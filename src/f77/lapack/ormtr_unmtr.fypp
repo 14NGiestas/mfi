@@ -1,0 +1,14 @@
+#:def ormtr_unmtr(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ multiplies a matrix by the orthogonal/unitary Q from
+!> the tridiagonal reduction ?sytrd/?hetrd.
+pure subroutine ${NAME}$(side, uplo, trans, m, n, a, lda, tau, c, ldc, work, lwork, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, side, uplo, trans)
+@:args(${type(wp)}$, in, a(lda,*), tau(*))
+@:args(${type(wp)}$, inout, c(ldc,*), work(*))
+@:args(integer, out, info)
+@:args(integer, in, m, n, lda, ldc, lwork)
+end subroutine
+#:enddef

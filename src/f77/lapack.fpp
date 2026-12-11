@@ -37,6 +37,7 @@
 #:include "src/f77/lapack/org2r_orgr2_ung2r_ungr2.fypp"
 #:include "src/f77/lapack/orgqr_orgrq_ungqr_ungrq.fypp"
 #:include "src/f77/lapack/orgtr_ungtr.fypp"
+#:include "src/f77/lapack/ormtr_unmtr.fypp"
 #:include "src/f77/lapack/orm2r_ormr2_unm2r_unmr2.fypp"
 #:include "src/f77/lapack/ormqr_ormrq_unmqr_unmrq.fypp"
 #:include "src/f77/lapack/trtrs.fypp"
@@ -119,6 +120,7 @@
     ('?ormrq',  REAL_TYPES,    ormqr_ormrq_unmqr_unmrq), &
     ('?orgqr',  REAL_TYPES,    orgqr_orgrq_ungqr_ungrq), &
     ('?orgtr',  REAL_TYPES,    orgtr_ungtr), &
+    ('?ormtr',  REAL_TYPES,    ormtr_unmtr), &
     ('?orglq',  REAL_TYPES,    orgqr_orgrq_ungqr_ungrq), &
     ('?orgql',  REAL_TYPES,    orgqr_orgrq_ungqr_ungrq), &
     ('?orgrq',  REAL_TYPES,    orgqr_orgrq_ungqr_ungrq), &
@@ -130,6 +132,7 @@
     ('?unmrq',  COMPLEX_TYPES, ormqr_ormrq_unmqr_unmrq), &
     ('?ungqr',  COMPLEX_TYPES, orgqr_orgrq_ungqr_ungrq), &
     ('?ungtr',  COMPLEX_TYPES, orgtr_ungtr), &
+    ('?unmtr',  COMPLEX_TYPES, ormtr_unmtr), &
     ('?unglq',  COMPLEX_TYPES, orgqr_orgrq_ungqr_ungrq), &
     ('?ungql',  COMPLEX_TYPES, orgqr_orgrq_ungqr_ungrq), &
     ('?ungrq',  COMPLEX_TYPES, orgqr_orgrq_ungqr_ungrq), &
