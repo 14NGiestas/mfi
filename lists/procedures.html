@@ -1141,6 +1141,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_sptrs.html">mfi_sptrs</a>, <a href="../interface/f77_sptrs.html#proc-ssptrs">ssptrs</a>, <a href="../interface/f77_sptrs.html#proc-dsptrs">dsptrs</a>, <a href="../interface/f77_sptrs.html#proc-csptrs">csptrs</a>, <a href="../interface/f77_sptrs.html#proc-zsptrs">zsptrs</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_steqr.html'>f77_steqr</a></td>
+                 <td><a href='../module/f77_lapack_steqr.html'>f77_lapack_steqr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for STEQR.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_steqr.html">mfi_steqr</a>, <a href="../interface/f77_steqr.html#proc-ssteqr">ssteqr</a>, <a href="../interface/f77_steqr.html#proc-dsteqr">dsteqr</a>, <a href="../interface/f77_steqr.html#proc-csteqr">csteqr</a>, <a href="../interface/f77_steqr.html#proc-zsteqr">zsteqr</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_stev.html'>f77_stev</a></td>
                  <td><a href='../module/f77_lapack_stev.html'>f77_lapack_stev</a></td>
                  <td>Interface</td>
@@ -3357,6 +3365,15 @@ Solves the symmetric indefinite system <script type="math/tex"> A X = B </script
 using the factors from <a href="../interface/mfi_sptrf.html">mfi_sptrf</a> (<code>ap</code> and <code>ipiv</code> are its outputs).</p><a href="../proc/mfi_dsptrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dsteqr.html'>mfi_dsteqr</a></td>
+                 <td><a href='../module/mfi_lapack_steqr.html'>mfi_lapack_steqr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_steqr.html">f77_steqr</a>.
+See also: <a href="../interface/mfi_steqr.html">mfi_steqr</a>, <a href="../interface/f77_steqr.html">f77_steqr</a>.
+Computes all eigenvalues and, optionally, eigenvectors of a real
+symmetric tridiagonal matrix (implicit QL/QR), like <a href="../interface/mfi_stev.html">mfi_stev</a>.</p><a href="../proc/mfi_dsteqr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dstev.html'>mfi_dstev</a></td>
                  <td><a href='../module/mfi_lapack_stev.html'>mfi_lapack_stev</a></td>
                  <td>Subroutine</td>
@@ -5344,6 +5361,15 @@ Solves the symmetric indefinite system <script type="math/tex"> A X = B </script
 using the factors from <a href="../interface/mfi_sptrf.html">mfi_sptrf</a> (<code>ap</code> and <code>ipiv</code> are its outputs).</p><a href="../proc/mfi_ssptrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_ssteqr.html'>mfi_ssteqr</a></td>
+                 <td><a href='../module/mfi_lapack_steqr.html'>mfi_lapack_steqr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_steqr.html">f77_steqr</a>.
+See also: <a href="../interface/mfi_steqr.html">mfi_steqr</a>, <a href="../interface/f77_steqr.html">f77_steqr</a>.
+Computes all eigenvalues and, optionally, eigenvectors of a real
+symmetric tridiagonal matrix (implicit QL/QR), like <a href="../interface/mfi_stev.html">mfi_stev</a>.</p><a href="../proc/mfi_ssteqr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_sstev.html'>mfi_sstev</a></td>
                  <td><a href='../module/mfi_lapack_stev.html'>mfi_lapack_stev</a></td>
                  <td>Subroutine</td>
@@ -5469,6 +5495,15 @@ See also: <a href="../interface/mfi_tbmv.html">mfi_tbmv</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_tbsv.html">f77_tbsv</a>.
 See also: <a href="../interface/mfi_tbsv.html">mfi_tbsv</a>, <a href="../interface/f77_tbsv.html">f77_tbsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_steqr.html'>mfi_steqr</a></td>
+                 <td><a href='../module/mfi_lapack_steqr.html'>mfi_lapack_steqr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for STEQR.
+Supports s, d.
+See also:
+<a href="../interface/f77_steqr.html#proc-ssteqr">ssteqr</a>, <a href="../interface/f77_steqr.html#proc-dsteqr">dsteqr</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_stev.html'>mfi_stev</a></td>
