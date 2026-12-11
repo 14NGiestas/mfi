@@ -1,0 +1,66 @@
+#:def tzrzf(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 2, N = 6
+    ${type(wp)}$ :: A(M,N), A_in(M,N), A_rf(M,N)
+    ${type(wp)}$ :: TAU(M), TAU_rf(M), TAU_mfi(M)
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: info, info_rf, info_mfi, lwork
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    A(1,:) = [  .000000_wp,  2.000000_wp,  2.000000_wp,   .000000_wp,  2.000000_wp,  2.000000_wp]
+    A(2,:) = [ 2.000000_wp, -1.000000_wp, -1.000000_wp,  1.500000_wp, -1.000000_wp, -1.000000_wp]
+
+    ! Test f77 interface - workspace query and actual call
+    A_in = A
+    allocate(work(1))
+    lwork = -1
+    call ${f77}$(M, N, A_in, M, TAU, work, lwork, info)
+    call assert(info == 0, "workspace query failed for ${f77}$")
+    lwork = int(real(work(1), wp))
+    deallocate(work)
+    allocate(work(max(1, lwork)))
+    A_in = A
+    call ${f77}$(M, N, A_in, M, TAU_rf, work, lwork, info_rf)
+    A_rf = A_in
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    deallocate(work)
+
+    ! Test mfi interface (short form)
+    A_in = A
+    call mfi_${f77}$(A_in, TAU_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(TAU_mfi - TAU_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Test mfi interface (full form)
+    A_in = A
+    call ${mfi}$(A_in, TAU_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+
+    ! Short tau must be rejected
+    block
+        ${type(wp)}$ :: TAU_short(1)
+        integer :: info0
+        TAU_short = 0.0_wp
+        A_in = A
+        call mfi_${f77}$(A_in, TAU_short, info=info0)
+        call assert(info0 == -1001, "short tau not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

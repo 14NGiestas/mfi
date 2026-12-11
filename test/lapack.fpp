@@ -3,6 +3,7 @@
 #:include "test/lapack/macros/geqr2_gerq2.fypp"
 #:include "test/lapack/macros/lartg.fypp"
 #:include "test/lapack/macros/geqrf_gerqf.fypp"
+#:include "test/lapack/macros/tzrzf.fypp"
 #:include "test/lapack/macros/gels.fypp"
 #:include "test/lapack/macros/gelss.fypp"
 #:include "test/lapack/macros/gelsy.fypp"
@@ -86,7 +87,7 @@
      ('?gelqf', DEFAULT_TYPES,    geqrf_gerqf),                             &
      ('?geqlf', DEFAULT_TYPES,    geqrf_gerqf),                             &
      ('?geqrf', DEFAULT_TYPES,    geqrf_gerqf),                             &
-     ('?tzrzf', DEFAULT_TYPES,    geqrf_gerqf),                             &
+     ('?tzrzf', DEFAULT_TYPES,    tzrzf),                             &
      ('?gerqf', DEFAULT_TYPES,    geqrf_gerqf),                             &
      ('?gels',  DEFAULT_TYPES,    gels),                                    &
      ('?gelss', DEFAULT_TYPES,    gelss),                                   &
