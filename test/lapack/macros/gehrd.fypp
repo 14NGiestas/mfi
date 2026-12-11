@@ -88,6 +88,16 @@ subroutine test_${f77 + suffix}$
         call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
     end block
 
+    ! A partial-range tau shorter than n-1 is still rejected
+    block
+        ${type(wp)}$ :: TAU_p_short(1)
+        integer :: info0
+        TAU_p_short = 0.0_wp
+        A_in = A
+        call mfi_${f77}$(A_in, ilo=2, ihi=3, tau=TAU_p_short, info=info0)
+        call assert(info0 == -1001, "short partial tau not rejected by mfi_${f77}$")
+    end block
+
     ! Short tau and invalid ilo/ihi must be rejected (and A left untouched)
     block
         ${type(wp)}$ :: TAU_short(0)
@@ -100,10 +110,10 @@ subroutine test_${f77 + suffix}$
         call assert(info0 == -1001 .and. all(A_in == A), "invalid ilo/ihi not rejected by mfi_${f77}$")
         A_in = A
         call mfi_${f77}$(A_in, ilo=0, info=info0)
-        call assert(info0 == -1001, "ilo<1 not rejected by mfi_${f77}$")
+        call assert(info0 == -1001 .and. all(A_in == A), "ilo<1 not rejected by mfi_${f77}$")
         A_in = A
         call mfi_${f77}$(A_in, ihi=N+1, info=info0)
-        call assert(info0 == -1001, "ihi>n not rejected by mfi_${f77}$")
+        call assert(info0 == -1001 .and. all(A_in == A), "ihi>n not rejected by mfi_${f77}$")
     end block
 
 #:if suffix

@@ -27,7 +27,8 @@ pure subroutine ${MFI_NAME}$(a, ilo, ihi, tau, info)
         local_info = -1001
         goto 404
     end if
-    if (n > 0 .and. (local_ilo < 1 .or. local_ihi > n .or. local_ilo > local_ihi)) then
+    if (local_ilo < 1 .or. local_ilo > max(1,n) .or. &
+        local_ihi < min(local_ilo,n) .or. local_ihi > n) then
         local_info = -1001
         goto 404
     end if
