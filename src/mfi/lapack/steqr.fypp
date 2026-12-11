@@ -1,16 +1,16 @@
 #:def steqr(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
-!> Computes all eigenvalues and, optionally, eigenvectors of a
-!> symmetric/Hermitian tridiagonal matrix (implicit QL/QR). `d` is the
-!> diagonal (real for all types) and `e` the subdiagonal (real or complex).
+!> Computes all eigenvalues and, optionally, eigenvectors of a real
+!> symmetric tridiagonal matrix (implicit QL/QR), like [[mfi_stev]].
 !>
 !> When `z` is present it must contain the identity on entry (it is
 !> overwritten with the eigenvectors, `compz='I'`); when absent only the
 !> eigenvalues are computed (`compz='N'`). Use the f77 interface for the
 !> `compz='V'` accumulation mode.
 !>
-!> `info` follows the LAPACK convention (`> 0`: failed to converge);
-!> MFI's own errors are `-1001` (short `e`/`z`).
+!> `info` follows the LAPACK convention (`> 0`: failed to converge; it is
+!> only returned, not raised); MFI's own errors are `-1000` (allocation
+!> failure) and `-1001` (short `e`/`z`).
 pure subroutine ${MFI_NAME}$(d, e, z, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${real(wp)}$, inout, d(:))
@@ -27,7 +27,7 @@ pure subroutine ${MFI_NAME}$(d, e, z, info)
         goto 404
     end if
     if (present(z)) then
-        if (size(z,1) < max(1,n) .or. size(z,2) < n) then
+        if (n > 0 .and. (size(z,1) < max(1,n) .or. size(z,2) < n)) then
             local_info = -1001
             goto 404
         end if
