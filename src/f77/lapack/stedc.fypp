@@ -1,0 +1,26 @@
+#:def stedc(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes all eigenvalues and, optionally, eigenvectors of
+!> a symmetric/Hermitian tridiagonal matrix using divide and conquer. D, E
+!> and WORK are real for all types (only Z is complex for c/z).
+#:if wp in ['c','z']
+pure subroutine ${NAME}$(compz, n, d, e, z, ldz, work, lwork, rwork, lrwork, iwork, liwork, info)
+#:else
+pure subroutine ${NAME}$(compz, n, d, e, z, ldz, work, lwork, iwork, liwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, compz)
+@:args(${real(wp)}$, inout, d(*), e(*), work(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, inout, rwork(*))
+#:endif
+@:args(${type(wp)}$, inout, z(ldz,*))
+@:args(integer, inout, iwork(*))
+@:args(integer, out, info)
+@:args(integer, in, n, ldz, lwork, liwork)
+#:if wp in ['c','z']
+@:args(integer, in, lrwork)
+#:endif
+end subroutine
+#:enddef

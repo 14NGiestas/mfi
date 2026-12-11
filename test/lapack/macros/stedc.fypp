@@ -1,0 +1,58 @@
+#:def stedc(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4
+    ${real(wp)}$ :: D(N), E(N-1), D_mfi(N), Z(N,N), ident(N,N)
+    integer :: info, i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Tridiagonal Toeplitz matrix (diagonal 4, off-diagonal -1): the
+    ! eigenvalues are 4 - 2*cos(k*pi/(N+1)), an independent reference.
+    D = 4.0_wp
+    E = -1.0_wp
+
+    ! Eigenvalues only
+    D_mfi = D
+    call mfi_${f77}$(D_mfi, E, info=info)
+    call assert(info == 0, "mfi_${f77}$ failed")
+    do i = 1, N
+        call assert(abs(D_mfi(i) - (4.0_wp - 2.0_wp*cos(real(i, wp)*acos(-1.0_wp)/real(N+1, wp)))) &
+            < sqrt(epsilon(1.0_wp)), "eigenvalue mismatch for mfi_${f77}$")
+    end do
+
+    ! Eigenvectors
+    Z = 0.0_wp
+    do j = 1, N
+        Z(j,j) = 1.0_wp
+    end do
+    D_mfi = D
+    call mfi_${f77}$(D_mfi, E, Z, info=info)
+    call assert(info == 0, "mfi_${f77}$ failed (vectors)")
+    ident = 0.0_wp
+    do j = 1, N
+        ident(j,j) = 1.0_wp
+    end do
+    call assert(all(abs(matmul(transpose(Z), Z) - ident) < sqrt(epsilon(1.0_wp))), &
+        "eigenvectors are not orthonormal for mfi_${f77}$")
+
+    ! Short E must be rejected
+    block
+        ${real(wp)}$ :: D_bad(N), E_bad(1)
+        D_bad = D
+        E_bad = 0.0_wp
+        call mfi_${f77}$(D_bad, E_bad, info=info)
+        call assert(info == -1001, "short e not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
