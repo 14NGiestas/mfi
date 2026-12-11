@@ -12,6 +12,7 @@
 #:include "src/mfi/lapack/ggglm.fypp"
 #:include "src/mfi/lapack/gglse.fypp"
 #:include "src/mfi/lapack/geev.fypp"
+#:include "src/mfi/lapack/gehrd.fypp"
 #:include "src/mfi/lapack/ggev.fypp"
 #:include "src/mfi/lapack/gesdd.fypp"
 #:include "src/mfi/lapack/gesvd.fypp"
@@ -101,6 +102,7 @@
     ('?gglse',  DEFAULT_TYPES, gglse),       &
     ('?ggglm',  DEFAULT_TYPES, ggglm),       &
     ('?geev',   DEFAULT_TYPES, geev),        &
+    ('?gehrd',   DEFAULT_TYPES, gehrd),      &
     ('?ggev',   DEFAULT_TYPES, ggev),        &
     ('?gesdd',  DEFAULT_TYPES, gesdd),       &
     ('?gesvd',  DEFAULT_TYPES, gesvd),       &
