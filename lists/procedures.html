@@ -885,6 +885,14 @@ Supports s, d.
 See also: <a href="../interface/mfi_ormrq.html">mfi_ormrq</a>, <a href="../interface/f77_ormrq.html#proc-sormrq">sormrq</a>, <a href="../interface/f77_ormrq.html#proc-dormrq">dormrq</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_ormtr.html'>f77_ormtr</a></td>
+                 <td><a href='../module/f77_lapack_ormtr.html'>f77_lapack_ormtr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for ORMTR.
+Supports s, d.
+See also: <a href="../interface/mfi_ormtr.html">mfi_ormtr</a>, <a href="../interface/f77_ormtr.html#proc-sormtr">sormtr</a>, <a href="../interface/f77_ormtr.html#proc-dormtr">dormtr</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_pbcon.html'>f77_pbcon</a></td>
                  <td><a href='../module/f77_lapack_pbcon.html'>f77_lapack_pbcon</a></td>
                  <td>Interface</td>
@@ -1427,6 +1435,14 @@ See also: <a href="../interface/mfi_unmr2.html">mfi_unmr2</a>, <a href="../inter
                  <td><p>Generic old style interface for UNMRQ.
 Supports c, z.
 See also: <a href="../interface/mfi_unmrq.html">mfi_unmrq</a>, <a href="../interface/f77_unmrq.html#proc-cunmrq">cunmrq</a>, <a href="../interface/f77_unmrq.html#proc-zunmrq">zunmrq</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_unmtr.html'>f77_unmtr</a></td>
+                 <td><a href='../module/f77_lapack_unmtr.html'>f77_lapack_unmtr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for UNMTR.
+Supports c, z.
+See also: <a href="../interface/mfi_unmtr.html">mfi_unmtr</a>, <a href="../interface/f77_unmtr.html#proc-cunmtr">cunmtr</a>, <a href="../interface/f77_unmtr.html#proc-zunmtr">zunmtr</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_xerbla.html'>f77_xerbla</a></td>
@@ -2582,6 +2598,18 @@ See also: <a href="../interface/mfi_unmrq.html">mfi_unmrq</a>, <a href="../inter
 Multiplies a matrix by the orthogonal matrix Q from geqrf</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cunmtr.html'>mfi_cunmtr</a></td>
+                 <td><a href='../module/mfi_lapack_unmtr.html'>mfi_lapack_unmtr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_unmtr.html">f77_unmtr</a>.
+See also: <a href="../interface/mfi_unmtr.html">mfi_unmtr</a>, <a href="../interface/f77_unmtr.html">f77_unmtr</a>.
+Multiplies <code>c</code> by the orthogonal/unitary <script type="math/tex"> Q </script> from the tridiagonal
+reduction <a href="../interface/mfi_sytrd.html">mfi_sytrd</a>/<a href="../interface/mfi_hetrd.html">mfi_hetrd</a>: <code>side</code> (<code>'L'</code> default) selects
+<script type="math/tex"> Q C </script> or <script type="math/tex"> C Q </script>, <code>uplo</code> (<code>'U'</code> default) the stored triangle and
+<code>trans</code> (<code>'N'</code> default) whether <script type="math/tex"> Q </script> or <script type="math/tex"> Q^T </script> (<script type="math/tex"> Q^H </script> for
+<code>'C'</code>) is applied.</p><a href="../proc/mfi_cunmtr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dasum.html'>mfi_dasum</a></td>
                  <td><a href='../module/mfi_blas_asum.html'>mfi_blas_asum</a></td>
                  <td>Function</td>
@@ -3033,6 +3061,18 @@ Multiplies a real matrix by the orthogonal matrix Q formed by gerq2</p></td>
                  <td><p>Modern interface for <a href="../interface/f77_ormrq.html">f77_ormrq</a>.
 See also: <a href="../interface/mfi_ormrq.html">mfi_ormrq</a>, <a href="../interface/f77_ormrq.html">f77_ormrq</a>.
 Multiplies a matrix by the orthogonal matrix Q from geqrf</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dormtr.html'>mfi_dormtr</a></td>
+                 <td><a href='../module/mfi_lapack_ormtr.html'>mfi_lapack_ormtr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ormtr.html">f77_ormtr</a>.
+See also: <a href="../interface/mfi_ormtr.html">mfi_ormtr</a>, <a href="../interface/f77_ormtr.html">f77_ormtr</a>.
+Multiplies <code>c</code> by the orthogonal/unitary <script type="math/tex"> Q </script> from the tridiagonal
+reduction <a href="../interface/mfi_sytrd.html">mfi_sytrd</a>/<a href="../interface/mfi_hetrd.html">mfi_hetrd</a>: <code>side</code> (<code>'L'</code> default) selects
+<script type="math/tex"> Q C </script> or <script type="math/tex"> C Q </script>, <code>uplo</code> (<code>'U'</code> default) the stored triangle and
+<code>trans</code> (<code>'N'</code> default) whether <script type="math/tex"> Q </script> or <script type="math/tex"> Q^T </script> (<script type="math/tex"> Q^H </script> for
+<code>'C'</code>) is applied.</p><a href="../proc/mfi_dormtr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_dot.html'>mfi_dot</a></td>
@@ -4300,6 +4340,15 @@ See also:
 <a href="../interface/f77_ormrq.html#proc-sormrq">sormrq</a>, <a href="../interface/f77_ormrq.html#proc-dormrq">dormrq</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_ormtr.html'>mfi_ormtr</a></td>
+                 <td><a href='../module/mfi_lapack_ormtr.html'>mfi_lapack_ormtr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for ORMTR.
+Supports s, d.
+See also:
+<a href="../interface/f77_ormtr.html#proc-sormtr">sormtr</a>, <a href="../interface/f77_ormtr.html#proc-dormtr">dormtr</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_pbcon.html'>mfi_pbcon</a></td>
                  <td><a href='../module/mfi_lapack_pbcon.html'>mfi_lapack_pbcon</a></td>
                  <td>Interface</td>
@@ -4963,6 +5012,18 @@ Multiplies a real matrix by the orthogonal matrix Q formed by gerq2</p></td>
                  <td><p>Modern interface for <a href="../interface/f77_ormrq.html">f77_ormrq</a>.
 See also: <a href="../interface/mfi_ormrq.html">mfi_ormrq</a>, <a href="../interface/f77_ormrq.html">f77_ormrq</a>.
 Multiplies a matrix by the orthogonal matrix Q from geqrf</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sormtr.html'>mfi_sormtr</a></td>
+                 <td><a href='../module/mfi_lapack_ormtr.html'>mfi_lapack_ormtr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ormtr.html">f77_ormtr</a>.
+See also: <a href="../interface/mfi_ormtr.html">mfi_ormtr</a>, <a href="../interface/f77_ormtr.html">f77_ormtr</a>.
+Multiplies <code>c</code> by the orthogonal/unitary <script type="math/tex"> Q </script> from the tridiagonal
+reduction <a href="../interface/mfi_sytrd.html">mfi_sytrd</a>/<a href="../interface/mfi_hetrd.html">mfi_hetrd</a>: <code>side</code> (<code>'L'</code> default) selects
+<script type="math/tex"> Q C </script> or <script type="math/tex"> C Q </script>, <code>uplo</code> (<code>'U'</code> default) the stored triangle and
+<code>trans</code> (<code>'N'</code> default) whether <script type="math/tex"> Q </script> or <script type="math/tex"> Q^T </script> (<script type="math/tex"> Q^H </script> for
+<code>'C'</code>) is applied.</p><a href="../proc/mfi_sormtr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_spbcon.html'>mfi_spbcon</a></td>
@@ -5822,6 +5883,15 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_unmrq.html#proc-cunmrq">cunmrq</a>, <a href="../interface/f77_unmrq.html#proc-zunmrq">zunmrq</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_unmtr.html'>mfi_unmtr</a></td>
+                 <td><a href='../module/mfi_lapack_unmtr.html'>mfi_lapack_unmtr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for UNMTR.
+Supports c, z.
+See also:
+<a href="../interface/f77_unmtr.html#proc-cunmtr">cunmtr</a>, <a href="../interface/f77_unmtr.html#proc-zunmtr">zunmtr</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zaxpy.html'>mfi_zaxpy</a></td>
@@ -6774,6 +6844,18 @@ Multiplies a real matrix by the orthogonal matrix Q formed by gerq2</p></td>
                  <td><p>Modern interface for <a href="../interface/f77_unmrq.html">f77_unmrq</a>.
 See also: <a href="../interface/mfi_unmrq.html">mfi_unmrq</a>, <a href="../interface/f77_unmrq.html">f77_unmrq</a>.
 Multiplies a matrix by the orthogonal matrix Q from geqrf</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zunmtr.html'>mfi_zunmtr</a></td>
+                 <td><a href='../module/mfi_lapack_unmtr.html'>mfi_lapack_unmtr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_unmtr.html">f77_unmtr</a>.
+See also: <a href="../interface/mfi_unmtr.html">mfi_unmtr</a>, <a href="../interface/f77_unmtr.html">f77_unmtr</a>.
+Multiplies <code>c</code> by the orthogonal/unitary <script type="math/tex"> Q </script> from the tridiagonal
+reduction <a href="../interface/mfi_sytrd.html">mfi_sytrd</a>/<a href="../interface/mfi_hetrd.html">mfi_hetrd</a>: <code>side</code> (<code>'L'</code> default) selects
+<script type="math/tex"> Q C </script> or <script type="math/tex"> C Q </script>, <code>uplo</code> (<code>'U'</code> default) the stored triangle and
+<code>trans</code> (<code>'N'</code> default) whether <script type="math/tex"> Q </script> or <script type="math/tex"> Q^T </script> (<script type="math/tex"> Q^H </script> for
+<code>'C'</code>) is applied.</p><a href="../proc/mfi_zunmtr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/sdsdot.html'>sdsdot</a></td>

@@ -1,73 +1,131 @@
-module f77_lapack_ormqr
+module mfi_lapack_ormqr
     use iso_fortran_env
+    use f77_lapack
+    use mfi_lapack_util
     implicit none
 
-!> Generic old style interface for ORMQR.
+!> Generic modern interface for ORMQR.
 !> Supports s, d.
-!> See also: [[mfi_ormqr]], [[sormqr]], [[dormqr]].
-interface f77_ormqr
-!> Original interface for SORMQR
-!> See also: [[mfi_ormqr]], [[ormqr]].
-!> This routine overwrites the general complex \(M \times N\) matrix \( C \) with
-!>```fortran
-!>                 SIDE = 'L'     SIDE = 'R'
-!> TRANS = 'N':      Q * C          C * Q
-!> TRANS = 'C':      Q**H * C       C * Q**H
-!>```
-!> where Q is a complex unitary matrix defined as the product of k
-!> elementary reflectors
-!>
-!> \( Q = H(1) H(2) \cdots H(k) \)
-!> as returned by [[f77_geqrf:sgeqrf]].
-!> \( Q \) is of order \( M \) if `SIDE = 'L'`
-!> and of order \( N \) if `SIDE = 'R'`.
-pure subroutine sormqr(side, trans, m, n, k, a, lda, tau, c, ldc, work, lwork, info)
-    import :: REAL32
-    character, intent(in) :: side
-    character, intent(in) :: trans
-    real(REAL32), intent(inout) :: a(lda,*)
-    real(REAL32), intent(inout) :: c(ldc,*)
-    real(REAL32), intent(out) :: work(*)
-    real(REAL32), intent(in) :: tau(*)
-    integer, intent(in) :: m
-    integer, intent(in) :: n
-    integer, intent(in) :: k
-    integer, intent(in) :: lda
-    integer, intent(in) :: ldc
-    integer, intent(in) :: lwork
-    integer, intent(out) :: info
-end subroutine
-!> Original interface for DORMQR
-!> See also: [[mfi_ormqr]], [[ormqr]].
-!> This routine overwrites the general complex \(M \times N\) matrix \( C \) with
-!>```fortran
-!>                 SIDE = 'L'     SIDE = 'R'
-!> TRANS = 'N':      Q * C          C * Q
-!> TRANS = 'C':      Q**H * C       C * Q**H
-!>```
-!> where Q is a complex unitary matrix defined as the product of k
-!> elementary reflectors
-!>
-!> \( Q = H(1) H(2) \cdots H(k) \)
-!> as returned by [[f77_geqrf:dgeqrf]].
-!> \( Q \) is of order \( M \) if `SIDE = 'L'`
-!> and of order \( N \) if `SIDE = 'R'`.
-pure subroutine dormqr(side, trans, m, n, k, a, lda, tau, c, ldc, work, lwork, info)
-    import :: REAL64
-    character, intent(in) :: side
-    character, intent(in) :: trans
-    real(REAL64), intent(inout) :: a(lda,*)
-    real(REAL64), intent(inout) :: c(ldc,*)
-    real(REAL64), intent(out) :: work(*)
-    real(REAL64), intent(in) :: tau(*)
-    integer, intent(in) :: m
-    integer, intent(in) :: n
-    integer, intent(in) :: k
-    integer, intent(in) :: lda
-    integer, intent(in) :: ldc
-    integer, intent(in) :: lwork
-    integer, intent(out) :: info
-end subroutine
+!> See also:
+!> [[f77_ormqr:sormqr]], [[f77_ormqr:dormqr]].
+interface mfi_ormqr
+    module procedure :: mfi_sormqr
+    module procedure :: mfi_dormqr
 end interface
+
+contains
+
+!> Modern interface for [[f77_ormqr:f77_ormqr]].
+!> See also: [[mfi_ormqr]], [[f77_ormqr]].
+!> Multiplies a matrix by the orthogonal matrix Q from geqrf
+pure subroutine mfi_sormqr(a, tau, c, side, trans, info)
+    integer, parameter :: wp = REAL32
+    character, intent(in), optional :: side
+    character :: local_side
+    character, intent(in), optional :: trans
+    character :: local_trans
+    integer, intent(out), optional :: info
+    integer :: local_info
+    real(REAL32), intent(inout) :: a(:,:)
+    real(REAL32), intent(in) :: tau(:)
+    real(REAL32), intent(inout) :: c(:,:)
+    integer :: m, n, k, lda, ldc, lwork, allocation_status, deallocation_status
+    real(REAL32), target  :: s_work(1)
+    real(REAL32), pointer :: work(:)
+    work => null()
+    if (present(side)) then
+        local_side = side
+    else
+        local_side = 'L'
+    end if
+    if (present(trans)) then
+        local_trans = trans
+    else
+        local_trans = 'N'
+    end if
+    lda = max(1, size(a, 1))
+    ldc = max(1, size(c, 1))
+    m = size(c, 1)
+    n = size(c, 2)
+    k = size(tau)
+
+    ! Query workspace size
+    lwork = -1
+    call f77_ormqr(local_side, local_trans, m, n, k, a, lda, tau, c, ldc, s_work, lwork, local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_ormqr(local_side, local_trans, m, n, k, a, lda, tau, c, ldc, work, lwork, local_info)
+    else
+        local_info = -1000
+    end if
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+
+    ! Error handling
+404 continue
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('f77_ormqr', local_info)
+    end if
+end subroutine
+!> Modern interface for [[f77_ormqr:f77_ormqr]].
+!> See also: [[mfi_ormqr]], [[f77_ormqr]].
+!> Multiplies a matrix by the orthogonal matrix Q from geqrf
+pure subroutine mfi_dormqr(a, tau, c, side, trans, info)
+    integer, parameter :: wp = REAL64
+    character, intent(in), optional :: side
+    character :: local_side
+    character, intent(in), optional :: trans
+    character :: local_trans
+    integer, intent(out), optional :: info
+    integer :: local_info
+    real(REAL64), intent(inout) :: a(:,:)
+    real(REAL64), intent(in) :: tau(:)
+    real(REAL64), intent(inout) :: c(:,:)
+    integer :: m, n, k, lda, ldc, lwork, allocation_status, deallocation_status
+    real(REAL64), target  :: s_work(1)
+    real(REAL64), pointer :: work(:)
+    work => null()
+    if (present(side)) then
+        local_side = side
+    else
+        local_side = 'L'
+    end if
+    if (present(trans)) then
+        local_trans = trans
+    else
+        local_trans = 'N'
+    end if
+    lda = max(1, size(a, 1))
+    ldc = max(1, size(c, 1))
+    m = size(c, 1)
+    n = size(c, 2)
+    k = size(tau)
+
+    ! Query workspace size
+    lwork = -1
+    call f77_ormqr(local_side, local_trans, m, n, k, a, lda, tau, c, ldc, s_work, lwork, local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call f77_ormqr(local_side, local_trans, m, n, k, a, lda, tau, c, ldc, work, lwork, local_info)
+    else
+        local_info = -1000
+    end if
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+
+    ! Error handling
+404 continue
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('f77_ormqr', local_info)
+    end if
+end subroutine
 end module
 
