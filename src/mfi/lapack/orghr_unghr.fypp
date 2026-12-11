@@ -1,7 +1,7 @@
 #:def orghr_unghr(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
 !> Generates the orthogonal/unitary matrix Q from the elementary reflectors
-!> returned by [[mfi_gehrd]]. `tau` has `n-1` elements; `ilo`/`ihi`
+!> returned by [[mfi_gehrd]]. `tau` has `max(1,n)-1` elements; `ilo`/`ihi`
 !> (optional, default `1`/`n`) must match the ones used in the reduction.
 !>
 !> `info` follows the LAPACK convention; MFI's own errors are `-1000`
