@@ -51,16 +51,59 @@ subroutine test_${f77 + suffix}$
                 all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for ${mfi}$ without tau")
 
-    ! Short tau and invalid ilo/ihi must be rejected
+    ! Partial range: LAPACK still uses the full tau(n-1)
+    block
+        ${type(wp)}$ :: A_p(N,N), A_p_rf(N,N)
+        ${type(wp)}$ :: TAU_p(N-1), TAU_p_rf(N-1), TAU_p_mfi(N-1)
+        ${type(wp)}$, allocatable :: work_p(:)
+        integer :: lw, info_p
+        A_p = A
+        allocate(work_p(1))
+        lw = -1
+        call ${f77}$(N, 2, N, A_p, N, TAU_p, work_p, lw, info)
+        call assert(info == 0, "workspace query failed for ${f77}$ (ilo=2)")
+        lw = int(real(work_p(1), wp))
+        deallocate(work_p)
+        allocate(work_p(max(1, lw)))
+        A_p = A
+        TAU_p_rf = -99.0_wp
+        call ${f77}$(N, 2, N, A_p, N, TAU_p_rf, work_p, lw, info_p)
+        A_p_rf = A_p
+        call assert(info_p == 0, "f77 ${f77}$ failed (ilo=2)")
+        deallocate(work_p)
+        A_p = A
+        TAU_p_mfi = -99.0_wp
+        call mfi_${f77}$(A_p, ilo=2, ihi=N, tau=TAU_p_mfi, info=info_p)
+        call assert(info_p == 0 .and. &
+                    all(abs(A_p - A_p_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                    all(abs(TAU_p_mfi - TAU_p_rf) < sqrt(epsilon(1.0_wp))), &
+                    "partial-range results differ for mfi_${f77}$")
+    end block
+
+    ! n=0 is a valid empty problem
+    block
+        ${type(wp)}$ :: A0(0,0), TAU0(0)
+        integer :: info0
+        call mfi_${f77}$(A0, tau=TAU0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+    end block
+
+    ! Short tau and invalid ilo/ihi must be rejected (and A left untouched)
     block
         ${type(wp)}$ :: TAU_short(0)
         integer :: info0
         A_in = A
         call mfi_${f77}$(A_in, tau=TAU_short, info=info0)
-        call assert(info0 == -1001, "short tau not rejected by mfi_${f77}$")
+        call assert(info0 == -1001 .and. all(A_in == A), "short tau not rejected by mfi_${f77}$")
         A_in = A
         call mfi_${f77}$(A_in, ilo=3, ihi=1, info=info0)
-        call assert(info0 == -1001, "invalid ilo/ihi not rejected by mfi_${f77}$")
+        call assert(info0 == -1001 .and. all(A_in == A), "invalid ilo/ihi not rejected by mfi_${f77}$")
+        A_in = A
+        call mfi_${f77}$(A_in, ilo=0, info=info0)
+        call assert(info0 == -1001, "ilo<1 not rejected by mfi_${f77}$")
+        A_in = A
+        call mfi_${f77}$(A_in, ihi=N+1, info=info0)
+        call assert(info0 == -1001, "ihi>n not rejected by mfi_${f77}$")
     end block
 
 #:if suffix
