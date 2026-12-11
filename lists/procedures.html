@@ -329,6 +329,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_geev.html">mfi_geev</a>, <a href="../interface/f77_geev.html#proc-sgeev">sgeev</a>, <a href="../interface/f77_geev.html#proc-dgeev">dgeev</a>, <a href="../interface/f77_geev.html#proc-cgeev">cgeev</a>, <a href="../interface/f77_geev.html#proc-zgeev">zgeev</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_gehrd.html'>f77_gehrd</a></td>
+                 <td><a href='../module/f77_lapack_gehrd.html'>f77_lapack_gehrd</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GEHRD.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_gehrd.html">mfi_gehrd</a>, <a href="../interface/f77_gehrd.html#proc-sgehrd">sgehrd</a>, <a href="../interface/f77_gehrd.html#proc-dgehrd">dgehrd</a>, <a href="../interface/f77_gehrd.html#proc-cgehrd">cgehrd</a>, <a href="../interface/f77_gehrd.html#proc-zgehrd">zgehrd</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_gelqf.html'>f77_gelqf</a></td>
                  <td><a href='../module/f77_lapack_gelqf.html'>f77_lapack_gelqf</a></td>
                  <td>Interface</td>
@@ -1659,6 +1667,18 @@ a general matrix. For real types the eigenvalues are returned as
 <code>wr</code> (real part) and <code>wi</code> (imaginary part); for complex types as <code>w</code>.</p><a href="../proc/mfi_cgeev.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cgehrd.html'>mfi_cgehrd</a></td>
+                 <td><a href='../module/mfi_lapack_gehrd.html'>mfi_lapack_gehrd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gehrd.html">f77_gehrd</a>.
+See also: <a href="../interface/mfi_gehrd.html">mfi_gehrd</a>, <a href="../interface/f77_gehrd.html">f77_gehrd</a>.
+Reduces a general matrix to upper Hessenberg form by orthogonal/unitary
+similarity transformations. <code>tau</code> (optional) receives the Householder
+scalars and must have <code>n-1</code> elements (LAPACK writes <code>tau(ilo:ihi-1)</code> and
+zeroes the rest); <code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>n</code>) delimit the
+active submatrix (normally from <code>?gebal</code>).</p><a href="../proc/mfi_cgehrd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cgelqf.html'>mfi_cgelqf</a></td>
                  <td><a href='../module/mfi_lapack_gelqf.html'>mfi_lapack_gelqf</a></td>
                  <td>Subroutine</td>
@@ -2759,6 +2779,18 @@ a general matrix. For real types the eigenvalues are returned as
 <code>wr</code> (real part) and <code>wi</code> (imaginary part); for complex types as <code>w</code>.</p><a href="../proc/mfi_dgeev.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dgehrd.html'>mfi_dgehrd</a></td>
+                 <td><a href='../module/mfi_lapack_gehrd.html'>mfi_lapack_gehrd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gehrd.html">f77_gehrd</a>.
+See also: <a href="../interface/mfi_gehrd.html">mfi_gehrd</a>, <a href="../interface/f77_gehrd.html">f77_gehrd</a>.
+Reduces a general matrix to upper Hessenberg form by orthogonal/unitary
+similarity transformations. <code>tau</code> (optional) receives the Householder
+scalars and must have <code>n-1</code> elements (LAPACK writes <code>tau(ilo:ihi-1)</code> and
+zeroes the rest); <code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>n</code>) delimit the
+active submatrix (normally from <code>?gebal</code>).</p><a href="../proc/mfi_dgehrd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dgelqf.html'>mfi_dgelqf</a></td>
                  <td><a href='../module/mfi_lapack_gelqf.html'>mfi_lapack_gelqf</a></td>
                  <td>Subroutine</td>
@@ -3766,6 +3798,15 @@ See also:
 <a href="../interface/f77_geev.html#proc-sgeev">sgeev</a>, <a href="../interface/f77_geev.html#proc-dgeev">dgeev</a>, <a href="../interface/f77_geev.html#proc-cgeev">cgeev</a>, <a href="../interface/f77_geev.html#proc-zgeev">zgeev</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_gehrd.html'>mfi_gehrd</a></td>
+                 <td><a href='../module/mfi_lapack_gehrd.html'>mfi_lapack_gehrd</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GEHRD.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_gehrd.html#proc-sgehrd">sgehrd</a>, <a href="../interface/f77_gehrd.html#proc-dgehrd">dgehrd</a>, <a href="../interface/f77_gehrd.html#proc-cgehrd">cgehrd</a>, <a href="../interface/f77_gehrd.html#proc-zgehrd">zgehrd</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_gelqf.html'>mfi_gelqf</a></td>
                  <td><a href='../module/mfi_lapack_gelqf.html'>mfi_lapack_gelqf</a></td>
                  <td>Interface</td>
@@ -4764,6 +4805,18 @@ See also: <a href="../interface/mfi_geev.html">mfi_geev</a>, <a href="../interfa
 Computes eigenvalues and, optionally, left and/or right eigenvectors of
 a general matrix. For real types the eigenvalues are returned as
 <code>wr</code> (real part) and <code>wi</code> (imaginary part); for complex types as <code>w</code>.</p><a href="../proc/mfi_sgeev.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sgehrd.html'>mfi_sgehrd</a></td>
+                 <td><a href='../module/mfi_lapack_gehrd.html'>mfi_lapack_gehrd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gehrd.html">f77_gehrd</a>.
+See also: <a href="../interface/mfi_gehrd.html">mfi_gehrd</a>, <a href="../interface/f77_gehrd.html">f77_gehrd</a>.
+Reduces a general matrix to upper Hessenberg form by orthogonal/unitary
+similarity transformations. <code>tau</code> (optional) receives the Householder
+scalars and must have <code>n-1</code> elements (LAPACK writes <code>tau(ilo:ihi-1)</code> and
+zeroes the rest); <code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>n</code>) delimit the
+active submatrix (normally from <code>?gebal</code>).</p><a href="../proc/mfi_sgehrd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sgelqf.html'>mfi_sgelqf</a></td>
@@ -6197,6 +6250,18 @@ See also: <a href="../interface/mfi_geev.html">mfi_geev</a>, <a href="../interfa
 Computes eigenvalues and, optionally, left and/or right eigenvectors of
 a general matrix. For real types the eigenvalues are returned as
 <code>wr</code> (real part) and <code>wi</code> (imaginary part); for complex types as <code>w</code>.</p><a href="../proc/mfi_zgeev.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zgehrd.html'>mfi_zgehrd</a></td>
+                 <td><a href='../module/mfi_lapack_gehrd.html'>mfi_lapack_gehrd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gehrd.html">f77_gehrd</a>.
+See also: <a href="../interface/mfi_gehrd.html">mfi_gehrd</a>, <a href="../interface/f77_gehrd.html">f77_gehrd</a>.
+Reduces a general matrix to upper Hessenberg form by orthogonal/unitary
+similarity transformations. <code>tau</code> (optional) receives the Householder
+scalars and must have <code>n-1</code> elements (LAPACK writes <code>tau(ilo:ihi-1)</code> and
+zeroes the rest); <code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>n</code>) delimit the
+active submatrix (normally from <code>?gebal</code>).</p><a href="../proc/mfi_zgehrd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zgelqf.html'>mfi_zgelqf</a></td>
