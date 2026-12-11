@@ -36,6 +36,7 @@
 #:include "test/lapack/macros/spev_hpev.fypp"
 #:include "test/lapack/macros/geev.fypp"
 #:include "test/lapack/macros/gehrd.fypp"
+#:include "test/lapack/macros/orghr_unghr.fypp"
 #:include "test/lapack/macros/ggev.fypp"
 #:include "test/lapack/macros/gesdd.fypp"
 #:include "test/lapack/macros/gesvd.fypp"
@@ -99,6 +100,8 @@
      ('?ggglm', DEFAULT_TYPES,    ggglm),                                   &
      ('?geev',  DEFAULT_TYPES,    geev),                                    &
      ('?gehrd',  DEFAULT_TYPES,    gehrd),                                  &
+     ('?orghr',  REAL_TYPES,    orghr_unghr),                                  &
+     ('?unghr',  COMPLEX_TYPES,    orghr_unghr),                                  &
      ('?ggev',  DEFAULT_TYPES,    ggev),                                    &
      ('?gesdd', DEFAULT_TYPES,    gesdd),                                   &
      ('?gesvd', DEFAULT_TYPES,    gesvd),                                   &
