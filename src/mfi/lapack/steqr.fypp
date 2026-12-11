@@ -1,0 +1,58 @@
+#:def steqr(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes all eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian tridiagonal matrix (implicit QL/QR). `d` is the
+!> diagonal (real for all types) and `e` the subdiagonal (real or complex).
+!>
+!> When `z` is present it must contain the identity on entry (it is
+!> overwritten with the eigenvectors, `compz='I'`); when absent only the
+!> eigenvalues are computed (`compz='N'`). Use the f77 interface for the
+!> `compz='V'` accumulation mode.
+!>
+!> `info` follows the LAPACK convention (`> 0`: failed to converge);
+!> MFI's own errors are `-1001` (short `e`/`z`).
+pure subroutine ${MFI_NAME}$(d, e, z, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${real(wp)}$, inout, d(:))
+@:args(${type(wp)}$, inout, e(:))
+    ${type(wp)}$, intent(inout), optional, target :: z(:,:)
+@:optional(integer, out, info)
+    integer :: n, ldz, allocation_status, deallocation_status
+    character :: compz
+    ${type(wp)}$ :: s_z(1,1)
+    ${real(wp)}$, allocatable :: work(:)
+    n = size(d)
+    if (size(e) < max(0,n-1)) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if (size(z,1) < max(1,n) .or. size(z,2) < n) then
+            local_info = -1001
+            goto 404
+        end if
+        compz = 'I'
+        ldz = max(1,size(z,1))
+    else
+        compz = 'N'
+        ldz = 1
+    end if
+    allocate(work(max(1,2*n-2)), stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+    else if (present(z)) then
+        call ${F77_NAME}$(compz, n, d, e, z, ldz, work, local_info)
+    else
+        call ${F77_NAME}$(compz, n, d, e, s_z, ldz, work, local_info)
+    end if
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
+
+    ! Error handling
+ 404 continue
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef

@@ -1,0 +1,15 @@
+#:def steqr(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes all eigenvalues and, optionally, eigenvectors of
+!> a symmetric/Hermitian tridiagonal matrix using the implicit QL/QR
+!> algorithm.
+pure subroutine ${NAME}$(compz, n, d, e, z, ldz, work, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, compz)
+@:args(${real(wp)}$, inout, d(*), work(*))
+@:args(${type(wp)}$, inout, e(*), z(ldz,*))
+@:args(integer, out, info)
+@:args(integer, in, n, ldz)
+end subroutine
+#:enddef
