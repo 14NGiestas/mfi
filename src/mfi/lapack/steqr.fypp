@@ -14,8 +14,8 @@
 pure subroutine ${MFI_NAME}$(d, e, z, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${real(wp)}$, inout, d(:))
-@:args(${type(wp)}$, inout, e(:))
-    ${type(wp)}$, intent(inout), optional, target :: z(:,:)
+@:args(${real(wp)}$, inout, e(:))
+    ${real(wp)}$, intent(inout), optional :: z(:,:)
 @:optional(integer, out, info)
     integer :: n, ldz, allocation_status, deallocation_status
     character :: compz

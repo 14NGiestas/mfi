@@ -165,7 +165,7 @@
     ('?pttrs',  DEFAULT_TYPES, pttrs),              &
     ('?sysv',   DEFAULT_TYPES, sysv),              &
     ('?stev',   REAL_TYPES,    stev),               &
-    ('?steqr',   REAL_TYPES,    steqr),             &
+    ('?steqr',   DEFAULT_TYPES,    steqr),             &
     ('?syev',   REAL_TYPES,    syev_heev),          &
     ('?heev',   COMPLEX_TYPES, syev_heev),          &
     ('?sbev',   REAL_TYPES,    sbev_hbev),          &
