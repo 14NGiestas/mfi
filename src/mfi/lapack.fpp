@@ -13,6 +13,7 @@
 #:include "src/mfi/lapack/gglse.fypp"
 #:include "src/mfi/lapack/geev.fypp"
 #:include "src/mfi/lapack/gehrd.fypp"
+#:include "src/mfi/lapack/orghr_unghr.fypp"
 #:include "src/mfi/lapack/ggev.fypp"
 #:include "src/mfi/lapack/gesdd.fypp"
 #:include "src/mfi/lapack/gesvd.fypp"
@@ -103,6 +104,8 @@
     ('?ggglm',  DEFAULT_TYPES, ggglm),       &
     ('?geev',   DEFAULT_TYPES, geev),        &
     ('?gehrd',   DEFAULT_TYPES, gehrd),      &
+    ('?orghr',   REAL_TYPES, orghr_unghr),      &
+    ('?unghr',   COMPLEX_TYPES, orghr_unghr),      &
     ('?ggev',   DEFAULT_TYPES, ggev),        &
     ('?gesdd',  DEFAULT_TYPES, gesdd),       &
     ('?gesvd',  DEFAULT_TYPES, gesvd),       &
