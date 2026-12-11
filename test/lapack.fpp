@@ -131,7 +131,7 @@
      ('?hecon', COMPLEX_TYPES,    sycon_hecon),                             &
      ('?org2r', REAL_TYPES,       org2r),                                   &
      ('?orgqr', REAL_TYPES,       orgqr),                                   &
-     ('?orgtr', REAL_TYPES,       orgtr_ungtr),                                   &
+     ('?orgtr', REAL_TYPES,       orgtr_ungtr),                             &
      ('?orglq', REAL_TYPES,       orgqr),                                   &
      ('?orgql', REAL_TYPES,       orgqr),                                   &
      ('?orgr2', REAL_TYPES,       orgr2),                                   &
@@ -164,7 +164,7 @@
      ('?trti2', DEFAULT_TYPES,    trtri),                                   &
      ('?ung2r', COMPLEX_TYPES,    ung2r),                                   &
      ('?ungqr', COMPLEX_TYPES,    orgqr),                                   &
-     ('?ungtr', COMPLEX_TYPES,    orgtr_ungtr),                                   &
+     ('?ungtr', COMPLEX_TYPES,    orgtr_ungtr),                             &
      ('?unglq', COMPLEX_TYPES,    orgqr),                                   &
      ('?ungql', COMPLEX_TYPES,    orgqr),                                   &
      ('?ungr2', COMPLEX_TYPES,    ungr2),                                   &

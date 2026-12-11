@@ -99,12 +99,12 @@
     ('?gesdd',  DEFAULT_TYPES, gesdd),       &
     ('?gesvd',  DEFAULT_TYPES, gesvd),       &
     ('?orgqr',  REAL_TYPES,    orgqr),       &
-    ('?orgtr',  REAL_TYPES,    orgtr_ungtr),       &
+    ('?orgtr',  REAL_TYPES,    orgtr_ungtr), &
     ('?orglq',  REAL_TYPES,    orgqr),       &
     ('?orgql',  REAL_TYPES,    orgqr),       &
     ('?orgrq',  REAL_TYPES,    orgqr),       &
     ('?ungqr',  COMPLEX_TYPES, orgqr),       &
-    ('?ungtr',  COMPLEX_TYPES, orgtr_ungtr),       &
+    ('?ungtr',  COMPLEX_TYPES, orgtr_ungtr), &
     ('?unglq',  COMPLEX_TYPES, orgqr),       &
     ('?ungql',  COMPLEX_TYPES, orgqr),       &
     ('?ungrq',  COMPLEX_TYPES, orgqr),       &

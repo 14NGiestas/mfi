@@ -21,9 +21,15 @@ subroutine test_${f77 + suffix}$
     ! Symmetric/Hermitian matrix
     A = 0.0_wp
     A(1,1) = 4.0_wp; A(2,2) = 3.0_wp; A(3,3) = 5.0_wp
+#:if wp in ['c','z']
     A(1,2) = cmplx(1.0_wp, -1.0_wp, wp); A(2,1) = cmplx(1.0_wp, 1.0_wp, wp)
     A(1,3) = cmplx(1.0_wp, 0.0_wp, wp); A(3,1) = cmplx(1.0_wp, 0.0_wp, wp)
     A(2,3) = cmplx(2.0_wp, 0.5_wp, wp); A(3,2) = cmplx(2.0_wp, -0.5_wp, wp)
+#:else
+    A(1,2) = 1.0_wp; A(2,1) = 1.0_wp
+    A(1,3) = 1.0_wp; A(3,1) = 1.0_wp
+    A(2,3) = 2.0_wp; A(3,2) = 2.0_wp
+#:endif
 
     ! Reduce to tridiagonal form (gives the reflectors and tau)
     A_in = A
@@ -59,6 +65,7 @@ subroutine test_${f77 + suffix}$
     allocate(work(1))
     lwork = -1
     call ${f77}$('L', N, A_rf, N, TAU, work, lwork, info)
+    call assert(info == 0, "workspace query failed for ${f77}$ (uplo='L')")
     lwork = int(real(work(1), wp))
     deallocate(work)
     allocate(work(max(1, lwork)))
@@ -79,11 +86,9 @@ subroutine test_${f77 + suffix}$
         call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
     end block
 
-    ! Invalid uplo and short tau must be rejected
+    ! Invalid uplo must be rejected
     block
-        ${type(wp)}$ :: TAU_short(1)
         integer :: info1
-        TAU_short = 0.0_wp
         A_mfi = A
         call mfi_${f77}$(A_mfi, TAU, uplo='X', info=info1)
         call assert(info1 == -1001, "invalid uplo not rejected by mfi_${f77}$")
