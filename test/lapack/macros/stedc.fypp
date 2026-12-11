@@ -6,7 +6,7 @@ subroutine test_${f77 + suffix}$
 
     integer, parameter :: wp = ${kind(wp)}$
     integer, parameter :: N = 4
-    ${real(wp)}$ :: D(N), E(N-1), D_mfi(N), Z(N,N), ident(N,N)
+    ${real(wp)}$ :: D(N), E(N-1), D_mfi(N), Z(N,N), ident(N,N), A(N,N)
     integer :: info, i, j
 
 #:if suffix
@@ -27,7 +27,8 @@ subroutine test_${f77 + suffix}$
             < sqrt(epsilon(1.0_wp)), "eigenvalue mismatch for mfi_${f77}$")
     end do
 
-    ! Eigenvectors
+    ! Eigenvectors (E was destroyed by the previous call)
+    E = -1.0_wp
     Z = 0.0_wp
     do j = 1, N
         Z(j,j) = 1.0_wp
@@ -41,6 +42,45 @@ subroutine test_${f77 + suffix}$
     end do
     call assert(all(abs(matmul(transpose(Z), Z) - ident) < sqrt(epsilon(1.0_wp))), &
         "eigenvectors are not orthonormal for mfi_${f77}$")
+    ! Residual: A Z = Z diag(D)
+    A = 0.0_wp
+    do j = 1, N
+        A(j,j) = 4.0_wp
+        if (j < N) then
+            A(j,j+1) = -1.0_wp
+            A(j+1,j) = -1.0_wp
+        end if
+    end do
+    call assert(maxval(abs(matmul(A, Z) - Z*spread(D_mfi, 1, N))) < &
+        sqrt(epsilon(1.0_wp))*maxval(abs(A)), "eigenvector residual too large for mfi_${f77}$")
+
+    ! n=0 and n=1
+    block
+        ${real(wp)}$ :: D0(0), E0(0), D1(1), E1(0)
+        integer :: info0
+        call mfi_${f77}$(D0, E0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+        D1 = 2.0_wp
+        call mfi_${f77}$(D1, E1, info=info0)
+        call assert(info0 == 0 .and. abs(D1(1) - 2.0_wp) < sqrt(epsilon(1.0_wp)), &
+            "n=1 results differ for mfi_${f77}$")
+    end block
+
+    ! Larger case: exercises the actual divide-and-conquer path
+    block
+        integer, parameter :: N2 = 40
+        ${real(wp)}$ :: D2(N2), E2(N2-1), W2(N2)
+        integer :: info2, k
+        D2 = 4.0_wp
+        E2 = -1.0_wp
+        W2 = D2
+        call mfi_${f77}$(W2, E2, info=info2)
+        call assert(info2 == 0, "mfi_${f77}$ failed (n=40)")
+        do k = 1, N2
+            call assert(abs(W2(k) - (4.0_wp - 2.0_wp*cos(real(k, wp)*acos(-1.0_wp)/real(N2+1, wp)))) &
+                < 1.0e-3_wp, "n=40 eigenvalue mismatch for mfi_${f77}$")
+        end do
+    end block
 
     ! Short E must be rejected
     block
