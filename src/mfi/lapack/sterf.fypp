@@ -1,11 +1,12 @@
 #:def sterf(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
 !> Computes all eigenvalues of a real symmetric tridiagonal matrix
-!> (no eigenvectors). `d` is the diagonal and `e` the subdiagonal, both
-!> overwritten with the eigenvalues.
+!> (no eigenvectors). `d` is the diagonal (on exit the eigenvalues in
+!> ascending order); `e` is the subdiagonal and is used as workspace
+!> (destroyed on exit).
 !>
-!> `info` follows the LAPACK convention (`> 0`: failed to converge);
-!> MFI's own error is `-1001` (short `e`).
+!> `info` follows the LAPACK convention (`> 0`: failed to converge, only
+!> returned, never raised); MFI's own error is `-1001` (short `e`).
 pure subroutine ${MFI_NAME}$(d, e, info)
 @:args(${real(wp)}$, inout, d(:))
 @:args(${real(wp)}$, inout, e(:))

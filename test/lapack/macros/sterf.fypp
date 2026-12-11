@@ -14,7 +14,7 @@ subroutine test_${f77 + suffix}$
     call mfi_force_gpu()
 #:endif
 
-    ! Tridiagonal data with distinct eigenvalues
+    ! Tridiagonal data
     D = [1.0_wp, 2.0_wp, 3.0_wp, 4.0_wp]
     E = 0.5_wp
 
@@ -38,10 +38,12 @@ subroutine test_${f77 + suffix}$
     call assert(info_mfi == info_rf .and. all(abs(D_mfi - D_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for ${mfi}$")
 
-    ! n=1 (empty E) and short E
+    ! n=0, n=1 (empty E) and short E
     block
-        ${real(wp)}$ :: D1(1), E0(0), DN(N), E_bad(1)
+        ${real(wp)}$ :: D0(0), D1(1), E0(0), DN(N), E_bad(1)
         integer :: info0
+        call mfi_${f77}$(D0, E0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
         D1 = 2.0_wp
         call mfi_${f77}$(D1, E0, info=info0)
         call assert(info0 == 0 .and. abs(D1(1) - 2.0_wp) < sqrt(epsilon(1.0_wp)), &
