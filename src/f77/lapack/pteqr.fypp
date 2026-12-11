@@ -1,8 +1,8 @@
 #:def pteqr(NAME,pfxs)
 #:set wp=pfxs[0]
 !> ${NAME.upper()}$ computes all eigenvalues and, optionally, eigenvectors of
-!> a symmetric/Hermitian tridiagonal matrix using the implicit QL/QR
-!> algorithm.
+!> a positive definite tridiagonal matrix. D, E and WORK are real for all
+!> types (only Z is complex for c/z).
 pure subroutine ${NAME}$(compz, n, d, e, z, ldz, work, info)
     import :: ${kind(wp)}$
 @:parameter(integer, wp=${kind(wp)}$)

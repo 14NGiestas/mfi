@@ -9,9 +9,10 @@ subroutine test_${f77 + suffix}$
     integer, parameter :: N = 4
     ${real(wp)}$ :: D(N), D_rf(N), D_mfi(N)
     ${real(wp)}$ :: E(N-1), E_rf(N-1), E_mfi(N-1)
-    ${type(wp)}$ :: Z(N,N), Z_rf(N,N), Z_mfi(N,N), Z_dummy(1,1)
+    ${type(wp)}$ :: Z_rf(N,N), Z_mfi(N,N), Z_dummy(1,1)
+    ${real(wp)}$ :: A(N,N), D0(N), E0(N-1)
     ${real(wp)}$ :: work(4*N)
-    integer :: info, info_rf, info_mfi, i, j
+    integer :: info_rf, info_mfi, i, j
     ${real(wp)}$ :: ident(N,N)
 
 #:if suffix
@@ -21,6 +22,8 @@ subroutine test_${f77 + suffix}$
     ! Tridiagonal data of a positive definite matrix, distinct eigenvalues
     D = 4.0_wp
     E = -1.0_wp
+    D0 = D
+    E0 = E
 
     ! Reference: eigenvalues only
     D_rf = D
@@ -65,6 +68,49 @@ subroutine test_${f77 + suffix}$
     end do
     call assert(all(abs(matmul(transpose(Z_mfi), Z_mfi) - ident) < sqrt(epsilon(1.0_wp))), &
                 "eigenvectors are not orthonormal for ${mfi}$")
+    ! Residual: A Z = Z diag(D)
+    A = 0.0_wp
+    do j = 1, N
+        A(j,j) = D0(j)
+        if (j < N) then
+            A(j,j+1) = E0(j)
+            A(j+1,j) = E0(j)
+        end if
+    end do
+    call assert(maxval(abs(matmul(A, Z_mfi) - Z_mfi*spread(D_mfi, 1, N))) < &
+                sqrt(epsilon(1.0_wp))*maxval(abs(A)), "eigenvector residual too large for ${mfi}$")
+
+    ! Non-positive-definite input reports info > 0 (same as the reference)
+    block
+        ${real(wp)}$ :: Dn(N), En(N-1)
+        integer :: info_n, info_n_rf
+        Dn = D0
+        En = E0
+        Dn(1) = -1.0_wp
+        call ${f77}$('N', N, Dn, En, Z_dummy, 1, work, info_n_rf)
+        call assert(info_n_rf > 0, "reference did not flag the non-PD input")
+        Dn = D0
+        En = E0
+        Dn(1) = -1.0_wp
+        call mfi_${f77}$(Dn, En, info=info_n)
+        call assert(info_n == info_n_rf .and. info_n > 0, &
+            "non-PD input not reported by mfi_${f77}$")
+    end block
+
+    ! n=1 with and without z
+    block
+        ${real(wp)}$ :: D1(1), E1(0), Z1(1,1)
+        integer :: info1
+        D1 = 2.0_wp
+        call mfi_${f77}$(D1, E1, info=info1)
+        call assert(info1 == 0 .and. abs(D1(1) - 2.0_wp) < sqrt(epsilon(1.0_wp)), &
+            "n=1 results differ for mfi_${f77}$")
+        D1 = 2.0_wp
+        Z1 = 0.0_wp
+        call mfi_${f77}$(D1, E1, Z1, info=info1)
+        call assert(info1 == 0 .and. abs(Z1(1,1) - 1.0_wp) < sqrt(epsilon(1.0_wp)), &
+            "n=1 eigenvector differs for mfi_${f77}$")
+    end block
 
     ! n=0 with z(0,0) succeeds; short E and short Z must be rejected
     block

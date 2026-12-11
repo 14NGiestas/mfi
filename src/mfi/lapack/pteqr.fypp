@@ -1,16 +1,19 @@
 #:def pteqr(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
-!> Computes all eigenvalues and, optionally, eigenvectors of a real
-!> symmetric tridiagonal matrix (implicit QL/QR), like [[mfi_stev]].
+!> Computes all eigenvalues and, optionally, eigenvectors of a positive
+!> definite tridiagonal matrix (Cholesky `?pttrf` followed by the
+!> bidiagonal SVD `?bdsqr`).
 !>
-!> When `z` is present it must contain the identity on entry (it is
-!> overwritten with the eigenvectors, `compz='I'`); when absent only the
-!> eigenvalues are computed (`compz='N'`). Use the f77 interface for the
-!> `compz='V'` accumulation mode.
+!> When `z` is present it is overwritten with the eigenvectors
+!> (`compz='I'`; LAPACK initializes it, so its input content is
+!> irrelevant); when absent only the eigenvalues are computed
+!> (`compz='N'`). Use the f77 interface for the `compz='V'` accumulation
+!> mode.
 !>
-!> `info` follows the LAPACK convention (`> 0`: failed to converge; it is
-!> only returned, not raised); MFI's own errors are `-1000` (allocation
-!> failure) and `-1001` (short `e`/`z`).
+!> `info`: `1 <= info <= n` means the leading minor of order `info` was not
+!> positive definite; `info > n` means the SVD failed to converge (only
+!> returned, not raised). MFI's own errors are `-1000` (allocation failure)
+!> and `-1001` (short `e`/`z`).
 pure subroutine ${MFI_NAME}$(d, e, z, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${real(wp)}$, inout, d(:))
