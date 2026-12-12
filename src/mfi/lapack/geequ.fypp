@@ -6,6 +6,12 @@
 !> ratio of the smallest to largest row/column scale and the largest
 !> element magnitude.
 !>
+#:if 'geequb' in F77_NAME
+!> `r`/`c` are exact powers of the radix (no rounding error is introduced),
+!> so scaled magnitudes lie in [1/sqrt(radix), sqrt(radix)]; `amax` is the
+!> largest row scale (a radix power), not the largest element magnitude.
+#:endif
+!>
 !> `info` follows the LAPACK convention (`> 0`: row `info` of `a` is zero
 !> if `info <= m`, column `info-m` otherwise); MFI's own error is `-1001`
 !> (short `r`/`c`).
