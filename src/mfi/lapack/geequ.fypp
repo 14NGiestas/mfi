@@ -1,0 +1,36 @@
+#:def geequ(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes row (`r`, length `m`) and column (`c`, length `n`) scaling
+!> factors to equilibrate a general matrix: \( A(i,j) \) is scaled by
+!> \( 1/(r(i) c(j)) \). `rowcnd`, `colcnd` and `amax` (optional) report the
+!> ratio of the smallest to largest row/column scale and the largest
+!> element magnitude.
+!>
+!> `info` follows the LAPACK convention (`> 0`: row `info` of `a` is zero
+!> if `info <= m`, column `info-m` otherwise); MFI's own error is `-1001`
+!> (short `r`/`c`).
+pure subroutine ${MFI_NAME}$(a, r, c, rowcnd, colcnd, amax, info)
+@:args(${type(wp)}$, in, a(:,:))
+@:args(${real(wp)}$, out, r(:), c(:))
+@:optional(${real(wp)}$, out, rowcnd, colcnd, amax)
+@:optional(integer, out, info)
+    integer :: m, n, lda
+    ${real(wp)}$ :: l_rowcnd, l_colcnd, l_amax
+    m = size(a,1)
+    n = size(a,2)
+    lda = max(1,m)
+    if (size(r) < m .or. size(c) < n) then
+        local_info = -1001
+    else
+        call ${F77_NAME}$(m, n, a, lda, r, c, l_rowcnd, l_colcnd, l_amax, local_info)
+        if (present(rowcnd)) rowcnd = l_rowcnd
+        if (present(colcnd)) colcnd = l_colcnd
+        if (present(amax)) amax = l_amax
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef

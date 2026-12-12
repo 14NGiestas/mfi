@@ -8,6 +8,7 @@
 #:include "test/lapack/macros/gelss.fypp"
 #:include "test/lapack/macros/gelsy.fypp"
 #:include "test/lapack/macros/gecon.fypp"
+#:include "test/lapack/macros/geequ.fypp"
 #:include "test/lapack/macros/gesv.fypp"
 #:include "test/lapack/macros/ggglm.fypp"
 #:include "test/lapack/macros/gglse.fypp"
@@ -114,6 +115,7 @@
      ('?gesdd', DEFAULT_TYPES,    gesdd),                                   &
      ('?gesvd', DEFAULT_TYPES,    gesvd),                                   &
      ('?gecon', DEFAULT_TYPES,    gecon),                                   &
+     ('?geequ', DEFAULT_TYPES,    geequ),                                   &
      ('?gesv',  DEFAULT_TYPES,    gesv),                                    &
      ('?gtsv',  DEFAULT_TYPES,    gtsv),                                    &
      ('?gttrf',  DEFAULT_TYPES,    gttrf),                                  &

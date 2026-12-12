@@ -50,6 +50,7 @@
 #:include "src/f77/lapack/sytrd_hetrd.fypp"
 #:include "src/f77/lapack/sycon_hecon.fypp"
 #:include "src/f77/lapack/gecon.fypp"
+#:include "src/f77/lapack/geequ.fypp"
 #:include "src/f77/lapack/gesv.fypp"
 #:include "src/f77/lapack/gtsv.fypp"
 #:include "src/f77/lapack/gttrf.fypp"
@@ -164,6 +165,7 @@
     ('?hetrd',  COMPLEX_TYPES,    sytrd_hetrd),    &
     ('?sycon',  REAL_TYPES,    sycon_hecon),       &
     ('?gecon',  DEFAULT_TYPES, gecon),             &
+    ('?geequ',  DEFAULT_TYPES, geequ),             &
     ('?gesv',   DEFAULT_TYPES, gesv),              &
     ('?gtsv',   DEFAULT_TYPES, gtsv),              &
     ('?gttrf',  DEFAULT_TYPES, gttrf),             &

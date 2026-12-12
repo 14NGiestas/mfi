@@ -1,0 +1,71 @@
+#:def geequ(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 3, N = 3
+    ${type(wp)}$ :: A(M,N)
+    ${real(wp)}$ :: R(M), R_rf(M), R_mfi(M), C(N), C_rf(N), C_mfi(N)
+    ${real(wp)}$ :: rowcnd_rf, colcnd_rf, amax_rf, rowcnd_mfi, colcnd_mfi, amax_mfi
+    integer :: info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    A = reshape([1.0_wp, 4.0_wp, 7.0_wp, &
+                 2.0_wp, 5.0_wp, 8.0_wp, &
+                 3.0_wp, 6.0_wp, 10.0_wp], [M,N])
+
+    ! Test f77 interface
+    call ${f77}$(M, N, A, M, R_rf, C_rf, rowcnd_rf, colcnd_rf, amax_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface
+    call mfi_${f77}$(A, R_mfi, C_mfi, rowcnd_mfi, colcnd_mfi, amax_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(R_mfi - R_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(C_mfi - C_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                abs(rowcnd_mfi - rowcnd_rf) < sqrt(epsilon(1.0_wp)) .and. &
+                abs(colcnd_mfi - colcnd_rf) < sqrt(epsilon(1.0_wp)) .and. &
+                abs(amax_mfi - amax_rf) < sqrt(epsilon(1.0_wp)), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry, optional outputs omitted
+    call ${mfi}$(A, R_mfi, C_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(R_mfi - R_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$ without optional outputs")
+
+    ! A zero row reports info > 0 (same as the reference)
+    block
+        ${type(wp)}$ :: A_s(M,N)
+        integer :: info_s, info_s_rf
+        ${real(wp)}$ :: R_s(M), C_s(N), rc, cc, am
+        A_s = A
+        A_s(2,:) = 0.0_wp
+        call ${f77}$(M, N, A_s, M, R_s, C_s, rc, cc, am, info_s_rf)
+        call mfi_${f77}$(A_s, R_s, C_s, info=info_s)
+        call assert(info_s == info_s_rf .and. info_s > 0, &
+            "zero row not reported by mfi_${f77}$")
+    end block
+
+    ! Short r/c must be rejected
+    block
+        ${real(wp)}$ :: R_bad(1), C_bad(1)
+        integer :: info0
+        R_bad = 0.0_wp
+        C_bad = 0.0_wp
+        call mfi_${f77}$(A, R_bad, C_mfi, info=info0)
+        call assert(info0 == -1001, "short r not rejected by mfi_${f77}$")
+        call mfi_${f77}$(A, R_mfi, C_bad, info=info0)
+        call assert(info0 == -1001, "short c not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
