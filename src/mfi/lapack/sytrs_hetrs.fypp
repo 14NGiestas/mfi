@@ -5,7 +5,7 @@
 !> outputs). `b` is overwritten with the solution.
 !>
 !> `info` follows the LAPACK convention (`> 0`: D(i,i) is exactly zero);
-!> MFI's own error is `-1001` (invalid `uplo` or short `b`).
+!> MFI's own error is `-1001` (invalid `uplo`, or short `b`/`ipiv`).
 pure subroutine ${MFI_NAME}$(a, ipiv, b, uplo, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, in, a(:,:))
