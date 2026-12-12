@@ -1,0 +1,76 @@
+#:def spcon_hpcon(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+#:set extra = ', rwork' if wp in ['c','z'] else ', iwork'
+#:set f77_fac = wp + ('hptrf' if 'hp' in f77 else 'sptrf')
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f77_fac}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3, NP = N*(N+1)/2
+    ${type(wp)}$ :: F(N,N), AP(NP), AP_f(NP)
+    ${type(wp)}$ :: work(2*N)
+#:if wp in ['c','z']
+    ${real(wp)}$ :: rwork(N)
+#:else
+    integer :: iwork(N)
+#:endif
+    integer :: IPIV(N), info, info_rf, info_mfi, i, j
+    ${real(wp)}$ :: anorm, rcond_rf, rcond_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Hermitian (symmetric for real types) indefinite matrix
+    ! Real symmetric, hence also Hermitian - valid for both ?spcon and ?hpcon
+    F = 0.0_wp
+    F(1,2) = 1.0_wp; F(2,1) = 1.0_wp
+    F(1,3) = 2.0_wp; F(3,1) = 2.0_wp
+    F(2,3) = 1.0_wp; F(3,2) = 1.0_wp
+    F(3,3) = 1.0_wp
+    anorm = maxval(sum(abs(F), dim=1))
+
+    ! Packed upper triangle
+    AP = 0.0_wp
+    AP(1) = F(1,1); AP(2) = F(1,2); AP(3) = F(2,2)
+    AP(4) = F(1,3); AP(5) = F(2,3); AP(6) = F(3,3)
+
+    ! Factorize
+    AP_f = AP
+    call ${f77_fac}$('U', N, AP_f, IPIV, info)
+    call assert(info == 0, "f77 ${f77_fac}$ failed")
+
+    ! Test f77 interface
+    call ${f77}$('U', N, AP_f, IPIV, anorm, rcond_rf, work${extra}$, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    call assert(rcond_rf >= 0.0_wp .and. rcond_rf <= 1.0_wp, "unexpected rcond from f77 ${f77}$")
+
+    ! Test mfi interface
+    call mfi_${f77}$(AP_f, IPIV, anorm, rcond_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry point
+    call ${mfi}$(AP_f, IPIV, anorm, rcond_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
+                "different results for ${mfi}$")
+
+    ! n=0 and invalid uplo
+    block
+        ${type(wp)}$ :: AP0(0)
+        integer :: IP0(0), info0
+        IP0 = 0
+        call mfi_${f77}$(AP0, IP0, 0.0_wp, rcond_mfi, info=info0)
+        call assert(info0 == 0 .and. abs(rcond_mfi - 1.0_wp) < epsilon(1.0_wp), &
+            "n=0 should succeed for mfi_${f77}$")
+        call mfi_${f77}$(AP_f, IPIV, anorm, rcond_mfi, uplo='X', info=info0)
+        call assert(info0 == -1, "invalid uplo not reported by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
