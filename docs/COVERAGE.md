@@ -143,9 +143,11 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | pptri | Inverse (packed Cholesky) |
 | :+1: | pptrs | Solve with packed Cholesky factors |
 | :+1: | spsv  | Solve linear system (packed symmetric indefinite) |
+| :+1: | spcon | Condition number estimate (packed symmetric) |
 | :+1: | sptrf | Bunch-Kaufman factorization (packed symmetric) |
 | :+1: | sptrs | Solve with packed symmetric factors |
 | :+1: | hpsv  | Solve linear system (packed Hermitian indefinite) |
+| :+1: | hptrf | Bunch-Kaufman factorization (packed Hermitian) |
 | :+1: | potf2 | Cholesky factorization (unblocked) |
 | :+1: | potrf | Cholesky factorization |
 | :+1: | potri | Matrix inverse (from Cholesky) |

@@ -1,0 +1,26 @@
+#:def spcon_hpcon(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ estimates the reciprocal condition number of a
+!> symmetric/Hermitian indefinite matrix in packed storage.
+#:if wp in ['c','z']
+pure subroutine ${NAME}$(uplo, n, ap, ipiv, anorm, rcond, work, rwork, info)
+#:else
+pure subroutine ${NAME}$(uplo, n, ap, ipiv, anorm, rcond, work, iwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo)
+@:args(${type(wp)}$, in, ap(*))
+@:args(integer, in, ipiv(*))
+@:args(${type(wp)}$, inout, work(*))
+@:args(${real(wp)}$, in, anorm)
+@:args(${real(wp)}$, out, rcond)
+#:if wp in ['c','z']
+@:args(${real(wp)}$, inout, rwork(*))
+#:else
+@:args(integer, inout, iwork(*))
+#:endif
+@:args(integer, out, info)
+@:args(integer, in, n)
+end subroutine
+#:enddef
