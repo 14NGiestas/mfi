@@ -93,6 +93,7 @@ module mfi_lapack
     use mfi_lapack_posv
     use mfi_lapack_ppsv
     use mfi_lapack_pptri
+    use mfi_lapack_pptrf
     use mfi_lapack_pptrs
     use mfi_lapack_spsv
     use mfi_lapack_sptrf
