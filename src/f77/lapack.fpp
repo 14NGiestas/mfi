@@ -7,6 +7,7 @@
 #:include "src/f77/lapack/geev.fypp"
 #:include "src/f77/lapack/gehrd.fypp"
 #:include "src/f77/lapack/gebal.fypp"
+#:include "src/f77/lapack/gebak.fypp"
 #:include "src/f77/lapack/orghr_unghr.fypp"
 #:include "src/f77/lapack/ormhr_unmhr.fypp"
 #:include "src/f77/lapack/ggev.fypp"
@@ -102,6 +103,7 @@
     ('?geev',   DEFAULT_TYPES, geev),              &
     ('?gehrd',   DEFAULT_TYPES, gehrd),            &
     ('?gebal',   DEFAULT_TYPES, gebal),            &
+    ('?gebak',   DEFAULT_TYPES, gebak),            &
     ('?orghr',   REAL_TYPES, orghr_unghr),            &
     ('?ormhr',   REAL_TYPES, ormhr_unmhr),            &
     ('?unghr',   COMPLEX_TYPES, orghr_unghr),            &

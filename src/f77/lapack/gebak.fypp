@@ -1,0 +1,14 @@
+#:def gebak(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ forms the eigenvectors of a balanced matrix by
+!> back-transforming them.
+pure subroutine ${NAME}$(job, side, n, ilo, ihi, scale, m, v, ldv, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, job, side)
+@:args(${real(wp)}$, in, scale(*))
+@:args(${type(wp)}$, inout, v(ldv,*))
+@:args(integer, out, info)
+@:args(integer, in, n, ilo, ihi, m, ldv)
+end subroutine
+#:enddef

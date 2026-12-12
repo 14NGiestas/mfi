@@ -43,6 +43,7 @@
 #:include "test/lapack/macros/geev.fypp"
 #:include "test/lapack/macros/gehrd.fypp"
 #:include "test/lapack/macros/gebal.fypp"
+#:include "test/lapack/macros/gebak.fypp"
 #:include "test/lapack/macros/orghr_unghr.fypp"
 #:include "test/lapack/macros/ormhr_unmhr.fypp"
 #:include "test/lapack/macros/ggev.fypp"
@@ -109,6 +110,7 @@
      ('?geev',  DEFAULT_TYPES,    geev),                                    &
      ('?gehrd',  DEFAULT_TYPES,    gehrd),                                  &
      ('?gebal',  DEFAULT_TYPES,    gebal),                                  &
+     ('?gebak',  DEFAULT_TYPES,    gebak),                                  &
      ('?orghr',  REAL_TYPES,    orghr_unghr),                                  &
      ('?ormhr',  REAL_TYPES,    ormhr_unmhr),                                  &
      ('?unghr',  COMPLEX_TYPES,    orghr_unghr),                                  &
