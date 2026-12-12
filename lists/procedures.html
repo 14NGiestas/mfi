@@ -769,6 +769,14 @@ Supports c, z.
 See also: <a href="../interface/mfi_hpsv.html">mfi_hpsv</a>, <a href="../interface/f77_hpsv.html#proc-chpsv">chpsv</a>, <a href="../interface/f77_hpsv.html#proc-zhpsv">zhpsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_hptrf.html'>f77_hptrf</a></td>
+                 <td><a href='../module/f77_lapack_hptrf.html'>f77_lapack_hptrf</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for HPTRF.
+Supports c, z.
+See also: <a href="../interface/mfi_hptrf.html">mfi_hptrf</a>, <a href="../interface/f77_hptrf.html#proc-chptrf">chptrf</a>, <a href="../interface/f77_hptrf.html#proc-zhptrf">zhptrf</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_iamax.html'>f77_iamax</a></td>
                  <td><a href='../module/f77_blas_iamax.html'>f77_blas_iamax</a></td>
                  <td>Interface</td>
@@ -1123,6 +1131,14 @@ See also: <a href="../interface/mfi_sbmv.html">mfi_sbmv</a>, <a href="../interfa
                  <td><p>Generic old style interface for SCAL.
 Supports s, d, c, z, cs, zd.
 See also: <a href="../interface/mfi_scal.html">mfi_scal</a>, <a href="../interface/f77_scal.html#proc-sscal">sscal</a>, <a href="../interface/f77_scal.html#proc-dscal">dscal</a>, <a href="../interface/f77_scal.html#proc-cscal">cscal</a>, <a href="../interface/f77_scal.html#proc-zscal">zscal</a>, <a href="../interface/f77_scal.html#proc-csscal">csscal</a>, <a href="../interface/f77_scal.html#proc-zdscal">zdscal</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_spcon.html'>f77_spcon</a></td>
+                 <td><a href='../module/f77_lapack_spcon.html'>f77_lapack_spcon</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for SPCON.
+Supports s, d.
+See also: <a href="../interface/mfi_spcon.html">mfi_spcon</a>, <a href="../interface/f77_spcon.html#proc-sspcon">sspcon</a>, <a href="../interface/f77_spcon.html#proc-dspcon">dspcon</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_spev.html'>f77_spev</a></td>
@@ -2157,6 +2173,16 @@ See also: <a href="../interface/mfi_hpsv.html">mfi_hpsv</a>, <a href="../interfa
 Solves the Hermitian indefinite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
 storage (<code>ap</code>, <code>n(n+1)/2</code> elements and <code>n</code> derived from it, as in
 LAPACK95).</p><a href="../proc/mfi_chpsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_chptrf.html'>mfi_chptrf</a></td>
+                 <td><a href='../module/mfi_lapack_hptrf.html'>mfi_lapack_hptrf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hptrf.html">f77_hptrf</a>.
+See also: <a href="../interface/mfi_hptrf.html">mfi_hptrf</a>, <a href="../interface/f77_hptrf.html">f77_hptrf</a>.
+Computes the Bunch-Kaufman factorization of a Hermitian indefinite
+matrix in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code>n</code> is derived from
+it, as in LAPACK95).</p><a href="../proc/mfi_chptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_clartg.html'>mfi_clartg</a></td>
@@ -3490,6 +3516,17 @@ See also: <a href="../interface/mfi_scal.html">mfi_scal</a>, <a href="../interfa
 MFI_DSCAL scales a vector by a constant.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dspcon.html'>mfi_dspcon</a></td>
+                 <td><a href='../module/mfi_lapack_spcon.html'>mfi_lapack_spcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_spcon.html">f77_spcon</a>.
+See also: <a href="../interface/mfi_spcon.html">mfi_spcon</a>, <a href="../interface/f77_spcon.html">f77_spcon</a>.
+Estimates the reciprocal condition number (1-norm) of a
+symmetric/Hermitian indefinite matrix in packed storage, using the
+factors from the matching <code>mfi_?ptrf</code> (<code>ap</code> and <code>ipiv</code> are its outputs).
+<code>anorm</code> is the 1-norm of the original matrix.</p><a href="../proc/mfi_dspcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dspev.html'>mfi_dspev</a></td>
                  <td><a href='../module/mfi_lapack_spev.html'>mfi_lapack_spev</a></td>
                  <td>Subroutine</td>
@@ -4396,6 +4433,15 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_hpsv.html#proc-chpsv">chpsv</a>, <a href="../interface/f77_hpsv.html#proc-zhpsv">zhpsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_hptrf.html'>mfi_hptrf</a></td>
+                 <td><a href='../module/mfi_lapack_hptrf.html'>mfi_lapack_hptrf</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for HPTRF.
+Supports c, z.
+See also:
+<a href="../interface/f77_hptrf.html#proc-chptrf">chptrf</a>, <a href="../interface/f77_hptrf.html#proc-zhptrf">zhptrf</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_iamax.html'>mfi_iamax</a></td>
@@ -5386,6 +5432,15 @@ Solves the banded system <script type="math/tex"> A X = B </script> using the Ch
 <a href="../interface/mfi_pbtrf.html">mfi_pbtrf</a>. <code>ab</code> is the band storage <code>(kd+1, n)</code> of the factors.</p><a href="../proc/mfi_spbtrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_spcon.html'>mfi_spcon</a></td>
+                 <td><a href='../module/mfi_lapack_spcon.html'>mfi_lapack_spcon</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for SPCON.
+Supports s, d.
+See also:
+<a href="../interface/f77_spcon.html#proc-sspcon">sspcon</a>, <a href="../interface/f77_spcon.html#proc-dspcon">dspcon</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_spev.html'>mfi_spev</a></td>
                  <td><a href='../module/mfi_lapack_spev.html'>mfi_lapack_spev</a></td>
                  <td>Interface</td>
@@ -5612,6 +5667,17 @@ See also: <a href="../interface/mfi_sbmv.html">mfi_sbmv</a>, <a href="../interfa
                  <td><p>Modern interface for <a href="../interface/f77_scal.html">f77_scal</a>.
 See also: <a href="../interface/mfi_scal.html">mfi_scal</a>, <a href="../interface/f77_scal.html">f77_scal</a>.
 MFI_SSCAL scales a vector by a constant.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sspcon.html'>mfi_sspcon</a></td>
+                 <td><a href='../module/mfi_lapack_spcon.html'>mfi_lapack_spcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_spcon.html">f77_spcon</a>.
+See also: <a href="../interface/mfi_spcon.html">mfi_spcon</a>, <a href="../interface/f77_spcon.html">f77_spcon</a>.
+Estimates the reciprocal condition number (1-norm) of a
+symmetric/Hermitian indefinite matrix in packed storage, using the
+factors from the matching <code>mfi_?ptrf</code> (<code>ap</code> and <code>ipiv</code> are its outputs).
+<code>anorm</code> is the 1-norm of the original matrix.</p><a href="../proc/mfi_sspcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sspev.html'>mfi_sspev</a></td>
@@ -6895,6 +6961,16 @@ See also: <a href="../interface/mfi_hpsv.html">mfi_hpsv</a>, <a href="../interfa
 Solves the Hermitian indefinite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
 storage (<code>ap</code>, <code>n(n+1)/2</code> elements and <code>n</code> derived from it, as in
 LAPACK95).</p><a href="../proc/mfi_zhpsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zhptrf.html'>mfi_zhptrf</a></td>
+                 <td><a href='../module/mfi_lapack_hptrf.html'>mfi_lapack_hptrf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hptrf.html">f77_hptrf</a>.
+See also: <a href="../interface/mfi_hptrf.html">mfi_hptrf</a>, <a href="../interface/f77_hptrf.html">f77_hptrf</a>.
+Computes the Bunch-Kaufman factorization of a Hermitian indefinite
+matrix in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code>n</code> is derived from
+it, as in LAPACK95).</p><a href="../proc/mfi_zhptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zlartg.html'>mfi_zlartg</a></td>
