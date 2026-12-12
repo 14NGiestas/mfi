@@ -236,6 +236,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | pteqr | Eigenvalues/vectors of SPD tridiagonal |
 | :+1: | stedc | Eigenvalues/vectors of tridiagonal (D\&C) |
 | :+1: | stev  | Symmetric tridiagonal eigenvalues |
+| :+1: | stevd | Eigenvalues/vectors of tridiagonal (D\&C driver) |
 | :+1: | syev  | Symmetric eigenvalues |
 
 </details>
