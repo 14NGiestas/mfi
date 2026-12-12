@@ -98,6 +98,14 @@ subroutine test_${f77 + suffix}$
         deallocate(work)
     end block
 
+    ! Empty problem
+    block
+        ${type(wp)}$ :: A0(0,0), C0(0,0), TAU0(0)
+        integer :: info0
+        call mfi_${f77}$(A0, TAU0, C0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+    end block
+
     ! Invalid arguments must be rejected
     block
         ${type(wp)}$ :: TAU_empty(0), A_bad(N-1,N)
