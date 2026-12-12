@@ -313,6 +313,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_gbtrs.html">mfi_gbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-sgbtrs">sgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-dgbtrs">dgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-cgbtrs">cgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-zgbtrs">zgbtrs</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_gebal.html'>f77_gebal</a></td>
+                 <td><a href='../module/f77_lapack_gebal.html'>f77_lapack_gebal</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GEBAL.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_gebal.html">mfi_gebal</a>, <a href="../interface/f77_gebal.html#proc-sgebal">sgebal</a>, <a href="../interface/f77_gebal.html#proc-dgebal">dgebal</a>, <a href="../interface/f77_gebal.html#proc-cgebal">cgebal</a>, <a href="../interface/f77_gebal.html#proc-zgebal">zgebal</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_gecon.html'>f77_gecon</a></td>
                  <td><a href='../module/f77_lapack_gecon.html'>f77_lapack_gecon</a></td>
                  <td>Interface</td>
@@ -1740,6 +1748,17 @@ Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the d
 complex types) using the factors from <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>.</p><a href="../proc/mfi_cgbtrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cgebal.html'>mfi_cgebal</a></td>
+                 <td><a href='../module/mfi_lapack_gebal.html'>mfi_lapack_gebal</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gebal.html">f77_gebal</a>.
+See also: <a href="../interface/mfi_gebal.html">mfi_gebal</a>, <a href="../interface/f77_gebal.html">f77_gebal</a>.
+Balances a general matrix by permuting (isolating eigenvalues) and scaling
+rows/columns. <code>job</code> (default <code>'B'</code>) selects permutation (<code>'P'</code>), scaling
+(<code>'S'</code>), both (<code>'B'</code>) or none (<code>'N'</code>). <code>ilo</code>/<code>ihi</code> and <code>scale</code> (optional)
+describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/mfi_cgebal.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cgecon.html'>mfi_cgecon</a></td>
                  <td><a href='../module/mfi_lapack_gecon.html'>mfi_lapack_gecon</a></td>
                  <td>Subroutine</td>
@@ -2930,6 +2949,17 @@ Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the d
 complex types) using the factors from <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>.</p><a href="../proc/mfi_dgbtrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dgebal.html'>mfi_dgebal</a></td>
+                 <td><a href='../module/mfi_lapack_gebal.html'>mfi_lapack_gebal</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gebal.html">f77_gebal</a>.
+See also: <a href="../interface/mfi_gebal.html">mfi_gebal</a>, <a href="../interface/f77_gebal.html">f77_gebal</a>.
+Balances a general matrix by permuting (isolating eigenvalues) and scaling
+rows/columns. <code>job</code> (default <code>'B'</code>) selects permutation (<code>'P'</code>), scaling
+(<code>'S'</code>), both (<code>'B'</code>) or none (<code>'N'</code>). <code>ilo</code>/<code>ihi</code> and <code>scale</code> (optional)
+describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/mfi_dgebal.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dgecon.html'>mfi_dgecon</a></td>
                  <td><a href='../module/mfi_lapack_gecon.html'>mfi_lapack_gecon</a></td>
                  <td>Subroutine</td>
@@ -4044,6 +4074,15 @@ See also:
 <a href="../interface/f77_gbtrs.html#proc-sgbtrs">sgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-dgbtrs">dgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-cgbtrs">cgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-zgbtrs">zgbtrs</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_gebal.html'>mfi_gebal</a></td>
+                 <td><a href='../module/mfi_lapack_gebal.html'>mfi_lapack_gebal</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GEBAL.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_gebal.html#proc-sgebal">sgebal</a>, <a href="../interface/f77_gebal.html#proc-dgebal">dgebal</a>, <a href="../interface/f77_gebal.html#proc-cgebal">cgebal</a>, <a href="../interface/f77_gebal.html#proc-zgebal">zgebal</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_gecon.html'>mfi_gecon</a></td>
                  <td><a href='../module/mfi_lapack_gecon.html'>mfi_lapack_gecon</a></td>
                  <td>Interface</td>
@@ -5109,6 +5148,17 @@ See also: <a href="../interface/mfi_gbtrs.html">mfi_gbtrs</a>, <a href="../inter
 Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the default), <script type="math/tex"> A^T X = B </script>
 (<code>trans='T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for
 complex types) using the factors from <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>.</p><a href="../proc/mfi_sgbtrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sgebal.html'>mfi_sgebal</a></td>
+                 <td><a href='../module/mfi_lapack_gebal.html'>mfi_lapack_gebal</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gebal.html">f77_gebal</a>.
+See also: <a href="../interface/mfi_gebal.html">mfi_gebal</a>, <a href="../interface/f77_gebal.html">f77_gebal</a>.
+Balances a general matrix by permuting (isolating eigenvalues) and scaling
+rows/columns. <code>job</code> (default <code>'B'</code>) selects permutation (<code>'P'</code>), scaling
+(<code>'S'</code>), both (<code>'B'</code>) or none (<code>'N'</code>). <code>ilo</code>/<code>ihi</code> and <code>scale</code> (optional)
+describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/mfi_sgebal.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sgecon.html'>mfi_sgecon</a></td>
@@ -6689,6 +6739,17 @@ See also: <a href="../interface/mfi_gbtrs.html">mfi_gbtrs</a>, <a href="../inter
 Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the default), <script type="math/tex"> A^T X = B </script>
 (<code>trans='T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for
 complex types) using the factors from <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>.</p><a href="../proc/mfi_zgbtrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zgebal.html'>mfi_zgebal</a></td>
+                 <td><a href='../module/mfi_lapack_gebal.html'>mfi_lapack_gebal</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gebal.html">f77_gebal</a>.
+See also: <a href="../interface/mfi_gebal.html">mfi_gebal</a>, <a href="../interface/f77_gebal.html">f77_gebal</a>.
+Balances a general matrix by permuting (isolating eigenvalues) and scaling
+rows/columns. <code>job</code> (default <code>'B'</code>) selects permutation (<code>'P'</code>), scaling
+(<code>'S'</code>), both (<code>'B'</code>) or none (<code>'N'</code>). <code>ilo</code>/<code>ihi</code> and <code>scale</code> (optional)
+describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/mfi_zgebal.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zgecon.html'>mfi_zgecon</a></td>
