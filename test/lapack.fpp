@@ -116,6 +116,7 @@
      ('?gesvd', DEFAULT_TYPES,    gesvd),                                   &
      ('?gecon', DEFAULT_TYPES,    gecon),                                   &
      ('?geequ', DEFAULT_TYPES,    geequ),                                   &
+     ('?geequb', DEFAULT_TYPES,    geequ),                                 &
      ('?gesv',  DEFAULT_TYPES,    gesv),                                    &
      ('?gtsv',  DEFAULT_TYPES,    gtsv),                                    &
      ('?gttrf',  DEFAULT_TYPES,    gttrf),                                  &
