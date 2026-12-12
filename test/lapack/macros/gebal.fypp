@@ -1,0 +1,91 @@
+#:def gebal(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4
+    ${type(wp)}$ :: A(N,N), A_rf(N,N), A_mfi(N,N)
+    ${real(wp)}$ :: SCALE(N), SCALE_rf(N), SCALE_mfi(N)
+    integer :: ILO_rf, IHI_rf, ILO_mfi, IHI_mfi, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! General matrix: isolated eigenvalue at the top (ilo = 2) and a wide
+    ! magnitude spread (so balancing actually scales)
+    A = 0.0_wp
+    A(1,1) = 5.0_wp; A(1,2) = 3.0_wp
+    A(2,2) = 1.0e8_wp; A(3,3) = 1.0_wp; A(4,4) = 1.0e-6_wp
+    A(2,3) = 1.0e4_wp; A(3,2) = 1.0e-4_wp; A(3,4) = 1.0e2_wp
+
+    ! Test f77 interface
+    A_rf = A
+    call ${f77}$('B', N, A_rf, N, ILO_rf, IHI_rf, SCALE_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    call assert(ILO_rf == 2, "reference did not isolate the top eigenvalue")
+    call assert(any(abs(SCALE_rf - 1.0_wp) > 0.0_wp), "reference did not scale")
+
+    ! Test mfi interface
+    A_mfi = A
+    call mfi_${f77}$(A_mfi, ilo=ILO_mfi, ihi=IHI_mfi, scale=SCALE_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                ILO_mfi == ILO_rf .and. IHI_mfi == IHI_rf .and. &
+                all(abs(SCALE_mfi - SCALE_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry, scale omitted, job='N' leaves A unchanged
+    A_mfi = A
+    call ${mfi}$(A_mfi, job='N', info=info_mfi)
+    call assert(info_mfi == 0 .and. all(abs(A_mfi - A) < sqrt(epsilon(1.0_wp))), &
+                "job='N' should not modify A for ${mfi}$")
+
+    ! Every job mode agrees with the reference
+    block
+        ${type(wp)}$ :: A_j(N,N), A_j_rf(N,N)
+        ${real(wp)}$ :: S_j(N), S_j_rf(N)
+        integer :: IL_j, IH_j, IL_j_rf, IH_j_rf, info_j, k
+        character :: job
+        do k = 1, 4
+            job = 'NPSB'(k:k)
+            A_j_rf = A
+            call ${f77}$(job, N, A_j_rf, N, IL_j_rf, IH_j_rf, S_j_rf, info_j)
+            call assert(info_j == 0, "f77 ${f77}$ failed for job="//job)
+            A_j = A
+            call mfi_${f77}$(A_j, job=job, scale=S_j, ilo=IL_j, ihi=IH_j, info=info_j)
+            call assert(info_j == 0 .and. IL_j == IL_j_rf .and. IH_j == IH_j_rf .and. &
+                        all(abs(S_j - S_j_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                        all(abs(A_j - A_j_rf) < sqrt(epsilon(1.0_wp))), &
+                        "job mode differs for mfi_${f77}$: "//job)
+        end do
+    end block
+
+    ! n=0
+    block
+        ${type(wp)}$ :: A0(0,0)
+        integer :: ilo0, ihi0, info0
+        call mfi_${f77}$(A0, ilo=ilo0, ihi=ihi0, info=info0)
+        call assert(info0 == 0 .and. ilo0 == 1 .and. ihi0 == 0, &
+            "n=0 should succeed for mfi_${f77}$")
+    end block
+
+    ! Short scale must be rejected (outputs stay defined)
+    block
+        ${real(wp)}$ :: S_bad(1)
+        integer :: info0, ilo0, ihi0
+        S_bad = 0.0_wp
+        A_mfi = A
+        call mfi_${f77}$(A_mfi, scale=S_bad, ilo=ilo0, ihi=ihi0, info=info0)
+        call assert(info0 == -1001 .and. all(A_mfi == A) .and. ilo0 == 1 .and. ihi0 == N, &
+            "short scale not rejected cleanly by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

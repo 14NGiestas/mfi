@@ -1,0 +1,13 @@
+#:def gebal(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ balances a general matrix by permuting and scaling it.
+pure subroutine ${NAME}$(job, n, a, lda, ilo, ihi, scale, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, job)
+@:args(${type(wp)}$, inout, a(lda,*))
+@:args(${real(wp)}$, out, scale(*))
+@:args(integer, out, ilo, ihi, info)
+@:args(integer, in, n, lda)
+end subroutine
+#:enddef
