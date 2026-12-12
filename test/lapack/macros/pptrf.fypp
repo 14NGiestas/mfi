@@ -1,0 +1,76 @@
+#:def pptrf(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NP = N*(N+1)/2
+    ${type(wp)}$ :: AP(NP), AP_rf(NP), AP_mfi(NP)
+    integer :: info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Packed upper triangle of an SPD matrix
+    AP = 0.0_wp
+    AP(1) = 4.0_wp; AP(2) = -1.0_wp; AP(3) = 4.0_wp
+    AP(4) = 0.0_wp; AP(5) = -1.0_wp; AP(6) = 4.0_wp
+    AP(7) = 0.0_wp; AP(8) = 0.0_wp; AP(9) = -1.0_wp; AP(10) = 4.0_wp
+
+    ! Test f77 interface
+    AP_rf = AP
+    call ${f77}$('U', N, AP_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface
+    AP_mfi = AP
+    call mfi_${f77}$(AP_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Lower triangle via the generic entry
+    block
+        ${type(wp)}$ :: AP_L(NP), AP_L_rf(NP)
+        AP_L(1) = 4.0_wp; AP_L(2) = -1.0_wp; AP_L(3) = 0.0_wp; AP_L(4) = 0.0_wp
+        AP_L(5) = 4.0_wp; AP_L(6) = -1.0_wp; AP_L(7) = 0.0_wp
+        AP_L(8) = 4.0_wp; AP_L(9) = -1.0_wp; AP_L(10) = 4.0_wp
+        AP_L_rf = AP_L
+        call ${f77}$('L', N, AP_L_rf, info_rf)
+        call assert(info_rf == 0, "f77 ${f77}$ failed (uplo='L')")
+        call ${mfi}$(AP_L, uplo='L', info=info_mfi)
+        call assert(info_mfi == info_rf .and. all(abs(AP_L - AP_L_rf) < sqrt(epsilon(1.0_wp))), &
+                    "uplo='L' results differ for ${mfi}$")
+    end block
+
+    ! Non positive definite reports info > 0 (same as the reference)
+    block
+        ${type(wp)}$ :: AP_n(NP), AP_n_rf(NP)
+        integer :: info_n, info_n_rf
+        AP_n = 0.0_wp
+        AP_n(1) = -1.0_wp
+        AP_n_rf = AP_n
+        call ${f77}$('U', N, AP_n_rf, info_n_rf)
+        call mfi_${f77}$(AP_n, info=info_n)
+        call assert(info_n == info_n_rf .and. info_n > 0, &
+            "non-PD packed matrix not reported by mfi_${f77}$")
+    end block
+
+    ! n=0 and invalid uplo
+    block
+        ${type(wp)}$ :: AP0(0)
+        integer :: info0
+        call mfi_${f77}$(AP0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+        AP_mfi = AP
+        call mfi_${f77}$(AP_mfi, uplo='X', info=info0)
+        call assert(info0 == -1001, "invalid uplo not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

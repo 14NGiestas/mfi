@@ -1,0 +1,13 @@
+#:def pptrf(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the Cholesky factorization of a positive
+!> definite matrix in packed storage.
+pure subroutine ${NAME}$(uplo, n, ap, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo)
+@:args(${type(wp)}$, inout, ap(*))
+@:args(integer, out, info)
+@:args(integer, in, n)
+end subroutine
+#:enddef
