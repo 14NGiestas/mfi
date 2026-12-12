@@ -321,6 +321,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_gecon.html">mfi_gecon</a>, <a href="../interface/f77_gecon.html#proc-sgecon">sgecon</a>, <a href="../interface/f77_gecon.html#proc-dgecon">dgecon</a>, <a href="../interface/f77_gecon.html#proc-cgecon">cgecon</a>, <a href="../interface/f77_gecon.html#proc-zgecon">zgecon</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_geequ.html'>f77_geequ</a></td>
+                 <td><a href='../module/f77_lapack_geequ.html'>f77_lapack_geequ</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GEEQU.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_geequ.html">mfi_geequ</a>, <a href="../interface/f77_geequ.html#proc-sgeequ">sgeequ</a>, <a href="../interface/f77_geequ.html#proc-dgeequ">dgeequ</a>, <a href="../interface/f77_geequ.html#proc-cgeequ">cgeequ</a>, <a href="../interface/f77_geequ.html#proc-zgeequ">zgeequ</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_geev.html'>f77_geev</a></td>
                  <td><a href='../module/f77_lapack_geev.html'>f77_lapack_geev</a></td>
                  <td>Interface</td>
@@ -1737,6 +1745,18 @@ When <code>a</code> has more rows than columns, only its leading <code>n x n</co
 used (as in LAPACK95).</p><a href="../proc/mfi_cgecon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cgeequ.html'>mfi_cgeequ</a></td>
+                 <td><a href='../module/mfi_lapack_geequ.html'>mfi_lapack_geequ</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_geequ.html">f77_geequ</a>.
+See also: <a href="../interface/mfi_geequ.html">mfi_geequ</a>, <a href="../interface/f77_geequ.html">f77_geequ</a>.
+Computes row (<code>r</code>, length <code>m</code>) and column (<code>c</code>, length <code>n</code>) scaling
+factors to equilibrate a general matrix: <script type="math/tex"> A(i,j) </script> is scaled by
+<script type="math/tex"> 1/(r(i) c(j)) </script>. <code>rowcnd</code>, <code>colcnd</code> and <code>amax</code> (optional) report the
+ratio of the smallest to largest row/column scale and the largest
+element magnitude.</p><a href="../proc/mfi_cgeequ.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cgeev.html'>mfi_cgeev</a></td>
                  <td><a href='../module/mfi_lapack_geev.html'>mfi_lapack_geev</a></td>
                  <td>Subroutine</td>
@@ -2903,6 +2923,18 @@ When <code>a</code> has more rows than columns, only its leading <code>n x n</co
 used (as in LAPACK95).</p><a href="../proc/mfi_dgecon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dgeequ.html'>mfi_dgeequ</a></td>
+                 <td><a href='../module/mfi_lapack_geequ.html'>mfi_lapack_geequ</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_geequ.html">f77_geequ</a>.
+See also: <a href="../interface/mfi_geequ.html">mfi_geequ</a>, <a href="../interface/f77_geequ.html">f77_geequ</a>.
+Computes row (<code>r</code>, length <code>m</code>) and column (<code>c</code>, length <code>n</code>) scaling
+factors to equilibrate a general matrix: <script type="math/tex"> A(i,j) </script> is scaled by
+<script type="math/tex"> 1/(r(i) c(j)) </script>. <code>rowcnd</code>, <code>colcnd</code> and <code>amax</code> (optional) report the
+ratio of the smallest to largest row/column scale and the largest
+element magnitude.</p><a href="../proc/mfi_dgeequ.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dgeev.html'>mfi_dgeev</a></td>
                  <td><a href='../module/mfi_lapack_geev.html'>mfi_lapack_geev</a></td>
                  <td>Subroutine</td>
@@ -3989,6 +4021,15 @@ See also:
 <a href="../interface/f77_gecon.html#proc-sgecon">sgecon</a>, <a href="../interface/f77_gecon.html#proc-dgecon">dgecon</a>, <a href="../interface/f77_gecon.html#proc-cgecon">cgecon</a>, <a href="../interface/f77_gecon.html#proc-zgecon">zgecon</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_geequ.html'>mfi_geequ</a></td>
+                 <td><a href='../module/mfi_lapack_geequ.html'>mfi_lapack_geequ</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GEEQU.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_geequ.html#proc-sgeequ">sgeequ</a>, <a href="../interface/f77_geequ.html#proc-dgeequ">dgeequ</a>, <a href="../interface/f77_geequ.html#proc-cgeequ">cgeequ</a>, <a href="../interface/f77_geequ.html#proc-zgeequ">zgeequ</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_geev.html'>mfi_geev</a></td>
                  <td><a href='../module/mfi_lapack_geev.html'>mfi_lapack_geev</a></td>
                  <td>Interface</td>
@@ -5040,6 +5081,18 @@ in the 1-norm (<code>norm='1'</code>, the default, or <code>'O'</code>) or the i
 already be factored). <code>anorm</code> is the norm of the original matrix.
 When <code>a</code> has more rows than columns, only its leading <code>n x n</code> block is
 used (as in LAPACK95).</p><a href="../proc/mfi_sgecon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sgeequ.html'>mfi_sgeequ</a></td>
+                 <td><a href='../module/mfi_lapack_geequ.html'>mfi_lapack_geequ</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_geequ.html">f77_geequ</a>.
+See also: <a href="../interface/mfi_geequ.html">mfi_geequ</a>, <a href="../interface/f77_geequ.html">f77_geequ</a>.
+Computes row (<code>r</code>, length <code>m</code>) and column (<code>c</code>, length <code>n</code>) scaling
+factors to equilibrate a general matrix: <script type="math/tex"> A(i,j) </script> is scaled by
+<script type="math/tex"> 1/(r(i) c(j)) </script>. <code>rowcnd</code>, <code>colcnd</code> and <code>amax</code> (optional) report the
+ratio of the smallest to largest row/column scale and the largest
+element magnitude.</p><a href="../proc/mfi_sgeequ.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sgeev.html'>mfi_sgeev</a></td>
@@ -6596,6 +6649,18 @@ in the 1-norm (<code>norm='1'</code>, the default, or <code>'O'</code>) or the i
 already be factored). <code>anorm</code> is the norm of the original matrix.
 When <code>a</code> has more rows than columns, only its leading <code>n x n</code> block is
 used (as in LAPACK95).</p><a href="../proc/mfi_zgecon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zgeequ.html'>mfi_zgeequ</a></td>
+                 <td><a href='../module/mfi_lapack_geequ.html'>mfi_lapack_geequ</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_geequ.html">f77_geequ</a>.
+See also: <a href="../interface/mfi_geequ.html">mfi_geequ</a>, <a href="../interface/f77_geequ.html">f77_geequ</a>.
+Computes row (<code>r</code>, length <code>m</code>) and column (<code>c</code>, length <code>n</code>) scaling
+factors to equilibrate a general matrix: <script type="math/tex"> A(i,j) </script> is scaled by
+<script type="math/tex"> 1/(r(i) c(j)) </script>. <code>rowcnd</code>, <code>colcnd</code> and <code>amax</code> (optional) report the
+ratio of the smallest to largest row/column scale and the largest
+element magnitude.</p><a href="../proc/mfi_zgeequ.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zgeev.html'>mfi_zgeev</a></td>
