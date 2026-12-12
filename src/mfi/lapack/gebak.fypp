@@ -3,11 +3,11 @@
 !> Back-transforms the eigenvectors `v` (`n x m`) of a matrix balanced by
 !> [[mfi_gebal]]: `scale`, `ilo` and `ihi` are its outputs. `job`
 !> (`'B'` default) selects permutation+scaling, `'P'`, `'S'` or `'N'`, and
-!> `side` (`'R'` default) whether right (`V`) or left (`V^-1`) eigenvectors
-!> are transformed.
+!> `side` (`'L'` default, like LAPACK95) whether the left or right
+!> eigenvectors are transformed (`v` is scaled by `scale` or `1/scale`).
 !>
-!> `info` follows the LAPACK convention; MFI's error is `-1001` (short
-!> `scale` or `v` with fewer than `n` rows).
+!> `info` follows the LAPACK convention; MFI's error is `-1001` (invalid
+!> `job`/`side`/range, or short `scale`).
 pure subroutine ${MFI_NAME}$(v, scale, ilo, ihi, job, side, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, inout, v(:,:))
@@ -15,27 +15,21 @@ pure subroutine ${MFI_NAME}$(v, scale, ilo, ihi, job, side, info)
 @:optional(integer, in, ilo, ihi)
 @:optional(character, in, job, side)
 @:optional(integer, out, info)
-    integer :: n, m, ldv, l_ilo, l_ihi
+    integer :: n, m, ldv
     n = size(v,1)
     m = size(v,2)
     ldv = max(1,size(v,1))
-    if (present(ilo)) then
-        l_ilo = ilo
-    else
-        l_ilo = 1
-    end if
-    if (present(ihi)) then
-        l_ihi = ihi
-    else
-        l_ihi = n
-    end if
-@:defaults(job='B', side='R')
+@:defaults(job='B', side='L')
+@:defaults(ilo=1, ihi=n)
     if (index('NnPpSsBb', local_job) == 0 .or. index('LlRr', local_side) == 0) then
         local_info = -1001
-    else if (size(scale) < n .or. size(v,1) < n) then
+    else if (size(scale) < n) then
+        local_info = -1001
+    else if (local_ilo < 1 .or. local_ilo > max(1,n) .or. &
+             local_ihi < min(local_ilo,n) .or. local_ihi > n) then
         local_info = -1001
     else
-        call ${F77_NAME}$(local_job, local_side, n, l_ilo, l_ihi, scale, m, v, ldv, local_info)
+        call ${F77_NAME}$(local_job, local_side, n, local_ilo, local_ihi, scale, m, v, ldv, local_info)
     end if
     if (present(info)) then
         info = local_info

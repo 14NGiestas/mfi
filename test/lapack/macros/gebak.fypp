@@ -7,62 +7,89 @@ subroutine test_${f77 + suffix}$
 
     integer, parameter :: wp = ${kind(wp)}$
     integer, parameter :: N = 4
-    ${type(wp)}$ :: A(N,N), V(N,N), V_rf(N,N), V_mfi(N,N)
+    ${type(wp)}$ :: A(N,N), V(N,N), V_rf(N,N), V_mfi(N,N), V_save(N,N)
     ${real(wp)}$ :: SCALE(N)
-    integer :: ILO, IHI, info, info_rf, info_mfi
+    integer :: ILO, IHI, info, info_rf, info_mfi, k
+    character :: job
 
 #:if suffix
     call mfi_force_gpu()
 #:endif
 
-    ! Balance a matrix with an isolated block and a wide magnitude spread
+    ! Balance a matrix with an isolated second row (a real permutation)
+    ! and a wide magnitude spread (real scaling)
     A = 0.0_wp
-    A(1,1) = 5.0_wp; A(1,2) = 3.0_wp
-    A(2,2) = 1.0e8_wp; A(3,3) = 1.0_wp; A(4,4) = 1.0e-6_wp
-    A(2,3) = 1.0e4_wp; A(3,2) = 1.0e-4_wp; A(3,4) = 1.0e2_wp
+    A(2,2) = 5.0_wp
+    A(1,1) = 1.0e8_wp; A(3,3) = 1.0_wp; A(4,4) = 1.0e-6_wp
+    A(1,3) = 1.0e4_wp; A(3,1) = 1.0e-4_wp; A(3,4) = 1.0e2_wp
     call f77_gebal('B', N, A, N, ILO, IHI, SCALE, info)
-    call assert(info == 0 .and. ILO == 2, "f77 gebal failed")
+    call assert(info == 0, "f77 gebal failed")
 
     ! A general eigenvector matrix
     V = 0.0_wp
     V(1,1) = 1.0_wp; V(2,2) = 2.0_wp; V(3,3) = 3.0_wp; V(4,4) = 4.0_wp
     V(1,3) = 0.5_wp; V(2,4) = -1.0_wp
+    V_save = V
 
-    ! Test f77 interface
+    ! All job modes agree with the reference; 'P' must actually permute
+    do k = 1, 4
+        job = 'NPSB'(k:k)
+        V_rf = V
+        call ${f77}$(job, 'R', N, ILO, IHI, SCALE, N, V_rf, N, info_rf)
+        call assert(info_rf == 0, "f77 ${f77}$ failed for job="//job)
+        V_mfi = V
+        call mfi_${f77}$(V_mfi, SCALE, ILO, IHI, job=job, side='R', info=info_mfi)
+        call assert(info_mfi == info_rf .and. all(abs(V_mfi - V_rf) < sqrt(epsilon(1.0_wp))), &
+                    "different results for mfi_${f77}$ (job="//job//")")
+        if (job == 'P') then
+            call assert(.not. all(abs(V_mfi - V_save) < sqrt(epsilon(1.0_wp))), &
+                        "permutation path not exercised for mfi_${f77}$")
+        end if
+    end do
+
+    ! Generic entry with the default side ('L')
     V_rf = V
-    call ${f77}$('B', 'R', N, ILO, IHI, SCALE, N, V_rf, N, info_rf)
-    call assert(info_rf == 0, "f77 ${f77}$ failed")
-
-    ! Test mfi interface
-    V_mfi = V
-    call mfi_${f77}$(V_mfi, SCALE, ILO, IHI, info=info_mfi)
-    call assert(info_mfi == info_rf .and. all(abs(V_mfi - V_rf) < sqrt(epsilon(1.0_wp))), &
-                "different results for mfi_${f77}$")
-
-    ! Generic entry, all optional arguments omitted except scale
+    call ${f77}$('B', 'L', N, ILO, IHI, SCALE, N, V_rf, N, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed (side='L')")
     V_mfi = V
     call ${mfi}$(V_mfi, SCALE, ILO, IHI, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(V_mfi - V_rf) < sqrt(epsilon(1.0_wp))), &
-                "different results for ${mfi}$")
+                "different results for ${mfi}$ (default side)")
 
-    ! Left eigenvectors (side='L')
-    V_rf = V
-    call ${f77}$('B', 'L', N, ILO, IHI, SCALE, N, V_rf, N, info_rf)
-    V_mfi = V
-    call mfi_${f77}$(V_mfi, SCALE, ILO, IHI, side='L', info=info_mfi)
-    call assert(info_mfi == info_rf .and. all(abs(V_mfi - V_rf) < sqrt(epsilon(1.0_wp))), &
-                "side='L' results differ for mfi_${f77}$")
+    ! Non-square V (n x 2): m is not n
+    block
+        ${type(wp)}$ :: V2(N,2), V2_rf(N,2)
+        V2 = 1.0_wp
+        V2_rf = V2
+        call ${f77}$('B', 'R', N, ILO, IHI, SCALE, 2, V2_rf, N, info_rf)
+        call mfi_${f77}$(V2, SCALE, ILO, IHI, side='R', info=info_mfi)
+        call assert(info_mfi == info_rf .and. all(abs(V2 - V2_rf) < sqrt(epsilon(1.0_wp))), &
+                    "non-square results differ for mfi_${f77}$")
+    end block
 
-    ! Invalid job and short scale must be rejected
+    ! n=0
+    block
+        ${type(wp)}$ :: V0(0,0)
+        ${real(wp)}$ :: S0(0)
+        integer :: info0
+        call mfi_${f77}$(V0, S0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+    end block
+
+    ! Invalid arguments must be rejected without touching V
     block
         ${real(wp)}$ :: S_bad(1)
         integer :: info0
         S_bad = 0.0_wp
         V_mfi = V
         call mfi_${f77}$(V_mfi, SCALE, job='X', info=info0)
-        call assert(info0 == -1001, "invalid job not rejected by mfi_${f77}$")
+        call assert(info0 == -1001 .and. all(V_mfi == V), "invalid job not rejected by mfi_${f77}$")
+        V_mfi = V
         call mfi_${f77}$(V_mfi, S_bad, info=info0)
-        call assert(info0 == -1001, "short scale not rejected by mfi_${f77}$")
+        call assert(info0 == -1001 .and. all(V_mfi == V), "short scale not rejected by mfi_${f77}$")
+        V_mfi = V
+        call mfi_${f77}$(V_mfi, SCALE, ilo=3, ihi=1, info=info0)
+        call assert(info0 == -1001, "invalid range not rejected by mfi_${f77}$")
     end block
 
 #:if suffix
