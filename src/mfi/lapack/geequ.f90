@@ -25,6 +25,7 @@ contains
 !> ratio of the smallest to largest row/column scale and the largest
 !> element magnitude.
 !>
+!>
 !> `info` follows the LAPACK convention (`> 0`: row `info` of `a` is zero
 !> if `info <= m`, column `info-m` otherwise); MFI's own error is `-1001`
 !> (short `r`/`c`).
@@ -77,6 +78,7 @@ end subroutine
 !> \( 1/(r(i) c(j)) \). `rowcnd`, `colcnd` and `amax` (optional) report the
 !> ratio of the smallest to largest row/column scale and the largest
 !> element magnitude.
+!>
 !>
 !> `info` follows the LAPACK convention (`> 0`: row `info` of `a` is zero
 !> if `info <= m`, column `info-m` otherwise); MFI's own error is `-1001`
@@ -131,6 +133,7 @@ end subroutine
 !> ratio of the smallest to largest row/column scale and the largest
 !> element magnitude.
 !>
+!>
 !> `info` follows the LAPACK convention (`> 0`: row `info` of `a` is zero
 !> if `info <= m`, column `info-m` otherwise); MFI's own error is `-1001`
 !> (short `r`/`c`).
@@ -183,6 +186,7 @@ end subroutine
 !> \( 1/(r(i) c(j)) \). `rowcnd`, `colcnd` and `amax` (optional) report the
 !> ratio of the smallest to largest row/column scale and the largest
 !> element magnitude.
+!>
 !>
 !> `info` follows the LAPACK convention (`> 0`: row `info` of `a` is zero
 !> if `info <= m`, column `info-m` otherwise); MFI's own error is `-1001`
