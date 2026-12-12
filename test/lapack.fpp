@@ -26,6 +26,7 @@
 #:include "test/lapack/macros/pttrf.fypp"
 #:include "test/lapack/macros/pttrs.fypp"
 #:include "test/lapack/macros/sysv.fypp"
+#:include "test/lapack/macros/sytrs_hetrs.fypp"
 #:include "test/lapack/macros/stev.fypp"
 #:include "test/lapack/macros/steqr.fypp"
 #:include "test/lapack/macros/stedc.fypp"
@@ -126,6 +127,8 @@
      ('?pttrf', DEFAULT_TYPES,    pttrf),                                    &
      ('?pttrs', DEFAULT_TYPES,    pttrs),                                    &
      ('?sysv',  DEFAULT_TYPES,    sysv),                                    &
+     ('?sytrs',  REAL_TYPES,    sytrs_hetrs),                            &
+     ('?hetrs',  COMPLEX_TYPES,    sytrs_hetrs),                            &
      ('?stev',  REAL_TYPES,       stev),                                    &
      ('?steqr',  REAL_TYPES,       steqr),                                  &
      ('?stedc',  REAL_TYPES,       stedc),                                  &
