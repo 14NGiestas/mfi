@@ -35,6 +35,8 @@ subroutine test_${f77 + suffix}$
                 "different results for mfi_${f77}$")
 
     ! Generic entry, optional outputs omitted
+    R_mfi = -1.0_wp
+    C_mfi = -1.0_wp
     call ${mfi}$(A, R_mfi, C_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(R_mfi - R_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for ${mfi}$ without optional outputs")
@@ -52,12 +54,48 @@ subroutine test_${f77 + suffix}$
             "zero row not reported by mfi_${f77}$")
     end block
 
+    ! Zero column reports info = m+j (same as the reference)
+    block
+        ${type(wp)}$ :: A_c(M,N)
+        ${real(wp)}$ :: R_c(M), C_c(N), rc, cc, am
+        integer :: info_c, info_c_rf
+        A_c = A
+        A_c(:,2) = 0.0_wp
+        call ${f77}$(M, N, A_c, M, R_c, C_c, rc, cc, am, info_c_rf)
+        call mfi_${f77}$(A_c, R_c, C_c, info=info_c)
+        call assert(info_c == info_c_rf .and. info_c > M, &
+            "zero column not reported by mfi_${f77}$")
+    end block
+
+    ! Non-square matrix
+    block
+        ${type(wp)}$ :: A4(4,3)
+        ${real(wp)}$ :: R4(4), R4_rf(4), C4(3), C4_rf(3), rc4, cc4, am4, rc4_rf, cc4_rf, am4_rf
+        integer :: info4, info4_rf
+        A4 = reshape([1.0_wp, 4.0_wp, 7.0_wp, 2.0_wp, &
+                      2.0_wp, 5.0_wp, 8.0_wp, 3.0_wp, &
+                      3.0_wp, 6.0_wp, 10.0_wp, 1.0_wp], [4,3])
+        call ${f77}$(4, 3, A4, 4, R4_rf, C4_rf, rc4_rf, cc4_rf, am4_rf, info4_rf)
+        call mfi_${f77}$(A4, R4, C4, rc4, cc4, am4, info=info4)
+        call assert(info4 == info4_rf .and. all(abs(R4 - R4_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                    all(abs(C4 - C4_rf) < sqrt(epsilon(1.0_wp))), &
+                    "non-square results differ for mfi_${f77}$")
+    end block
+
+    ! Empty matrix
+    block
+        ${type(wp)}$ :: A0(0,0)
+        ${real(wp)}$ :: R0(0), C0(0), rc0, cc0, am0
+        integer :: info0
+        call mfi_${f77}$(A0, R0, C0, rc0, cc0, am0, info=info0)
+        call assert(info0 == 0 .and. rc0 == 1.0_wp .and. cc0 == 1.0_wp .and. am0 == 0.0_wp, &
+            "m=n=0 should succeed for mfi_${f77}$")
+    end block
+
     ! Short r/c must be rejected
     block
         ${real(wp)}$ :: R_bad(1), C_bad(1)
         integer :: info0
-        R_bad = 0.0_wp
-        C_bad = 0.0_wp
         call mfi_${f77}$(A, R_bad, C_mfi, info=info0)
         call assert(info0 == -1001, "short r not rejected by mfi_${f77}$")
         call mfi_${f77}$(A, R_mfi, C_bad, info=info0)

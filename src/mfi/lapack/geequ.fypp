@@ -10,22 +10,33 @@
 !> if `info <= m`, column `info-m` otherwise); MFI's own error is `-1001`
 !> (short `r`/`c`).
 pure subroutine ${MFI_NAME}$(a, r, c, rowcnd, colcnd, amax, info)
+@:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, in, a(:,:))
 @:args(${real(wp)}$, out, r(:), c(:))
 @:optional(${real(wp)}$, out, rowcnd, colcnd, amax)
 @:optional(integer, out, info)
     integer :: m, n, lda
-    ${real(wp)}$ :: l_rowcnd, l_colcnd, l_amax
     m = size(a,1)
     n = size(a,2)
     lda = max(1,m)
     if (size(r) < m .or. size(c) < n) then
         local_info = -1001
+    else if (m == 0 .or. n == 0) then
+        if (m > 0) r = 1.0_wp
+        if (n > 0) c = 1.0_wp
+        if (present(rowcnd)) rowcnd = 1.0_wp
+        if (present(colcnd)) colcnd = 1.0_wp
+        if (present(amax)) amax = 0.0_wp
+        local_info = 0
     else
-        call ${F77_NAME}$(m, n, a, lda, r, c, l_rowcnd, l_colcnd, l_amax, local_info)
-        if (present(rowcnd)) rowcnd = l_rowcnd
-        if (present(colcnd)) colcnd = l_colcnd
-        if (present(amax)) amax = l_amax
+        ! LAPACK may return before setting these (zero row/column)
+        local_rowcnd = 1.0_wp
+        local_colcnd = 1.0_wp
+        local_amax = 0.0_wp
+        call ${F77_NAME}$(m, n, a, lda, r, c, local_rowcnd, local_colcnd, local_amax, local_info)
+        if (present(rowcnd)) rowcnd = local_rowcnd
+        if (present(colcnd)) colcnd = local_colcnd
+        if (present(amax)) amax = local_amax
     end if
     if (present(info)) then
         info = local_info
