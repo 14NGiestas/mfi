@@ -71,6 +71,7 @@
 #:include "src/f77/lapack/sysv.fypp"
 #:include "src/f77/lapack/sytrs_hetrs.fypp"
 #:include "src/f77/lapack/stev.fypp"
+#:include "src/f77/lapack/stevd.fypp"
 #:include "src/f77/lapack/steqr.fypp"
 #:include "src/f77/lapack/stedc.fypp"
 #:include "src/f77/lapack/pteqr.fypp"
@@ -186,6 +187,7 @@
     ('?sytrs',   REAL_TYPES, sytrs_hetrs),      &
     ('?hetrs',   COMPLEX_TYPES, sytrs_hetrs),      &
     ('?stev',   REAL_TYPES,    stev),               &
+    ('?stevd',   REAL_TYPES,    stevd),            &
     ('?steqr',   DEFAULT_TYPES,    steqr),             &
     ('?stedc',   DEFAULT_TYPES,    stedc),             &
 ('?pteqr',   DEFAULT_TYPES,    pteqr),             &
