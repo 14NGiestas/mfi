@@ -1,0 +1,14 @@
+#:def ormhr_unmhr(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ multiplies a matrix by the orthogonal/unitary Q from
+!> the Hessenberg reduction ?gehrd.
+pure subroutine ${NAME}$(side, trans, m, n, ilo, ihi, a, lda, tau, c, ldc, work, lwork, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, side, trans)
+@:args(${type(wp)}$, in, a(lda,*), tau(*))
+@:args(${type(wp)}$, inout, c(ldc,*), work(*))
+@:args(integer, out, info)
+@:args(integer, in, m, n, ilo, ihi, lda, ldc, lwork)
+end subroutine
+#:enddef
