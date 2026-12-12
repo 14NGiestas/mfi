@@ -102,6 +102,8 @@ module mfi_lapack
     use mfi_lapack_pttrf
     use mfi_lapack_pttrs
     use mfi_lapack_sysv
+    use mfi_lapack_sytrs
+    use mfi_lapack_hetrs
     use mfi_lapack_stev
     use mfi_lapack_steqr
     use mfi_lapack_stedc
