@@ -1237,6 +1237,14 @@ Supports s, d.
 See also: <a href="../interface/mfi_stev.html">mfi_stev</a>, <a href="../interface/f77_stev.html#proc-sstev">sstev</a>, <a href="../interface/f77_stev.html#proc-dstev">dstev</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_stevd.html'>f77_stevd</a></td>
+                 <td><a href='../module/f77_lapack_stevd.html'>f77_lapack_stevd</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for STEVD.
+Supports s, d.
+See also: <a href="../interface/mfi_stevd.html">mfi_stevd</a>, <a href="../interface/f77_stevd.html#proc-sstevd">sstevd</a>, <a href="../interface/f77_stevd.html#proc-dstevd">dstevd</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_swap.html'>f77_swap</a></td>
                  <td><a href='../module/f77_blas_swap.html'>f77_blas_swap</a></td>
                  <td>Interface</td>
@@ -3656,6 +3664,17 @@ Computes all eigenvalues and, optionally, eigenvectors of a real
 symmetric tridiagonal matrix.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dstevd.html'>mfi_dstevd</a></td>
+                 <td><a href='../module/mfi_lapack_stevd.html'>mfi_lapack_stevd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_stevd.html">f77_stevd</a>.
+See also: <a href="../interface/mfi_stevd.html">mfi_stevd</a>, <a href="../interface/f77_stevd.html">f77_stevd</a>.
+Computes all eigenvalues and, optionally, eigenvectors of a real
+symmetric tridiagonal matrix with divide and conquer (the driver on top
+of <a href="../interface/mfi_stedc.html">mfi_stedc</a>). <code>d</code> is the diagonal (eigenvalues on exit) and <code>e</code> the
+subdiagonal (destroyed).</p><a href="../proc/mfi_dstevd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dswap.html'>mfi_dswap</a></td>
                  <td><a href='../module/mfi_blas_swap.html'>mfi_blas_swap</a></td>
                  <td>Subroutine</td>
@@ -5829,6 +5848,17 @@ Computes all eigenvalues and, optionally, eigenvectors of a real
 symmetric tridiagonal matrix.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_sstevd.html'>mfi_sstevd</a></td>
+                 <td><a href='../module/mfi_lapack_stevd.html'>mfi_lapack_stevd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_stevd.html">f77_stevd</a>.
+See also: <a href="../interface/mfi_stevd.html">mfi_stevd</a>, <a href="../interface/f77_stevd.html">f77_stevd</a>.
+Computes all eigenvalues and, optionally, eigenvectors of a real
+symmetric tridiagonal matrix with divide and conquer (the driver on top
+of <a href="../interface/mfi_stedc.html">mfi_stedc</a>). <code>d</code> is the diagonal (eigenvalues on exit) and <code>e</code> the
+subdiagonal (destroyed).</p><a href="../proc/mfi_sstevd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_sswap.html'>mfi_sswap</a></td>
                  <td><a href='../module/mfi_blas_swap.html'>mfi_blas_swap</a></td>
                  <td>Subroutine</td>
@@ -5991,6 +6021,15 @@ See also:
 Supports s, d.
 See also:
 <a href="../interface/f77_stev.html#proc-sstev">sstev</a>, <a href="../interface/f77_stev.html#proc-dstev">dstev</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_stevd.html'>mfi_stevd</a></td>
+                 <td><a href='../module/mfi_lapack_stevd.html'>mfi_lapack_stevd</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for STEVD.
+Supports s, d.
+See also:
+<a href="../interface/f77_stevd.html#proc-sstevd">sstevd</a>, <a href="../interface/f77_stevd.html#proc-dstevd">dstevd</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_stpmv.html'>mfi_stpmv</a></td>
