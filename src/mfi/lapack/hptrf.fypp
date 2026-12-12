@@ -8,7 +8,7 @@
 !> convention (`> 0`: D(i,i) is exactly zero); MFI's own errors are
 !> `-1000` (allocation failure) and `-1001` (invalid `uplo`, or short
 !> `ipiv`).
-pure subroutine ${MFI_NAME}$(ap, ipiv, uplo, info)
+pure subroutine ${MFI_NAME}$(ap, uplo, ipiv, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, inout, ap(:))
     integer, intent(out), optional, target :: ipiv(:)

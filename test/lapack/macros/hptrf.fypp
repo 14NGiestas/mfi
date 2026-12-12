@@ -29,7 +29,7 @@ subroutine test_${f77 + suffix}$
     ! Test mfi interface (ipiv present)
     AP_mfi = AP
     IPIV_mfi = 0
-    call mfi_${f77}$(AP_mfi, IPIV_mfi, info=info_mfi)
+    call mfi_${f77}$(AP_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "different results for mfi_${f77}$")
@@ -49,7 +49,7 @@ subroutine test_${f77 + suffix}$
         AP_L_rf = AP_L
         call ${f77}$('L', N, AP_L_rf, IPIV_L, info_L)
         call assert(info_L == 0, "f77 ${f77}$ failed (uplo='L')")
-        call mfi_${f77}$(AP_L, IPIV_L_mfi, uplo='L', info=info_mfi)
+        call mfi_${f77}$(AP_L, ipiv=IPIV_L_mfi, uplo='L', info=info_mfi)
         call assert(info_mfi == info_L .and. &
                     all(abs(AP_L - AP_L_rf) < sqrt(epsilon(1.0_wp))) .and. &
                     all(IPIV_L_mfi == IPIV_L), "uplo='L' results differ for mfi_${f77}$")
@@ -64,7 +64,7 @@ subroutine test_${f77 + suffix}$
         AP1 = 4.0_wp
         AP1_rf = AP1
         call ${f77}$('U', 1, AP1_rf, IPIV1_rf, info1_rf)
-        call mfi_${f77}$(AP1, IPIV1, info=info0)
+        call mfi_${f77}$(AP1, ipiv=IPIV1, info=info0)
         call assert(info0 == info1_rf .and. abs(AP1(1) - AP1_rf(1)) < sqrt(epsilon(1.0_wp)) .and. &
                     all(IPIV1 == IPIV1_rf), "n=1 results differ for mfi_${f77}$")
         AP_extra = -99.0_wp
@@ -82,7 +82,7 @@ subroutine test_${f77 + suffix}$
         AP_s = 0.0_wp
         AP_s_rf = AP_s
         call ${f77}$('U', N, AP_s_rf, IP_s_rf, info_s_rf)
-        call mfi_${f77}$(AP_s, IP_s, info=info_s)
+        call mfi_${f77}$(AP_s, ipiv=IP_s, info=info_s)
         call assert(info_s == info_s_rf .and. info_s > 0, &
             "singular factor not reported by mfi_${f77}$")
     end block
@@ -92,7 +92,7 @@ subroutine test_${f77 + suffix}$
         integer :: IPIV_bad(1), info0
         IPIV_bad = 0
         AP_mfi = AP
-        call mfi_${f77}$(AP_mfi, IPIV_bad, info=info0)
+        call mfi_${f77}$(AP_mfi, ipiv=IPIV_bad, info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_${f77}$")
         call mfi_${f77}$(AP_mfi, uplo='X', info=info0)
         call assert(info0 == -1001, "invalid uplo not rejected by mfi_${f77}$")
