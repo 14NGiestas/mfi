@@ -14,19 +14,25 @@ pure subroutine ${MFI_NAME}$(a, job, scale, ilo, ihi, info)
     ${real(wp)}$, intent(out), optional :: scale(:)
 @:optional(character, in, job)
 @:optional(integer, out, info)
-    integer :: n, lda
+    integer :: n, lda, i_stat
     ${real(wp)}$, allocatable :: s_scale(:)
     n = size(a,2)
     lda = max(1,size(a,1))
+    local_ilo = 1
+    local_ihi = n
 @:defaults(job='B')
     if (size(a,1) < n .or. (present(scale) .and. size(scale) < n)) then
         local_info = -1001
     else if (present(scale)) then
         call ${F77_NAME}$(local_job, n, a, lda, local_ilo, local_ihi, scale, local_info)
     else
-        allocate(s_scale(max(1,n)))
-        call ${F77_NAME}$(local_job, n, a, lda, local_ilo, local_ihi, s_scale, local_info)
-        deallocate(s_scale)
+        allocate(s_scale(max(1,n)), stat=i_stat)
+        if (i_stat == 0) then
+            call ${F77_NAME}$(local_job, n, a, lda, local_ilo, local_ihi, s_scale, local_info)
+            deallocate(s_scale)
+        else
+            local_info = -1000
+        end if
     end if
     if (present(ilo)) ilo = local_ilo
     if (present(ihi)) ihi = local_ihi
