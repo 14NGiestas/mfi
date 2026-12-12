@@ -110,6 +110,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | Status | Name  | Description |
 |--------|-------|-------------|
 | :+1: | gecon | Condition number estimate (general) |
+| :+1: | geequ | Equilibration (general matrix) |
 | :+1: | gelqf | LQ factorization |
 | :+1: | geqlf | QL factorization |
 | :+1: | geqp3 | QR factorization with column pivoting |

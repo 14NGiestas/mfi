@@ -51,6 +51,7 @@
 #:include "src/mfi/lapack/gels.fypp"
 #:include "src/mfi/lapack/gelsy.fypp"
 #:include "src/mfi/lapack/gecon.fypp"
+#:include "src/mfi/lapack/geequ.fypp"
 #:include "src/mfi/lapack/gesv.fypp"
 #:include "src/mfi/lapack/gtsv.fypp"
 #:include "src/mfi/lapack/gttrf.fypp"
@@ -164,6 +165,7 @@
     ('?hetrd',  COMPLEX_TYPES,    sytrd_hetrd),&
     ('?sycon',  REAL_TYPES,    sycon_hecon), &
     ('?gecon',  DEFAULT_TYPES, gecon),       &
+    ('?geequ',  DEFAULT_TYPES, geequ),       &
     ('?gesv',   DEFAULT_TYPES, gesv),        &
     ('?gtsv',   DEFAULT_TYPES, gtsv),        &
     ('?gttrf',  DEFAULT_TYPES, gttrf),       &

@@ -1,0 +1,13 @@
+#:def geequ(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes row and column scaling factors to equilibrate a
+!> general matrix.
+pure subroutine ${NAME}$(m, n, a, lda, r, c, rowcnd, colcnd, amax, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$,  in, a(lda,*))
+@:args(${real(wp)}$,  out, r(*), c(*), rowcnd, colcnd, amax)
+@:args(integer,      out, info)
+@:args(integer,       in, m, n, lda)
+end subroutine
+#:enddef
