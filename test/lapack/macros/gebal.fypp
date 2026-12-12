@@ -1,0 +1,58 @@
+#:def gebal(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4
+    ${type(wp)}$ :: A(N,N), A_rf(N,N), A_mfi(N,N)
+    ${real(wp)}$ :: SCALE(N), SCALE_rf(N), SCALE_mfi(N)
+    integer :: ILO_rf, IHI_rf, ILO_mfi, IHI_mfi, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! General matrix with an isolated eigenvalue (zero first row/column)
+    A = reshape([1.0_wp, 0.0_wp, 0.0_wp, 0.0_wp, &
+                 0.0_wp, 1.0_wp, 2.0_wp, 3.0_wp, &
+                 0.0_wp, 4.0_wp, 5.0_wp, 6.0_wp, &
+                 0.0_wp, 7.0_wp, 8.0_wp, 10.0_wp], [N,N])
+
+    ! Test f77 interface
+    A_rf = A
+    call ${f77}$('B', N, A_rf, N, ILO_rf, IHI_rf, SCALE_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface
+    A_mfi = A
+    call mfi_${f77}$(A_mfi, ilo=ILO_mfi, ihi=IHI_mfi, scale=SCALE_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                ILO_mfi == ILO_rf .and. IHI_mfi == IHI_rf .and. &
+                all(abs(SCALE_mfi - SCALE_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry, scale omitted, job='N' leaves A unchanged
+    A_mfi = A
+    call ${mfi}$(A_mfi, job='N', info=info_mfi)
+    call assert(info_mfi == 0 .and. all(abs(A_mfi - A) < sqrt(epsilon(1.0_wp))), &
+                "job='N' should not modify A for ${mfi}$")
+
+    ! Short scale must be rejected
+    block
+        ${real(wp)}$ :: S_bad(1)
+        integer :: info0
+        S_bad = 0.0_wp
+        A_mfi = A
+        call mfi_${f77}$(A_mfi, scale=S_bad, info=info0)
+        call assert(info0 == -1001, "short scale not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
