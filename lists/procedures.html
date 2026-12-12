@@ -721,6 +721,14 @@ Supports c, z.
 See also: <a href="../interface/mfi_hetrf.html">mfi_hetrf</a>, <a href="../interface/f77_hetrf.html#proc-chetrf">chetrf</a>, <a href="../interface/f77_hetrf.html#proc-zhetrf">zhetrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_hetrs.html'>f77_hetrs</a></td>
+                 <td><a href='../module/f77_lapack_hetrs.html'>f77_lapack_hetrs</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for HETRS.
+Supports c, z.
+See also: <a href="../interface/mfi_hetrs.html">mfi_hetrs</a>, <a href="../interface/f77_hetrs.html#proc-chetrs">chetrs</a>, <a href="../interface/f77_hetrs.html#proc-zhetrs">zhetrs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_hpev.html'>f77_hpev</a></td>
                  <td><a href='../module/f77_lapack_hpev.html'>f77_lapack_hpev</a></td>
                  <td>Interface</td>
@@ -1307,6 +1315,14 @@ See also: <a href="../interface/mfi_sytrd.html">mfi_sytrd</a>, <a href="../inter
                  <td><p>Generic old style interface for SYTRF.
 Supports s, d.
 See also: <a href="../interface/mfi_sytrf.html">mfi_sytrf</a>, <a href="../interface/f77_sytrf.html#proc-ssytrf">ssytrf</a>, <a href="../interface/f77_sytrf.html#proc-dsytrf">dsytrf</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_sytrs.html'>f77_sytrs</a></td>
+                 <td><a href='../module/f77_lapack_sytrs.html'>f77_lapack_sytrs</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for SYTRS.
+Supports s, d.
+See also: <a href="../interface/mfi_sytrs.html">mfi_sytrs</a>, <a href="../interface/f77_sytrs.html#proc-ssytrs">ssytrs</a>, <a href="../interface/f77_sytrs.html#proc-dsytrs">dsytrs</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_tbmv.html'>f77_tbmv</a></td>
@@ -2090,6 +2106,16 @@ reflectors.</p><a href="../proc/mfi_chetrd.html" class="pull-right"><emph>Read m
                  <td><p>Modern interface for <a href="../interface/f77_hetrf.html">f77_hetrf</a>.
 See also: <a href="../interface/mfi_hetrf.html">mfi_hetrf</a>, <a href="../interface/f77_hetrf.html">f77_hetrf</a>.
 Computes the factorization of a Hermitian matrix using the Bunch-Kaufman diagonal pivoting method</p><a href="../proc/mfi_chetrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_chetrs.html'>mfi_chetrs</a></td>
+                 <td><a href='../module/mfi_lapack_hetrs.html'>mfi_lapack_hetrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hetrs.html">f77_hetrs</a>.
+See also: <a href="../interface/mfi_hetrs.html">mfi_hetrs</a>, <a href="../interface/f77_hetrs.html">f77_hetrs</a>.
+Solves the symmetric/Hermitian indefinite system <script type="math/tex"> A X = B </script> using the
+factors from <a href="../interface/mfi_sytrf.html">mfi_sytrf</a>/<a href="../interface/mfi_hetrf.html">mfi_hetrf</a> (<code>a</code> and <code>ipiv</code> are their
+outputs). <code>b</code> is overwritten with the solution.</p><a href="../proc/mfi_chetrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_chpev.html'>mfi_chpev</a></td>
@@ -3667,6 +3693,16 @@ See also: <a href="../interface/mfi_sytrf.html">mfi_sytrf</a>, <a href="../inter
 Computes the factorization of a symmetric matrix using the Bunch-Kaufman diagonal pivoting method</p><a href="../proc/mfi_dsytrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dsytrs.html'>mfi_dsytrs</a></td>
+                 <td><a href='../module/mfi_lapack_sytrs.html'>mfi_lapack_sytrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sytrs.html">f77_sytrs</a>.
+See also: <a href="../interface/mfi_sytrs.html">mfi_sytrs</a>, <a href="../interface/f77_sytrs.html">f77_sytrs</a>.
+Solves the symmetric/Hermitian indefinite system <script type="math/tex"> A X = B </script> using the
+factors from <a href="../interface/mfi_sytrf.html">mfi_sytrf</a>/<a href="../interface/mfi_hetrf.html">mfi_hetrf</a> (<code>a</code> and <code>ipiv</code> are their
+outputs). <code>b</code> is overwritten with the solution.</p><a href="../proc/mfi_dsytrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dtbmv.html'>mfi_dtbmv</a></td>
                  <td><a href='../module/mfi_blas_tbmv.html'>mfi_blas_tbmv</a></td>
                  <td>Subroutine</td>
@@ -4306,6 +4342,15 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_hetrf.html#proc-chetrf">chetrf</a>, <a href="../interface/f77_hetrf.html#proc-zhetrf">zhetrf</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_hetrs.html'>mfi_hetrs</a></td>
+                 <td><a href='../module/mfi_lapack_hetrs.html'>mfi_lapack_hetrs</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for HETRS.
+Supports c, z.
+See also:
+<a href="../interface/f77_hetrs.html#proc-chetrs">chetrs</a>, <a href="../interface/f77_hetrs.html#proc-zhetrs">zhetrs</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_hpev.html'>mfi_hpev</a></td>
@@ -5772,6 +5817,16 @@ See also: <a href="../interface/mfi_sytrf.html">mfi_sytrf</a>, <a href="../inter
 Computes the factorization of a symmetric matrix using the Bunch-Kaufman diagonal pivoting method</p><a href="../proc/mfi_ssytrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_ssytrs.html'>mfi_ssytrs</a></td>
+                 <td><a href='../module/mfi_lapack_sytrs.html'>mfi_lapack_sytrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sytrs.html">f77_sytrs</a>.
+See also: <a href="../interface/mfi_sytrs.html">mfi_sytrs</a>, <a href="../interface/f77_sytrs.html">f77_sytrs</a>.
+Solves the symmetric/Hermitian indefinite system <script type="math/tex"> A X = B </script> using the
+factors from <a href="../interface/mfi_sytrf.html">mfi_sytrf</a>/<a href="../interface/mfi_hetrf.html">mfi_hetrf</a> (<code>a</code> and <code>ipiv</code> are their
+outputs). <code>b</code> is overwritten with the solution.</p><a href="../proc/mfi_ssytrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_stbmv.html'>mfi_stbmv</a></td>
                  <td><a href='../module/mfi_blas_tbmv.html'>mfi_blas_tbmv</a></td>
                  <td>Subroutine</td>
@@ -6025,6 +6080,15 @@ See also:
 Supports s, d.
 See also:
 <a href="../interface/f77_sytrf.html#proc-ssytrf">ssytrf</a>, <a href="../interface/f77_sytrf.html#proc-dsytrf">dsytrf</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_sytrs.html'>mfi_sytrs</a></td>
+                 <td><a href='../module/mfi_lapack_sytrs.html'>mfi_lapack_sytrs</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for SYTRS.
+Supports s, d.
+See also:
+<a href="../interface/f77_sytrs.html#proc-ssytrs">ssytrs</a>, <a href="../interface/f77_sytrs.html#proc-dsytrs">dsytrs</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_tbmv.html'>mfi_tbmv</a></td>
@@ -6780,6 +6844,16 @@ reflectors.</p><a href="../proc/mfi_zhetrd.html" class="pull-right"><emph>Read m
                  <td><p>Modern interface for <a href="../interface/f77_hetrf.html">f77_hetrf</a>.
 See also: <a href="../interface/mfi_hetrf.html">mfi_hetrf</a>, <a href="../interface/f77_hetrf.html">f77_hetrf</a>.
 Computes the factorization of a Hermitian matrix using the Bunch-Kaufman diagonal pivoting method</p><a href="../proc/mfi_zhetrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zhetrs.html'>mfi_zhetrs</a></td>
+                 <td><a href='../module/mfi_lapack_hetrs.html'>mfi_lapack_hetrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hetrs.html">f77_hetrs</a>.
+See also: <a href="../interface/mfi_hetrs.html">mfi_hetrs</a>, <a href="../interface/f77_hetrs.html">f77_hetrs</a>.
+Solves the symmetric/Hermitian indefinite system <script type="math/tex"> A X = B </script> using the
+factors from <a href="../interface/mfi_sytrf.html">mfi_sytrf</a>/<a href="../interface/mfi_hetrf.html">mfi_hetrf</a> (<code>a</code> and <code>ipiv</code> are their
+outputs). <code>b</code> is overwritten with the solution.</p><a href="../proc/mfi_zhetrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zhpev.html'>mfi_zhpev</a></td>
