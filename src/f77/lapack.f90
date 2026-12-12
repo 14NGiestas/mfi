@@ -84,6 +84,7 @@ module f77_lapack
     use f77_lapack_hetrd
     use f77_lapack_sycon
     use f77_lapack_gecon
+    use f77_lapack_geequ
     use f77_lapack_gesv
     use f77_lapack_gtsv
     use f77_lapack_gttrf
