@@ -1,185 +1,91 @@
-module mfi_lapack_pocon
+module f77_lapack_pocon
     use iso_fortran_env
-    use f77_lapack
-    use mfi_lapack_util
     implicit none
 
-!> Generic modern interface for POCON.
+!> Generic old style interface for POCON.
 !> Supports s, d, c, z.
-!> See also:
-!> [[f77_pocon:spocon]], [[f77_pocon:dpocon]], [[f77_pocon:cpocon]], [[f77_pocon:zpocon]].
-interface mfi_pocon
-    module procedure :: mfi_spocon
-    module procedure :: mfi_dpocon
-    module procedure :: mfi_cpocon
-    module procedure :: mfi_zpocon
+!> See also: [[mfi_pocon]], [[spocon]], [[dpocon]], [[cpocon]], [[zpocon]].
+interface f77_pocon
+!> Original interface for SPOCON
+!> See also: [[mfi_pocon]], [[pocon]].
+!> spocon estimates the reciprocal of the condition number (in the
+!> 1-norm) of a real(REAL32) Hermitian positive definite matrix using the
+!> Cholesky factorization \( A = U^\dagger U \) or \( A = LL^\dagger |) computed by SPOTRF.
+!> An estimate is obtained for norm(inv(A)), and the reciprocal of the
+!> condition number is computed as RCOND = 1 / (ANORM * norm(inv(A))).
+pure subroutine spocon(uplo, n, a, lda, anorm, rcond, work, iwork, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: uplo
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+    real(REAL32), intent(inout) :: a(lda,*)
+    real(REAL32), intent(in) :: anorm
+    real(REAL32), intent(out) :: rcond
+    real(REAL32), intent(inout) :: work(*)
+    integer, intent(inout) :: iwork(*)
+    integer, intent(out) :: info
+end subroutine
+!> Original interface for DPOCON
+!> See also: [[mfi_pocon]], [[pocon]].
+!> dpocon estimates the reciprocal of the condition number (in the
+!> 1-norm) of a real(REAL64) Hermitian positive definite matrix using the
+!> Cholesky factorization \( A = U^\dagger U \) or \( A = LL^\dagger |) computed by DPOTRF.
+!> An estimate is obtained for norm(inv(A)), and the reciprocal of the
+!> condition number is computed as RCOND = 1 / (ANORM * norm(inv(A))).
+pure subroutine dpocon(uplo, n, a, lda, anorm, rcond, work, iwork, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: uplo
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+    real(REAL64), intent(inout) :: a(lda,*)
+    real(REAL64), intent(in) :: anorm
+    real(REAL64), intent(out) :: rcond
+    real(REAL64), intent(inout) :: work(*)
+    integer, intent(inout) :: iwork(*)
+    integer, intent(out) :: info
+end subroutine
+!> Original interface for CPOCON
+!> See also: [[mfi_pocon]], [[pocon]].
+!> cpocon estimates the reciprocal of the condition number (in the
+!> 1-norm) of a complex(REAL32) Hermitian positive definite matrix using the
+!> Cholesky factorization \( A = U^\dagger U \) or \( A = LL^\dagger |) computed by CPOTRF.
+!> An estimate is obtained for norm(inv(A)), and the reciprocal of the
+!> condition number is computed as RCOND = 1 / (ANORM * norm(inv(A))).
+pure subroutine cpocon(uplo, n, a, lda, anorm, rcond, work, rwork, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: uplo
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+    complex(REAL32), intent(inout) :: a(lda,*)
+    real(REAL32), intent(in) :: anorm
+    real(REAL32), intent(out) :: rcond
+    complex(REAL32), intent(inout) :: work(*)
+    real(REAL32), intent(inout) :: rwork(*)
+    integer, intent(out) :: info
+end subroutine
+!> Original interface for ZPOCON
+!> See also: [[mfi_pocon]], [[pocon]].
+!> zpocon estimates the reciprocal of the condition number (in the
+!> 1-norm) of a complex(REAL64) Hermitian positive definite matrix using the
+!> Cholesky factorization \( A = U^\dagger U \) or \( A = LL^\dagger |) computed by ZPOTRF.
+!> An estimate is obtained for norm(inv(A)), and the reciprocal of the
+!> condition number is computed as RCOND = 1 / (ANORM * norm(inv(A))).
+pure subroutine zpocon(uplo, n, a, lda, anorm, rcond, work, rwork, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: uplo
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+    complex(REAL64), intent(inout) :: a(lda,*)
+    real(REAL64), intent(in) :: anorm
+    real(REAL64), intent(out) :: rcond
+    complex(REAL64), intent(inout) :: work(*)
+    real(REAL64), intent(inout) :: rwork(*)
+    integer, intent(out) :: info
+end subroutine
 end interface
-
-contains
-
-!> Modern interface for [[f77_pocon:f77_pocon]].
-!> See also: [[mfi_pocon]], [[f77_pocon]].
-!> Estimates the reciprocal of the condition number of a real symmetric / complex Hermitian positive definite matrix using the Cholesky factorization computed by ?POTRF
-pure subroutine mfi_spocon(a, anorm, rcond, uplo, info)
-    integer, parameter :: wp = REAL32
-    real(REAL32), intent(inout) :: a(:,:)
-    real(REAL32), intent(in) :: anorm
-    real(REAL32), intent(out) :: rcond
-    character, intent(in), optional :: uplo
-    character :: local_uplo
-    integer, intent(out), optional :: info
-    integer :: local_info
-    integer :: n, lda, allocation_status, deallocation_status
-    real(REAL32), pointer :: work(:)
-    integer, pointer :: xwork(:)
-    if (present(uplo)) then
-        local_uplo = uplo
-    else
-        local_uplo = 'U'
-    end if
-    lda = max(1,size(a,1))
-    n   = size(a,2)
-    allocation_status = 0
-    allocate(xwork(n), stat=allocation_status)
-    if (allocation_status == 0) allocate(work(3*n), stat=allocation_status)
-
-    if (allocation_status == 0) then
-        call f77_pocon(local_uplo, n, a, lda, anorm, rcond, work, xwork, local_info)
-    else
-        local_info = -1000
-    end if
-
-    deallocate(xwork, stat=deallocation_status)
-    deallocate(work,  stat=deallocation_status)
-
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_pocon', local_info)
-    end if
-end subroutine
-!> Modern interface for [[f77_pocon:f77_pocon]].
-!> See also: [[mfi_pocon]], [[f77_pocon]].
-!> Estimates the reciprocal of the condition number of a real symmetric / complex Hermitian positive definite matrix using the Cholesky factorization computed by ?POTRF
-pure subroutine mfi_dpocon(a, anorm, rcond, uplo, info)
-    integer, parameter :: wp = REAL64
-    real(REAL64), intent(inout) :: a(:,:)
-    real(REAL64), intent(in) :: anorm
-    real(REAL64), intent(out) :: rcond
-    character, intent(in), optional :: uplo
-    character :: local_uplo
-    integer, intent(out), optional :: info
-    integer :: local_info
-    integer :: n, lda, allocation_status, deallocation_status
-    real(REAL64), pointer :: work(:)
-    integer, pointer :: xwork(:)
-    if (present(uplo)) then
-        local_uplo = uplo
-    else
-        local_uplo = 'U'
-    end if
-    lda = max(1,size(a,1))
-    n   = size(a,2)
-    allocation_status = 0
-    allocate(xwork(n), stat=allocation_status)
-    if (allocation_status == 0) allocate(work(3*n), stat=allocation_status)
-
-    if (allocation_status == 0) then
-        call f77_pocon(local_uplo, n, a, lda, anorm, rcond, work, xwork, local_info)
-    else
-        local_info = -1000
-    end if
-
-    deallocate(xwork, stat=deallocation_status)
-    deallocate(work,  stat=deallocation_status)
-
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_pocon', local_info)
-    end if
-end subroutine
-!> Modern interface for [[f77_pocon:f77_pocon]].
-!> See also: [[mfi_pocon]], [[f77_pocon]].
-!> Estimates the reciprocal of the condition number of a real symmetric / complex Hermitian positive definite matrix using the Cholesky factorization computed by ?POTRF
-pure subroutine mfi_cpocon(a, anorm, rcond, uplo, info)
-    integer, parameter :: wp = REAL32
-    complex(REAL32), intent(inout) :: a(:,:)
-    real(REAL32), intent(in) :: anorm
-    real(REAL32), intent(out) :: rcond
-    character, intent(in), optional :: uplo
-    character :: local_uplo
-    integer, intent(out), optional :: info
-    integer :: local_info
-    integer :: n, lda, allocation_status, deallocation_status
-    complex(REAL32), pointer :: work(:)
-    real(REAL32), pointer :: xwork(:)
-    if (present(uplo)) then
-        local_uplo = uplo
-    else
-        local_uplo = 'U'
-    end if
-    lda = max(1,size(a,1))
-    n   = size(a,2)
-    allocation_status = 0
-    allocate(xwork(n), stat=allocation_status)
-    if (allocation_status == 0) allocate(work(3*n), stat=allocation_status)
-
-    if (allocation_status == 0) then
-        call f77_pocon(local_uplo, n, a, lda, anorm, rcond, work, xwork, local_info)
-    else
-        local_info = -1000
-    end if
-
-    deallocate(xwork, stat=deallocation_status)
-    deallocate(work,  stat=deallocation_status)
-
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_pocon', local_info)
-    end if
-end subroutine
-!> Modern interface for [[f77_pocon:f77_pocon]].
-!> See also: [[mfi_pocon]], [[f77_pocon]].
-!> Estimates the reciprocal of the condition number of a real symmetric / complex Hermitian positive definite matrix using the Cholesky factorization computed by ?POTRF
-pure subroutine mfi_zpocon(a, anorm, rcond, uplo, info)
-    integer, parameter :: wp = REAL64
-    complex(REAL64), intent(inout) :: a(:,:)
-    real(REAL64), intent(in) :: anorm
-    real(REAL64), intent(out) :: rcond
-    character, intent(in), optional :: uplo
-    character :: local_uplo
-    integer, intent(out), optional :: info
-    integer :: local_info
-    integer :: n, lda, allocation_status, deallocation_status
-    complex(REAL64), pointer :: work(:)
-    real(REAL64), pointer :: xwork(:)
-    if (present(uplo)) then
-        local_uplo = uplo
-    else
-        local_uplo = 'U'
-    end if
-    lda = max(1,size(a,1))
-    n   = size(a,2)
-    allocation_status = 0
-    allocate(xwork(n), stat=allocation_status)
-    if (allocation_status == 0) allocate(work(3*n), stat=allocation_status)
-
-    if (allocation_status == 0) then
-        call f77_pocon(local_uplo, n, a, lda, anorm, rcond, work, xwork, local_info)
-    else
-        local_info = -1000
-    end if
-
-    deallocate(xwork, stat=deallocation_status)
-    deallocate(work,  stat=deallocation_status)
-
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_pocon', local_info)
-    end if
-end subroutine
 end module
 

@@ -877,6 +877,14 @@ Supports s, d.
 See also: <a href="../interface/mfi_orm2r.html">mfi_orm2r</a>, <a href="../interface/f77_orm2r.html#proc-sorm2r">sorm2r</a>, <a href="../interface/f77_orm2r.html#proc-dorm2r">dorm2r</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_ormhr.html'>f77_ormhr</a></td>
+                 <td><a href='../module/f77_lapack_ormhr.html'>f77_lapack_ormhr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for ORMHR.
+Supports s, d.
+See also: <a href="../interface/mfi_ormhr.html">mfi_ormhr</a>, <a href="../interface/f77_ormhr.html#proc-sormhr">sormhr</a>, <a href="../interface/f77_ormhr.html#proc-dormhr">dormhr</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_ormqr.html'>f77_ormqr</a></td>
                  <td><a href='../module/f77_lapack_ormqr.html'>f77_lapack_ormqr</a></td>
                  <td>Interface</td>
@@ -1475,6 +1483,14 @@ See also: <a href="../interface/mfi_ungtr.html">mfi_ungtr</a>, <a href="../inter
                  <td><p>Generic old style interface for UNM2R.
 Supports c, z.
 See also: <a href="../interface/mfi_unm2r.html">mfi_unm2r</a>, <a href="../interface/f77_unm2r.html#proc-cunm2r">cunm2r</a>, <a href="../interface/f77_unm2r.html#proc-zunm2r">zunm2r</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_unmhr.html'>f77_unmhr</a></td>
+                 <td><a href='../module/f77_lapack_unmhr.html'>f77_lapack_unmhr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for UNMHR.
+Supports c, z.
+See also: <a href="../interface/mfi_unmhr.html">mfi_unmhr</a>, <a href="../interface/f77_unmhr.html#proc-cunmhr">cunmhr</a>, <a href="../interface/f77_unmhr.html#proc-zunmhr">zunmhr</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_unmqr.html'>f77_unmqr</a></td>
@@ -2667,6 +2683,19 @@ See also: <a href="../interface/mfi_unm2r.html">mfi_unm2r</a>, <a href="../inter
 Multiplies a real matrix by the orthogonal matrix Q formed by geqr2</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cunmhr.html'>mfi_cunmhr</a></td>
+                 <td><a href='../module/mfi_lapack_unmhr.html'>mfi_lapack_unmhr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_unmhr.html">f77_unmhr</a>.
+See also: <a href="../interface/mfi_unmhr.html">mfi_unmhr</a>, <a href="../interface/f77_unmhr.html">f77_unmhr</a>.
+Multiplies <code>c</code> by the orthogonal/unitary <script type="math/tex"> Q </script> from the Hessenberg
+reduction <a href="../interface/mfi_gehrd.html">mfi_gehrd</a>: <code>side</code> (<code>'L'</code> default) selects <script type="math/tex"> Q C </script> or
+<script type="math/tex"> C Q </script>, <code>trans</code> (<code>'N'</code> default) whether <script type="math/tex"> Q </script>, <script type="math/tex"> Q^T </script> (<code>'T'</code>,
+real types only) or <script type="math/tex"> Q^H </script> (<code>'C'</code>, complex types only) is applied,
+and <code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>nq</code> where <code>nq = m</code> for <code>'L'</code> and
+<code>n</code> for <code>'R'</code>) must match the reduction.</p><a href="../proc/mfi_cunmhr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cunmqr.html'>mfi_cunmqr</a></td>
                  <td><a href='../module/mfi_lapack_unmqr.html'>mfi_lapack_unmqr</a></td>
                  <td>Subroutine</td>
@@ -3152,6 +3181,19 @@ reflectors returned by <a href="../interface/mfi_sytrd.html">mfi_sytrd</a>/<a hr
                  <td><p>Modern interface for <a href="../interface/f77_orm2r.html">f77_orm2r</a>.
 See also: <a href="../interface/mfi_orm2r.html">mfi_orm2r</a>, <a href="../interface/f77_orm2r.html">f77_orm2r</a>.
 Multiplies a real matrix by the orthogonal matrix Q formed by geqr2</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dormhr.html'>mfi_dormhr</a></td>
+                 <td><a href='../module/mfi_lapack_ormhr.html'>mfi_lapack_ormhr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ormhr.html">f77_ormhr</a>.
+See also: <a href="../interface/mfi_ormhr.html">mfi_ormhr</a>, <a href="../interface/f77_ormhr.html">f77_ormhr</a>.
+Multiplies <code>c</code> by the orthogonal/unitary <script type="math/tex"> Q </script> from the Hessenberg
+reduction <a href="../interface/mfi_gehrd.html">mfi_gehrd</a>: <code>side</code> (<code>'L'</code> default) selects <script type="math/tex"> Q C </script> or
+<script type="math/tex"> C Q </script>, <code>trans</code> (<code>'N'</code> default) whether <script type="math/tex"> Q </script>, <script type="math/tex"> Q^T </script> (<code>'T'</code>,
+real types only) or <script type="math/tex"> Q^H </script> (<code>'C'</code>, complex types only) is applied,
+and <code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>nq</code> where <code>nq = m</code> for <code>'L'</code> and
+<code>n</code> for <code>'R'</code>) must match the reduction.</p><a href="../proc/mfi_dormhr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dormqr.html'>mfi_dormqr</a></td>
@@ -4493,6 +4535,15 @@ See also:
 <a href="../interface/f77_orm2r.html#proc-sorm2r">sorm2r</a>, <a href="../interface/f77_orm2r.html#proc-dorm2r">dorm2r</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_ormhr.html'>mfi_ormhr</a></td>
+                 <td><a href='../module/mfi_lapack_ormhr.html'>mfi_lapack_ormhr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for ORMHR.
+Supports s, d.
+See also:
+<a href="../interface/f77_ormhr.html#proc-sormhr">sormhr</a>, <a href="../interface/f77_ormhr.html#proc-dormhr">dormhr</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_ormqr.html'>mfi_ormqr</a></td>
                  <td><a href='../module/mfi_lapack_ormqr.html'>mfi_lapack_ormqr</a></td>
                  <td>Interface</td>
@@ -5199,6 +5250,19 @@ reflectors returned by <a href="../interface/mfi_sytrd.html">mfi_sytrd</a>/<a hr
                  <td><p>Modern interface for <a href="../interface/f77_orm2r.html">f77_orm2r</a>.
 See also: <a href="../interface/mfi_orm2r.html">mfi_orm2r</a>, <a href="../interface/f77_orm2r.html">f77_orm2r</a>.
 Multiplies a real matrix by the orthogonal matrix Q formed by geqr2</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sormhr.html'>mfi_sormhr</a></td>
+                 <td><a href='../module/mfi_lapack_ormhr.html'>mfi_lapack_ormhr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ormhr.html">f77_ormhr</a>.
+See also: <a href="../interface/mfi_ormhr.html">mfi_ormhr</a>, <a href="../interface/f77_ormhr.html">f77_ormhr</a>.
+Multiplies <code>c</code> by the orthogonal/unitary <script type="math/tex"> Q </script> from the Hessenberg
+reduction <a href="../interface/mfi_gehrd.html">mfi_gehrd</a>: <code>side</code> (<code>'L'</code> default) selects <script type="math/tex"> Q C </script> or
+<script type="math/tex"> C Q </script>, <code>trans</code> (<code>'N'</code> default) whether <script type="math/tex"> Q </script>, <script type="math/tex"> Q^T </script> (<code>'T'</code>,
+real types only) or <script type="math/tex"> Q^H </script> (<code>'C'</code>, complex types only) is applied,
+and <code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>nq</code> where <code>nq = m</code> for <code>'L'</code> and
+<code>n</code> for <code>'R'</code>) must match the reduction.</p><a href="../proc/mfi_sormhr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sormqr.html'>mfi_sormqr</a></td>
@@ -6159,6 +6223,15 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_unm2r.html#proc-cunm2r">cunm2r</a>, <a href="../interface/f77_unm2r.html#proc-zunm2r">zunm2r</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_unmhr.html'>mfi_unmhr</a></td>
+                 <td><a href='../module/mfi_lapack_unmhr.html'>mfi_lapack_unmhr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for UNMHR.
+Supports c, z.
+See also:
+<a href="../interface/f77_unmhr.html#proc-cunmhr">cunmhr</a>, <a href="../interface/f77_unmhr.html#proc-zunmhr">zunmhr</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_unmqr.html'>mfi_unmqr</a></td>
@@ -7152,6 +7225,19 @@ reflectors returned by <a href="../interface/mfi_sytrd.html">mfi_sytrd</a>/<a hr
                  <td><p>Modern interface for <a href="../interface/f77_unm2r.html">f77_unm2r</a>.
 See also: <a href="../interface/mfi_unm2r.html">mfi_unm2r</a>, <a href="../interface/f77_unm2r.html">f77_unm2r</a>.
 Multiplies a real matrix by the orthogonal matrix Q formed by geqr2</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zunmhr.html'>mfi_zunmhr</a></td>
+                 <td><a href='../module/mfi_lapack_unmhr.html'>mfi_lapack_unmhr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_unmhr.html">f77_unmhr</a>.
+See also: <a href="../interface/mfi_unmhr.html">mfi_unmhr</a>, <a href="../interface/f77_unmhr.html">f77_unmhr</a>.
+Multiplies <code>c</code> by the orthogonal/unitary <script type="math/tex"> Q </script> from the Hessenberg
+reduction <a href="../interface/mfi_gehrd.html">mfi_gehrd</a>: <code>side</code> (<code>'L'</code> default) selects <script type="math/tex"> Q C </script> or
+<script type="math/tex"> C Q </script>, <code>trans</code> (<code>'N'</code> default) whether <script type="math/tex"> Q </script>, <script type="math/tex"> Q^T </script> (<code>'T'</code>,
+real types only) or <script type="math/tex"> Q^H </script> (<code>'C'</code>, complex types only) is applied,
+and <code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>nq</code> where <code>nq = m</code> for <code>'L'</code> and
+<code>n</code> for <code>'R'</code>) must match the reduction.</p><a href="../proc/mfi_zunmhr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zunmqr.html'>mfi_zunmqr</a></td>
