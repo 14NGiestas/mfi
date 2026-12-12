@@ -1021,6 +1021,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_ppsv.html">mfi_ppsv</a>, <a href="../interface/f77_ppsv.html#proc-sppsv">sppsv</a>, <a href="../interface/f77_ppsv.html#proc-dppsv">dppsv</a>, <a href="../interface/f77_ppsv.html#proc-cppsv">cppsv</a>, <a href="../interface/f77_ppsv.html#proc-zppsv">zppsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_pptrf.html'>f77_pptrf</a></td>
+                 <td><a href='../module/f77_lapack_pptrf.html'>f77_lapack_pptrf</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for PPTRF.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_pptrf.html">mfi_pptrf</a>, <a href="../interface/f77_pptrf.html#proc-spptrf">spptrf</a>, <a href="../interface/f77_pptrf.html#proc-dpptrf">dpptrf</a>, <a href="../interface/f77_pptrf.html#proc-cpptrf">cpptrf</a>, <a href="../interface/f77_pptrf.html#proc-zpptrf">zpptrf</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_pptri.html'>f77_pptri</a></td>
                  <td><a href='../module/f77_lapack_pptri.html'>f77_lapack_pptri</a></td>
                  <td>Interface</td>
@@ -2299,6 +2307,17 @@ Solves the positive definite system <script type="math/tex"> A X = B </script> w
 storage (<code>ap</code>, <code>n(n+1)/2</code> elements).</p><a href="../proc/mfi_cppsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cpptrf.html'>mfi_cpptrf</a></td>
+                 <td><a href='../module/mfi_lapack_pptrf.html'>mfi_lapack_pptrf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pptrf.html">f77_pptrf</a>.
+See also: <a href="../interface/mfi_pptrf.html">mfi_pptrf</a>, <a href="../interface/f77_pptrf.html">f77_pptrf</a>.
+Computes the Cholesky factorization <script type="math/tex"> A = U^H U </script> (<code>uplo='U'</code>, the
+default) or <script type="math/tex"> A = L L^H </script> (<code>uplo='L'</code>) of a positive definite matrix
+in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code>n</code> is derived from it, as
+in LAPACK95).</p><a href="../proc/mfi_cpptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cpptri.html'>mfi_cpptri</a></td>
                  <td><a href='../module/mfi_lapack_pptri.html'>mfi_lapack_pptri</a></td>
                  <td>Subroutine</td>
@@ -3403,6 +3422,17 @@ See also: <a href="../interface/mfi_potrs.html">mfi_potrs</a>, <a href="../inter
 See also: <a href="../interface/mfi_ppsv.html">mfi_ppsv</a>, <a href="../interface/f77_ppsv.html">f77_ppsv</a>.
 Solves the positive definite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
 storage (<code>ap</code>, <code>n(n+1)/2</code> elements).</p><a href="../proc/mfi_dppsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dpptrf.html'>mfi_dpptrf</a></td>
+                 <td><a href='../module/mfi_lapack_pptrf.html'>mfi_lapack_pptrf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pptrf.html">f77_pptrf</a>.
+See also: <a href="../interface/mfi_pptrf.html">mfi_pptrf</a>, <a href="../interface/f77_pptrf.html">f77_pptrf</a>.
+Computes the Cholesky factorization <script type="math/tex"> A = U^H U </script> (<code>uplo='U'</code>, the
+default) or <script type="math/tex"> A = L L^H </script> (<code>uplo='L'</code>) of a positive definite matrix
+in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code>n</code> is derived from it, as
+in LAPACK95).</p><a href="../proc/mfi_dpptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dpptri.html'>mfi_dpptri</a></td>
@@ -4770,6 +4800,15 @@ See also:
 <a href="../interface/f77_ppsv.html#proc-sppsv">sppsv</a>, <a href="../interface/f77_ppsv.html#proc-dppsv">dppsv</a>, <a href="../interface/f77_ppsv.html#proc-cppsv">cppsv</a>, <a href="../interface/f77_ppsv.html#proc-zppsv">zppsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_pptrf.html'>mfi_pptrf</a></td>
+                 <td><a href='../module/mfi_lapack_pptrf.html'>mfi_lapack_pptrf</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for PPTRF.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_pptrf.html#proc-spptrf">spptrf</a>, <a href="../interface/f77_pptrf.html#proc-dpptrf">dpptrf</a>, <a href="../interface/f77_pptrf.html#proc-cpptrf">cpptrf</a>, <a href="../interface/f77_pptrf.html#proc-zpptrf">zpptrf</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_pptri.html'>mfi_pptri</a></td>
                  <td><a href='../module/mfi_lapack_pptri.html'>mfi_lapack_pptri</a></td>
                  <td>Interface</td>
@@ -5511,6 +5550,17 @@ See also: <a href="../interface/mfi_potrs.html">mfi_potrs</a>, <a href="../inter
 See also: <a href="../interface/mfi_ppsv.html">mfi_ppsv</a>, <a href="../interface/f77_ppsv.html">f77_ppsv</a>.
 Solves the positive definite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
 storage (<code>ap</code>, <code>n(n+1)/2</code> elements).</p><a href="../proc/mfi_sppsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_spptrf.html'>mfi_spptrf</a></td>
+                 <td><a href='../module/mfi_lapack_pptrf.html'>mfi_lapack_pptrf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pptrf.html">f77_pptrf</a>.
+See also: <a href="../interface/mfi_pptrf.html">mfi_pptrf</a>, <a href="../interface/f77_pptrf.html">f77_pptrf</a>.
+Computes the Cholesky factorization <script type="math/tex"> A = U^H U </script> (<code>uplo='U'</code>, the
+default) or <script type="math/tex"> A = L L^H </script> (<code>uplo='L'</code>) of a positive definite matrix
+in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code>n</code> is derived from it, as
+in LAPACK95).</p><a href="../proc/mfi_spptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_spptri.html'>mfi_spptri</a></td>
@@ -7076,6 +7126,17 @@ See also: <a href="../interface/mfi_potrs.html">mfi_potrs</a>, <a href="../inter
 See also: <a href="../interface/mfi_ppsv.html">mfi_ppsv</a>, <a href="../interface/f77_ppsv.html">f77_ppsv</a>.
 Solves the positive definite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
 storage (<code>ap</code>, <code>n(n+1)/2</code> elements).</p><a href="../proc/mfi_zppsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zpptrf.html'>mfi_zpptrf</a></td>
+                 <td><a href='../module/mfi_lapack_pptrf.html'>mfi_lapack_pptrf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pptrf.html">f77_pptrf</a>.
+See also: <a href="../interface/mfi_pptrf.html">mfi_pptrf</a>, <a href="../interface/f77_pptrf.html">f77_pptrf</a>.
+Computes the Cholesky factorization <script type="math/tex"> A = U^H U </script> (<code>uplo='U'</code>, the
+default) or <script type="math/tex"> A = L L^H </script> (<code>uplo='L'</code>) of a positive definite matrix
+in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code>n</code> is derived from it, as
+in LAPACK95).</p><a href="../proc/mfi_zpptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zpptri.html'>mfi_zpptri</a></td>
