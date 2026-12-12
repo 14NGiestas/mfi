@@ -107,6 +107,7 @@ module f77_lapack
     use f77_lapack_sytrs
     use f77_lapack_hetrs
     use f77_lapack_stev
+    use f77_lapack_stevd
     use f77_lapack_steqr
     use f77_lapack_stedc
     use f77_lapack_pteqr
