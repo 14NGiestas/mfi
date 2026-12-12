@@ -39,6 +39,8 @@ pure subroutine ${MFI_NAME}$(d, e, z, info)
     ! Retrieve work array sizes
     allocate(work(1), iwork(1), stat=allocation_status)
     if (allocation_status /= 0) then
+        if (allocated(work)) deallocate(work)
+        if (allocated(iwork)) deallocate(iwork)
         local_info = -1000
         goto 404
     end if
@@ -53,7 +55,7 @@ pure subroutine ${MFI_NAME}$(d, e, z, info)
         deallocate(work, iwork)
         goto 404
     end if
-    lwork = max(1, int(work(1)))
+    lwork = max(1, nint(work(1)))
     liwork = max(1, iwork(1))
     deallocate(work, iwork)
     allocate(work(lwork), iwork(liwork), stat=allocation_status)

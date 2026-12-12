@@ -1,7 +1,8 @@
 #:def stevd(NAME,pfxs)
 #:set wp=pfxs[0]
 !> ${NAME.upper()}$ computes all eigenvalues and, optionally, eigenvectors of
-!> a real symmetric tridiagonal matrix using divide and conquer.
+!> a real symmetric tridiagonal matrix. If eigenvectors are desired it uses
+!> a divide and conquer algorithm.
 pure subroutine ${NAME}$(jobz, n, d, e, z, ldz, work, lwork, iwork, liwork, info)
     import :: ${kind(wp)}$
 @:parameter(integer, wp=${kind(wp)}$)
