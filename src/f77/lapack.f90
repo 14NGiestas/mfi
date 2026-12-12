@@ -19,6 +19,7 @@ module f77_lapack
     use f77_lapack_heevd
     use f77_lapack_geev
     use f77_lapack_gehrd
+    use f77_lapack_gebal
     use f77_lapack_orghr
     use f77_lapack_ormhr
     use f77_lapack_unghr
