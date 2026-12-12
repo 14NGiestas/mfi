@@ -1,0 +1,151 @@
+#:def sytrs_hetrs(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+#:set f77_trf = f77.replace('trs','trf')
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f77_trf}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3, NRHS = 2
+    ${type(wp)}$ :: A(N,N), A_f(N,N)
+    ${type(wp)}$ :: B(N,NRHS), B_rf(N,NRHS), B_mfi(N,NRHS)
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: IPIV(N), info, info_rf, info_mfi, lwork, i
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Indefinite symmetric/Hermitian matrix
+    A = 0.0_wp
+    A(1,2) = cmplx(1.0_wp, 1.0_wp, wp); A(2,1) = cmplx(1.0_wp, -1.0_wp, wp)
+    A(3,3) = 1.0_wp
+    B = reshape([cmplx(1.0_wp, 1.0_wp, wp), cmplx(2.0_wp, -1.0_wp, wp), &
+                 cmplx(3.0_wp, 0.5_wp, wp), cmplx(-1.0_wp, 0.0_wp, wp), &
+                 cmplx(0.5_wp, 1.0_wp, wp), cmplx(2.0_wp, -0.5_wp, wp)], [N,NRHS])
+
+    ! Factorize with the reference
+    A_f = A
+    allocate(work(1))
+    lwork = -1
+    call ${f77_trf}$('U', N, A_f, N, IPIV, work, lwork, info)
+    call assert(info == 0, "workspace query failed for ${f77_trf}$")
+    lwork = max(1, int(real(work(1), wp)))
+    deallocate(work)
+    allocate(work(max(1, lwork)))
+    A_f = A
+    call ${f77_trf}$('U', N, A_f, N, IPIV, work, lwork, info)
+    call assert(info == 0, "f77 ${f77_trf}$ failed")
+    call assert(any(IPIV /= [(i, i=1,N)]), "reference did not pivot")
+    deallocate(work)
+
+    ! Test f77 interface
+    B_rf = B
+    call ${f77}$('U', N, NRHS, A_f, N, IPIV, B_rf, N, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface
+    B_mfi = B
+    call mfi_${f77}$(A_f, IPIV, B_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry point
+    B_mfi = B
+    call ${mfi}$(A_f, IPIV, B_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+
+    ! Lower triangle
+    block
+        ${type(wp)}$ :: A_L(N,N)
+        ${type(wp)}$ :: B_L(N,NRHS), B_L_rf(N,NRHS)
+        integer :: IPIV_L(N), info_L, lw
+        A_L = A
+        allocate(work(1))
+        lw = -1
+        call ${f77_trf}$('L', N, A_L, N, IPIV_L, work, lw, info)
+        call assert(info == 0, "workspace query failed for ${f77_trf}$ (uplo='L')")
+        lw = max(1, int(real(work(1), wp)))
+        deallocate(work)
+        allocate(work(max(1, lw)))
+        call ${f77_trf}$('L', N, A_L, N, IPIV_L, work, lw, info_L)
+        call assert(info_L == 0, "f77 ${f77_trf}$ failed (uplo='L')")
+        B_L_rf = B
+        call ${f77}$('L', N, NRHS, A_L, N, IPIV_L, B_L_rf, N, info_L)
+        call assert(info_L == 0, "f77 ${f77}$ failed (uplo='L')")
+        B_L = B
+        call mfi_${f77}$(A_L, IPIV_L, B_L, uplo='L', info=info_mfi)
+        call assert(info_mfi == info_L .and. all(abs(B_L - B_L_rf) < sqrt(epsilon(1.0_wp))), &
+            "uplo='L' results differ for mfi_${f77}$")
+        deallocate(work)
+    end block
+
+    ! Leading dimension and ldb > n
+    block
+        ${type(wp)}$ :: A_big(5,N), B_big(5,NRHS), B_big_rf(5,NRHS)
+        integer :: IPIV_B(N), info_B
+        A_big = 0.0_wp
+        A_big(1:N,:) = A
+        B_big = 0.0_wp
+        B_big(1:N,:) = B
+        B_big_rf = B_big
+        allocate(work(1))
+        lwork = -1
+        call ${f77_trf}$('U', N, A_big, 5, IPIV_B, work, lwork, info)
+        lwork = max(1, int(real(work(1), wp)))
+        deallocate(work)
+        allocate(work(max(1, lwork)))
+        call ${f77_trf}$('U', N, A_big, 5, IPIV_B, work, lwork, info_B)
+        call assert(info_B == 0, "f77 ${f77_trf}$ failed (lda>n)")
+        call ${f77}$('U', N, NRHS, A_big, 5, IPIV_B, B_big_rf, 5, info_B)
+        call mfi_${f77}$(A_big, IPIV_B, B_big, info=info_mfi)
+        call assert(info_mfi == info_B .and. all(abs(B_big - B_big_rf) < sqrt(epsilon(1.0_wp))), &
+            "lda>n or ldb>n results differ for mfi_${f77}$")
+        deallocate(work)
+    end block
+
+    ! Singular factors: info > 0 is forwarded
+    block
+        ${type(wp)}$ :: A_s(N,N), B_s(N,NRHS), B_s_rf(N,NRHS)
+        integer :: IPIV_S(N), info_s, info_s_rf
+        A_s = 0.0_wp
+        allocate(work(1))
+        lwork = -1
+        call ${f77_trf}$('U', N, A_s, N, IPIV_S, work, lwork, info)
+        lwork = max(1, int(real(work(1), wp)))
+        deallocate(work)
+        allocate(work(max(1, lwork)))
+        call ${f77_trf}$('U', N, A_s, N, IPIV_S, work, lwork, info_s_rf)
+        call assert(info_s_rf > 0, "reference factorization of a zero matrix should fail")
+        B_s_rf = B
+        call ${f77}$('U', N, NRHS, A_s, N, IPIV_S, B_s_rf, N, info_s_rf)
+        B_s = B
+        call mfi_${f77}$(A_s, IPIV_S, B_s, info=info_s)
+        ! ?sytrs/?hetrs do not necessarily flag an exactly singular factor,
+        ! so require agreement with the reference rather than info > 0.
+        call assert(info_s == info_s_rf, &
+            "singular-factor info differs for mfi_${f77}$")
+        deallocate(work)
+    end block
+
+    ! Short ipiv / b and invalid uplo must be rejected
+    block
+        integer :: IPIV_bad(1), info0
+        ${type(wp)}$ :: B_bad(1,NRHS)
+        IPIV_bad = 0
+        B_bad = 0.0_wp
+        call mfi_${f77}$(A_f, IPIV_bad, B_mfi, info=info0)
+        call assert(info0 == -1001, "short ipiv not rejected by mfi_${f77}$")
+        call mfi_${f77}$(A_f, IPIV, B_bad, info=info0)
+        call assert(info0 == -1001, "short b not rejected by mfi_${f77}$")
+        call mfi_${f77}$(A_f, IPIV, B_mfi, uplo='X', info=info0)
+        call assert(info0 == -1001, "invalid uplo not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

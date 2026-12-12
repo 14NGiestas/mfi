@@ -159,6 +159,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | sytrf | Bunch-Kaufman factorization (symmetric) |
 | :+1: | sycon | Condition number estimate (symmetric) |
 | :+1: | sysv  | Solve linear system (symmetric indefinite) |
+| :+1: | sytrs | Solve with symmetric factors |
+| :+1: | hetrs | Solve with Hermitian factors |
 | :+1: | trcon | Condition number estimate (triangular) |
 | :+1: | trtrs | Solve with triangular matrix |
 | :+1: | trti2 | Inverse of a triangular matrix (unblocked) |

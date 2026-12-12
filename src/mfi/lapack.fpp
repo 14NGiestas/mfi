@@ -67,6 +67,7 @@
 #:include "src/mfi/lapack/pttrf.fypp"
 #:include "src/mfi/lapack/pttrs.fypp"
 #:include "src/mfi/lapack/sysv.fypp"
+#:include "src/mfi/lapack/sytrs_hetrs.fypp"
 #:include "src/mfi/lapack/stev.fypp"
 #:include "src/mfi/lapack/steqr.fypp"
 #:include "src/mfi/lapack/stedc.fypp"
@@ -176,6 +177,8 @@
     ('?pttrf',  DEFAULT_TYPES, pttrf),        &
     ('?pttrs',  DEFAULT_TYPES, pttrs),        &
     ('?sysv',   DEFAULT_TYPES, sysv),        &
+    ('?sytrs',   REAL_TYPES, sytrs_hetrs),&
+    ('?hetrs',   COMPLEX_TYPES, sytrs_hetrs),&
     ('?stev',   REAL_TYPES,    stev),        &
     ('?steqr',   REAL_TYPES,    steqr),      &
     ('?stedc',   REAL_TYPES,    stedc),      &
