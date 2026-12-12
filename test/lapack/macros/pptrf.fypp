@@ -69,6 +69,36 @@ subroutine test_${f77 + suffix}$
         call assert(info0 == -1001, "invalid uplo not rejected by mfi_${f77}$")
     end block
 
+    ! n-derivation edges: n=1 and extra ap capacity
+    block
+        ${type(wp)}$ :: AP1(1), AP1_rf(1), AP_extra(NP+1)
+        integer :: info1, info1_rf
+        AP1 = 4.0_wp
+        AP1_rf = AP1
+        call ${f77}$('U', 1, AP1_rf, info1_rf)
+        call mfi_${f77}$(AP1, info=info1)
+        call assert(info1 == info1_rf .and. abs(AP1(1) - AP1_rf(1)) < sqrt(epsilon(1.0_wp)), &
+            "n=1 results differ for mfi_${f77}$")
+        AP_extra = -99.0_wp
+        AP_extra(1:NP) = AP
+        call mfi_${f77}$(AP_extra, info=info1)
+        call assert(info1 == 0 .and. abs(AP_extra(NP+1) - (-99.0_wp)) < sqrt(epsilon(1.0_wp)), &
+            "extra ap capacity mishandled by mfi_${f77}$")
+    end block
+
+    ! Non-PD input in the lower triangle
+    block
+        ${type(wp)}$ :: AP_n(NP), AP_n_rf(NP)
+        integer :: info_n, info_n_rf
+        AP_n = 0.0_wp
+        AP_n(1) = -1.0_wp
+        AP_n_rf = AP_n
+        call ${f77}$('L', N, AP_n_rf, info_n_rf)
+        call mfi_${f77}$(AP_n, uplo='L', info=info_n)
+        call assert(info_n == info_n_rf .and. info_n > 0, &
+            "non-PD packed matrix (lower) not reported by mfi_${f77}$")
+    end block
+
 #:if suffix
     call mfi_force_cpu()
 #:endif
