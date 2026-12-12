@@ -329,6 +329,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_geequ.html">mfi_geequ</a>, <a href="../interface/f77_geequ.html#proc-sgeequ">sgeequ</a>, <a href="../interface/f77_geequ.html#proc-dgeequ">dgeequ</a>, <a href="../interface/f77_geequ.html#proc-cgeequ">cgeequ</a>, <a href="../interface/f77_geequ.html#proc-zgeequ">zgeequ</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_geequb.html'>f77_geequb</a></td>
+                 <td><a href='../module/f77_lapack_geequb.html'>f77_lapack_geequb</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GEEQUB.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_geequb.html">mfi_geequb</a>, <a href="../interface/f77_geequb.html#proc-sgeequb">sgeequb</a>, <a href="../interface/f77_geequb.html#proc-dgeequb">dgeequb</a>, <a href="../interface/f77_geequb.html#proc-cgeequb">cgeequb</a>, <a href="../interface/f77_geequb.html#proc-zgeequb">zgeequb</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_geev.html'>f77_geev</a></td>
                  <td><a href='../module/f77_lapack_geev.html'>f77_lapack_geev</a></td>
                  <td>Interface</td>
@@ -1757,6 +1765,18 @@ ratio of the smallest to largest row/column scale and the largest
 element magnitude.</p><a href="../proc/mfi_cgeequ.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cgeequb.html'>mfi_cgeequb</a></td>
+                 <td><a href='../module/mfi_lapack_geequb.html'>mfi_lapack_geequb</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_geequb.html">f77_geequb</a>.
+See also: <a href="../interface/mfi_geequb.html">mfi_geequb</a>, <a href="../interface/f77_geequb.html">f77_geequb</a>.
+Computes row (<code>r</code>, length <code>m</code>) and column (<code>c</code>, length <code>n</code>) scaling
+factors to equilibrate a general matrix: <script type="math/tex"> A(i,j) </script> is scaled by
+<script type="math/tex"> 1/(r(i) c(j)) </script>. <code>rowcnd</code>, <code>colcnd</code> and <code>amax</code> (optional) report the
+ratio of the smallest to largest row/column scale and the largest
+element magnitude.</p><a href="../proc/mfi_cgeequb.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cgeev.html'>mfi_cgeev</a></td>
                  <td><a href='../module/mfi_lapack_geev.html'>mfi_lapack_geev</a></td>
                  <td>Subroutine</td>
@@ -2935,6 +2955,18 @@ ratio of the smallest to largest row/column scale and the largest
 element magnitude.</p><a href="../proc/mfi_dgeequ.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dgeequb.html'>mfi_dgeequb</a></td>
+                 <td><a href='../module/mfi_lapack_geequb.html'>mfi_lapack_geequb</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_geequb.html">f77_geequb</a>.
+See also: <a href="../interface/mfi_geequb.html">mfi_geequb</a>, <a href="../interface/f77_geequb.html">f77_geequb</a>.
+Computes row (<code>r</code>, length <code>m</code>) and column (<code>c</code>, length <code>n</code>) scaling
+factors to equilibrate a general matrix: <script type="math/tex"> A(i,j) </script> is scaled by
+<script type="math/tex"> 1/(r(i) c(j)) </script>. <code>rowcnd</code>, <code>colcnd</code> and <code>amax</code> (optional) report the
+ratio of the smallest to largest row/column scale and the largest
+element magnitude.</p><a href="../proc/mfi_dgeequb.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dgeev.html'>mfi_dgeev</a></td>
                  <td><a href='../module/mfi_lapack_geev.html'>mfi_lapack_geev</a></td>
                  <td>Subroutine</td>
@@ -4030,6 +4062,15 @@ See also:
 <a href="../interface/f77_geequ.html#proc-sgeequ">sgeequ</a>, <a href="../interface/f77_geequ.html#proc-dgeequ">dgeequ</a>, <a href="../interface/f77_geequ.html#proc-cgeequ">cgeequ</a>, <a href="../interface/f77_geequ.html#proc-zgeequ">zgeequ</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_geequb.html'>mfi_geequb</a></td>
+                 <td><a href='../module/mfi_lapack_geequb.html'>mfi_lapack_geequb</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GEEQUB.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_geequb.html#proc-sgeequb">sgeequb</a>, <a href="../interface/f77_geequb.html#proc-dgeequb">dgeequb</a>, <a href="../interface/f77_geequb.html#proc-cgeequb">cgeequb</a>, <a href="../interface/f77_geequb.html#proc-zgeequb">zgeequb</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_geev.html'>mfi_geev</a></td>
                  <td><a href='../module/mfi_lapack_geev.html'>mfi_lapack_geev</a></td>
                  <td>Interface</td>
@@ -5093,6 +5134,18 @@ factors to equilibrate a general matrix: <script type="math/tex"> A(i,j) </scrip
 <script type="math/tex"> 1/(r(i) c(j)) </script>. <code>rowcnd</code>, <code>colcnd</code> and <code>amax</code> (optional) report the
 ratio of the smallest to largest row/column scale and the largest
 element magnitude.</p><a href="../proc/mfi_sgeequ.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sgeequb.html'>mfi_sgeequb</a></td>
+                 <td><a href='../module/mfi_lapack_geequb.html'>mfi_lapack_geequb</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_geequb.html">f77_geequb</a>.
+See also: <a href="../interface/mfi_geequb.html">mfi_geequb</a>, <a href="../interface/f77_geequb.html">f77_geequb</a>.
+Computes row (<code>r</code>, length <code>m</code>) and column (<code>c</code>, length <code>n</code>) scaling
+factors to equilibrate a general matrix: <script type="math/tex"> A(i,j) </script> is scaled by
+<script type="math/tex"> 1/(r(i) c(j)) </script>. <code>rowcnd</code>, <code>colcnd</code> and <code>amax</code> (optional) report the
+ratio of the smallest to largest row/column scale and the largest
+element magnitude.</p><a href="../proc/mfi_sgeequb.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sgeev.html'>mfi_sgeev</a></td>
@@ -6661,6 +6714,18 @@ factors to equilibrate a general matrix: <script type="math/tex"> A(i,j) </scrip
 <script type="math/tex"> 1/(r(i) c(j)) </script>. <code>rowcnd</code>, <code>colcnd</code> and <code>amax</code> (optional) report the
 ratio of the smallest to largest row/column scale and the largest
 element magnitude.</p><a href="../proc/mfi_zgeequ.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zgeequb.html'>mfi_zgeequb</a></td>
+                 <td><a href='../module/mfi_lapack_geequb.html'>mfi_lapack_geequb</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_geequb.html">f77_geequb</a>.
+See also: <a href="../interface/mfi_geequb.html">mfi_geequb</a>, <a href="../interface/f77_geequb.html">f77_geequb</a>.
+Computes row (<code>r</code>, length <code>m</code>) and column (<code>c</code>, length <code>n</code>) scaling
+factors to equilibrate a general matrix: <script type="math/tex"> A(i,j) </script> is scaled by
+<script type="math/tex"> 1/(r(i) c(j)) </script>. <code>rowcnd</code>, <code>colcnd</code> and <code>amax</code> (optional) report the
+ratio of the smallest to largest row/column scale and the largest
+element magnitude.</p><a href="../proc/mfi_zgeequb.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zgeev.html'>mfi_zgeev</a></td>
