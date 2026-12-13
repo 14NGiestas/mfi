@@ -853,6 +853,14 @@ See also: <a href="../interface/mfi_iamin.html">mfi_iamin</a>, <a href="../inter
                  <td></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_larfg.html'>f77_larfg</a></td>
+                 <td><a href='../module/f77_lapack_larfg.html'>f77_lapack_larfg</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for LARFG.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_larfg.html">mfi_larfg</a>, <a href="../interface/f77_larfg.html#proc-slarfg">slarfg</a>, <a href="../interface/f77_larfg.html#proc-dlarfg">dlarfg</a>, <a href="../interface/f77_larfg.html#proc-clarfg">clarfg</a>, <a href="../interface/f77_larfg.html#proc-zlarfg">zlarfg</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_lartg.html'>f77_lartg</a></td>
                  <td><a href='../module/f77_lapack_lartg.html'>f77_lapack_lartg</a></td>
                  <td>Interface</td>
@@ -2331,6 +2339,18 @@ matrix in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code
 it, as in LAPACK95).</p><a href="../proc/mfi_chptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_clarfg.html'>mfi_clarfg</a></td>
+                 <td><a href='../module/mfi_lapack_larfg.html'>mfi_lapack_larfg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_larfg.html">f77_larfg</a>.
+See also: <a href="../interface/mfi_larfg.html">mfi_larfg</a>, <a href="../interface/f77_larfg.html">f77_larfg</a>.
+Generates the elementary Householder reflector
+<script type="math/tex"> H = I - \tau (1, v)^T (1, v) </script> ( <script type="math/tex"> (1, v)^H </script> for complex types)
+such that <script type="math/tex"> H (\alpha, x)^T = (\beta, 0)^T </script> for real types and
+<script type="math/tex"> H^H (\alpha, x)^T = (\beta, 0)^T </script> for complex ones. <code>alpha</code> and <code>x</code>
+are overwritten and <code>tau</code> receives the reflector scalar.</p><a href="../proc/mfi_clarfg.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_clartg.html'>mfi_clartg</a></td>
                  <td><a href='../module/mfi_lapack_lartg.html'>mfi_lapack_lartg</a></td>
                  <td>Subroutine</td>
@@ -3383,6 +3403,18 @@ complex types) using the factors from <a href="../interface/mfi_gttrf.html">mfi_
                  <td>Function</td>
                  <td><p>Modern interface for <a>f77_lamch</a>.
 See also: <a href="../interface/mfi_lamch.html">mfi_lamch</a>, <a>f77_lamch</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dlarfg.html'>mfi_dlarfg</a></td>
+                 <td><a href='../module/mfi_lapack_larfg.html'>mfi_lapack_larfg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_larfg.html">f77_larfg</a>.
+See also: <a href="../interface/mfi_larfg.html">mfi_larfg</a>, <a href="../interface/f77_larfg.html">f77_larfg</a>.
+Generates the elementary Householder reflector
+<script type="math/tex"> H = I - \tau (1, v)^T (1, v) </script> ( <script type="math/tex"> (1, v)^H </script> for complex types)
+such that <script type="math/tex"> H (\alpha, x)^T = (\beta, 0)^T </script> for real types and
+<script type="math/tex"> H^H (\alpha, x)^T = (\beta, 0)^T </script> for complex ones. <code>alpha</code> and <code>x</code>
+are overwritten and <code>tau</code> receives the reflector scalar.</p><a href="../proc/mfi_dlarfg.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dlartg.html'>mfi_dlartg</a></td>
@@ -4866,6 +4898,15 @@ See also:
 <a>f77_lamch</a>, <a>f77_lamch</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_larfg.html'>mfi_larfg</a></td>
+                 <td><a href='../module/mfi_lapack_larfg.html'>mfi_lapack_larfg</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for LARFG.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_larfg.html#proc-slarfg">slarfg</a>, <a href="../interface/f77_larfg.html#proc-dlarfg">dlarfg</a>, <a href="../interface/f77_larfg.html#proc-clarfg">clarfg</a>, <a href="../interface/f77_larfg.html#proc-zlarfg">zlarfg</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_lartg.html'>mfi_lartg</a></td>
                  <td><a href='../module/mfi_lapack_lartg.html'>mfi_lapack_lartg</a></td>
                  <td>Interface</td>
@@ -5680,6 +5721,18 @@ complex types) using the factors from <a href="../interface/mfi_gttrf.html">mfi_
                  <td>Function</td>
                  <td><p>Modern interface for <a>f77_lamch</a>.
 See also: <a href="../interface/mfi_lamch.html">mfi_lamch</a>, <a>f77_lamch</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_slarfg.html'>mfi_slarfg</a></td>
+                 <td><a href='../module/mfi_lapack_larfg.html'>mfi_lapack_larfg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_larfg.html">f77_larfg</a>.
+See also: <a href="../interface/mfi_larfg.html">mfi_larfg</a>, <a href="../interface/f77_larfg.html">f77_larfg</a>.
+Generates the elementary Householder reflector
+<script type="math/tex"> H = I - \tau (1, v)^T (1, v) </script> ( <script type="math/tex"> (1, v)^H </script> for complex types)
+such that <script type="math/tex"> H (\alpha, x)^T = (\beta, 0)^T </script> for real types and
+<script type="math/tex"> H^H (\alpha, x)^T = (\beta, 0)^T </script> for complex ones. <code>alpha</code> and <code>x</code>
+are overwritten and <code>tau</code> receives the reflector scalar.</p><a href="../proc/mfi_slarfg.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_slartg.html'>mfi_slartg</a></td>
@@ -7520,6 +7573,18 @@ See also: <a href="../interface/mfi_hptrf.html">mfi_hptrf</a>, <a href="../inter
 Computes the Bunch-Kaufman factorization of a Hermitian indefinite
 matrix in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code>n</code> is derived from
 it, as in LAPACK95).</p><a href="../proc/mfi_zhptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zlarfg.html'>mfi_zlarfg</a></td>
+                 <td><a href='../module/mfi_lapack_larfg.html'>mfi_lapack_larfg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_larfg.html">f77_larfg</a>.
+See also: <a href="../interface/mfi_larfg.html">mfi_larfg</a>, <a href="../interface/f77_larfg.html">f77_larfg</a>.
+Generates the elementary Householder reflector
+<script type="math/tex"> H = I - \tau (1, v)^T (1, v) </script> ( <script type="math/tex"> (1, v)^H </script> for complex types)
+such that <script type="math/tex"> H (\alpha, x)^T = (\beta, 0)^T </script> for real types and
+<script type="math/tex"> H^H (\alpha, x)^T = (\beta, 0)^T </script> for complex ones. <code>alpha</code> and <code>x</code>
+are overwritten and <code>tau</code> receives the reflector scalar.</p><a href="../proc/mfi_zlarfg.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zlartg.html'>mfi_zlartg</a></td>
