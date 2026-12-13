@@ -18,6 +18,7 @@ module f77_lapack
     use f77_lapack_hegv
     use f77_lapack_sygv
     use f77_lapack_heevd
+    use f77_lapack_syevd
     use f77_lapack_geev
     use f77_lapack_gehrd
     use f77_lapack_gebal

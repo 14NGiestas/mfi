@@ -34,6 +34,9 @@ pure subroutine mfi_cheevd(a, w, jobz, uplo, info)
     real(REAL32) :: s_rwork(1)
     integer       :: s_iwork(1)
     integer :: n, lda, lwork, lrwork, liwork, allocation_status, deallocation_status
+    work => null()
+    rwork => null()
+    iwork => null()
     if (present(jobz)) then
         local_jobz = jobz
     else
@@ -46,6 +49,10 @@ pure subroutine mfi_cheevd(a, w, jobz, uplo, info)
     end if
     lda = max(1,size(a,1))
     n   = size(a,2)
+    if (size(w) < n .or. size(a,1) < n) then
+        local_info = -1001
+        goto 404
+    end if
     allocation_status = 0
     lwork  = -1
     lrwork = -1
@@ -62,16 +69,18 @@ pure subroutine mfi_cheevd(a, w, jobz, uplo, info)
 
     if (allocation_status == 0) then
         allocate(rwork(lrwork), stat=allocation_status)
-        allocate(work(lwork),   stat=allocation_status)
+        if (allocation_status == 0) allocate(work(lwork), stat=allocation_status)
+    end if
+    if (allocation_status == 0) then
         call f77_heevd(local_jobz,local_uplo,n,a,lda,w, &
                       work,lwork,rwork,lrwork,iwork,liwork,local_info)
     else
         local_info = -1000
     end if
-    deallocate(iwork, stat=deallocation_status)
-    deallocate(rwork, stat=deallocation_status)
-    deallocate(work,  stat=deallocation_status)
-404 continue
+ 404 continue
+    if (associated(iwork)) deallocate(iwork, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (associated(work))  deallocate(work,  stat=deallocation_status)
     if (present(info)) then
         info = local_info
     else if (local_info <= -1000) then
@@ -97,6 +106,9 @@ pure subroutine mfi_zheevd(a, w, jobz, uplo, info)
     real(REAL64) :: s_rwork(1)
     integer       :: s_iwork(1)
     integer :: n, lda, lwork, lrwork, liwork, allocation_status, deallocation_status
+    work => null()
+    rwork => null()
+    iwork => null()
     if (present(jobz)) then
         local_jobz = jobz
     else
@@ -109,6 +121,10 @@ pure subroutine mfi_zheevd(a, w, jobz, uplo, info)
     end if
     lda = max(1,size(a,1))
     n   = size(a,2)
+    if (size(w) < n .or. size(a,1) < n) then
+        local_info = -1001
+        goto 404
+    end if
     allocation_status = 0
     lwork  = -1
     lrwork = -1
@@ -125,16 +141,18 @@ pure subroutine mfi_zheevd(a, w, jobz, uplo, info)
 
     if (allocation_status == 0) then
         allocate(rwork(lrwork), stat=allocation_status)
-        allocate(work(lwork),   stat=allocation_status)
+        if (allocation_status == 0) allocate(work(lwork), stat=allocation_status)
+    end if
+    if (allocation_status == 0) then
         call f77_heevd(local_jobz,local_uplo,n,a,lda,w, &
                       work,lwork,rwork,lrwork,iwork,liwork,local_info)
     else
         local_info = -1000
     end if
-    deallocate(iwork, stat=deallocation_status)
-    deallocate(rwork, stat=deallocation_status)
-    deallocate(work,  stat=deallocation_status)
-404 continue
+ 404 continue
+    if (associated(iwork)) deallocate(iwork, stat=deallocation_status)
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+    if (associated(work))  deallocate(work,  stat=deallocation_status)
     if (present(info)) then
         info = local_info
     else if (local_info <= -1000) then

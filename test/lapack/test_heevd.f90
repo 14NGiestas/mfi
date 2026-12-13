@@ -106,7 +106,7 @@ subroutine test_cheevd
     integer, allocatable :: iwork(:)
     integer :: lwork, lrwork, liwork
 
-    ! Create a Hermitian matrix for testing
+    ! Create a symmetric/Hermitian matrix for testing
     A = reshape([3.0_wp, 1.0_wp, 1.0_wp, &
                  1.0_wp, 3.0_wp, 1.0_wp, &
                  1.0_wp, 1.0_wp, 3.0_wp], [N,N])
@@ -125,7 +125,8 @@ subroutine test_cheevd
         lwork = int(real(work(1), wp))  ! Get workspace size
         lrwork = int(rwork(1))
         liwork = iwork(1)
-        deallocate(work, rwork, iwork)
+        deallocate(work, iwork)
+        deallocate(rwork)
         allocate(work(max(1, lwork)))
         allocate(rwork(max(1, lrwork)))
         allocate(iwork(max(1, liwork)))
@@ -136,10 +137,12 @@ subroutine test_cheevd
         A_rf = A_in
         W_rf = W
         info_rf = info
-        deallocate(work, rwork, iwork)
+        deallocate(work, iwork)
+        deallocate(rwork)
     else
-        ! If workspace query failed, skip this test
-        deallocate(work, rwork, iwork)
+        deallocate(work, iwork)
+        deallocate(rwork)
+        call assert(.false., "workspace query failed for cheevd")
         return
     end if
 
@@ -156,6 +159,45 @@ subroutine test_cheevd
     call mfi_heevd(A_in, W_mfi, info=info_mfi)
     call assert(info_mfi == info_rf, "different info results for mfi_heevd")
     call assert(maxval(abs(W_mfi - W_rf)) < 2.0 * sqrt(epsilon(1.0_REAL32)), 'mfi_heevd:W' // ": mismatch")
+
+    ! Eigenvectors: A is overwritten with orthonormal eigenvectors
+    block
+        complex(REAL32) :: A_v(N,N)
+        real(REAL32) :: W_v(N), ident(N,N)
+        integer :: info_v, k
+        A_v = A
+        W_v = 0.0_wp
+        call mfi_cheevd(A_v, W_v, jobz='V', info=info_v)
+        call assert(info_v == 0, "jobz='V' failed for mfi_cheevd")
+    call assert(maxval(abs(W_v - W_rf)) < 2.0 * sqrt(epsilon(1.0_REAL32)), 'mfi_cheevd:W (jobz=V)' // ": mismatch")
+        ident = 0.0_wp
+        do k = 1, N
+            ident(k,k) = 1.0_wp
+        end do
+        call assert(all(abs(matmul(conjg(transpose(A_v)), A_v) - ident) < sqrt(epsilon(1.0_wp))), &
+                    "eigenvectors are not orthonormal for mfi_cheevd")
+    end block
+
+    ! Lower triangle gives the same eigenvalues
+    block
+        real(REAL32) :: W_l(N)
+        integer :: info_l
+        A_in = A
+        W_l = 0.0_wp
+        call mfi_cheevd(A_in, W_l, uplo='L', info=info_l)
+        call assert(info_l == 0, "uplo='L' failed for mfi_cheevd")
+    call assert(maxval(abs(W_l - W_rf)) < 2.0 * sqrt(epsilon(1.0_REAL32)), 'mfi_cheevd:W (uplo=L)' // ": mismatch")
+    end block
+
+    ! Short W must be rejected
+    block
+        real(REAL32) :: W_short(1)
+        integer :: info_s
+        A_in = A
+        W_short = 0.0_wp
+        call mfi_cheevd(A_in, W_short, info=info_s)
+        call assert(info_s == -1001, "short w not rejected by mfi_cheevd")
+    end block
 
 end subroutine
 subroutine test_zheevd
@@ -174,7 +216,7 @@ subroutine test_zheevd
     integer, allocatable :: iwork(:)
     integer :: lwork, lrwork, liwork
 
-    ! Create a Hermitian matrix for testing
+    ! Create a symmetric/Hermitian matrix for testing
     A = reshape([3.0_wp, 1.0_wp, 1.0_wp, &
                  1.0_wp, 3.0_wp, 1.0_wp, &
                  1.0_wp, 1.0_wp, 3.0_wp], [N,N])
@@ -193,7 +235,8 @@ subroutine test_zheevd
         lwork = int(real(work(1), wp))  ! Get workspace size
         lrwork = int(rwork(1))
         liwork = iwork(1)
-        deallocate(work, rwork, iwork)
+        deallocate(work, iwork)
+        deallocate(rwork)
         allocate(work(max(1, lwork)))
         allocate(rwork(max(1, lrwork)))
         allocate(iwork(max(1, liwork)))
@@ -204,10 +247,12 @@ subroutine test_zheevd
         A_rf = A_in
         W_rf = W
         info_rf = info
-        deallocate(work, rwork, iwork)
+        deallocate(work, iwork)
+        deallocate(rwork)
     else
-        ! If workspace query failed, skip this test
-        deallocate(work, rwork, iwork)
+        deallocate(work, iwork)
+        deallocate(rwork)
+        call assert(.false., "workspace query failed for zheevd")
         return
     end if
 
@@ -224,6 +269,45 @@ subroutine test_zheevd
     call mfi_heevd(A_in, W_mfi, info=info_mfi)
     call assert(info_mfi == info_rf, "different info results for mfi_heevd")
     call assert(maxval(abs(W_mfi - W_rf)) < 2.0 * sqrt(epsilon(1.0_REAL64)), 'mfi_heevd:W' // ": mismatch")
+
+    ! Eigenvectors: A is overwritten with orthonormal eigenvectors
+    block
+        complex(REAL64) :: A_v(N,N)
+        real(REAL64) :: W_v(N), ident(N,N)
+        integer :: info_v, k
+        A_v = A
+        W_v = 0.0_wp
+        call mfi_zheevd(A_v, W_v, jobz='V', info=info_v)
+        call assert(info_v == 0, "jobz='V' failed for mfi_zheevd")
+    call assert(maxval(abs(W_v - W_rf)) < 2.0 * sqrt(epsilon(1.0_REAL64)), 'mfi_zheevd:W (jobz=V)' // ": mismatch")
+        ident = 0.0_wp
+        do k = 1, N
+            ident(k,k) = 1.0_wp
+        end do
+        call assert(all(abs(matmul(conjg(transpose(A_v)), A_v) - ident) < sqrt(epsilon(1.0_wp))), &
+                    "eigenvectors are not orthonormal for mfi_zheevd")
+    end block
+
+    ! Lower triangle gives the same eigenvalues
+    block
+        real(REAL64) :: W_l(N)
+        integer :: info_l
+        A_in = A
+        W_l = 0.0_wp
+        call mfi_zheevd(A_in, W_l, uplo='L', info=info_l)
+        call assert(info_l == 0, "uplo='L' failed for mfi_zheevd")
+    call assert(maxval(abs(W_l - W_rf)) < 2.0 * sqrt(epsilon(1.0_REAL64)), 'mfi_zheevd:W (uplo=L)' // ": mismatch")
+    end block
+
+    ! Short W must be rejected
+    block
+        real(REAL64) :: W_short(1)
+        integer :: info_s
+        A_in = A
+        W_short = 0.0_wp
+        call mfi_zheevd(A_in, W_short, info=info_s)
+        call assert(info_s == -1001, "short w not rejected by mfi_zheevd")
+    end block
 
 end subroutine
 
