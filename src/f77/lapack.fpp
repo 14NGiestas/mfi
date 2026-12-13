@@ -134,6 +134,7 @@
     ('?pocon',  DEFAULT_TYPES, pocon),             &
     ('?heevx',  COMPLEX_TYPES, heevx),             &
     ('?heevr',  COMPLEX_TYPES, heevr),             &
+    ('?syevr',  REAL_TYPES, heevr),                &
     ('?gels',   DEFAULT_TYPES, gels_gelst_getsls), &
     ('?gelst',  DEFAULT_TYPES, gels_gelst_getsls), &
     ('?getsls', DEFAULT_TYPES, gels_gelst_getsls), &

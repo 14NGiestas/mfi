@@ -1,7 +1,12 @@
 #:def heevr(NAME,pfxs)
 #:set wp=pfxs[0]
+#:if wp in ['c','z']
 pure subroutine ${NAME}$(jobz,range,uplo,n,a,lda,vl,vu,il,iu,abstol,m,w,z,ldz,&
                          isuppz,work,lwork,rwork,lrwork,iwork,liwork,info)
+#:else
+pure subroutine ${NAME}$(jobz,range,uplo,n,a,lda,vl,vu,il,iu,abstol,m,w,z,ldz,&
+                         isuppz,work,lwork,iwork,liwork,info)
+#:endif
     import :: ${kind(wp)}$
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$,      inout, a(lda,*), z(ldz, *))
@@ -9,10 +14,16 @@ pure subroutine ${NAME}$(jobz,range,uplo,n,a,lda,vl,vu,il,iu,abstol,m,w,z,ldz,&
 @:args(integer,       out,   info)
 @:args(character,     in,    jobz, uplo, range)
 @:args(${real(wp)}$, in,    vl, vu, abstol)
+#:if wp in ['c','z']
 @:args(integer,       in,    n, m, lda, ldz, il, iu, lwork, lrwork, liwork)
+#:else
+@:args(integer,       in,    n, m, lda, ldz, il, iu, lwork, liwork)
+#:endif
 @:args(integer,       in,    isuppz(*))
 @:args(${type(wp)}$,      inout, work(*))
+#:if wp in ['c','z']
 @:args(${real(wp)}$, inout, rwork(*))
+#:endif
 @:args(integer,       inout, iwork(*))
 end subroutine
 #:enddef
