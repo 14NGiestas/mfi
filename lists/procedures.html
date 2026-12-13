@@ -785,6 +785,14 @@ Supports c, z.
 See also: <a href="../interface/mfi_hpev.html">mfi_hpev</a>, <a href="../interface/f77_hpev.html#proc-chpev">chpev</a>, <a href="../interface/f77_hpev.html#proc-zhpev">zhpev</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_hpgv.html'>f77_hpgv</a></td>
+                 <td><a href='../module/f77_lapack_hpgv.html'>f77_lapack_hpgv</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for HPGV.
+Supports c, z.
+See also: <a href="../interface/mfi_hpgv.html">mfi_hpgv</a>, <a href="../interface/f77_hpgv.html#proc-chpgv">chpgv</a>, <a href="../interface/f77_hpgv.html#proc-zhpgv">zhpgv</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_hpmv.html'>f77_hpmv</a></td>
                  <td><a href='../module/f77_blas_hpmv.html'>f77_blas_hpmv</a></td>
                  <td>Interface</td>
@@ -1243,6 +1251,14 @@ See also: <a href="../interface/mfi_spcon.html">mfi_spcon</a>, <a href="../inter
                  <td><p>Generic old style interface for SPEV.
 Supports s, d.
 See also: <a href="../interface/mfi_spev.html">mfi_spev</a>, <a href="../interface/f77_spev.html#proc-sspev">sspev</a>, <a href="../interface/f77_spev.html#proc-dspev">dspev</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_spgv.html'>f77_spgv</a></td>
+                 <td><a href='../module/f77_lapack_spgv.html'>f77_lapack_spgv</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for SPGV.
+Supports s, d.
+See also: <a href="../interface/mfi_spgv.html">mfi_spgv</a>, <a href="../interface/f77_spgv.html#proc-sspgv">sspgv</a>, <a href="../interface/f77_spgv.html#proc-dspgv">dspgv</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_spmv.html'>f77_spmv</a></td>
@@ -2329,6 +2345,17 @@ See also: <a href="../interface/mfi_hpev.html">mfi_hpev</a>, <a href="../interfa
 Computes all eigenvalues and, optionally, eigenvectors of a
 symmetric/Hermitian matrix in packed storage. The problem size is
 taken from the size of W.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_chpgv.html'>mfi_chpgv</a></td>
+                 <td><a href='../module/mfi_lapack_hpgv.html'>mfi_lapack_hpgv</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hpgv.html">f77_hpgv</a>.
+See also: <a href="../interface/mfi_hpgv.html">mfi_hpgv</a>, <a href="../interface/f77_hpgv.html">f77_hpgv</a>.
+Computes eigenvalues and, optionally, eigenvectors of the generalized
+symmetric/Hermitian definite eigenproblem <script type="math/tex"> A x = \lambda B x </script>
+(<code>itype=1</code>, the default; <code>2</code> and <code>3</code> for <script type="math/tex"> A B x = \lambda x </script> and
+<script type="math/tex"> B A x = \lambda x </script>) with both matrices in packed storage.</p><a href="../proc/mfi_chpgv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_chpmv.html'>mfi_chpmv</a></td>
@@ -3918,6 +3945,17 @@ symmetric/Hermitian matrix in packed storage. The problem size is
 taken from the size of W.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dspgv.html'>mfi_dspgv</a></td>
+                 <td><a href='../module/mfi_lapack_spgv.html'>mfi_lapack_spgv</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_spgv.html">f77_spgv</a>.
+See also: <a href="../interface/mfi_spgv.html">mfi_spgv</a>, <a href="../interface/f77_spgv.html">f77_spgv</a>.
+Computes eigenvalues and, optionally, eigenvectors of the generalized
+symmetric/Hermitian definite eigenproblem <script type="math/tex"> A x = \lambda B x </script>
+(<code>itype=1</code>, the default; <code>2</code> and <code>3</code> for <script type="math/tex"> A B x = \lambda x </script> and
+<script type="math/tex"> B A x = \lambda x </script>) with both matrices in packed storage.</p><a href="../proc/mfi_dspgv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dspmv.html'>mfi_dspmv</a></td>
                  <td><a href='../module/mfi_blas_spmv.html'>mfi_blas_spmv</a></td>
                  <td>Subroutine</td>
@@ -4859,6 +4897,15 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_hpev.html#proc-chpev">chpev</a>, <a href="../interface/f77_hpev.html#proc-zhpev">zhpev</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_hpgv.html'>mfi_hpgv</a></td>
+                 <td><a href='../module/mfi_lapack_hpgv.html'>mfi_lapack_hpgv</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for HPGV.
+Supports c, z.
+See also:
+<a href="../interface/f77_hpgv.html#proc-chpgv">chpgv</a>, <a href="../interface/f77_hpgv.html#proc-zhpgv">zhpgv</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_hpmv.html'>mfi_hpmv</a></td>
@@ -6078,6 +6125,15 @@ See also:
 <a href="../interface/f77_spev.html#proc-sspev">sspev</a>, <a href="../interface/f77_spev.html#proc-dspev">dspev</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_spgv.html'>mfi_spgv</a></td>
+                 <td><a href='../module/mfi_lapack_spgv.html'>mfi_lapack_spgv</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for SPGV.
+Supports s, d.
+See also:
+<a href="../interface/f77_spgv.html#proc-sspgv">sspgv</a>, <a href="../interface/f77_spgv.html#proc-dspgv">dspgv</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_spmv.html'>mfi_spmv</a></td>
                  <td><a href='../module/mfi_blas_spmv.html'>mfi_blas_spmv</a></td>
                  <td>Interface</td>
@@ -6334,6 +6390,17 @@ See also: <a href="../interface/mfi_spev.html">mfi_spev</a>, <a href="../interfa
 Computes all eigenvalues and, optionally, eigenvectors of a
 symmetric/Hermitian matrix in packed storage. The problem size is
 taken from the size of W.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sspgv.html'>mfi_sspgv</a></td>
+                 <td><a href='../module/mfi_lapack_spgv.html'>mfi_lapack_spgv</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_spgv.html">f77_spgv</a>.
+See also: <a href="../interface/mfi_spgv.html">mfi_spgv</a>, <a href="../interface/f77_spgv.html">f77_spgv</a>.
+Computes eigenvalues and, optionally, eigenvectors of the generalized
+symmetric/Hermitian definite eigenproblem <script type="math/tex"> A x = \lambda B x </script>
+(<code>itype=1</code>, the default; <code>2</code> and <code>3</code> for <script type="math/tex"> A B x = \lambda x </script> and
+<script type="math/tex"> B A x = \lambda x </script>) with both matrices in packed storage.</p><a href="../proc/mfi_sspgv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sspmv.html'>mfi_sspmv</a></td>
@@ -7697,6 +7764,17 @@ See also: <a href="../interface/mfi_hpev.html">mfi_hpev</a>, <a href="../interfa
 Computes all eigenvalues and, optionally, eigenvectors of a
 symmetric/Hermitian matrix in packed storage. The problem size is
 taken from the size of W.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zhpgv.html'>mfi_zhpgv</a></td>
+                 <td><a href='../module/mfi_lapack_hpgv.html'>mfi_lapack_hpgv</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hpgv.html">f77_hpgv</a>.
+See also: <a href="../interface/mfi_hpgv.html">mfi_hpgv</a>, <a href="../interface/f77_hpgv.html">f77_hpgv</a>.
+Computes eigenvalues and, optionally, eigenvectors of the generalized
+symmetric/Hermitian definite eigenproblem <script type="math/tex"> A x = \lambda B x </script>
+(<code>itype=1</code>, the default; <code>2</code> and <code>3</code> for <script type="math/tex"> A B x = \lambda x </script> and
+<script type="math/tex"> B A x = \lambda x </script>) with both matrices in packed storage.</p><a href="../proc/mfi_zhpgv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zhpmv.html'>mfi_zhpmv</a></td>
