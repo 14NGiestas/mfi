@@ -1,0 +1,57 @@
+#:def trsyl(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Solves the triangular Sylvester equation
+!> \( A X + \mathrm{isgn} \, X B = \alpha C \), where `a` and `b` are
+!> quasi-triangular (real) or triangular (complex) and `isgn` (`+1`
+!> default) selects `+1` or `-1`.
+!>
+!> `trana`/`tranb` (`'N'` default) may be `'T'`/`'C'` (real; `'C'` is
+!> treated as a transpose) or `'C'` (complex conjugate transpose).
+!> `c` (`m x n`) is overwritten with the solution scaled by `scale`
+!> (`<= 1`, returned when requested); `info` is 1 if the equation is
+!> (nearly) singular.
+!>
+!> MFI's own error is `-1001` (invalid selector/`isgn` or `a`/`b` too
+!> small).
+pure subroutine ${MFI_NAME}$(a, b, c, trana, tranb, isgn, scale, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, in, a(:,:), b(:,:))
+@:args(${type(wp)}$, inout, c(:,:))
+@:optional(character, in, trana, tranb)
+@:optional(integer, in, isgn)
+@:optional(${real(wp)}$, out, scale)
+@:optional(integer, out, info)
+    integer :: m, n, lda, ldb, ldc, l_isgn
+    m = size(c,1)
+    n = size(c,2)
+    lda = max(1,size(a,1))
+    ldb = max(1,size(b,1))
+    ldc = max(1,size(c,1))
+    local_scale = 1.0_wp
+    if (present(isgn)) then
+        l_isgn = isgn
+    else
+        l_isgn = 1
+    end if
+@:defaults(trana='N', tranb='N')
+#:if wp in ['c','z']
+    if (index('NnCc', local_trana) == 0 .or. index('NnCc', local_tranb) == 0 .or. &
+        (l_isgn /= 1 .and. l_isgn /= -1)) then
+#:else
+    if (index('NnTtCc', local_trana) == 0 .or. index('NnTtCc', local_tranb) == 0 .or. &
+        (l_isgn /= 1 .and. l_isgn /= -1)) then
+#:endif
+        local_info = -1001
+    else if (size(a,1) < m .or. size(a,2) < m .or. size(b,1) < n .or. size(b,2) < n) then
+        local_info = -1001
+    else
+        call ${F77_NAME}$(local_trana, local_tranb, l_isgn, m, n, a, lda, b, ldb, c, ldc, local_scale, local_info)
+    end if
+    if (present(scale)) scale = local_scale
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef
