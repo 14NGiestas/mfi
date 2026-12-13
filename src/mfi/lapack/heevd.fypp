@@ -29,6 +29,10 @@ pure subroutine ${MFI_NAME}$(a, w, jobz, uplo, info)
 @:defaults(jobz='N', uplo='U')
     lda = max(1,size(a,1))
     n   = size(a,2)
+    if (size(w) < n .or. size(a,1) < n) then
+        local_info = -1001
+        goto 404
+    end if
     allocation_status = 0
     lwork  = -1
 #:if wp in ['c','z']
@@ -56,7 +60,9 @@ pure subroutine ${MFI_NAME}$(a, w, jobz, uplo, info)
 #:if wp in ['c','z']
         allocate(rwork(lrwork), stat=allocation_status)
 #:endif
-        allocate(work(lwork),   stat=allocation_status)
+        if (allocation_status == 0) allocate(work(lwork), stat=allocation_status)
+    end if
+    if (allocation_status == 0) then
 #:if wp in ['c','z']
         call ${F77_NAME}$(local_jobz,local_uplo,n,a,lda,w, &
                       work,lwork,rwork,lrwork,iwork,liwork,local_info)
