@@ -91,6 +91,7 @@
     ('?gelqf',  DEFAULT_TYPES, geqrf_gerqf), &
     ('?geqlf',  DEFAULT_TYPES, geqrf_gerqf), &
     ('?geqrf',  DEFAULT_TYPES, geqrf_gerqf), &
+    ('?geqrfp', DEFAULT_TYPES, geqrf_gerqf), &
     ('?tzrzf',  DEFAULT_TYPES, geqrf_gerqf), &
     ('?gerqf',  DEFAULT_TYPES, geqrf_gerqf), &
     ('?getrf',  DEFAULT_TYPES, getrf),       &
