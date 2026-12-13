@@ -55,17 +55,29 @@ subroutine test_${f77 + suffix}$
     call assert(info_mfi == info_rf .and. all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "diag='U' results differ for ${mfi}$")
 
-    ! A zero diagonal reports info > 0 like the reference
+    ! A singular RFP matrix (zero diagonal packed entry) reports info > 0
     block
-        ${type(wp)}$ :: A_z(NT), A_z_rf(NT)
-        integer :: info_z, info_z_rf
-        A_z = A
-        A_z(1) = 0.0_wp
+        ${type(wp)}$ :: Pk0(NT), A_z(NT), A_z_rf(NT)
+        integer :: info_z, info_z_rf, kk0, jj0, ii0
+        Pk0 = 0.0_wp
+        kk0 = 1
+        do jj0 = 1, N
+            do ii0 = 1, jj0
+                if (ii0 == jj0 .and. jj0 == 2) then
+                    Pk0(kk0) = 0.0_wp
+                else
+                    Pk0(kk0) = real(ii0 + jj0 + 1, wp)
+                end if
+                kk0 = kk0 + 1
+            end do
+        end do
+        A_z = 0.0_wp
+        call f77_tpttf('N', 'U', N, Pk0, A_z, info_z_rf)
+        call assert(info_z_rf == 0, "f77 tpttf failed")
         A_z_rf = A_z
         call ${f77}$('N', 'U', 'N', N, A_z_rf, info_z_rf)
+        call assert(info_z_rf > 0, "reference did not flag the singular matrix")
         call mfi_${f77}$(A_z, info=info_z)
-        ! ?tftri may or may not flag the modified entry as singular;
-        ! require agreement with the reference.
         call assert(info_z == info_z_rf, &
             "singular-input info differs for mfi_${f77}$")
     end block
