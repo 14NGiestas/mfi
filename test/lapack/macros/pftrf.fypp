@@ -1,0 +1,99 @@
+#:def pftrf(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${wp}$pptrf
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NT = N*(N+1)/2
+    ${type(wp)}$ :: A(NT), A_rf(NT), A_mfi(NT), M(N,N), AP(NT)
+    integer :: info_rf, info_mfi, i, j
+
+    interface
+        pure subroutine ${wp}$tpttf(transr, uplo, n, ap, a, info)
+            import :: ${kind(wp)}$
+            character, intent(in) :: transr, uplo
+            integer, intent(in) :: n
+            ${type(wp)}$, intent(in) :: ap(*)
+            ${type(wp)}$, intent(out) :: a(*)
+            integer, intent(out) :: info
+        end subroutine
+    end interface
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Build a valid RFP array: SPD matrix -> packed Cholesky -> RFP
+    do j = 1, N
+        do i = 1, N
+            M(i,j) = 1.0_wp/(i+j)
+        end do
+        M(j,j) = M(j,j) + real(N, wp)
+    end do
+    M = matmul(transpose(M), M)
+    AP = 0.0_wp
+    do j = 1, N
+        do i = 1, j
+            AP(i + (j-1)*j/2) = M(i,j)
+        end do
+    end do
+    call ${wp}$pptrf('U', N, AP, info_rf)
+    call assert(info_rf == 0, "f77 ${wp}$pptrf failed")
+    A = 0.0_wp
+    call ${wp}$tpttf('N', 'U', N, AP, A, info_rf)
+    call assert(info_rf == 0, "f77 ${wp}$tpttf failed")
+
+    A_rf = A
+    call ${f77}$('N', 'U', N, A_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    A_mfi = A
+    call mfi_${f77}$(A_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Lower triangle via the generic
+    A_rf = A
+    call ${f77}$('N', 'L', N, A_rf, info_rf)
+    A_mfi = A
+    call ${mfi}$(A_mfi, uplo='L', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "uplo='L' results differ for ${mfi}$")
+
+    ! Transposed storage
+    A_rf = A
+    call ${f77}$('T', 'U', N, A_rf, info_rf)
+    A_mfi = A
+    call mfi_${f77}$(A_mfi, transr='T', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "transr='T' results differ for mfi_${f77}$")
+
+    ! Non-PD input reports info > 0 like the reference
+    block
+        ${type(wp)}$ :: A_neg(1), A_neg_rf(1)
+        integer :: info_n, info_n_rf
+        A_neg = -1.0_wp
+        A_neg_rf = A_neg
+        call ${f77}$('N', 'U', 1, A_neg_rf, info_n_rf)
+        call assert(info_n_rf > 0, "reference did not flag a negative 1x1")
+        call mfi_${f77}$(A_neg, info=info_n)
+        call assert(info_n == info_n_rf, &
+            "non-PD input not reported by mfi_${f77}$")
+    end block
+
+    ! Invalid transr and n=0
+    call mfi_${f77}$(A_mfi, transr='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid transr not rejected by mfi_${f77}$")
+    block
+        ${type(wp)}$ :: A0(0)
+        integer :: info0
+        call mfi_${f77}$(A0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

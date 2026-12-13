@@ -161,6 +161,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | pstrf | Cholesky factorization with pivoting |
 | :+1: | ptsv  | Solve tridiagonal system (positive definite) |
 | :+1: | pttrf | Cholesky factorization (tridiagonal) |
+| :+1: | pftrf | Cholesky factorization (RFP) |
 | :+1: | pttrs | Solve with tridiagonal Cholesky-factored matrix |
 | :+1: | hetrd | Tridiagonal reduction (Hermitian) |
 | :+1: | sytrd | Tridiagonal reduction (symmetric) |
