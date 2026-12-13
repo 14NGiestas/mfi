@@ -21,6 +21,7 @@
 #:include "src/f77/lapack/hetrf.fypp"
 #:include "src/f77/lapack/gesvd.fypp"
 #:include "src/f77/lapack/hegv.fypp"
+#:include "src/f77/lapack/spgv_hpgv.fypp"
 #:include "src/f77/lapack/heevx.fypp"
 #:include "src/f77/lapack/heevr.fypp"
 #:include "src/f77/lapack/heevd.fypp"
@@ -103,6 +104,8 @@
     ('?hetrf',  COMPLEX_TYPES, hetrf),             &
     ('?hecon',  COMPLEX_TYPES, sycon_hecon),       &
     ('?hegv',   COMPLEX_TYPES, hegv),              &
+    ('?spgv',   REAL_TYPES, spgv_hpgv),         &
+    ('?hpgv',   COMPLEX_TYPES, spgv_hpgv),         &
     ('?sygv',   REAL_TYPES, hegv),              &
     ('?heevd',  COMPLEX_TYPES, heevd),             &
     ('?syevd',  REAL_TYPES, heevd),                &

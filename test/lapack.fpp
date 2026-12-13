@@ -60,6 +60,7 @@
 #:include "test/lapack/macros/heevr.fypp"
 #:include "test/lapack/macros/heevx.fypp"
 #:include "test/lapack/macros/hegv.fypp"
+#:include "test/lapack/macros/spgv_hpgv.fypp"
 #:include "test/lapack/macros/hetrf.fypp"
 #:include "test/lapack/macros/org2r.fypp"
 #:include "test/lapack/macros/orgqr.fypp"
@@ -174,6 +175,8 @@
      ('?syevr', REAL_TYPES,    heevr),                                      &
      ('?heevx', COMPLEX_TYPES,    heevx),                                   &
      ('?hegv',  COMPLEX_TYPES,    hegv),                                    &
+     ('?spgv',  REAL_TYPES,    spgv_hpgv),                               &
+     ('?hpgv',  COMPLEX_TYPES,    spgv_hpgv),                               &
      ('?sygv',  REAL_TYPES,    hegv),                                    &
      ('?hetrf', COMPLEX_TYPES,    hetrf),                                   &
      ('?hecon', COMPLEX_TYPES,    sycon_hecon),                             &
