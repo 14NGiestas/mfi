@@ -861,6 +861,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_lartg.html">mfi_lartg</a>, <a href="../interface/f77_lartg.html#proc-slartg">slartg</a>, <a href="../interface/f77_lartg.html#proc-dlartg">dlartg</a>, <a href="../interface/f77_lartg.html#proc-clartg">clartg</a>, <a href="../interface/f77_lartg.html#proc-zlartg">zlartg</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_laswp.html'>f77_laswp</a></td>
+                 <td><a href='../module/f77_lapack_laswp.html'>f77_lapack_laswp</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for LASWP.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_laswp.html">mfi_laswp</a>, <a href="../interface/f77_laswp.html#proc-slaswp">slaswp</a>, <a href="../interface/f77_laswp.html#proc-dlaswp">dlaswp</a>, <a href="../interface/f77_laswp.html#proc-claswp">claswp</a>, <a href="../interface/f77_laswp.html#proc-zlaswp">zlaswp</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_nrm2.html'>f77_nrm2</a></td>
                  <td><a href='../module/f77_blas_nrm2.html'>f77_blas_nrm2</a></td>
                  <td>Interface</td>
@@ -2334,6 +2342,19 @@ Generates a plane rotation so that
    \begin{pmatrix} r \\ 0 \end{pmatrix} </script>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_claswp.html'>mfi_claswp</a></td>
+                 <td><a href='../module/mfi_lapack_laswp.html'>mfi_lapack_laswp</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_laswp.html">f77_laswp</a>.
+See also: <a href="../interface/mfi_laswp.html">mfi_laswp</a>, <a href="../interface/f77_laswp.html">f77_laswp</a>.
+Applies the row interchanges <code>ipiv(k1:k2)</code> to the matrix <code>a</code> (as
+returned by <code>?getrf</code>). <code>incx</code> (default 1) is the stride over <code>ipiv</code>:
+for <code>incx &gt; 1</code> the pivots used are <code>ipiv(k1 + (k-k1)*incx)</code>. A negative
+<code>incx</code> is accepted by LAPACK but requires <code>ipiv</code> to be shifted so that
+the indexed positions stay in bounds. Invalid input (<code>incx=0</code>, <code>k1 &gt;
+k2</code>, or an <code>ipiv</code> too short for the range) is ignored.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_copy.html'>mfi_copy</a></td>
                  <td><a href='../module/mfi_blas_copy.html'>mfi_blas_copy</a></td>
                  <td>Interface</td>
@@ -3373,6 +3394,19 @@ Generates a plane rotation so that
 <script type="math/tex"> \begin{pmatrix} c & s \\ -\bar{s} & c \end{pmatrix}
    \begin{pmatrix} f \\ g \end{pmatrix} =
    \begin{pmatrix} r \\ 0 \end{pmatrix} </script>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dlaswp.html'>mfi_dlaswp</a></td>
+                 <td><a href='../module/mfi_lapack_laswp.html'>mfi_lapack_laswp</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_laswp.html">f77_laswp</a>.
+See also: <a href="../interface/mfi_laswp.html">mfi_laswp</a>, <a href="../interface/f77_laswp.html">f77_laswp</a>.
+Applies the row interchanges <code>ipiv(k1:k2)</code> to the matrix <code>a</code> (as
+returned by <code>?getrf</code>). <code>incx</code> (default 1) is the stride over <code>ipiv</code>:
+for <code>incx &gt; 1</code> the pivots used are <code>ipiv(k1 + (k-k1)*incx)</code>. A negative
+<code>incx</code> is accepted by LAPACK but requires <code>ipiv</code> to be shifted so that
+the indexed positions stay in bounds. Invalid input (<code>incx=0</code>, <code>k1 &gt;
+k2</code>, or an <code>ipiv</code> too short for the range) is ignored.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dnrm2.html'>mfi_dnrm2</a></td>
@@ -4841,6 +4875,15 @@ See also:
 <a href="../interface/f77_lartg.html#proc-slartg">slartg</a>, <a href="../interface/f77_lartg.html#proc-dlartg">dlartg</a>, <a href="../interface/f77_lartg.html#proc-clartg">clartg</a>, <a href="../interface/f77_lartg.html#proc-zlartg">zlartg</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_laswp.html'>mfi_laswp</a></td>
+                 <td><a href='../module/mfi_lapack_laswp.html'>mfi_lapack_laswp</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for LASWP.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_laswp.html#proc-slaswp">slaswp</a>, <a href="../interface/f77_laswp.html#proc-dlaswp">dlaswp</a>, <a href="../interface/f77_laswp.html#proc-claswp">claswp</a>, <a href="../interface/f77_laswp.html#proc-zlaswp">zlaswp</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_nrm2.html'>mfi_nrm2</a></td>
                  <td><a href='../module/mfi_blas_nrm2.html'>mfi_blas_nrm2</a></td>
                  <td>Interface</td>
@@ -5648,6 +5691,19 @@ Generates a plane rotation so that
 <script type="math/tex"> \begin{pmatrix} c & s \\ -\bar{s} & c \end{pmatrix}
    \begin{pmatrix} f \\ g \end{pmatrix} =
    \begin{pmatrix} r \\ 0 \end{pmatrix} </script>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_slaswp.html'>mfi_slaswp</a></td>
+                 <td><a href='../module/mfi_lapack_laswp.html'>mfi_lapack_laswp</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_laswp.html">f77_laswp</a>.
+See also: <a href="../interface/mfi_laswp.html">mfi_laswp</a>, <a href="../interface/f77_laswp.html">f77_laswp</a>.
+Applies the row interchanges <code>ipiv(k1:k2)</code> to the matrix <code>a</code> (as
+returned by <code>?getrf</code>). <code>incx</code> (default 1) is the stride over <code>ipiv</code>:
+for <code>incx &gt; 1</code> the pivots used are <code>ipiv(k1 + (k-k1)*incx)</code>. A negative
+<code>incx</code> is accepted by LAPACK but requires <code>ipiv</code> to be shifted so that
+the indexed positions stay in bounds. Invalid input (<code>incx=0</code>, <code>k1 &gt;
+k2</code>, or an <code>ipiv</code> too short for the range) is ignored.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_snrm2.html'>mfi_snrm2</a></td>
@@ -7475,6 +7531,19 @@ Generates a plane rotation so that
 <script type="math/tex"> \begin{pmatrix} c & s \\ -\bar{s} & c \end{pmatrix}
    \begin{pmatrix} f \\ g \end{pmatrix} =
    \begin{pmatrix} r \\ 0 \end{pmatrix} </script>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zlaswp.html'>mfi_zlaswp</a></td>
+                 <td><a href='../module/mfi_lapack_laswp.html'>mfi_lapack_laswp</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_laswp.html">f77_laswp</a>.
+See also: <a href="../interface/mfi_laswp.html">mfi_laswp</a>, <a href="../interface/f77_laswp.html">f77_laswp</a>.
+Applies the row interchanges <code>ipiv(k1:k2)</code> to the matrix <code>a</code> (as
+returned by <code>?getrf</code>). <code>incx</code> (default 1) is the stride over <code>ipiv</code>:
+for <code>incx &gt; 1</code> the pivots used are <code>ipiv(k1 + (k-k1)*incx)</code>. A negative
+<code>incx</code> is accepted by LAPACK but requires <code>ipiv</code> to be shifted so that
+the indexed positions stay in bounds. Invalid input (<code>incx=0</code>, <code>k1 &gt;
+k2</code>, or an <code>ipiv</code> too short for the range) is ignored.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zpbcon.html'>mfi_zpbcon</a></td>
