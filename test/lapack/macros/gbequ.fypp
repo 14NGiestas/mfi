@@ -82,7 +82,7 @@ subroutine test_${f77 + suffix}$
             if (j < N-1) AB2(KU2+3, j) = 0.125_wp
         end do
         call ${f77}$(M, N, KL2, KU2, AB2, LD2, R2_rf, C2_rf, rc2_rf, cc2_rf, am2_rf, info2_rf)
-        call mfi_${f77}$(AB2, R2, C2, rc2, cc2, am2, kl=KL2, ku=KU2, info=info2)
+        call mfi_${f77}$(AB2, R2, C2, kl=KL2, ku=KU2, rowcnd=rc2, colcnd=cc2, amax=am2, info=info2)
         call assert(info2 == info2_rf .and. &
                     all(abs(R2 - R2_rf) < sqrt(epsilon(1.0_wp))) .and. &
                     all(abs(C2 - C2_rf) < sqrt(epsilon(1.0_wp))), &

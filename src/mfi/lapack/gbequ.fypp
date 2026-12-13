@@ -10,34 +10,34 @@
 !>
 !> `info` follows the LAPACK convention (`> 0`: zero row/column); MFI's
 !> errors are `-1001` (invalid band parameters or short `r`/`c`).
-pure subroutine ${MFI_NAME}$(ab, r, c, rowcnd, colcnd, amax, m, kl, ku, info)
+pure subroutine ${MFI_NAME}$(ab, r, c, m, kl, ku, rowcnd, colcnd, amax, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, in, ab(:,:))
 @:args(${real(wp)}$, out, r(:), c(:))
 @:optional(real(wp), out, rowcnd, colcnd, amax)
 @:optional(integer, in, m, kl, ku)
 @:optional(integer, out, info)
-    integer :: l_m, n, ldab, l_kl, l_ku
+    integer :: n, ldab
     n = size(ab,2)
     ldab = max(1,size(ab,1))
-    l_m = size(r)
-    if (present(m)) l_m = m
-    l_kl = (ldab-1)/2
-    if (present(kl)) l_kl = kl
-    l_ku = ldab-l_kl-1
-    if (present(ku)) l_ku = ku
+    local_m = size(r)
+    if (present(m)) local_m = m
+    local_kl = (ldab-1)/2
+    if (present(kl)) local_kl = kl
+    local_ku = ldab-local_kl-1
+    if (present(ku)) local_ku = ku
     local_rowcnd = 1.0_wp
     local_colcnd = 1.0_wp
     local_amax = 0.0_wp
-    if (l_m < 0 .or. l_kl < 0 .or. l_ku < 0 .or. (n > 0 .and. size(ab,1) < l_kl+l_ku+1)) then
+    if (local_m < 0 .or. local_kl < 0 .or. local_ku < 0 .or. (n > 0 .and. size(ab,1) < local_kl+local_ku+1)) then
         local_info = -1001
-    else if (size(r) < l_m .or. size(c) < n) then
+    else if (size(r) < local_m .or. size(c) < n) then
         local_info = -1001
     else if (n == 0) then
-        if (l_m > 0) r = 1.0_wp
+        if (local_m > 0) r = 1.0_wp
         local_info = 0
     else
-        call ${F77_NAME}$(l_m, n, l_kl, l_ku, ab, ldab, r, c, local_rowcnd, local_colcnd, local_amax, local_info)
+        call ${F77_NAME}$(local_m, n, local_kl, local_ku, ab, ldab, r, c, local_rowcnd, local_colcnd, local_amax, local_info)
     end if
     if (present(rowcnd)) rowcnd = local_rowcnd
     if (present(colcnd)) colcnd = local_colcnd
