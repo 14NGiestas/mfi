@@ -1,7 +1,7 @@
 #:def tfttp_tfttr(f77,f90,mfi,pfxs,suffix='')
 #:set wp = pfxs[0]
 subroutine test_${f77 + suffix}$
-    use f77_lapack, only: ${f77}$
+    use f77_lapack, only: ${f77}$, f77_tpttf
     use mfi_blas
     use mfi_lapack, only: ${mfi}$, mfi_${f77}$
 
@@ -52,8 +52,7 @@ subroutine test_${f77 + suffix}$
     ! RFP -> packed
     block
         ${type(wp)}$ :: AP(NT), AP_rf(NT), AP_mfi(NT)
-        AP_rf = ARF
-        call ${f77}$('N', 'U', N, AP_rf, AP, info_rf)
+        call ${f77}$('N', 'U', N, ARF, AP_rf, info_rf)
         call assert(info_rf == 0, "f77 ${f77}$ failed")
         AP_mfi = ARF
         call mfi_${f77}$(AP_mfi, AP, info=info_mfi)

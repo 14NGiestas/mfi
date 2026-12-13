@@ -204,6 +204,7 @@
     ('?pftrs',   DEFAULT_TYPES, pftrs),            &
     ('?tpttf',   DEFAULT_TYPES, tfttp_tfttr),      &
     ('?tfttr',   DEFAULT_TYPES, tfttp_tfttr),      &
+    ('?tfttp',   DEFAULT_TYPES, tfttp_tfttr),      &
     ('?tftri',   DEFAULT_TYPES, tftri),            &
     ('?pptrs',   DEFAULT_TYPES, pptrs),            &
     ('?spsv',   DEFAULT_TYPES, spsv),              &

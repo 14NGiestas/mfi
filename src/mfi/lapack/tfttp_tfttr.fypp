@@ -58,7 +58,7 @@ pure subroutine ${MFI_NAME}$(arf, a, transr, uplo, info)
 #:endif
         local_info = -1001
 #:if 'tpttf' in F77_NAME
-    else if (size(arf) < n*(n+1)/2) then
+    else if (int(size(arf),int64) < int(n,int64)*(int(n,int64)+1)/2) then
 #:elif 'tfttp' in F77_NAME
     else if (int(size(ap),int64) < int(n,int64)*(int(n,int64)+1)/2) then
 #:else
