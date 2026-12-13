@@ -1,5 +1,10 @@
 #:def larf(f77,f90,mfi,pfxs,suffix='')
 #:set wp = pfxs[0]
+#:set v1_expr = 'cmplx(1.0_wp, 0.5_wp, wp)' if wp in ['c','z'] else '1.0_wp'
+#:set v2_expr = 'cmplx(0.5_wp, -1.0_wp, wp)' if wp in ['c','z'] else '0.5_wp'
+#:set v3_expr = 'cmplx(2.0_wp, 0.0_wp, wp)' if wp in ['c','z'] else '2.0_wp'
+#:set zero_expr = 'cmplx(0.0_wp, 0.0_wp, wp)' if wp in ['c','z'] else '0.0_wp'
+#:set tau_expr = 'cmplx(1.5_wp, -0.5_wp, wp)' if wp in ['c','z'] else '1.5_wp'
 subroutine test_${f77 + suffix}$
     use f77_lapack, only: ${f77}$
     use mfi_blas
@@ -16,12 +21,16 @@ subroutine test_${f77 + suffix}$
     call mfi_force_gpu()
 #:endif
 
-    V = [cmplx(1.0_wp, 0.5_wp, wp), cmplx(0.5_wp, -1.0_wp, wp), cmplx(2.0_wp, 0.0_wp, wp)]
-    TAU = cmplx(1.5_wp, -0.5_wp, wp)
+    V = [${v1_expr}$, ${v2_expr}$, ${v3_expr}$]
+    TAU = ${tau_expr}$
     C = 0.0_wp
     do j = 1, NRHS
         do k = 1, M
+#:if wp in ['c','z']
             C(k,j) = cmplx(real(k+j, wp), -real(k-j, wp), wp)
+#:else
+            C(k,j) = real(k+j, wp)
+#:endif
         end do
     end do
 
@@ -41,12 +50,22 @@ subroutine test_${f77 + suffix}$
     call assert(all(abs(C_mfi - C_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for ${mfi}$ (side='R')")
 
-    ! Invalid side / short v are reported
+    ! Invalid side / short v are reported (and C is untouched)
     C_mfi = C
     call mfi_${f77}$(V, TAU, C_mfi, side='X', info=k)
-    call assert(k == -1001, "invalid side not reported by mfi_${f77}$")
+    call assert(k == -1001 .and. all(C_mfi == C), "invalid side not reported by mfi_${f77}$")
+    C_mfi = C
     call mfi_${f77}$(V(1:1), TAU, C_mfi, info=k)
-    call assert(k == -1001, "short v not reported by mfi_${f77}$")
+    call assert(k == -1001 .and. all(C_mfi == C), "short v not reported by mfi_${f77}$")
+    ! side='R' needs n=NRHS elements only
+    C_mfi = C
+    call mfi_${f77}$(V(1:NRHS), TAU, C_mfi, side='R', info=k)
+    call assert(k == 0, "side='R' should accept v of length n")
+    ! tau = 0 leaves C unchanged
+    C_mfi = C
+    call mfi_${f77}$(V, ${zero_expr}$, C_mfi, info=k)
+    call assert(k == 0 .and. all(abs(C_mfi - C) < sqrt(epsilon(1.0_wp))), &
+        "tau=0 should leave C unchanged for mfi_${f77}$")
 
 #:if suffix
     call mfi_force_cpu()

@@ -29,6 +29,10 @@ pure subroutine ${MFI_NAME}$(v, tau, c, side, info)
         call ${F77_NAME}$(local_side, m, n, v, 1, tau, c, ldc, work)
         local_info = 0
     end if
-    if (present(info)) info = local_info
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
 end subroutine
 #:enddef

@@ -53,7 +53,7 @@ drivers.
 **234** base names are auxiliary: the `?la*`/`?ila*` internal helpers
 (work-array manipulation, norms, Givens rotations, Householder
 generation/application, deflation) plus `DISNA`/`DISNAN`. These are
-implementation details; the handful exposed so far (`?lartg`, `?larfg`, `?laswp`) are wrapped as needed.
+implementation details; the handful exposed so far (`?lartg`, `?larfg`, `?larf`, `?laswp`) are wrapped as needed.
 
 ## Recently completed
 
@@ -64,6 +64,7 @@ implementation details; the handful exposed so far (`?lartg`, `?larfg`, `?laswp`
 - Constrained least squares / linear model: `?gglse`, `?ggglm` (F77 interfaces).
 - `?lartg` plane-rotation generation, exposed as `mfi_lartg`.
 - `?larfg` Householder reflector generation, exposed as `mfi_larfg`.
+- `?larf` Householder reflector application, exposed as `mfi_larf`.
 - `?gesdd` divide-and-conquer SVD.
 - `?geev` general eigenproblem driver.
 - `?ggev` generalized eigenproblem driver.
