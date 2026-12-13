@@ -22,6 +22,8 @@ module mfi_lapack
     use mfi_lapack_hetrf
     use mfi_lapack_hecon
     use mfi_lapack_hegv
+    use mfi_lapack_spgv
+    use mfi_lapack_hpgv
     use mfi_lapack_sygv
     use mfi_lapack_heevd
     use mfi_lapack_syevd
