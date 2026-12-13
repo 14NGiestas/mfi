@@ -3,6 +3,7 @@
 #:include "src/f77/lapack/lartg.fypp"
 #:include "src/f77/lapack/larfg.fypp"
 #:include "src/f77/lapack/larf.fypp"
+#:include "src/f77/lapack/lacpy.fypp"
 #:include "src/f77/lapack/geqp3.fypp"
 #:include "src/f77/lapack/geqr2_gerq2.fypp"
 #:include "src/f77/lapack/geqrf_gerqf.fypp"
@@ -168,6 +169,7 @@
     ('?lartg',  DEFAULT_TYPES, lartg),             &
     ('?larfg',  DEFAULT_TYPES, larfg),             &
     ('?larf',  DEFAULT_TYPES, larf),               &
+    ('?lacpy',  DEFAULT_TYPES, lacpy),             &
     ('?trtrs',  DEFAULT_TYPES, trtrs),             &
     ('?trcon',  DEFAULT_TYPES, trcon),             &
     ('?trtri',  DEFAULT_TYPES, trtri),             &

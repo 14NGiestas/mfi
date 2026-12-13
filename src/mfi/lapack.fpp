@@ -5,6 +5,7 @@
 #:include "src/mfi/lapack/lartg.fypp"
 #:include "src/mfi/lapack/larfg.fypp"
 #:include "src/mfi/lapack/larf.fypp"
+#:include "src/mfi/lapack/lacpy.fypp"
 #:include "src/mfi/lapack/geqrf_gerqf.fypp"
 #:include "src/mfi/lapack/getrf.fypp"
 #:include "src/mfi/lapack/getri.fypp"
@@ -92,6 +93,7 @@
     ('?lartg',  DEFAULT_TYPES, lartg),       &
     ('?larfg',  DEFAULT_TYPES, larfg),       &
     ('?larf',  DEFAULT_TYPES, larf),         &
+    ('?lacpy',  DEFAULT_TYPES, lacpy),       &
     ('?gerq2',  DEFAULT_TYPES, geqr2_gerq2), &
     ('?gelqf',  DEFAULT_TYPES, geqrf_gerqf), &
     ('?geqlf',  DEFAULT_TYPES, geqrf_gerqf), &

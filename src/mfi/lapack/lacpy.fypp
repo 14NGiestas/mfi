@@ -1,0 +1,32 @@
+#:def lacpy(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Copies the matrix `a` into `b`. `uplo` (`'A'` default) selects the whole
+!> matrix, or only the upper (`'U'`) or lower (`'L'`) triangle (the rest of
+!> `b` is untouched).
+!>
+!> `info` is `0` on success and `-1001` when `b` is smaller than `a`.
+pure subroutine ${MFI_NAME}$(a, b, uplo, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, in, a(:,:))
+@:args(${type(wp)}$, inout, b(:,:))
+@:optional(character, in, uplo)
+@:optional(integer, out, info)
+    integer :: m, n, lda, ldb
+    m = size(a,1)
+    n = size(a,2)
+    lda = max(1,m)
+    ldb = max(1,size(b,1))
+@:defaults(uplo='A')
+    if (index('AaUuLl', local_uplo) == 0 .or. size(b,1) < m .or. size(b,2) < n) then
+        local_info = -1001
+    else
+        call ${F77_NAME}$(local_uplo, m, n, a, lda, b, ldb)
+        local_info = 0
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef
