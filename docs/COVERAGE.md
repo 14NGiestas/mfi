@@ -231,6 +231,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | hbev  | Hermitian band eigenvalues |
 | :+1: | heev  | Hermitian eigenvalues |
 | :+1: | heevd | Hermitian eigenvalues (divide & conquer) |
+| :+1: | syevd | Symmetric eigenvalues (divide & conquer) |
 | :+1: | hegv  | Generalized Hermitian eigenproblem |
 | :+1: | sygv  | Generalized symmetric eigenproblem |
 | :+1: | heevr | Hermitian eigenvalues (relatively robust) |

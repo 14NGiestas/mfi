@@ -105,6 +105,7 @@
     ('?hegv',   COMPLEX_TYPES, hegv),              &
     ('?sygv',   REAL_TYPES, hegv),              &
     ('?heevd',  COMPLEX_TYPES, heevd),             &
+    ('?syevd',  REAL_TYPES, heevd),                &
     ('?geev',   DEFAULT_TYPES, geev),              &
     ('?gehrd',   DEFAULT_TYPES, gehrd),            &
     ('?gebal',   DEFAULT_TYPES, gebal),            &

@@ -12,9 +12,15 @@ subroutine test_${f77 + suffix}$
     ${real(wp)}$ :: W(N), W_rf(N), W_mfi(N)
     integer :: info, info_rf, info_mfi
     ${type(wp)}$, allocatable :: work(:)
+#:if wp in ['c','z']
     ${real(wp)}$, allocatable :: rwork(:)
+#:endif
     integer, allocatable :: iwork(:)
+#:if wp in ['c','z']
     integer :: lwork, lrwork, liwork
+#:else
+    integer :: lwork, liwork
+#:endif
 #:if suffix
     call mfi_force_gpu()
 #:endif
@@ -27,32 +33,49 @@ subroutine test_${f77 + suffix}$
     ! Test f77 interface - workspace query
     A_in = A
     allocate(work(1))
+#:if wp in ['c','z']
     allocate(rwork(1))
+#:endif
     allocate(iwork(1))
     lwork = -1
+#:if wp in ['c','z']
     lrwork = -1
+#:endif
     liwork = -1
-    call ${f77}$('N', 'U', N, A_in, N, W, work, lwork, rwork, lrwork, iwork, liwork, info)
+    call ${f77}$('N', 'U', N, A_in, N, W, work, lwork${', rwork, lrwork' if wp in ['c','z'] else ''}$, iwork, liwork, info)
 
     if (info == 0) then
         lwork = int(real(work(1), wp))  ! Get workspace size
+#:if wp in ['c','z']
         lrwork = int(rwork(1))
+#:endif
         liwork = iwork(1)
-        deallocate(work, rwork, iwork)
+        deallocate(work, iwork)
+#:if wp in ['c','z']
+        deallocate(rwork)
+#:endif
         allocate(work(max(1, lwork)))
+#:if wp in ['c','z']
         allocate(rwork(max(1, lrwork)))
+#:endif
         allocate(iwork(max(1, liwork)))
 
         ! Actually call the routine
         A_in = A
-        call ${f77}$('N', 'U', N, A_in, N, W, work, lwork, rwork, lrwork, iwork, liwork, info)
+        call ${f77}$('N', 'U', N, A_in, N, W, work, lwork${', rwork, lrwork' if wp in ['c','z'] else ''}$, iwork, liwork, info)
         A_rf = A_in
         W_rf = W
         info_rf = info
-        deallocate(work, rwork, iwork)
+        deallocate(work, iwork)
+#:if wp in ['c','z']
+        deallocate(rwork)
+#:endif
     else
         ! If workspace query failed, skip this test
-        deallocate(work, rwork, iwork)
+        deallocate(work, iwork)
+#:if wp in ['c','z']
+        deallocate(rwork)
+#:endif
         return
     end if
 
