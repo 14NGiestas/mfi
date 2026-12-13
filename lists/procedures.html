@@ -1509,6 +1509,30 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_tbsv.html">mfi_tbsv</a>, <a href="../interface/f77_tbsv.html#proc-stbsv">stbsv</a>, <a href="../interface/f77_tbsv.html#proc-dtbsv">dtbsv</a>, <a href="../interface/f77_tbsv.html#proc-ctbsv">ctbsv</a>, <a href="../interface/f77_tbsv.html#proc-ztbsv">ztbsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_tftri.html'>f77_tftri</a></td>
+                 <td><a href='../module/f77_lapack_tftri.html'>f77_lapack_tftri</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for TFTRI.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_tftri.html">mfi_tftri</a>, <a href="../interface/f77_tftri.html#proc-stftri">stftri</a>, <a href="../interface/f77_tftri.html#proc-dtftri">dtftri</a>, <a href="../interface/f77_tftri.html#proc-ctftri">ctftri</a>, <a href="../interface/f77_tftri.html#proc-ztftri">ztftri</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_tfttp.html'>f77_tfttp</a></td>
+                 <td><a href='../module/f77_lapack_tfttp.html'>f77_lapack_tfttp</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for TFTTP.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_tfttp.html">mfi_tfttp</a>, <a href="../interface/f77_tfttp.html#proc-stfttp">stfttp</a>, <a href="../interface/f77_tfttp.html#proc-dtfttp">dtfttp</a>, <a href="../interface/f77_tfttp.html#proc-ctfttp">ctfttp</a>, <a href="../interface/f77_tfttp.html#proc-ztfttp">ztfttp</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_tfttr.html'>f77_tfttr</a></td>
+                 <td><a href='../module/f77_lapack_tfttr.html'>f77_lapack_tfttr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for TFTTR.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_tfttr.html">mfi_tfttr</a>, <a href="../interface/f77_tfttr.html#proc-stfttr">stfttr</a>, <a href="../interface/f77_tfttr.html#proc-dtfttr">dtfttr</a>, <a href="../interface/f77_tfttr.html#proc-ctfttr">ctfttr</a>, <a href="../interface/f77_tfttr.html#proc-ztfttr">ztfttr</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_tpmv.html'>f77_tpmv</a></td>
                  <td><a href='../module/f77_blas_tpmv.html'>f77_blas_tpmv</a></td>
                  <td>Interface</td>
@@ -1523,6 +1547,14 @@ See also: <a href="../interface/mfi_tpmv.html">mfi_tpmv</a>, <a href="../interfa
                  <td><p>Generic old style interface for TPSV.
 Supports s, d, c, z.
 See also: <a href="../interface/mfi_tpsv.html">mfi_tpsv</a>, <a href="../interface/f77_tpsv.html#proc-stpsv">stpsv</a>, <a href="../interface/f77_tpsv.html#proc-dtpsv">dtpsv</a>, <a href="../interface/f77_tpsv.html#proc-ctpsv">ctpsv</a>, <a href="../interface/f77_tpsv.html#proc-ztpsv">ztpsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_tpttf.html'>f77_tpttf</a></td>
+                 <td><a href='../module/f77_lapack_tpttf.html'>f77_lapack_tpttf</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for TPTTF.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_tpttf.html">mfi_tpttf</a>, <a href="../interface/f77_tpttf.html#proc-stpttf">stpttf</a>, <a href="../interface/f77_tpttf.html#proc-dtpttf">dtpttf</a>, <a href="../interface/f77_tpttf.html#proc-ctpttf">ctpttf</a>, <a href="../interface/f77_tpttf.html#proc-ztpttf">ztpttf</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_trcon.html'>f77_trcon</a></td>
@@ -2765,6 +2797,34 @@ See also: <a href="../interface/mfi_tbmv.html">mfi_tbmv</a>, <a href="../interfa
 See also: <a href="../interface/mfi_tbsv.html">mfi_tbsv</a>, <a href="../interface/f77_tbsv.html">f77_tbsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_ctftri.html'>mfi_ctftri</a></td>
+                 <td><a href='../module/mfi_lapack_tftri.html'>mfi_lapack_tftri</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tftri.html">f77_tftri</a>.
+See also: <a href="../interface/mfi_tftri.html">mfi_tftri</a>, <a href="../interface/f77_tftri.html">f77_tftri</a>.
+Computes the inverse of a triangular matrix stored in RFP format
+(<code>a</code>, <code>n(n+1)/2</code> elements; <code>n</code> is derived from it). <code>transr</code>, <code>uplo</code> and
+<code>diag</code> default to <code>'N'</code>, <code>'U'</code> and <code>'N'</code>.</p><a href="../proc/mfi_ctftri.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_ctfttp.html'>mfi_ctfttp</a></td>
+                 <td><a href='../module/mfi_lapack_tfttp.html'>mfi_lapack_tfttp</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tfttp.html">f77_tfttp</a>.
+See also: <a href="../interface/mfi_tfttp.html">mfi_tfttp</a>, <a href="../interface/f77_tfttp.html">f77_tfttp</a>.
+Converts a triangular matrix from RFP storage (<code>arf</code>, <code>n(n+1)/2</code>
+elements; <code>n</code> is derived from it) to packed storage (<code>ap</code>).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_ctfttr.html'>mfi_ctfttr</a></td>
+                 <td><a href='../module/mfi_lapack_tfttr.html'>mfi_lapack_tfttr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tfttr.html">f77_tfttr</a>.
+See also: <a href="../interface/mfi_tfttr.html">mfi_tfttr</a>, <a href="../interface/f77_tfttr.html">f77_tfttr</a>.
+Converts a triangular matrix from RFP storage (<code>arf</code>, <code>n(n+1)/2</code>
+elements; <code>n</code> is derived from it) to full storage (<code>a</code>, <code>n x n</code>).</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_ctpmv.html'>mfi_ctpmv</a></td>
                  <td><a href='../module/mfi_blas_tpmv.html'>mfi_blas_tpmv</a></td>
                  <td>Subroutine</td>
@@ -2777,6 +2837,15 @@ See also: <a href="../interface/mfi_tpmv.html">mfi_tpmv</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_tpsv.html">f77_tpsv</a>.
 See also: <a href="../interface/mfi_tpsv.html">mfi_tpsv</a>, <a href="../interface/f77_tpsv.html">f77_tpsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_ctpttf.html'>mfi_ctpttf</a></td>
+                 <td><a href='../module/mfi_lapack_tpttf.html'>mfi_lapack_tpttf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tpttf.html">f77_tpttf</a>.
+See also: <a href="../interface/mfi_tpttf.html">mfi_tpttf</a>, <a href="../interface/f77_tpttf.html">f77_tpttf</a>.
+Converts a triangular matrix from packed storage (<code>ap</code>, <code>n(n+1)/2</code>
+elements; <code>n</code> is derived from it) to RFP storage (<code>arf</code>).</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_ctrcon.html'>mfi_ctrcon</a></td>
@@ -4254,6 +4323,34 @@ See also: <a href="../interface/mfi_tbmv.html">mfi_tbmv</a>, <a href="../interfa
 See also: <a href="../interface/mfi_tbsv.html">mfi_tbsv</a>, <a href="../interface/f77_tbsv.html">f77_tbsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dtftri.html'>mfi_dtftri</a></td>
+                 <td><a href='../module/mfi_lapack_tftri.html'>mfi_lapack_tftri</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tftri.html">f77_tftri</a>.
+See also: <a href="../interface/mfi_tftri.html">mfi_tftri</a>, <a href="../interface/f77_tftri.html">f77_tftri</a>.
+Computes the inverse of a triangular matrix stored in RFP format
+(<code>a</code>, <code>n(n+1)/2</code> elements; <code>n</code> is derived from it). <code>transr</code>, <code>uplo</code> and
+<code>diag</code> default to <code>'N'</code>, <code>'U'</code> and <code>'N'</code>.</p><a href="../proc/mfi_dtftri.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dtfttp.html'>mfi_dtfttp</a></td>
+                 <td><a href='../module/mfi_lapack_tfttp.html'>mfi_lapack_tfttp</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tfttp.html">f77_tfttp</a>.
+See also: <a href="../interface/mfi_tfttp.html">mfi_tfttp</a>, <a href="../interface/f77_tfttp.html">f77_tfttp</a>.
+Converts a triangular matrix from RFP storage (<code>arf</code>, <code>n(n+1)/2</code>
+elements; <code>n</code> is derived from it) to packed storage (<code>ap</code>).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dtfttr.html'>mfi_dtfttr</a></td>
+                 <td><a href='../module/mfi_lapack_tfttr.html'>mfi_lapack_tfttr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tfttr.html">f77_tfttr</a>.
+See also: <a href="../interface/mfi_tfttr.html">mfi_tfttr</a>, <a href="../interface/f77_tfttr.html">f77_tfttr</a>.
+Converts a triangular matrix from RFP storage (<code>arf</code>, <code>n(n+1)/2</code>
+elements; <code>n</code> is derived from it) to full storage (<code>a</code>, <code>n x n</code>).</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dtpmv.html'>mfi_dtpmv</a></td>
                  <td><a href='../module/mfi_blas_tpmv.html'>mfi_blas_tpmv</a></td>
                  <td>Subroutine</td>
@@ -4266,6 +4363,15 @@ See also: <a href="../interface/mfi_tpmv.html">mfi_tpmv</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_tpsv.html">f77_tpsv</a>.
 See also: <a href="../interface/mfi_tpsv.html">mfi_tpsv</a>, <a href="../interface/f77_tpsv.html">f77_tpsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dtpttf.html'>mfi_dtpttf</a></td>
+                 <td><a href='../module/mfi_lapack_tpttf.html'>mfi_lapack_tpttf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tpttf.html">f77_tpttf</a>.
+See also: <a href="../interface/mfi_tpttf.html">mfi_tpttf</a>, <a href="../interface/f77_tpttf.html">f77_tpttf</a>.
+Converts a triangular matrix from packed storage (<code>ap</code>, <code>n(n+1)/2</code>
+elements; <code>n</code> is derived from it) to RFP storage (<code>arf</code>).</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dtrcon.html'>mfi_dtrcon</a></td>
@@ -6783,6 +6889,34 @@ See also:
 <a href="../interface/f77_stevd.html#proc-sstevd">sstevd</a>, <a href="../interface/f77_stevd.html#proc-dstevd">dstevd</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_stftri.html'>mfi_stftri</a></td>
+                 <td><a href='../module/mfi_lapack_tftri.html'>mfi_lapack_tftri</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tftri.html">f77_tftri</a>.
+See also: <a href="../interface/mfi_tftri.html">mfi_tftri</a>, <a href="../interface/f77_tftri.html">f77_tftri</a>.
+Computes the inverse of a triangular matrix stored in RFP format
+(<code>a</code>, <code>n(n+1)/2</code> elements; <code>n</code> is derived from it). <code>transr</code>, <code>uplo</code> and
+<code>diag</code> default to <code>'N'</code>, <code>'U'</code> and <code>'N'</code>.</p><a href="../proc/mfi_stftri.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_stfttp.html'>mfi_stfttp</a></td>
+                 <td><a href='../module/mfi_lapack_tfttp.html'>mfi_lapack_tfttp</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tfttp.html">f77_tfttp</a>.
+See also: <a href="../interface/mfi_tfttp.html">mfi_tfttp</a>, <a href="../interface/f77_tfttp.html">f77_tfttp</a>.
+Converts a triangular matrix from RFP storage (<code>arf</code>, <code>n(n+1)/2</code>
+elements; <code>n</code> is derived from it) to packed storage (<code>ap</code>).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_stfttr.html'>mfi_stfttr</a></td>
+                 <td><a href='../module/mfi_lapack_tfttr.html'>mfi_lapack_tfttr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tfttr.html">f77_tfttr</a>.
+See also: <a href="../interface/mfi_tfttr.html">mfi_tfttr</a>, <a href="../interface/f77_tfttr.html">f77_tfttr</a>.
+Converts a triangular matrix from RFP storage (<code>arf</code>, <code>n(n+1)/2</code>
+elements; <code>n</code> is derived from it) to full storage (<code>a</code>, <code>n x n</code>).</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_stpmv.html'>mfi_stpmv</a></td>
                  <td><a href='../module/mfi_blas_tpmv.html'>mfi_blas_tpmv</a></td>
                  <td>Subroutine</td>
@@ -6795,6 +6929,15 @@ See also: <a href="../interface/mfi_tpmv.html">mfi_tpmv</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_tpsv.html">f77_tpsv</a>.
 See also: <a href="../interface/mfi_tpsv.html">mfi_tpsv</a>, <a href="../interface/f77_tpsv.html">f77_tpsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_stpttf.html'>mfi_stpttf</a></td>
+                 <td><a href='../module/mfi_lapack_tpttf.html'>mfi_lapack_tpttf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tpttf.html">f77_tpttf</a>.
+See also: <a href="../interface/mfi_tpttf.html">mfi_tpttf</a>, <a href="../interface/f77_tpttf.html">f77_tpttf</a>.
+Converts a triangular matrix from packed storage (<code>ap</code>, <code>n(n+1)/2</code>
+elements; <code>n</code> is derived from it) to RFP storage (<code>arf</code>).</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_strcon.html'>mfi_strcon</a></td>
@@ -7033,6 +7176,33 @@ See also:
 <a href="../interface/f77_tbsv.html#proc-stbsv">stbsv</a>, <a href="../interface/f77_tbsv.html#proc-dtbsv">dtbsv</a>, <a href="../interface/f77_tbsv.html#proc-ctbsv">ctbsv</a>, <a href="../interface/f77_tbsv.html#proc-ztbsv">ztbsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_tftri.html'>mfi_tftri</a></td>
+                 <td><a href='../module/mfi_lapack_tftri.html'>mfi_lapack_tftri</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for TFTRI.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_tftri.html#proc-stftri">stftri</a>, <a href="../interface/f77_tftri.html#proc-dtftri">dtftri</a>, <a href="../interface/f77_tftri.html#proc-ctftri">ctftri</a>, <a href="../interface/f77_tftri.html#proc-ztftri">ztftri</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_tfttp.html'>mfi_tfttp</a></td>
+                 <td><a href='../module/mfi_lapack_tfttp.html'>mfi_lapack_tfttp</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for TFTTP.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_tfttp.html#proc-stfttp">stfttp</a>, <a href="../interface/f77_tfttp.html#proc-dtfttp">dtfttp</a>, <a href="../interface/f77_tfttp.html#proc-ctfttp">ctfttp</a>, <a href="../interface/f77_tfttp.html#proc-ztfttp">ztfttp</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_tfttr.html'>mfi_tfttr</a></td>
+                 <td><a href='../module/mfi_lapack_tfttr.html'>mfi_lapack_tfttr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for TFTTR.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_tfttr.html#proc-stfttr">stfttr</a>, <a href="../interface/f77_tfttr.html#proc-dtfttr">dtfttr</a>, <a href="../interface/f77_tfttr.html#proc-ctfttr">ctfttr</a>, <a href="../interface/f77_tfttr.html#proc-ztfttr">ztfttr</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_tpmv.html'>mfi_tpmv</a></td>
                  <td><a href='../module/mfi_blas_tpmv.html'>mfi_blas_tpmv</a></td>
                  <td>Interface</td>
@@ -7049,6 +7219,15 @@ See also:
 Supports s, d, c, z.
 See also:
 <a href="../interface/f77_tpsv.html#proc-stpsv">stpsv</a>, <a href="../interface/f77_tpsv.html#proc-dtpsv">dtpsv</a>, <a href="../interface/f77_tpsv.html#proc-ctpsv">ctpsv</a>, <a href="../interface/f77_tpsv.html#proc-ztpsv">ztpsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_tpttf.html'>mfi_tpttf</a></td>
+                 <td><a href='../module/mfi_lapack_tpttf.html'>mfi_lapack_tpttf</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for TPTTF.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_tpttf.html#proc-stpttf">stpttf</a>, <a href="../interface/f77_tpttf.html#proc-dtpttf">dtpttf</a>, <a href="../interface/f77_tpttf.html#proc-ctpttf">ctpttf</a>, <a href="../interface/f77_tpttf.html#proc-ztpttf">ztpttf</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_trcon.html'>mfi_trcon</a></td>
@@ -8233,6 +8412,34 @@ See also: <a href="../interface/mfi_tbmv.html">mfi_tbmv</a>, <a href="../interfa
 See also: <a href="../interface/mfi_tbsv.html">mfi_tbsv</a>, <a href="../interface/f77_tbsv.html">f77_tbsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_ztftri.html'>mfi_ztftri</a></td>
+                 <td><a href='../module/mfi_lapack_tftri.html'>mfi_lapack_tftri</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tftri.html">f77_tftri</a>.
+See also: <a href="../interface/mfi_tftri.html">mfi_tftri</a>, <a href="../interface/f77_tftri.html">f77_tftri</a>.
+Computes the inverse of a triangular matrix stored in RFP format
+(<code>a</code>, <code>n(n+1)/2</code> elements; <code>n</code> is derived from it). <code>transr</code>, <code>uplo</code> and
+<code>diag</code> default to <code>'N'</code>, <code>'U'</code> and <code>'N'</code>.</p><a href="../proc/mfi_ztftri.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_ztfttp.html'>mfi_ztfttp</a></td>
+                 <td><a href='../module/mfi_lapack_tfttp.html'>mfi_lapack_tfttp</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tfttp.html">f77_tfttp</a>.
+See also: <a href="../interface/mfi_tfttp.html">mfi_tfttp</a>, <a href="../interface/f77_tfttp.html">f77_tfttp</a>.
+Converts a triangular matrix from RFP storage (<code>arf</code>, <code>n(n+1)/2</code>
+elements; <code>n</code> is derived from it) to packed storage (<code>ap</code>).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_ztfttr.html'>mfi_ztfttr</a></td>
+                 <td><a href='../module/mfi_lapack_tfttr.html'>mfi_lapack_tfttr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tfttr.html">f77_tfttr</a>.
+See also: <a href="../interface/mfi_tfttr.html">mfi_tfttr</a>, <a href="../interface/f77_tfttr.html">f77_tfttr</a>.
+Converts a triangular matrix from RFP storage (<code>arf</code>, <code>n(n+1)/2</code>
+elements; <code>n</code> is derived from it) to full storage (<code>a</code>, <code>n x n</code>).</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_ztpmv.html'>mfi_ztpmv</a></td>
                  <td><a href='../module/mfi_blas_tpmv.html'>mfi_blas_tpmv</a></td>
                  <td>Subroutine</td>
@@ -8245,6 +8452,15 @@ See also: <a href="../interface/mfi_tpmv.html">mfi_tpmv</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_tpsv.html">f77_tpsv</a>.
 See also: <a href="../interface/mfi_tpsv.html">mfi_tpsv</a>, <a href="../interface/f77_tpsv.html">f77_tpsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_ztpttf.html'>mfi_ztpttf</a></td>
+                 <td><a href='../module/mfi_lapack_tpttf.html'>mfi_lapack_tpttf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tpttf.html">f77_tpttf</a>.
+See also: <a href="../interface/mfi_tpttf.html">mfi_tpttf</a>, <a href="../interface/f77_tpttf.html">f77_tpttf</a>.
+Converts a triangular matrix from packed storage (<code>ap</code>, <code>n(n+1)/2</code>
+elements; <code>n</code> is derived from it) to RFP storage (<code>arf</code>).</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_ztrcon.html'>mfi_ztrcon</a></td>
