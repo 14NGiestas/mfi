@@ -30,11 +30,13 @@ module f77_lapack
     use f77_lapack_gesdd
     use f77_lapack_gesvd
     use f77_lapack_potrf
+    use f77_lapack_potrf2
     use f77_lapack_pbtrf
     use f77_lapack_pbcon
     use f77_lapack_pbtrs
     use f77_lapack_pbsv
     use f77_lapack_gbtrf
+    use f77_lapack_gbtf2
     use f77_lapack_gbcon
     use f77_lapack_gbtrs
     use f77_lapack_gbsv
