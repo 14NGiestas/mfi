@@ -32,6 +32,7 @@ module mfi_lapack
     use mfi_lapack_geev
     use mfi_lapack_gehrd
     use mfi_lapack_gebal
+    use mfi_lapack_gebak
     use mfi_lapack_orghr
     use mfi_lapack_ormhr
     use mfi_lapack_unghr
