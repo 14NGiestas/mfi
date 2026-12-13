@@ -1,0 +1,21 @@
+#:def spgv_hpgv(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes eigenvalues and, optionally, eigenvectors of a
+!> generalized symmetric/Hermitian eigenproblem in packed storage.
+#:if wp in ['c','z']
+pure subroutine ${NAME}$(itype, jobz, uplo, n, ap, bp, w, z, ldz, work, rwork, info)
+#:else
+pure subroutine ${NAME}$(itype, jobz, uplo, n, ap, bp, w, z, ldz, work, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, jobz, uplo)
+@:args(${type(wp)}$, inout, ap(*), bp(*), z(ldz,*), work(*))
+@:args(${real(wp)}$, out, w(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:endif
+@:args(integer, out, info)
+@:args(integer, in, itype, n, ldz)
+end subroutine
+#:enddef

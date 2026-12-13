@@ -1,0 +1,71 @@
+#:def spgv_hpgv(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3, NP = N*(N+1)/2
+    ${type(wp)}$ :: AP(NP), BP(NP), AP_rf(NP), BP_rf(NP), AP_mfi(NP), BP_mfi(NP)
+    ${type(wp)}$ :: Z_rf(N,N), Z_mfi(N,N)
+    ${real(wp)}$ :: W_rf(N), W_mfi(N)
+    ${type(wp)}$ :: work(3*N), Z_dummy(1,1)
+#:if wp in ['c','z']
+    ${real(wp)}$ :: rwork(3*N-2)
+#:endif
+    integer :: info_rf, info_mfi, itype
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! SPD matrices in packed upper storage: AP = 4I + offdiag, BP = 2I
+    AP = 0.0_wp
+    AP(1) = 4.0_wp; AP(2) = 1.0_wp; AP(3) = 4.0_wp
+    AP(4) = 0.5_wp; AP(5) = 1.0_wp; AP(6) = 4.0_wp
+    BP = 0.0_wp
+    BP(1) = 2.0_wp; BP(3) = 2.0_wp; BP(6) = 2.0_wp
+
+    do itype = 1, 3
+        AP_rf = AP
+        BP_rf = BP
+        Z_rf = 0.0_wp
+        call ${f77}$(itype, 'V', 'U', N, AP_rf, BP_rf, W_rf, Z_rf, N, work${', rwork' if wp in ['c','z'] else ''}$, info_rf)
+        call assert(info_rf == 0, "f77 ${f77}$ failed")
+        AP_mfi = AP
+        BP_mfi = BP
+        Z_mfi = 0.0_wp
+        call ${mfi}$(AP_mfi, BP_mfi, W_mfi, itype=itype, z=Z_mfi, info=info_mfi)
+        call assert(info_mfi == info_rf .and. &
+                    all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(W_rf)))) .and. &
+                    all(abs(Z_mfi - Z_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(Z_rf)))), &
+                    "different results for ${mfi}$ (itype="//char(48+itype)//")")
+    end do
+
+    ! Eigenvalues only (z absent)
+    AP_rf = AP
+    BP_rf = BP
+    call ${f77}$(1, 'N', 'U', N, AP_rf, BP_rf, W_rf, Z_dummy, 1, work${', rwork' if wp in ['c','z'] else ''}$, info_rf)
+    AP_mfi = AP
+    BP_mfi = BP
+    call mfi_${f77}$(AP_mfi, BP_mfi, W_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(W_rf)))), &
+                "eigenvalue-only results differ for mfi_${f77}$")
+
+    ! Invalid itype / short w are rejected
+    call mfi_${f77}$(AP, BP, W_mfi, itype=4, info=info_mfi)
+    call assert(info_mfi == -1001, "invalid itype not rejected by mfi_${f77}$")
+    block
+        ${real(wp)}$ :: W_bad(1)
+        W_bad = 0.0_wp
+        call mfi_${f77}$(AP, BP, W_bad, info=info_mfi)
+        call assert(info_mfi == -1001, "short w not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
