@@ -4,7 +4,8 @@
 !> matrix, or only the upper (`'U'`) or lower (`'L'`) triangle (the rest of
 !> `b` is untouched).
 !>
-!> `info` is `0` on success and `-1001` when `b` is smaller than `a`.
+!> `info` is `0` on success and `-1001` for an invalid `uplo` or a `b`
+!> smaller than `a`.
 pure subroutine ${MFI_NAME}$(a, b, uplo, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, in, a(:,:))
@@ -19,6 +20,8 @@ pure subroutine ${MFI_NAME}$(a, b, uplo, info)
 @:defaults(uplo='A')
     if (index('AaUuLl', local_uplo) == 0 .or. size(b,1) < m .or. size(b,2) < n) then
         local_info = -1001
+    else if (m == 0 .or. n == 0) then
+        local_info = 0
     else
         call ${F77_NAME}$(local_uplo, m, n, a, lda, b, ldb)
         local_info = 0
