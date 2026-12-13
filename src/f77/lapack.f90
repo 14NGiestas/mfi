@@ -110,6 +110,10 @@ module f77_lapack
     use f77_lapack_pptrf
     use f77_lapack_pftrf
     use f77_lapack_pftrs
+    use f77_lapack_tpttf
+    use f77_lapack_tfttr
+    use f77_lapack_tfttp
+    use f77_lapack_tftri
     use f77_lapack_pptrs
     use f77_lapack_spsv
     use f77_lapack_sptrf
