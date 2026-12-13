@@ -1,0 +1,34 @@
+#:def larf(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Applies the elementary reflector \( H = I - \tau v v^T \) ( \( v v^H \)
+!> for complex types) to the matrix `c` from the left (`side='L'`, the
+!> default) or the right (`side='R'`). `v` is the reflector vector (length
+!> at least `m` for `'L'`, `n` for `'R'`) with unit stride.
+!>
+!> `info` is `0` on success and `-1001` for an invalid `side` or a `v` that
+!> is too short.
+pure subroutine ${MFI_NAME}$(v, tau, c, side, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, in, v(:), tau)
+@:args(${type(wp)}$, inout, c(:,:))
+@:optional(character, in, side)
+@:optional(integer, out, info)
+    integer :: m, n, ldc
+    ${type(wp)}$ :: work(max(1, max(size(c,1), size(c,2))))
+    m = size(c,1)
+    n = size(c,2)
+    ldc = max(1,m)
+@:defaults(side='L')
+    if (index('LlRr', local_side) == 0) then
+        local_info = -1001
+    else if ((local_side == 'L' .or. local_side == 'l') .and. size(v) < m) then
+        local_info = -1001
+    else if ((local_side == 'R' .or. local_side == 'r') .and. size(v) < n) then
+        local_info = -1001
+    else
+        call ${F77_NAME}$(local_side, m, n, v, 1, tau, c, ldc, work)
+        local_info = 0
+    end if
+    if (present(info)) info = local_info
+end subroutine
+#:enddef
