@@ -66,11 +66,13 @@ module mfi_lapack
     use mfi_lapack_ormr2
     use mfi_lapack_unmr2
     use mfi_lapack_potrf
+    use mfi_lapack_potrf2
     use mfi_lapack_pbtrf
     use mfi_lapack_pbcon
     use mfi_lapack_pbtrs
     use mfi_lapack_pbsv
     use mfi_lapack_gbtrf
+    use mfi_lapack_gbtf2
     use mfi_lapack_gbcon
     use mfi_lapack_gbtrs
     use mfi_lapack_gbsv

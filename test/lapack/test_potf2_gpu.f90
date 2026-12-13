@@ -204,6 +204,18 @@ subroutine test_spotf2_gpu
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_potf2")
 
+    ! Non-positive-definite input reports info > 0 (same as the reference)
+    block
+        real(REAL32) :: A_n(N,N), A_n_rf(N,N)
+        integer :: info_n, info_n_rf
+        A_n = 0.0_wp
+        A_n_rf = A_n
+        call spotf2('U', N, A_n_rf, N, info_n_rf)
+        call mfi_spotf2(A_n, info=info_n)
+        call assert(info_n == info_n_rf .and. info_n > 0, &
+            "non-PD info differs for mfi_spotf2")
+    end block
+
     call mfi_force_cpu()
 end subroutine
 subroutine test_dpotf2_gpu
@@ -245,6 +257,18 @@ subroutine test_dpotf2_gpu
     call mfi_potf2(A_in, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_potf2")
+
+    ! Non-positive-definite input reports info > 0 (same as the reference)
+    block
+        real(REAL64) :: A_n(N,N), A_n_rf(N,N)
+        integer :: info_n, info_n_rf
+        A_n = 0.0_wp
+        A_n_rf = A_n
+        call dpotf2('U', N, A_n_rf, N, info_n_rf)
+        call mfi_dpotf2(A_n, info=info_n)
+        call assert(info_n == info_n_rf .and. info_n > 0, &
+            "non-PD info differs for mfi_dpotf2")
+    end block
 
     call mfi_force_cpu()
 end subroutine
@@ -288,6 +312,18 @@ subroutine test_cpotf2_gpu
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_potf2")
 
+    ! Non-positive-definite input reports info > 0 (same as the reference)
+    block
+        complex(REAL32) :: A_n(N,N), A_n_rf(N,N)
+        integer :: info_n, info_n_rf
+        A_n = 0.0_wp
+        A_n_rf = A_n
+        call cpotf2('U', N, A_n_rf, N, info_n_rf)
+        call mfi_cpotf2(A_n, info=info_n)
+        call assert(info_n == info_n_rf .and. info_n > 0, &
+            "non-PD info differs for mfi_cpotf2")
+    end block
+
     call mfi_force_cpu()
 end subroutine
 subroutine test_zpotf2_gpu
@@ -329,6 +365,18 @@ subroutine test_zpotf2_gpu
     call mfi_potf2(A_in, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_potf2")
+
+    ! Non-positive-definite input reports info > 0 (same as the reference)
+    block
+        complex(REAL64) :: A_n(N,N), A_n_rf(N,N)
+        integer :: info_n, info_n_rf
+        A_n = 0.0_wp
+        A_n_rf = A_n
+        call zpotf2('U', N, A_n_rf, N, info_n_rf)
+        call mfi_zpotf2(A_n, info=info_n)
+        call assert(info_n == info_n_rf .and. info_n > 0, &
+            "non-PD info differs for mfi_zpotf2")
+    end block
 
     call mfi_force_cpu()
 end subroutine

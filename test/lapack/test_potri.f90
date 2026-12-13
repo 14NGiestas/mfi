@@ -208,6 +208,7 @@ subroutine test_spotri
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_potri")
 
+
     call mfi_force_cpu()
 end subroutine
 subroutine test_dpotri
@@ -253,6 +254,7 @@ subroutine test_dpotri
     call mfi_potri(A_in, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_potri")
+
 
     call mfi_force_cpu()
 end subroutine
@@ -300,6 +302,7 @@ subroutine test_cpotri
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_potri")
 
+
     call mfi_force_cpu()
 end subroutine
 subroutine test_zpotri
@@ -345,6 +348,7 @@ subroutine test_zpotri
     call mfi_potri(A_in, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_potri")
+
 
     call mfi_force_cpu()
 end subroutine

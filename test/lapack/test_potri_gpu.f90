@@ -209,6 +209,7 @@ subroutine test_spotri_gpu
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_potri")
 
+
     call mfi_force_cpu()
 end subroutine
 subroutine test_dpotri_gpu
@@ -255,6 +256,7 @@ subroutine test_dpotri_gpu
     call mfi_potri(A_in, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_potri")
+
 
     call mfi_force_cpu()
 end subroutine
@@ -303,6 +305,7 @@ subroutine test_cpotri_gpu
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_potri")
 
+
     call mfi_force_cpu()
 end subroutine
 subroutine test_zpotri_gpu
@@ -349,6 +352,7 @@ subroutine test_zpotri_gpu
     call mfi_potri(A_in, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_potri")
+
 
     call mfi_force_cpu()
 end subroutine
