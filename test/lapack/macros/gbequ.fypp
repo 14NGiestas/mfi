@@ -98,6 +98,14 @@ subroutine test_${f77 + suffix}$
         call mfi_${f77}$(AB_zero, R1, C0, info=info0)
         call assert(info0 == 0 .and. abs(R1(1) - 1.0_wp) < epsilon(1.0_wp), &
             "n=0 should succeed for mfi_${f77}$")
+        block
+            ${type(wp)}$ :: AB00(0,0)
+            ${real(wp)}$ :: R00(0)
+            call mfi_${f77}$(AB00, R00, C0, info=info0)
+            call assert(info0 == 0, "ab(0,0) should succeed for mfi_${f77}$")
+        end block
+        call mfi_${f77}$(AB, R1, C0, m=6, info=info0)
+        call assert(info0 == -1001, "m > size(r) not rejected by mfi_${f77}$")
     end block
 
     ! Short r/c and invalid band parameters are rejected
