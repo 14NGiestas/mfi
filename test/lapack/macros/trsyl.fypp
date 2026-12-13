@@ -1,0 +1,75 @@
+#:def trsyl(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 3, N = 2
+    ${type(wp)}$ :: A(M,M), B(N,N), C_rf(M,N), C_mfi(M,N), C_in(M,N)
+    ${real(wp)}$ :: scale_rf
+    integer :: info_rf, info_mfi, i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Upper triangular A and B with nonzero diagonals
+    A = 0.0_wp
+    B = 0.0_wp
+    do i = 1, M
+        A(i,i) = real(i+2, wp)
+        do j = i+1, M
+            A(i,j) = 1.0_wp
+        end do
+    end do
+    do i = 1, N
+        B(i,i) = real(i, wp) + 0.5_wp
+        do j = i+1, N
+            B(i,j) = -0.5_wp
+        end do
+    end do
+    C_in = 1.0_wp
+
+    ! Reference: A X + X B = C
+    C_rf = C_in
+    call ${f77}$('N', 'N', 1, M, N, A, M, B, N, C_rf, M, scale_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    call assert(abs(scale_rf - 1.0_wp) < sqrt(epsilon(1.0_wp)), "unexpected scale from f77 ${f77}$")
+
+    ! MFI
+    C_mfi = C_in
+    call mfi_${f77}$(A, B, C_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(C_mfi*scale_rf - C_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(C_rf)))), &
+                "different results for mfi_${f77}$")
+
+    ! Transposed A, isgn = -1, via the generic entry
+    C_rf = C_in
+#:if wp in ['c','z']
+    call ${f77}$('C', 'N', -1, M, N, A, M, B, N, C_rf, M, scale_rf, info_rf)
+#:else
+    call ${f77}$('T', 'N', -1, M, N, A, M, B, N, C_rf, M, scale_rf, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed (transa='T', isgn=-1)")
+    C_mfi = C_in
+#:if wp in ['c','z']
+    call ${mfi}$(A, B, C_mfi, trana='C', isgn=-1, info=info_mfi)
+#:else
+    call ${mfi}$(A, B, C_mfi, trana='T', isgn=-1, info=info_mfi)
+#:endif
+    call assert(info_mfi == info_rf .and. &
+                all(abs(C_mfi*scale_rf - C_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(C_rf)))), &
+                "transposed results differ for ${mfi}$")
+
+    ! Invalid selector is rejected
+    C_mfi = C_in
+    call mfi_${f77}$(A, B, C_mfi, trana='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid trana not rejected by mfi_${f77}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

@@ -1,0 +1,49 @@
+#:def trsyl(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Solves the triangular Sylvester equation
+!> \( A X + \epsilon X B = \alpha C \) ( \( A X - \epsilon X B = \alpha C \)
+!> for complex types), where `a` and `b` are quasi-triangular (real) or
+!> triangular (complex) and `isgn` (`+1` default) selects `+` or `-`.
+!>
+!> `trana`/`tranb` (`'N'` default) may be `'T'` (or `'C'` for complex).
+!> `c` is overwritten with the solution scaled by `scale` (`<= 1`) and
+!> `info` is 1 if the equation is (nearly) singular.
+!>
+!> MFI's own error is `-1001` (invalid selector).
+pure subroutine ${MFI_NAME}$(a, b, c, trana, tranb, isgn, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, in, a(:,:), b(:,:))
+@:args(${type(wp)}$, inout, c(:,:))
+@:optional(character, in, trana, tranb)
+@:optional(integer, in, isgn)
+@:optional(integer, out, info)
+    integer :: m, n, lda, ldb, ldc, l_isgn
+    real(wp) :: local_scale
+    m = size(c,1)
+    n = size(c,2)
+    lda = max(1,size(a,1))
+    ldb = max(1,size(b,1))
+    ldc = max(1,size(c,1))
+    if (present(isgn)) then
+        l_isgn = isgn
+    else
+        l_isgn = 1
+    end if
+@:defaults(trana='N', tranb='N')
+#:if wp in ['c','z']
+    if (index('NnCc', local_trana) == 0 .or. index('NnCc', local_tranb) == 0) then
+#:else
+    if (index('NnTt', local_trana) == 0 .or. index('NnTt', local_tranb) == 0) then
+#:endif
+        local_info = -1001
+    else if (size(a,1) < m .or. size(a,2) < m .or. size(b,1) < n .or. size(b,2) < n) then
+        local_info = -1001
+        local_scale = 1.0_wp
+    else
+        call ${F77_NAME}$(local_trana, local_tranb, l_isgn, m, n, a, lda, b, ldb, c, ldc, local_scale, local_info)
+    end if
+    if (present(info)) then
+        info = local_info
+    end if
+end subroutine
+#:enddef
