@@ -87,6 +87,34 @@ subroutine test_${f77 + suffix}$
                     "different results for mfi_${f77}$ (mode "//char(48+k)//")")
     end do
 
+    ! A negative 1x1 matrix is not positive definite
+    block
+        ${type(wp)}$ :: A_neg(1), A_neg_rf(1)
+        integer :: info_n, info_n_rf
+        A_neg = -1.0_wp
+        A_neg_rf = A_neg
+        call ${f77}$('N', 'U', 1, A_neg_rf, info_n_rf)
+        call assert(info_n_rf > 0, "reference did not flag a negative 1x1")
+        call mfi_${f77}$(A_neg, info=info_n)
+        call assert(info_n == info_n_rf, "non-PD input not reported by mfi_${f77}$")
+    end block
+
+    ! Invalid transr/uplo are rejected, n=0 succeeds
+    A = 0.0_wp
+    call mfi_${f77}$(A, transr='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid transr not rejected by mfi_${f77}$")
+    call mfi_${f77}$(A, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid uplo not rejected by mfi_${f77}$")
+    block
+        ${type(wp)}$ :: A0(0), A1(1)
+        integer :: info0
+        call mfi_${f77}$(A0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+        A1 = 4.0_wp
+        call mfi_${f77}$(A1, info=info0)
+        call assert(info0 == 0, "n=1 should succeed for mfi_${f77}$")
+    end block
+
 #:if suffix
     call mfi_force_cpu()
 #:endif
