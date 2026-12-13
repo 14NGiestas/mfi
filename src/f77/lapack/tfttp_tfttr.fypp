@@ -1,0 +1,30 @@
+#:def tfttp_tfttr(NAME,pfxs)
+#:set wp=pfxs[0]
+#:if 'tpttf' in NAME
+!> ${NAME.upper()}$ copies a triangular matrix from packed to RFP storage.
+pure subroutine ${NAME}$(transr, uplo, n, ap, arf, info)
+#:elif 'tfttp' in NAME
+!> ${NAME.upper()}$ copies a triangular matrix from RFP to packed storage.
+pure subroutine ${NAME}$(transr, uplo, n, arf, ap, info)
+#:else
+!> ${NAME.upper()}$ copies a triangular matrix from RFP to full storage.
+pure subroutine ${NAME}$(transr, uplo, n, arf, a, lda, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, transr, uplo)
+#:if 'tpttf' in NAME
+@:args(${type(wp)}$, in, ap(*))
+@:args(${type(wp)}$, out, arf(*))
+#:elif 'tfttp' in NAME
+@:args(${type(wp)}$, in, arf(*))
+@:args(${type(wp)}$, out, ap(*))
+#:else
+@:args(${type(wp)}$, in, arf(*))
+@:args(${type(wp)}$, out, a(lda,*))
+@:args(integer, in, lda)
+#:endif
+@:args(integer, out, info)
+@:args(integer, in, n)
+end subroutine
+#:enddef
