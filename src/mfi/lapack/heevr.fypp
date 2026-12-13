@@ -1,6 +1,7 @@
 #:def heevr(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
-!> Computes selected eigenvalues and, optionally, eigenvectors of a Hermitian matrix using RRR
+!> Computes selected eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix using RRR.
 pure subroutine ${MFI_NAME}$(a, w, jobz, uplo, range, vl, vu, il, iu, abstol, m, z, isuppz, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$,      inout, a(:,:))
@@ -18,9 +19,15 @@ pure subroutine ${MFI_NAME}$(a, w, jobz, uplo, range, vl, vu, il, iu, abstol, m,
 #:endif
     integer,           pointer :: iwork(:), local_isuppz(:)
     ${type(wp)}$      :: s_work(1)
+#:if wp in ['c','z']
     ${real(wp)}$ :: s_rwork(1)
+#:endif
     integer       :: s_iwork(1)
+#:if wp in ['c','z']
     integer :: n, lda, ldz, lwork, lrwork, liwork, allocation_status, deallocation_status
+#:else
+    integer :: n, lda, ldz, lwork, liwork, allocation_status, deallocation_status
+#:endif
     integer :: local_m
     ${type(wp)}$, target :: l_z(1,1)
     integer, target :: l_isuppz(2*size(a,1))  ! Default size for isuppz when not present
