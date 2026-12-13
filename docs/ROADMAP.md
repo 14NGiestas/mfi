@@ -63,6 +63,7 @@ implementation details and are not planned for wrapping.
   F77 interface is listed in `docs/COVERAGE.md`.
 - Constrained least squares / linear model: `?gglse`, `?ggglm` (F77 interfaces).
 - `?lartg` plane-rotation generation, exposed as `mfi_lartg`.
+- `?larfg` Householder reflector generation, exposed as `mfi_larfg`.
 - `?gesdd` divide-and-conquer SVD.
 - `?geev` general eigenproblem driver.
 - `?ggev` generalized eigenproblem driver.
