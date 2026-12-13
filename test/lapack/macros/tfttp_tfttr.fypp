@@ -1,0 +1,118 @@
+#:def tfttp_tfttr(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, f77_tpttf
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NT = N*(N+1)/2
+    ${type(wp)}$ :: Pk(NT), ARF(NT)
+    integer :: info_rf, info_mfi, i, j, kk, mode
+    character :: tr, ul
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Every storage mode: (N,U), (N,L) and (T,C for real / C for complex, U)
+    do mode = 1, 3
+        select case (mode)
+        case (1)
+            tr = 'N'; ul = 'U'
+        case (2)
+            tr = 'N'; ul = 'L'
+        case (3)
+#:if wp in ['c','z']
+            tr = 'C'; ul = 'U'
+#:else
+            tr = 'T'; ul = 'U'
+#:endif
+        end select
+
+        ! A triangular matrix in packed storage
+        Pk = 0.0_wp
+        kk = 1
+        if (ul == 'U') then
+            do j = 1, N
+                do i = 1, j
+#:if wp in ['c','z']
+                    Pk(kk) = cmplx(real(i+j, wp), real(i-j, wp), wp)
+#:else
+                    Pk(kk) = real(i+j, wp)
+#:endif
+                    kk = kk + 1
+                end do
+            end do
+        else
+            do j = 1, N
+                do i = j, N
+#:if wp in ['c','z']
+                    Pk(kk) = cmplx(real(i+j, wp), real(i-j, wp), wp)
+#:else
+                    Pk(kk) = real(i+j, wp)
+#:endif
+                    kk = kk + 1
+                end do
+            end do
+        end if
+
+        ! RFP form of the packed matrix
+        ARF = 0.0_wp
+        call f77_tpttf(tr, ul, N, Pk, ARF, info_rf)
+        call assert(info_rf == 0, "f77 tpttf failed")
+
+#:if 'tpttf' in f77
+        ! Packed -> RFP
+        block
+            ${type(wp)}$ :: ARF_mfi(NT)
+            ARF_mfi = 0.0_wp
+            call mfi_${f77}$(Pk, ARF_mfi, transr=tr, uplo=ul, info=info_mfi)
+            call assert(info_mfi == 0 .and. all(abs(ARF_mfi - ARF) < sqrt(epsilon(1.0_wp))), &
+                        "different results for mfi_${f77}$ (mode "//tr//ul//")")
+        end block
+#:elif 'tfttp' in f77
+        ! RFP -> packed
+        block
+            ${type(wp)}$ :: AP(NT), AP_rf(NT), AP_mfi(NT)
+            AP_rf = 0.0_wp
+            call ${f77}$(tr, ul, N, ARF, AP_rf, info_rf)
+            call assert(info_rf == 0, "f77 ${f77}$ failed")
+            AP_mfi = 0.0_wp
+            call mfi_${f77}$(ARF, AP_mfi, transr=tr, uplo=ul, info=info_mfi)
+            call assert(info_mfi == info_rf .and. all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))), &
+                        "different results for mfi_${f77}$ (mode "//tr//ul//")")
+        end block
+#:else
+        ! RFP -> full
+        block
+            ${type(wp)}$ :: A(N,N), A_rf(N,N), A_mfi(N,N)
+            A_rf = 0.0_wp
+            call ${f77}$(tr, ul, N, ARF, A_rf, N, info_rf)
+            call assert(info_rf == 0, "f77 ${f77}$ failed")
+            A_mfi = 0.0_wp
+            call mfi_${f77}$(ARF, A_mfi, transr=tr, uplo=ul, info=info_mfi)
+            call assert(info_mfi == info_rf .and. all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
+                        "different results for mfi_${f77}$ (mode "//tr//ul//")")
+        end block
+#:endif
+    end do
+
+    ! Invalid selector is rejected
+#:if 'tpttf' in f77
+    call mfi_${f77}$(Pk, ARF, transr='X', info=info_mfi)
+#:elif 'tfttp' in f77
+    call mfi_${f77}$(ARF, Pk, transr='X', info=info_mfi)
+#:else
+    block
+        ${type(wp)}$ :: A(N,N)
+        call mfi_${f77}$(ARF, A, transr='X', info=info_mfi)
+    end block
+#:endif
+    call assert(info_mfi == -1001, "invalid transr not rejected by mfi_${f77}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
