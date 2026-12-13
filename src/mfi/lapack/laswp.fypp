@@ -1,0 +1,24 @@
+#:def laswp(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Applies the row interchanges `ipiv(k1:k2)` to the matrix `a` (as
+!> returned by `?getrf`). `incx` (default 1) is the stride over `ipiv`:
+!> for `incx > 1` the pivots used are `ipiv(k1 + (k-k1)*incx)`. A negative
+!> `incx` is accepted by LAPACK but requires `ipiv` to be shifted so that
+!> the indexed positions stay in bounds. Invalid input (`incx=0`, `k1 >
+!> k2`, or an `ipiv` too short for the range) is ignored.
+pure subroutine ${MFI_NAME}$(a, ipiv, k1, k2, incx)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(:,:))
+@:args(integer, in, ipiv(:))
+@:args(integer, in, k1, k2)
+@:optional(integer, in, incx)
+    integer :: n, m, lda
+    n = size(a,2)
+    m = size(a,1)
+    lda = max(1,m)
+@:defaults(incx=1)
+    if (local_incx == 0) return
+    if (size(ipiv) < k1 + max(0,k2-k1)*abs(local_incx)) return
+    call ${F77_NAME}$(n, a, lda, k1, k2, ipiv, local_incx)
+end subroutine
+#:enddef

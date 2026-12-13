@@ -1,0 +1,75 @@
+#:def laswp(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 4, N = 3
+    ${type(wp)}$ :: A(M,N), A_rf(M,N), A_mfi(M,N)
+    integer :: IPIV(M)
+    integer :: i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    A = 0.0_wp
+    do j = 1, N
+        do i = 1, M
+            A(i,j) = real(i*10+j, wp)
+        end do
+    end do
+    IPIV = [3, 1, 4, 2]
+
+    A_rf = A
+    call ${f77}$(N, A_rf, M, 1, M, IPIV, 1)
+
+    A_mfi = A
+    call mfi_${f77}$(A_mfi, IPIV, 1, M)
+    call assert(all(A_mfi == A_rf), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry, stride 1 explicit
+    A_mfi = A
+    call ${mfi}$(A_mfi, IPIV, 1, M, incx=1)
+    call assert(all(A_mfi == A_rf), &
+                "different results for ${mfi}$")
+
+    ! Partial range k1=2, k2=3
+    A_rf = A
+    call ${f77}$(N, A_rf, M, 2, 3, IPIV, 1)
+    A_mfi = A
+    call mfi_${f77}$(A_mfi, IPIV, 2, 3)
+    call assert(all(A_mfi == A_rf), &
+                "partial-range results differ for mfi_${f77}$")
+
+    ! Stride 2 (ipiv needs k1+(k2-k1)*2 = 7 elements)
+    block
+        integer :: IPIV2(7)
+        IPIV2 = 0
+        IPIV2(1) = 3; IPIV2(3) = 1; IPIV2(5) = 4; IPIV2(7) = 2
+        A_rf = A
+        call ${f77}$(N, A_rf, M, 1, M, IPIV2, 2)
+        A_mfi = A
+        call mfi_${f77}$(A_mfi, IPIV2, 1, M, incx=2)
+        call assert(all(A_mfi == A_rf), "incx=2 results differ for mfi_${f77}$")
+    end block
+
+    ! Guarded no-ops leave A untouched
+    A_mfi = A
+    call mfi_${f77}$(A_mfi, IPIV, 1, M, incx=0)
+    call assert(all(A_mfi == A), "incx=0 should be a no-op for mfi_${f77}$")
+    A_mfi = A
+    call mfi_${f77}$(A_mfi, IPIV, 3, 1)
+    call assert(all(A_mfi == A), "k1>k2 should be a no-op for mfi_${f77}$")
+    A_mfi = A
+    call mfi_${f77}$(A_mfi, IPIV(1:2), 2, 3)
+    call assert(all(A_mfi == A), "short ipiv should be a no-op for mfi_${f77}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
