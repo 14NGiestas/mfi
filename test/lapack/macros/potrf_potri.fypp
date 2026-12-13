@@ -53,6 +53,20 @@ subroutine test_${f77 + suffix}$
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for ${mfi}$")
 
+#:if not f77.endswith('potri')
+    ! Non-positive-definite input reports info > 0 (same as the reference)
+    block
+        ${type(wp)}$ :: A_n(N,N), A_n_rf(N,N)
+        integer :: info_n, info_n_rf
+        A_n = 0.0_wp
+        A_n_rf = A_n
+        call ${f77}$('U', N, A_n_rf, N, info_n_rf)
+        call mfi_${f77}$(A_n, info=info_n)
+        call assert(info_n == info_n_rf .and. info_n > 0, &
+            "non-PD info differs for mfi_${f77}$")
+    end block
+#:endif
+
     call mfi_force_cpu()
 end subroutine
 #:enddef

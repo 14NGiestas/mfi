@@ -76,6 +76,10 @@ implementation details and are not planned for wrapping.
 - `?geqlf` QL factorization.
 - `?orglq`, `?orgql`, `?unglq`, `?ungql` Q generation from LQ/QL.
 - `?getf2`, `?potf2`, `?trti2` unblocked factorizations / triangular inverse.
+- `?gbtrf` banded LU factorization.
+- `?gbtf2` unblocked banded LU factorization.
+- `?potrf2` recursive Cholesky factorization.
+- `?geqrfp` QR with non-negative diagonal.
 - `?pttrf` tridiagonal Cholesky factorization.
 - `?pttrs` tridiagonal Cholesky solve.
 - `?gttrf` tridiagonal LU factorization.
