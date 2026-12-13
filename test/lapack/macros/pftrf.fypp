@@ -112,7 +112,8 @@ subroutine test_${f77 + suffix}$
         call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
         A1 = 4.0_wp
         call mfi_${f77}$(A1, info=info0)
-        call assert(info0 == 0, "n=1 should succeed for mfi_${f77}$")
+        call assert(info0 == 0 .and. abs(A1(1) - 2.0_wp) < sqrt(epsilon(1.0_wp)), &
+            "n=1 should succeed for mfi_${f77}$")
     end block
 
 #:if suffix
