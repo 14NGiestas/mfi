@@ -1,0 +1,11 @@
+#:def larfg(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ generates an elementary Householder reflector.
+pure subroutine ${NAME}$(n, alpha, x, incx, tau)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, alpha, x(*))
+@:args(${type(wp)}$, out, tau)
+@:args(integer, in, n, incx)
+end subroutine
+#:enddef

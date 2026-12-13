@@ -1,0 +1,44 @@
+#:def larfg(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 2
+    ${type(wp)}$ :: ALPHA, ALPHA_rf, ALPHA_mfi
+    ${type(wp)}$ :: X(N), X_rf(N), X_mfi(N)
+    ${type(wp)}$ :: TAU_rf, TAU_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ALPHA = cmplx(3.0_wp, 1.0_wp, wp)
+    X = [cmplx(1.0_wp, -0.5_wp, wp), cmplx(2.0_wp, 0.0_wp, wp)]
+
+    ALPHA_rf = ALPHA
+    X_rf = X
+    call ${f77}$(N+1, ALPHA_rf, X_rf, 1, TAU_rf)
+    ALPHA_mfi = ALPHA
+    X_mfi = X
+    call mfi_${f77}$(ALPHA_mfi, X_mfi, TAU_mfi)
+    call assert(abs(ALPHA_mfi - ALPHA_rf) < sqrt(epsilon(1.0_wp)) .and. &
+                all(abs(X_mfi - X_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                abs(TAU_mfi - TAU_rf) < sqrt(epsilon(1.0_wp)), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry point
+    ALPHA_mfi = ALPHA
+    X_mfi = X
+    call ${mfi}$(ALPHA_mfi, X_mfi, TAU_mfi)
+    call assert(abs(ALPHA_mfi - ALPHA_rf) < sqrt(epsilon(1.0_wp)) .and. &
+                all(abs(X_mfi - X_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
