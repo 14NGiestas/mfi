@@ -1,0 +1,68 @@
+#:def gehd2(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Reduces a general matrix to upper Hessenberg form by orthogonal/unitary
+!> similarity transformations (unblocked version of [[mfi_gehrd]]).
+!> `tau` (optional) receives the Householder scalars (`n-1` elements);
+!> `ilo`/`ihi` (optional, default `1`/`n`) delimit the active submatrix.
+!>
+!> `info` follows the LAPACK convention; MFI's errors are `-1001` (invalid
+!> `ilo`/`ihi`, `a` with fewer than `n` rows, or short `tau`) and `-1000`
+!> (allocation failure).
+pure subroutine ${MFI_NAME}$(a, ilo, ihi, tau, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(:,:))
+@:optional(integer, in, ilo, ihi)
+    ${type(wp)}$, intent(out), optional, target :: tau(:)
+@:optional(integer, out, info)
+    integer :: n, lda, allocation_status, deallocation_status
+    ${type(wp)}$, pointer :: local_tau(:), work(:)
+    local_tau => null()
+    work => null()
+    lda = max(1,size(a,1))
+    n = size(a,2)
+@:defaults(ilo=1, ihi=n)
+    if (size(a,1) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    if (local_ilo < 1 .or. local_ilo > max(1,n) .or. &
+        local_ihi < min(local_ilo,n) .or. local_ihi > n) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(tau)) then
+        if (size(tau) < max(1,n)-1) then
+            local_info = -1001
+            goto 404
+        end if
+        local_tau => tau
+    else
+        allocate(local_tau(max(1,n)-1), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+    end if
+    if (n == 0) then
+        local_info = 0
+        goto 404
+    end if
+    allocate(work(n), stat=allocation_status)
+    if (allocation_status == 0) then
+        call ${F77_NAME}$(n, local_ilo, local_ihi, a, lda, local_tau, work, local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (.not. present(tau) .and. associated(local_tau)) &
+        deallocate(local_tau, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef

@@ -224,6 +224,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gebal | Balancing permutation and scaling |
 | :+1: | gebak | Back-transform balanced eigenvectors |
 | :+1: | geev  | General eigenvalues and eigenvectors |
+| :+1: | gehd2 | Hessenberg reduction (unblocked) |
 | :+1: | gehrd | Hessenberg reduction |
 | :+1: | orghr | Generate Q from Hessenberg reduction (real) |
 | :+1: | ormhr | Multiply by Q from Hessenberg reduction (real) |

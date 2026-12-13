@@ -1,0 +1,12 @@
+#:def gehd2(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ reduces a general matrix to upper Hessenberg form
+!> (unblocked).
+pure subroutine ${NAME}$(n, ilo, ihi, a, lda, tau, work, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(lda,*), tau(*), work(*))
+@:args(integer, out, info)
+@:args(integer, in, n, ilo, ihi, lda)
+end subroutine
+#:enddef
