@@ -113,11 +113,13 @@
     ('?gesdd',  DEFAULT_TYPES, gesdd),             &
     ('?gesvd',  DEFAULT_TYPES, gesvd),             &
     ('?potrf',  DEFAULT_TYPES, potrf_potri),       &
+    ('?potrf2',  DEFAULT_TYPES, potrf_potri),      &
     ('?pbtrf',  DEFAULT_TYPES, pbtrf),             &
     ('?pbcon',  DEFAULT_TYPES, pbcon),             &
     ('?pbtrs',  DEFAULT_TYPES, pbtrs),             &
     ('?pbsv',  DEFAULT_TYPES, pbsv),               &
     ('?gbtrf',  DEFAULT_TYPES, gbtrf),             &
+    ('?gbtf2',  DEFAULT_TYPES, gbtrf),             &
     ('?gbcon',  DEFAULT_TYPES, gbcon),             &
     ('?gbtrs',  DEFAULT_TYPES, gbtrs),             &
     ('?gbsv',  DEFAULT_TYPES, gbsv),             &

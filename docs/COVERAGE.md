@@ -124,6 +124,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gbsv  | Solve banded system (LU) |
 | :+1: | gbcon | Condition number estimate (banded) |
 | :+1: | gbtrf | LU factorization (banded) |
+| :+1: | gbtf2 | LU factorization (banded, unblocked) |
 | :+1: | gbtrs | Solve with banded LU factors |
 | :+1: | getf2 | LU factorization (unblocked) |
 | :+1: | getrf | LU factorization |
@@ -154,6 +155,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | hptrf | Bunch-Kaufman factorization (packed Hermitian) |
 | :+1: | potf2 | Cholesky factorization (unblocked) |
 | :+1: | potrf | Cholesky factorization |
+| :+1: | potrf2 | Cholesky factorization (recursive) |
 | :+1: | potri | Matrix inverse (from Cholesky) |
 | :+1: | potrs | Solve with Cholesky-factored matrix |
 | :+1: | pstrf | Cholesky factorization with pivoting |
