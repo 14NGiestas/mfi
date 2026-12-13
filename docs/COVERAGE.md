@@ -161,6 +161,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | pstrf | Cholesky factorization with pivoting |
 | :+1: | ptsv  | Solve tridiagonal system (positive definite) |
 | :+1: | pttrf | Cholesky factorization (tridiagonal) |
+| :+1: | ptcon | Condition number estimate (tridiagonal SPD) |
+| :+1: | gtcon | Condition number estimate (tridiagonal) |
 | :+1: | pftrf | Cholesky factorization (RFP) |
 | :+1: | pftrs | Solve with RFP Cholesky factors |
 | :+1: | pttrs | Solve with tridiagonal Cholesky-factored matrix |

@@ -80,6 +80,7 @@
 #:include "src/mfi/lapack/sptrs.fypp"
 #:include "src/mfi/lapack/ptsv.fypp"
 #:include "src/mfi/lapack/pttrf.fypp"
+#:include "src/mfi/lapack/ptcon_gtcon.fypp"
 #:include "src/mfi/lapack/pttrs.fypp"
 #:include "src/mfi/lapack/sysv.fypp"
 #:include "src/mfi/lapack/sytrs_hetrs.fypp"
@@ -215,6 +216,8 @@
     ('?hpsv',   COMPLEX_TYPES, spsv),        &
     ('?ptsv',   DEFAULT_TYPES, ptsv),        &
     ('?pttrf',  DEFAULT_TYPES, pttrf),        &
+    ('?ptcon',  DEFAULT_TYPES, ptcon_gtcon),  &
+    ('?gtcon',  DEFAULT_TYPES, ptcon_gtcon),  &
     ('?pttrs',  DEFAULT_TYPES, pttrs),        &
     ('?sysv',   DEFAULT_TYPES, sysv),        &
     ('?sytrs',   REAL_TYPES, sytrs_hetrs),&
