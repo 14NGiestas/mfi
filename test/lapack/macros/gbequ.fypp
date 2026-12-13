@@ -8,9 +8,9 @@ subroutine test_${f77 + suffix}$
     integer, parameter :: wp = ${kind(wp)}$
     integer, parameter :: M = 5, N = 5, KL = 1, KU = 1, LDAB = KL+KU+1
     ${type(wp)}$ :: AB(LDAB,N)
-    ${real(wp)}$ :: R(M), R_rf(M), R_mfi(M), C(N), C_rf(N), C_mfi(N)
+    ${real(wp)}$ :: R_rf(M), R_mfi(M), C_rf(N), C_mfi(N)
     ${real(wp)}$ :: rc_rf, cc_rf, am_rf, rc_mfi, cc_mfi, am_mfi
-    integer :: info_rf, info_mfi, i, j
+    integer :: info_rf, info_mfi, j
 
 #:if suffix
     call mfi_force_gpu()
@@ -42,10 +42,12 @@ subroutine test_${f77 + suffix}$
     R_mfi = -1.0_wp
     C_mfi = -1.0_wp
     call ${mfi}$(AB, R_mfi, C_mfi, info=info_mfi)
-    call assert(info_mfi == info_rf .and. all(abs(R_mfi - R_rf) < sqrt(epsilon(1.0_wp))), &
+    call assert(info_mfi == info_rf .and. &
+                all(abs(R_mfi - R_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(C_mfi - C_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for ${mfi}$ without diagnostics")
 
-    ! A zero row reports info > 0 like the reference
+    ! A zero column and a zero row report info > 0 like the reference
     block
         ${type(wp)}$ :: AB0(LDAB,N)
         integer :: info_s, info_s_rf
@@ -54,21 +56,58 @@ subroutine test_${f77 + suffix}$
         AB0(:,3) = 0.0_wp
         call ${f77}$(M, N, KL, KU, AB0, LDAB, r0, c0, rc0, cc0, am0, info_s_rf)
         call mfi_${f77}$(AB0, r0, c0, info=info_s)
-        call assert(info_s == info_s_rf .and. info_s > 0, &
+        call assert(info_s == info_s_rf .and. info_s > M, &
+            "zero column not reported by mfi_${f77}$")
+        AB0 = AB
+        AB0(KU+1, 2) = 0.0_wp
+        AB0(KU, 3) = 0.0_wp
+        AB0(KU+2, 1) = 0.0_wp
+        call ${f77}$(M, N, KL, KU, AB0, LDAB, r0, c0, rc0, cc0, am0, info_s_rf)
+        call mfi_${f77}$(AB0, r0, c0, info=info_s)
+        call assert(info_s == info_s_rf .and. info_s > 0 .and. info_s <= M, &
             "zero row not reported by mfi_${f77}$")
+    end block
+
+    ! Non-symmetric band (kl != ku) and rectangular m != n
+    block
+        integer, parameter :: KL2 = 2, KU2 = 1, LD2 = KL2+KU2+1
+        ${type(wp)}$ :: AB2(LD2,N)
+        ${real(wp)}$ :: R2(M), R2_rf(M), C2(N), C2_rf(N), rc2, cc2, am2, rc2_rf, cc2_rf, am2_rf
+        integer :: info2, info2_rf
+        AB2 = 0.0_wp
+        do j = 1, N
+            AB2(KU2+1, j) = real(j + 1, wp)
+            if (j < N) AB2(KU2, j+1) = 0.5_wp
+            if (j < N) AB2(KU2+2, j) = 0.25_wp
+            if (j < N-1) AB2(KU2+3, j) = 0.125_wp
+        end do
+        call ${f77}$(M, N, KL2, KU2, AB2, LD2, R2_rf, C2_rf, rc2_rf, cc2_rf, am2_rf, info2_rf)
+        call mfi_${f77}$(AB2, R2, C2, rc2, cc2, am2, kl=KL2, ku=KU2, info=info2)
+        call assert(info2 == info2_rf .and. &
+                    all(abs(R2 - R2_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                    all(abs(C2 - C2_rf) < sqrt(epsilon(1.0_wp))), &
+                    "kl=2, ku=1 results differ for mfi_${f77}$")
+    end block
+
+    ! n = 0
+    block
+        ${type(wp)}$ :: AB_zero(1,0)
+        ${real(wp)}$ :: R1(1), C0(0)
+        integer :: info0
+        R1 = 0.0_wp
+        call mfi_${f77}$(AB_zero, R1, C0, info=info0)
+        call assert(info0 == 0 .and. abs(R1(1) - 1.0_wp) < epsilon(1.0_wp), &
+            "n=0 should succeed for mfi_${f77}$")
     end block
 
     ! Short r/c and invalid band parameters are rejected
     block
-        ${real(wp)}$ :: R_bad(1), C_bad(1)
+        ${real(wp)}$ :: C_bad(1)
         integer :: info0
-        R_bad = 0.0_wp
         C_bad = 0.0_wp
-        call mfi_${f77}$(AB, R_bad, C_mfi, info=info0)
-        call assert(info0 == -1001, "short r not rejected by mfi_${f77}$")
         call mfi_${f77}$(AB, R_mfi, C_bad, info=info0)
         call assert(info0 == -1001, "short c not rejected by mfi_${f77}$")
-        call mfi_${f77}$(AB, R_mfi, C_mfi, kl=2, info=info0)
+        call mfi_${f77}$(AB, R_mfi, C_mfi, kl=2, ku=1, info=info0)
         call assert(info0 == -1001, "oversized kl not rejected by mfi_${f77}$")
     end block
 

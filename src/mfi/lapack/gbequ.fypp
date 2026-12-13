@@ -1,14 +1,16 @@
 #:def gbequ(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
 !> Computes row (`r`, length `m`) and column (`c`, length `n`) scaling
-!> factors to equilibrate a general band matrix stored with `ldab >= kl+ku+1`
-!> rows (`A(i,j)` at `ab(ku+1+i-j, j)`). When `kl`/`ku` are omitted the band is
-!> assumed symmetric (`kl = ku = (ldab-1)/2`); `m` defaults to `n`.
+!> factors to equilibrate a general band matrix stored with at least
+!> `kl+ku+1` rows (`A(i,j)` at `ab(ku+1+i-j, j)`).
+!>
+!> `m` defaults to `size(r)`, `kl` to `(ldab-1)/2` and then `ku` to
+!> `ldab-kl-1` (so a square symmetric band needs nothing extra).
 !> `rowcnd`, `colcnd` and `amax` are optional diagnostics.
 !>
 !> `info` follows the LAPACK convention (`> 0`: zero row/column); MFI's
-!> error is `-1001` (invalid band parameters or short `r`/`c`).
-pure subroutine ${MFI_NAME}$(ab, r, c, m, kl, ku, rowcnd, colcnd, amax, info)
+!> errors are `-1001` (invalid band parameters or short `r`/`c`).
+pure subroutine ${MFI_NAME}$(ab, r, c, rowcnd, colcnd, amax, m, kl, ku, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, in, ab(:,:))
 @:args(${real(wp)}$, out, r(:), c(:))
@@ -16,32 +18,34 @@ pure subroutine ${MFI_NAME}$(ab, r, c, m, kl, ku, rowcnd, colcnd, amax, info)
 @:optional(integer, in, m, kl, ku)
 @:optional(integer, out, info)
     integer :: l_m, n, ldab, l_kl, l_ku
-    real(wp) :: l_rowcnd, l_colcnd, l_amax
     n = size(ab,2)
     ldab = max(1,size(ab,1))
-    l_m = n
+    l_m = size(r)
     if (present(m)) l_m = m
     l_kl = (ldab-1)/2
     if (present(kl)) l_kl = kl
-    l_ku = l_kl
+    l_ku = ldab-l_kl-1
     if (present(ku)) l_ku = ku
-    l_rowcnd = 1.0_wp
-    l_colcnd = 1.0_wp
-    l_amax = 0.0_wp
-    if (l_m < 0 .or. l_kl < 0 .or. l_ku < 0 .or. size(ab,1) < l_kl+l_ku+1) then
+    local_rowcnd = 1.0_wp
+    local_colcnd = 1.0_wp
+    local_amax = 0.0_wp
+    if (l_m < 0 .or. l_kl < 0 .or. l_ku < 0 .or. (n > 0 .and. size(ab,1) < l_kl+l_ku+1)) then
         local_info = -1001
     else if (size(r) < l_m .or. size(c) < n) then
         local_info = -1001
     else if (n == 0) then
+        if (l_m > 0) r = 1.0_wp
         local_info = 0
     else
-        call ${F77_NAME}$(l_m, n, l_kl, l_ku, ab, ldab, r, c, l_rowcnd, l_colcnd, l_amax, local_info)
+        call ${F77_NAME}$(l_m, n, l_kl, l_ku, ab, ldab, r, c, local_rowcnd, local_colcnd, local_amax, local_info)
     end if
-    if (present(rowcnd)) rowcnd = l_rowcnd
-    if (present(colcnd)) colcnd = l_colcnd
-    if (present(amax)) amax = l_amax
+    if (present(rowcnd)) rowcnd = local_rowcnd
+    if (present(colcnd)) colcnd = local_colcnd
+    if (present(amax)) amax = local_amax
     if (present(info)) then
         info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
     end if
 end subroutine
 #:enddef
