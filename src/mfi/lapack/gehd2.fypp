@@ -2,7 +2,8 @@
 #:set wp = pfxs[0]
 !> Reduces a general matrix to upper Hessenberg form by orthogonal/unitary
 !> similarity transformations (unblocked version of [[mfi_gehrd]]).
-!> `tau` (optional) receives the Householder scalars (`n-1` elements);
+!> `tau` (optional) receives the Householder scalars: it writes
+!> `tau(ilo:ihi-1)` and leaves the rest untouched (`n-1` elements needed);
 !> `ilo`/`ihi` (optional, default `1`/`n`) delimit the active submatrix.
 !>
 !> `info` follows the LAPACK convention; MFI's errors are `-1001` (invalid
