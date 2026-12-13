@@ -1,23 +1,21 @@
 #:def ptcon_gtcon(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
 #:if 'ptcon' in F77_NAME
-!> Estimates the reciprocal condition number (1-norm) of a positive
-!> definite tridiagonal matrix factored by `?pttrf`: `d` is the diagonal
-!> (real) and `e` the subdiagonal. `anorm` is the 1-norm of the original
-!> matrix.
+!> Estimates the reciprocal condition number of a positive definite
+!> tridiagonal matrix factored by `?pttrf`: `d` is the diagonal (real) and
+!> `e` the subdiagonal. `anorm` is the norm of the original matrix.
 !>
-!> `info` follows the LAPACK convention; MFI's own error is `-1000`
-!> (allocation failure).
+!> `info` follows the LAPACK convention; MFI's own errors are `-1000`
+!> (allocation failure) and `-1001` (short `e`).
 pure subroutine ${MFI_NAME}$(d, e, anorm, rcond, info)
 #:else
-!> Estimates the reciprocal condition number (1-norm) of a general
-!> tridiagonal matrix factored by [[mfi_gttrf]]: `dl`, `d`, `du`, `du2`
-!> and `ipiv` are its outputs. `anorm` is the 1-norm of the original
-!> matrix.
+!> Estimates the reciprocal condition number of a general tridiagonal
+!> matrix factored by [[mfi_gttrf]]: `dl`, `d`, `du`, `du2` and `ipiv`
+!> are its outputs. `anorm` is the norm of the original matrix.
 !>
 !> `norm` (`'1'` default, `'O'` or `'I'`) selects the norm.
-!> `info` follows the LAPACK convention; MFI's own error is `-1000`
-!> (allocation failure).
+!> `info` follows the LAPACK convention; MFI's own errors are `-1000`
+!> (allocation failure) and `-1001` (short `dl`/`du`/`du2`/`ipiv`).
 pure subroutine ${MFI_NAME}$(dl, d, du, du2, ipiv, anorm, rcond, norm, info)
 #:endif
 @:parameter(integer, wp=${kind(wp)}$)
@@ -27,41 +25,58 @@ pure subroutine ${MFI_NAME}$(dl, d, du, du2, ipiv, anorm, rcond, norm, info)
 #:else
 @:args(${type(wp)}$, in, dl(:), d(:), du(:), du2(:))
 @:args(integer, in, ipiv(:))
-    @:optional(character, in, norm)
+@:optional(character, in, norm)
 #:endif
 @:args(${real(wp)}$, in, anorm)
 @:args(${real(wp)}$, out, rcond)
 @:optional(integer, out, info)
-    integer :: n
+    integer :: n, allocation_status, deallocation_status
 #:if 'ptcon' in F77_NAME
     ${real(wp)}$, allocatable :: work(:)
 #:else
     ${type(wp)}$, allocatable :: work(:)
-#:endif
-#:if 'gtcon' in F77_NAME and wp in ['s','d']
+#:if wp in ['s','d']
     integer, allocatable :: iwork(:)
 #:endif
-#:if 'ptcon' in F77_NAME
+#:endif
     n = size(d)
-#:else
-    n = size(d)
-#:endif
-    allocate(work(max(1,2*n)))
-#:if 'gtcon' in F77_NAME and wp in ['s','d']
-    allocate(iwork(max(1,n)))
-#:endif
+    local_info = 0
+    allocation_status = 0
 #:if 'ptcon' in F77_NAME
-    call ${F77_NAME}$(n, d, e, anorm, rcond, work, local_info)
-#:elif wp in ['s','d']
-@:defaults(norm='1')
-    call ${F77_NAME}$(local_norm, n, dl, d, du, du2, ipiv, anorm, rcond, work, iwork, local_info)
+    if (size(e) < max(0,n-1)) then
+        local_info = -1001
+        goto 404
+    end if
+    allocate(work(max(1,2*n)), stat=allocation_status)
+    if (allocation_status == 0) then
+        call ${F77_NAME}$(n, d, e, anorm, rcond, work, local_info)
+    end if
 #:else
-@:defaults(norm='1')
-    call ${F77_NAME}$(local_norm, n, dl, d, du, du2, ipiv, anorm, rcond, work, local_info)
+    if (size(dl) < max(0,n-1) .or. size(du) < max(0,n-1) .or. &
+        size(du2) < max(0,n-2) .or. size(ipiv) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    allocate(work(max(1,2*n)), stat=allocation_status)
+#:if wp in ['s','d']
+    if (allocation_status == 0) allocate(iwork(max(1,n)), stat=allocation_status)
 #:endif
-    deallocate(work)
+@:defaults(norm='1')
+    if (allocation_status == 0) then
+#:if wp in ['s','d']
+        call ${F77_NAME}$(local_norm, n, dl, d, du, du2, ipiv, anorm, rcond, work, iwork, local_info)
+#:else
+        call ${F77_NAME}$(local_norm, n, dl, d, du, du2, ipiv, anorm, rcond, work, local_info)
+#:endif
+    end if
+#:endif
+    if (allocation_status /= 0) local_info = -1000
+
+    ! Error handling
+ 404 continue
+    if (allocated(work)) deallocate(work, stat=deallocation_status)
 #:if 'gtcon' in F77_NAME and wp in ['s','d']
-    deallocate(iwork)
+    if (allocated(iwork)) deallocate(iwork, stat=deallocation_status)
 #:endif
     if (present(info)) then
         info = local_info

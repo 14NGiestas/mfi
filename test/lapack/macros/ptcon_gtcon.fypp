@@ -30,7 +30,7 @@ subroutine test_${f77 + suffix}$
     ! SPD tridiagonal matrix (diagonal 4, subdiagonal -1) and its factors
     D = 4.0_wp
     E = -1.0_wp
-    anorm = 5.0_wp  ! 1-norm of the tridiagonal matrix
+    anorm = 6.0_wp  ! 1-norm of the tridiagonal matrix
     block
         ${real(wp)}$ :: D_f(N)
         ${type(wp)}$ :: E_f(N-1)
@@ -70,7 +70,7 @@ subroutine test_${f77 + suffix}$
 #:else
     call ${f77}$('1', N, DL, D, DU, DU2, IPIV, anorm, rcond_rf, work, info_rf)
 #:endif
-    call assert(info_rf == 0 .and. rcond_rf > 0.0_wp .and. rcond_rf <= 1.0_wp, "f77 ${f77}$ failed")
+    call assert(info_rf == 0 .and. rcond_rf > 0.0_wp .and. rcond_rf < 1.0_wp, "f77 ${f77}$ failed")
 
     ! Test mfi interface
 #:if 'ptcon' in f77
@@ -90,14 +90,35 @@ subroutine test_${f77 + suffix}$
     call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
                 "different results for ${mfi}$")
 
-#:if 'ptcon' in f77
     ! n=0
     block
+#:if 'ptcon' in f77
         ${real(wp)}$ :: D0(0)
         ${type(wp)}$ :: E0(0)
         integer :: info0
         call mfi_${f77}$(D0, E0, 1.0_wp, rcond_mfi, info=info0)
-        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+#:else
+        ${type(wp)}$ :: L0(0), D0(0), U0(0), U20(0)
+        integer :: I0(0), info0
+        I0 = 0
+        call mfi_${f77}$(L0, D0, U0, U20, I0, 1.0_wp, rcond_mfi, info=info0)
+#:endif
+        call assert(info0 == 0 .and. abs(rcond_mfi - 1.0_wp) < epsilon(1.0_wp), &
+            "n=0 should succeed for mfi_${f77}$")
+    end block
+
+#:if 'gtcon' in f77
+    ! The infinity norm is forwarded
+    block
+        ${real(wp)}$ :: rcond_I, rcond_I_rf
+#:if wp in ['s','d']
+        call ${f77}$('I', N, DL, D, DU, DU2, IPIV, anorm, rcond_I_rf, work, iwork, info_rf)
+#:else
+        call ${f77}$('I', N, DL, D, DU, DU2, IPIV, anorm, rcond_I_rf, work, info_rf)
+#:endif
+        call mfi_${f77}$(DL, D, DU, DU2, IPIV, anorm, rcond_I, norm='I', info=info_mfi)
+        call assert(info_mfi == info_rf .and. abs(rcond_I - rcond_I_rf) < sqrt(epsilon(1.0_wp)), &
+            "infinity-norm results differ for mfi_${f77}$")
     end block
 #:endif
 
