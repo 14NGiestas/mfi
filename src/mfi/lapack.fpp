@@ -14,6 +14,7 @@
 #:include "src/mfi/lapack/geev.fypp"
 #:include "src/mfi/lapack/gehrd.fypp"
 #:include "src/mfi/lapack/gebal.fypp"
+#:include "src/mfi/lapack/gebak.fypp"
 #:include "src/mfi/lapack/orghr_unghr.fypp"
 #:include "src/mfi/lapack/ormhr_unmhr.fypp"
 #:include "src/mfi/lapack/ggev.fypp"
@@ -113,6 +114,7 @@
     ('?geev',   DEFAULT_TYPES, geev),        &
     ('?gehrd',   DEFAULT_TYPES, gehrd),      &
     ('?gebal',   DEFAULT_TYPES, gebal),      &
+    ('?gebak',   DEFAULT_TYPES, gebak),      &
     ('?orghr',   REAL_TYPES, orghr_unghr),      &
     ('?ormhr',   REAL_TYPES, ormhr_unmhr),      &
     ('?unghr',   COMPLEX_TYPES, orghr_unghr),      &
