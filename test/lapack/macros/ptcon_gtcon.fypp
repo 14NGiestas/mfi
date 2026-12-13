@@ -1,0 +1,108 @@
+#:def ptcon_gtcon(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4
+#:if 'ptcon' in f77
+    ${real(wp)}$ :: D(N)
+    ${type(wp)}$ :: E(N-1)
+    ${real(wp)}$ :: work(2*N)
+#:else
+    ${type(wp)}$ :: DL(N-1), D(N), DU(N-1), DU2(N-2)
+    ${type(wp)}$ :: work(2*N)
+    integer :: IPIV(N)
+#:if wp in ['s','d']
+    integer :: iwork(N)
+#:endif
+#:endif
+    ${real(wp)}$ :: anorm, rcond_rf, rcond_mfi
+    integer :: info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+#:if 'ptcon' in f77
+    ! SPD tridiagonal matrix (diagonal 4, subdiagonal -1) and its factors
+    D = 4.0_wp
+    E = -1.0_wp
+    anorm = 5.0_wp  ! 1-norm of the tridiagonal matrix
+    block
+        ${real(wp)}$ :: D_f(N)
+        ${type(wp)}$ :: E_f(N-1)
+        integer :: info_f
+        D_f = D
+        E_f = E
+        call ${wp}$pttrf(N, D_f, E_f, info_f)
+        call assert(info_f == 0, "f77 ${wp}$pttrf failed")
+        D = D_f
+        E = E_f
+    end block
+#:else
+    DL = -2.0_wp
+    D = 4.0_wp
+    DU = -1.0_wp
+    anorm = 7.0_wp
+    block
+        ${type(wp)}$ :: DL_f(N-1), D_f(N), DU_f(N-1), DU2_f(N-2)
+        integer :: info_f
+        DL_f = DL
+        D_f = D
+        DU_f = DU
+        call ${wp}$gttrf(N, DL_f, D_f, DU_f, DU2_f, IPIV, info_f)
+        call assert(info_f == 0, "f77 ${wp}$gttrf failed")
+        DL = DL_f
+        D = D_f
+        DU = DU_f
+        DU2 = DU2_f
+    end block
+#:endif
+
+    ! Test f77 interface
+#:if 'ptcon' in f77
+    call ${f77}$(N, D, E, anorm, rcond_rf, work, info_rf)
+#:elif wp in ['s','d']
+    call ${f77}$('1', N, DL, D, DU, DU2, IPIV, anorm, rcond_rf, work, iwork, info_rf)
+#:else
+    call ${f77}$('1', N, DL, D, DU, DU2, IPIV, anorm, rcond_rf, work, info_rf)
+#:endif
+    call assert(info_rf == 0 .and. rcond_rf > 0.0_wp .and. rcond_rf <= 1.0_wp, "f77 ${f77}$ failed")
+
+    ! Test mfi interface
+#:if 'ptcon' in f77
+    call mfi_${f77}$(D, E, anorm, rcond_mfi, info=info_mfi)
+#:else
+    call mfi_${f77}$(DL, D, DU, DU2, IPIV, anorm, rcond_mfi, info=info_mfi)
+#:endif
+    call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry point
+#:if 'ptcon' in f77
+    call ${mfi}$(D, E, anorm, rcond_mfi, info=info_mfi)
+#:else
+    call ${mfi}$(DL, D, DU, DU2, IPIV, anorm, rcond_mfi, info=info_mfi)
+#:endif
+    call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
+                "different results for ${mfi}$")
+
+#:if 'ptcon' in f77
+    ! n=0
+    block
+        ${real(wp)}$ :: D0(0)
+        ${type(wp)}$ :: E0(0)
+        integer :: info0
+        call mfi_${f77}$(D0, E0, 1.0_wp, rcond_mfi, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+    end block
+#:endif
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
