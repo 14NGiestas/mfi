@@ -1,0 +1,97 @@
+#:def gehd2(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3
+    ${type(wp)}$ :: A(N,N), A_in(N,N), A_rf(N,N)
+    ${type(wp)}$ :: TAU_rf(N-1), TAU_mfi(N-1)
+    ${type(wp)}$ :: work(N)
+    integer :: info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! General matrix
+    A = reshape([1.0_wp, 3.0_wp, 2.0_wp, &
+                 4.0_wp, 2.0_wp, 1.0_wp, &
+                 2.0_wp, 5.0_wp, 3.0_wp], [N,N])
+
+    ! Test f77 interface
+    A_in = A
+    TAU_rf = 0.0_wp
+    call ${f77}$(N, 1, N, A_in, N, TAU_rf, work, info_rf)
+    A_rf = A_in
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface (tau present)
+    A_in = A
+    TAU_mfi = 0.0_wp
+    call mfi_${f77}$(A_in, tau=TAU_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(TAU_mfi - TAU_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry, tau omitted
+    A_in = A
+    call ${mfi}$(A_in, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$ without tau")
+
+    ! Partial range, compared with the reference
+    block
+        ${type(wp)}$ :: A_p(N,N), A_p_rf(N,N)
+        ${type(wp)}$ :: TAU_p_rf(N-1), TAU_p_mfi(N-1)
+        integer :: info_p
+        A_p_rf = A
+        TAU_p_rf = -99.0_wp
+        call ${f77}$(N, 2, N, A_p_rf, N, TAU_p_rf, work, info_p)
+        call assert(info_p == 0, "f77 ${f77}$ failed (ilo=2)")
+        A_p = A
+        TAU_p_mfi = -99.0_wp
+        call mfi_${f77}$(A_p, ilo=2, tau=TAU_p_mfi, info=info_p)
+        call assert(info_p == 0 .and. &
+                    all(abs(A_p - A_p_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                    all(abs(TAU_p_mfi - TAU_p_rf) < sqrt(epsilon(1.0_wp))), &
+                    "partial-range results differ for mfi_${f77}$")
+    end block
+
+    ! Invalid range and short A
+    A_in = A
+    call ${mfi}$(A_in, ilo=3, ihi=1, info=info_mfi)
+    call assert(info_mfi == -1001 .and. all(A_in == A), "invalid range not rejected by ${mfi}$")
+    block
+        ${type(wp)}$ :: A_bad(N-1,N)
+        A_bad = 1.0_wp
+        call mfi_${f77}$(A_bad, info=info_mfi)
+        call assert(info_mfi == -1001, "short a not rejected by mfi_${f77}$")
+    end block
+
+    ! n=0
+    block
+        ${type(wp)}$ :: A0(0,0), TAU0(0)
+        integer :: info0
+        call mfi_${f77}$(A0, tau=TAU0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+    end block
+
+    ! Short tau must be rejected
+    block
+        ${type(wp)}$ :: TAU_short(0)
+        integer :: info0
+        A_in = A
+        call mfi_${f77}$(A_in, tau=TAU_short, info=info0)
+        call assert(info0 == -1001, "short tau not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
