@@ -1,0 +1,82 @@
+#:def lacpy(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 3, N = 4
+    ${type(wp)}$ :: A(M,N), B_rf(M,N), B_mfi(M,N)
+    integer :: k, info, i, j
+    character :: uplo
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    A = 0.0_wp
+    do j = 1, N
+        do i = 1, M
+#:if wp in ['c','z']
+            A(i,j) = cmplx(real(i, wp), -real(j, wp), wp)
+#:else
+            A(i,j) = real(i*10+j, wp)
+#:endif
+        end do
+    end do
+
+    do k = 1, 3
+        uplo = 'AUL'(k:k)
+        B_rf = -1.0_wp
+        call ${f77}$(uplo, M, N, A, M, B_rf, M)
+        B_mfi = -1.0_wp
+        call ${mfi}$(A, B_mfi, uplo=uplo)
+        call assert(all(B_mfi == B_rf), "copy differs for ${mfi}$ (uplo="//uplo//")")
+    end do
+
+    ! A successful call reports info = 0
+    B_mfi = -1.0_wp
+    call mfi_${f77}$(A, B_mfi, info=info)
+    call assert(info == 0, "valid call should report info=0 for mfi_${f77}$")
+
+    ! A larger destination is fine (only the leading block is written)
+    block
+        ${type(wp)}$ :: B_big(M+2,N+1), B_big_ref(M+2,N+1)
+        B_big = -7.0_wp
+        B_big_ref = B_big
+        call ${f77}$('A', M, N, A, M, B_big_ref, M+2)
+        call mfi_${f77}$(A, B_big)
+        call assert(all(B_big == B_big_ref), "larger destination mishandled by mfi_${f77}$")
+    end block
+
+    ! Short destinations (rows or columns) are reported
+    block
+        ${type(wp)}$ :: B_bad(M,N-1), B_bad2(M-1,N)
+        B_bad = 0.0_wp
+        B_bad2 = 0.0_wp
+        call mfi_${f77}$(A, B_bad, info=info)
+        call assert(info == -1001 .and. all(B_bad == 0.0_wp), "short b (columns) not reported by mfi_${f77}$")
+        call mfi_${f77}$(A, B_bad2, info=info)
+        call assert(info == -1001 .and. all(B_bad2 == 0.0_wp), "short b (rows) not reported by mfi_${f77}$")
+    end block
+
+    ! Invalid uplo is reported
+    block
+        B_mfi = -1.0_wp
+        call mfi_${f77}$(A, B_mfi, uplo='X', info=info)
+        call assert(info == -1001 .and. all(B_mfi == -1.0_wp), "invalid uplo not reported by mfi_${f77}$")
+    end block
+
+    ! m=0 is a no-op
+    block
+        ${type(wp)}$ :: A0(0,0), B0(0,0)
+        call mfi_${f77}$(A0, B0, info=info)
+        call assert(info == 0, "m=n=0 should succeed for mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

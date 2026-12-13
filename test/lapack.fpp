@@ -4,6 +4,7 @@
 #:include "test/lapack/macros/lartg.fypp"
 #:include "test/lapack/macros/larfg.fypp"
 #:include "test/lapack/macros/larf.fypp"
+#:include "test/lapack/macros/lacpy.fypp"
 #:include "test/lapack/macros/geqrf_gerqf.fypp"
 #:include "test/lapack/macros/tzrzf.fypp"
 #:include "test/lapack/macros/gels.fypp"
@@ -99,6 +100,7 @@
      ('?lartg', DEFAULT_TYPES,    lartg),                                    &
      ('?larfg', DEFAULT_TYPES,    larfg),                                    &
      ('?larf', DEFAULT_TYPES,    larf),                                      &
+     ('?lacpy', DEFAULT_TYPES,    lacpy),                                    &
      ('?gerq2', DEFAULT_TYPES,    geqr2_gerq2),                             &
      ('?gelqf', DEFAULT_TYPES,    geqrf_gerqf),                             &
      ('?geqlf', DEFAULT_TYPES,    geqrf_gerqf),                             &

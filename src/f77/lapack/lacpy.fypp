@@ -1,0 +1,12 @@
+#:def lacpy(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ copies all or part of a matrix into another matrix.
+pure subroutine ${NAME}$(uplo, m, n, a, lda, b, ldb)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo)
+@:args(${type(wp)}$, in, a(lda,*))
+@:args(${type(wp)}$, inout, b(ldb,*))
+@:args(integer, in, m, n, lda, ldb)
+end subroutine
+#:enddef
