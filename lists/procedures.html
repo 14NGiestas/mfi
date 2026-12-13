@@ -1061,6 +1061,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_pftrf.html">mfi_pftrf</a>, <a href="../interface/f77_pftrf.html#proc-spftrf">spftrf</a>, <a href="../interface/f77_pftrf.html#proc-dpftrf">dpftrf</a>, <a href="../interface/f77_pftrf.html#proc-cpftrf">cpftrf</a>, <a href="../interface/f77_pftrf.html#proc-zpftrf">zpftrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_pftrs.html'>f77_pftrs</a></td>
+                 <td><a href='../module/f77_lapack_pftrs.html'>f77_lapack_pftrs</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for PFTRS.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_pftrs.html">mfi_pftrs</a>, <a href="../interface/f77_pftrs.html#proc-spftrs">spftrs</a>, <a href="../interface/f77_pftrs.html#proc-dpftrs">dpftrs</a>, <a href="../interface/f77_pftrs.html#proc-cpftrs">cpftrs</a>, <a href="../interface/f77_pftrs.html#proc-zpftrs">zpftrs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_pocon.html'>f77_pocon</a></td>
                  <td><a href='../module/f77_lapack_pocon.html'>f77_lapack_pocon</a></td>
                  <td>Interface</td>
@@ -2523,6 +2531,15 @@ in RFP format (<code>transr</code> selects <code>'N'</code>/<code>'T'</code> (or
 and <code>uplo</code> <code>'U'</code>/<code>'L'</code>, default <code>'N'</code>/<code>'U'</code>).</p><a href="../proc/mfi_cpftrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cpftrs.html'>mfi_cpftrs</a></td>
+                 <td><a href='../module/mfi_lapack_pftrs.html'>mfi_lapack_pftrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pftrs.html">f77_pftrs</a>.
+See also: <a href="../interface/mfi_pftrs.html">mfi_pftrs</a>, <a href="../interface/f77_pftrs.html">f77_pftrs</a>.
+Solves the positive definite system <script type="math/tex"> A X = B </script> in RFP storage using
+the factors from <a href="../interface/mfi_pftrf.html">mfi_pftrf</a> (<code>a</code>; <code>n</code> is derived from it).</p><a href="../proc/mfi_cpftrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cpocon.html'>mfi_cpocon</a></td>
                  <td><a href='../module/mfi_lapack_pocon.html'>mfi_lapack_pocon</a></td>
                  <td>Subroutine</td>
@@ -3767,6 +3784,15 @@ See also: <a href="../interface/mfi_pftrf.html">mfi_pftrf</a>, <a href="../inter
 Computes the Cholesky factorization of a positive definite matrix stored
 in RFP format (<code>transr</code> selects <code>'N'</code>/<code>'T'</code> (or <code>'C'</code> for complex) storage
 and <code>uplo</code> <code>'U'</code>/<code>'L'</code>, default <code>'N'</code>/<code>'U'</code>).</p><a href="../proc/mfi_dpftrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dpftrs.html'>mfi_dpftrs</a></td>
+                 <td><a href='../module/mfi_lapack_pftrs.html'>mfi_lapack_pftrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pftrs.html">f77_pftrs</a>.
+See also: <a href="../interface/mfi_pftrs.html">mfi_pftrs</a>, <a href="../interface/f77_pftrs.html">f77_pftrs</a>.
+Solves the positive definite system <script type="math/tex"> A X = B </script> in RFP storage using
+the factors from <a href="../interface/mfi_pftrf.html">mfi_pftrf</a> (<code>a</code>; <code>n</code> is derived from it).</p><a href="../proc/mfi_dpftrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dpocon.html'>mfi_dpocon</a></td>
@@ -5289,6 +5315,15 @@ See also:
 <a href="../interface/f77_pftrf.html#proc-spftrf">spftrf</a>, <a href="../interface/f77_pftrf.html#proc-dpftrf">dpftrf</a>, <a href="../interface/f77_pftrf.html#proc-cpftrf">cpftrf</a>, <a href="../interface/f77_pftrf.html#proc-zpftrf">zpftrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_pftrs.html'>mfi_pftrs</a></td>
+                 <td><a href='../module/mfi_lapack_pftrs.html'>mfi_lapack_pftrs</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for PFTRS.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_pftrs.html#proc-spftrs">spftrs</a>, <a href="../interface/f77_pftrs.html#proc-dpftrs">dpftrs</a>, <a href="../interface/f77_pftrs.html#proc-cpftrs">cpftrs</a>, <a href="../interface/f77_pftrs.html#proc-zpftrs">zpftrs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_pocon.html'>mfi_pocon</a></td>
                  <td><a href='../module/mfi_lapack_pocon.html'>mfi_lapack_pocon</a></td>
                  <td>Interface</td>
@@ -6170,6 +6205,15 @@ See also: <a href="../interface/mfi_pftrf.html">mfi_pftrf</a>, <a href="../inter
 Computes the Cholesky factorization of a positive definite matrix stored
 in RFP format (<code>transr</code> selects <code>'N'</code>/<code>'T'</code> (or <code>'C'</code> for complex) storage
 and <code>uplo</code> <code>'U'</code>/<code>'L'</code>, default <code>'N'</code>/<code>'U'</code>).</p><a href="../proc/mfi_spftrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_spftrs.html'>mfi_spftrs</a></td>
+                 <td><a href='../module/mfi_lapack_pftrs.html'>mfi_lapack_pftrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pftrs.html">f77_pftrs</a>.
+See also: <a href="../interface/mfi_pftrs.html">mfi_pftrs</a>, <a href="../interface/f77_pftrs.html">f77_pftrs</a>.
+Solves the positive definite system <script type="math/tex"> A X = B </script> in RFP storage using
+the factors from <a href="../interface/mfi_pftrf.html">mfi_pftrf</a> (<code>a</code>; <code>n</code> is derived from it).</p><a href="../proc/mfi_spftrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_spgv.html'>mfi_spgv</a></td>
@@ -7970,6 +8014,15 @@ See also: <a href="../interface/mfi_pftrf.html">mfi_pftrf</a>, <a href="../inter
 Computes the Cholesky factorization of a positive definite matrix stored
 in RFP format (<code>transr</code> selects <code>'N'</code>/<code>'T'</code> (or <code>'C'</code> for complex) storage
 and <code>uplo</code> <code>'U'</code>/<code>'L'</code>, default <code>'N'</code>/<code>'U'</code>).</p><a href="../proc/mfi_zpftrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zpftrs.html'>mfi_zpftrs</a></td>
+                 <td><a href='../module/mfi_lapack_pftrs.html'>mfi_lapack_pftrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pftrs.html">f77_pftrs</a>.
+See also: <a href="../interface/mfi_pftrs.html">mfi_pftrs</a>, <a href="../interface/f77_pftrs.html">f77_pftrs</a>.
+Solves the positive definite system <script type="math/tex"> A X = B </script> in RFP storage using
+the factors from <a href="../interface/mfi_pftrf.html">mfi_pftrf</a> (<code>a</code>; <code>n</code> is derived from it).</p><a href="../proc/mfi_zpftrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zpocon.html'>mfi_zpocon</a></td>
