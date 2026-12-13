@@ -7,7 +7,7 @@ subroutine test_${f77 + suffix}$
 
     integer, parameter :: wp = ${kind(wp)}$
     integer, parameter :: N = 4, NP = N*(N+1)/2, NRHS = 2
-    ${type(wp)}$ :: AP(NP), AP_f(NP), B(N,NRHS), B_rf(N,NRHS), B_mfi(N,NRHS)
+    ${type(wp)}$ :: AP(NP), AP_f(NP), A_save(NP), B(N,NRHS), B_rf(N,NRHS), B_mfi(N,NRHS)
     integer :: info, info_rf, info_mfi
 
     interface
@@ -25,7 +25,7 @@ subroutine test_${f77 + suffix}$
     call mfi_force_gpu()
 #:endif
 
-    ! Packed SPD matrix (diagonal 4, off-diagonal -1) and its Cholesky factor
+    ! Packed SPD matrix (diagonal 4, Hermitian off-diagonals -1-/+0.5i) and its Cholesky factor
     AP = 0.0_wp
     AP(1) = 4.0_wp; AP(2) = -cmplx(1.0_wp, 0.5_wp, wp); AP(3) = 4.0_wp
     AP(4) = 0.0_wp; AP(5) = -cmplx(1.0_wp, -0.5_wp, wp); AP(6) = 4.0_wp
@@ -41,20 +41,33 @@ subroutine test_${f77 + suffix}$
     call ${wp}$ppsv('U', N, NRHS, AP_f, B_rf, N, info)
     call assert(info == 0, "f77 ${wp}$ppsv failed")
 
-    ! Convert the packed factor to RFP (the input ?pftrs expects)
+    ! Convert the packed factor to RFP (the input ?pftrs expects) and solve
     call ${wp}$tpttf('N', 'U', N, AP_f, AP, info)
     call assert(info == 0, "f77 ${wp}$tpttf failed")
 
-    ! Reference solve from the RFP factors
     B_rf = B
     call ${f77}$('N', 'U', N, NRHS, AP, B_rf, N, info_rf)
     call assert(info_rf == 0, "f77 ${f77}$ failed")
-
-    ! MFI solve with the same RFP factors
+    A_save = AP
     B_mfi = B
     call mfi_${f77}$(AP, B_mfi, info=info_mfi)
-    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
-                "different results for mfi_${f77}$")
+    call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(AP == A_save), "different results for mfi_${f77}$")
+
+    ! Transposed (real) / conjugate-transposed (complex) RFP storage
+    block
+        ${type(wp)}$ :: AR(NP)
+        integer :: info_T, info_T_rf
+        call ${wp}$tpttf(${'"T"' if wp not in ['c','z'] else '"C"'}$, 'U', N, AP_f, AR, info_T_rf)
+        call assert(info_T_rf == 0, "f77 ${wp}$tpttf failed (transposed)")
+        B_rf = B
+        call ${f77}$(${'"T"' if wp not in ['c','z'] else '"C"'}$, 'U', N, NRHS, AR, B_rf, N, info_T_rf)
+        call assert(info_T_rf == 0, "f77 ${f77}$ failed (transposed)")
+        B_mfi = B
+        call mfi_${f77}$(AR, B_mfi, transr=${'"T"' if wp not in ['c','z'] else '"C"'}$, info=info_T)
+        call assert(info_T == info_T_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
+                    "transposed results differ for mfi_${f77}$")
+    end block
 
     ! Generic entry, lower triangle (refactor and convert)
     block
