@@ -609,6 +609,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_gglse.html">mfi_gglse</a>, <a href="../interface/f77_gglse.html#proc-sgglse">sgglse</a>, <a href="../interface/f77_gglse.html#proc-dgglse">dgglse</a>, <a href="../interface/f77_gglse.html#proc-cgglse">cgglse</a>, <a href="../interface/f77_gglse.html#proc-zgglse">zgglse</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_gtcon.html'>f77_gtcon</a></td>
+                 <td><a href='../module/f77_lapack_gtcon.html'>f77_lapack_gtcon</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GTCON.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_gtcon.html">mfi_gtcon</a>, <a href="../interface/f77_gtcon.html#proc-sgtcon">sgtcon</a>, <a href="../interface/f77_gtcon.html#proc-dgtcon">dgtcon</a>, <a href="../interface/f77_gtcon.html#proc-cgtcon">cgtcon</a>, <a href="../interface/f77_gtcon.html#proc-zgtcon">zgtcon</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_gtsv.html'>f77_gtsv</a></td>
                  <td><a href='../module/f77_lapack_gtsv.html'>f77_lapack_gtsv</a></td>
                  <td>Interface</td>
@@ -1163,6 +1171,14 @@ See also: <a href="../interface/mfi_pptrs.html">mfi_pptrs</a>, <a href="../inter
                  <td><p>Generic old style interface for PSTRF.
 Supports s, d, c, z.
 See also: <a href="../interface/mfi_pstrf.html">mfi_pstrf</a>, <a href="../interface/f77_pstrf.html#proc-spstrf">spstrf</a>, <a href="../interface/f77_pstrf.html#proc-dpstrf">dpstrf</a>, <a href="../interface/f77_pstrf.html#proc-cpstrf">cpstrf</a>, <a href="../interface/f77_pstrf.html#proc-zpstrf">zpstrf</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_ptcon.html'>f77_ptcon</a></td>
+                 <td><a href='../module/f77_lapack_ptcon.html'>f77_lapack_ptcon</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for PTCON.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_ptcon.html">mfi_ptcon</a>, <a href="../interface/f77_ptcon.html#proc-sptcon">sptcon</a>, <a href="../interface/f77_ptcon.html#proc-dptcon">dptcon</a>, <a href="../interface/f77_ptcon.html#proc-cptcon">cptcon</a>, <a href="../interface/f77_ptcon.html#proc-zptcon">zptcon</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_pteqr.html'>f77_pteqr</a></td>
@@ -2209,6 +2225,16 @@ Solves the linear equality-constrained least squares problem
 minimize <script type="math/tex"> \| c - A x \|_2 </script> subject to <script type="math/tex"> B x = d </script>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cgtcon.html'>mfi_cgtcon</a></td>
+                 <td><a href='../module/mfi_lapack_gtcon.html'>mfi_lapack_gtcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gtcon.html">f77_gtcon</a>.
+See also: <a href="../interface/mfi_gtcon.html">mfi_gtcon</a>, <a href="../interface/f77_gtcon.html">f77_gtcon</a>.
+Estimates the reciprocal condition number of a general tridiagonal
+matrix factored by <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>: <code>dl</code>, <code>d</code>, <code>du</code>, <code>du2</code> and <code>ipiv</code>
+are its outputs. <code>anorm</code> is the norm of the original matrix.</p><a href="../proc/mfi_cgtcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cgtsv.html'>mfi_cgtsv</a></td>
                  <td><a href='../module/mfi_lapack_gtsv.html'>mfi_lapack_gtsv</a></td>
                  <td>Subroutine</td>
@@ -2673,6 +2699,16 @@ symmetric/Hermitian positive semidefinite matrix:
 <script type="math/tex"> P^T A P = U^T U </script> (<code>uplo='U'</code>) or <script type="math/tex"> P^T A P = L L^T </script> (<code>uplo='L'</code>).
 <code>rank</code> returns the rank and <code>piv</code> the permutation. <code>tol &lt; 0</code> (default)
 uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../proc/mfi_cpstrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_cptcon.html'>mfi_cptcon</a></td>
+                 <td><a href='../module/mfi_lapack_ptcon.html'>mfi_lapack_ptcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ptcon.html">f77_ptcon</a>.
+See also: <a href="../interface/mfi_ptcon.html">mfi_ptcon</a>, <a href="../interface/f77_ptcon.html">f77_ptcon</a>.
+Estimates the reciprocal condition number of a positive definite
+tridiagonal matrix factored by <code>?pttrf</code>: <code>d</code> is the diagonal (real) and
+<code>e</code> the subdiagonal. <code>anorm</code> is the norm of the original matrix.</p><a href="../proc/mfi_cptcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_cptsv.html'>mfi_cptsv</a></td>
@@ -3555,6 +3591,16 @@ Solves the linear equality-constrained least squares problem
 minimize <script type="math/tex"> \| c - A x \|_2 </script> subject to <script type="math/tex"> B x = d </script>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dgtcon.html'>mfi_dgtcon</a></td>
+                 <td><a href='../module/mfi_lapack_gtcon.html'>mfi_lapack_gtcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gtcon.html">f77_gtcon</a>.
+See also: <a href="../interface/mfi_gtcon.html">mfi_gtcon</a>, <a href="../interface/f77_gtcon.html">f77_gtcon</a>.
+Estimates the reciprocal condition number of a general tridiagonal
+matrix factored by <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>: <code>dl</code>, <code>d</code>, <code>du</code>, <code>du2</code> and <code>ipiv</code>
+are its outputs. <code>anorm</code> is the norm of the original matrix.</p><a href="../proc/mfi_dgtcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dgtsv.html'>mfi_dgtsv</a></td>
                  <td><a href='../module/mfi_lapack_gtsv.html'>mfi_lapack_gtsv</a></td>
                  <td>Subroutine</td>
@@ -3965,6 +4011,16 @@ symmetric/Hermitian positive semidefinite matrix:
 <script type="math/tex"> P^T A P = U^T U </script> (<code>uplo='U'</code>) or <script type="math/tex"> P^T A P = L L^T </script> (<code>uplo='L'</code>).
 <code>rank</code> returns the rank and <code>piv</code> the permutation. <code>tol &lt; 0</code> (default)
 uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../proc/mfi_dpstrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dptcon.html'>mfi_dptcon</a></td>
+                 <td><a href='../module/mfi_lapack_ptcon.html'>mfi_lapack_ptcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ptcon.html">f77_ptcon</a>.
+See also: <a href="../interface/mfi_ptcon.html">mfi_ptcon</a>, <a href="../interface/f77_ptcon.html">f77_ptcon</a>.
+Estimates the reciprocal condition number of a positive definite
+tridiagonal matrix factored by <code>?pttrf</code>: <code>d</code> is the diagonal (real) and
+<code>e</code> the subdiagonal. <code>anorm</code> is the norm of the original matrix.</p><a href="../proc/mfi_dptcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dpteqr.html'>mfi_dpteqr</a></td>
@@ -4861,6 +4917,15 @@ See also:
 <a href="../interface/f77_gglse.html#proc-sgglse">sgglse</a>, <a href="../interface/f77_gglse.html#proc-dgglse">dgglse</a>, <a href="../interface/f77_gglse.html#proc-cgglse">cgglse</a>, <a href="../interface/f77_gglse.html#proc-zgglse">zgglse</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_gtcon.html'>mfi_gtcon</a></td>
+                 <td><a href='../module/mfi_lapack_gtcon.html'>mfi_lapack_gtcon</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GTCON.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_gtcon.html#proc-sgtcon">sgtcon</a>, <a href="../interface/f77_gtcon.html#proc-dgtcon">dgtcon</a>, <a href="../interface/f77_gtcon.html#proc-cgtcon">cgtcon</a>, <a href="../interface/f77_gtcon.html#proc-zgtcon">zgtcon</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_gtsv.html'>mfi_gtsv</a></td>
                  <td><a href='../module/mfi_lapack_gtsv.html'>mfi_lapack_gtsv</a></td>
                  <td>Interface</td>
@@ -5538,6 +5603,15 @@ See also:
 <a href="../interface/f77_pstrf.html#proc-spstrf">spstrf</a>, <a href="../interface/f77_pstrf.html#proc-dpstrf">dpstrf</a>, <a href="../interface/f77_pstrf.html#proc-cpstrf">cpstrf</a>, <a href="../interface/f77_pstrf.html#proc-zpstrf">zpstrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_ptcon.html'>mfi_ptcon</a></td>
+                 <td><a href='../module/mfi_lapack_ptcon.html'>mfi_lapack_ptcon</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for PTCON.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_ptcon.html#proc-sptcon">sptcon</a>, <a href="../interface/f77_ptcon.html#proc-dptcon">dptcon</a>, <a href="../interface/f77_ptcon.html#proc-cptcon">cptcon</a>, <a href="../interface/f77_ptcon.html#proc-zptcon">zptcon</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_pteqr.html'>mfi_pteqr</a></td>
                  <td><a href='../module/mfi_lapack_pteqr.html'>mfi_lapack_pteqr</a></td>
                  <td>Interface</td>
@@ -6022,6 +6096,16 @@ Solves the linear equality-constrained least squares problem
 minimize <script type="math/tex"> \| c - A x \|_2 </script> subject to <script type="math/tex"> B x = d </script>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_sgtcon.html'>mfi_sgtcon</a></td>
+                 <td><a href='../module/mfi_lapack_gtcon.html'>mfi_lapack_gtcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gtcon.html">f77_gtcon</a>.
+See also: <a href="../interface/mfi_gtcon.html">mfi_gtcon</a>, <a href="../interface/f77_gtcon.html">f77_gtcon</a>.
+Estimates the reciprocal condition number of a general tridiagonal
+matrix factored by <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>: <code>dl</code>, <code>d</code>, <code>du</code>, <code>du2</code> and <code>ipiv</code>
+are its outputs. <code>anorm</code> is the norm of the original matrix.</p><a href="../proc/mfi_sgtcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_sgtsv.html'>mfi_sgtsv</a></td>
                  <td><a href='../module/mfi_lapack_gtsv.html'>mfi_lapack_gtsv</a></td>
                  <td>Subroutine</td>
@@ -6468,6 +6552,16 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
 Supports s, d, c, z.
 See also:
 <a href="../interface/f77_spsv.html#proc-sspsv">sspsv</a>, <a href="../interface/f77_spsv.html#proc-dspsv">dspsv</a>, <a href="../interface/f77_spsv.html#proc-cspsv">cspsv</a>, <a href="../interface/f77_spsv.html#proc-zspsv">zspsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sptcon.html'>mfi_sptcon</a></td>
+                 <td><a href='../module/mfi_lapack_ptcon.html'>mfi_lapack_ptcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ptcon.html">f77_ptcon</a>.
+See also: <a href="../interface/mfi_ptcon.html">mfi_ptcon</a>, <a href="../interface/f77_ptcon.html">f77_ptcon</a>.
+Estimates the reciprocal condition number of a positive definite
+tridiagonal matrix factored by <code>?pttrf</code>: <code>d</code> is the diagonal (real) and
+<code>e</code> the subdiagonal. <code>anorm</code> is the norm of the original matrix.</p><a href="../proc/mfi_sptcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_spteqr.html'>mfi_spteqr</a></td>
@@ -7850,6 +7944,16 @@ Solves the linear equality-constrained least squares problem
 minimize <script type="math/tex"> \| c - A x \|_2 </script> subject to <script type="math/tex"> B x = d </script>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_zgtcon.html'>mfi_zgtcon</a></td>
+                 <td><a href='../module/mfi_lapack_gtcon.html'>mfi_lapack_gtcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gtcon.html">f77_gtcon</a>.
+See also: <a href="../interface/mfi_gtcon.html">mfi_gtcon</a>, <a href="../interface/f77_gtcon.html">f77_gtcon</a>.
+Estimates the reciprocal condition number of a general tridiagonal
+matrix factored by <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>: <code>dl</code>, <code>d</code>, <code>du</code>, <code>du2</code> and <code>ipiv</code>
+are its outputs. <code>anorm</code> is the norm of the original matrix.</p><a href="../proc/mfi_zgtcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_zgtsv.html'>mfi_zgtsv</a></td>
                  <td><a href='../module/mfi_lapack_gtsv.html'>mfi_lapack_gtsv</a></td>
                  <td>Subroutine</td>
@@ -8305,6 +8409,16 @@ symmetric/Hermitian positive semidefinite matrix:
 <script type="math/tex"> P^T A P = U^T U </script> (<code>uplo='U'</code>) or <script type="math/tex"> P^T A P = L L^T </script> (<code>uplo='L'</code>).
 <code>rank</code> returns the rank and <code>piv</code> the permutation. <code>tol &lt; 0</code> (default)
 uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../proc/mfi_zpstrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zptcon.html'>mfi_zptcon</a></td>
+                 <td><a href='../module/mfi_lapack_ptcon.html'>mfi_lapack_ptcon</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ptcon.html">f77_ptcon</a>.
+See also: <a href="../interface/mfi_ptcon.html">mfi_ptcon</a>, <a href="../interface/f77_ptcon.html">f77_ptcon</a>.
+Estimates the reciprocal condition number of a positive definite
+tridiagonal matrix factored by <code>?pttrf</code>: <code>d</code> is the diagonal (real) and
+<code>e</code> the subdiagonal. <code>anorm</code> is the norm of the original matrix.</p><a href="../proc/mfi_zptcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zptsv.html'>mfi_zptsv</a></td>
