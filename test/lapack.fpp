@@ -170,6 +170,7 @@
      ('?getrs', DEFAULT_TYPES,    getrs),                                   &
      ('?heevd', COMPLEX_TYPES,    heevd),                                   &
      ('?heevr', COMPLEX_TYPES,    heevr),                                   &
+     ('?syevr', REAL_TYPES,    heevr),                                      &
      ('?heevx', COMPLEX_TYPES,    heevx),                                   &
      ('?hegv',  COMPLEX_TYPES,    hegv),                                    &
      ('?sygv',  REAL_TYPES,    hegv),                                    &

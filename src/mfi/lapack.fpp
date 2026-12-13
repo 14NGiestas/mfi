@@ -111,6 +111,7 @@
     ('?sygv',   REAL_TYPES, hegv),        &
     ('?heevd',  COMPLEX_TYPES, heevd),       &
     ('?heevr',  COMPLEX_TYPES, heevr),       &
+    ('?syevr',  REAL_TYPES, heevr),          &
     ('?heevx',  COMPLEX_TYPES, heevx),       &
     ('?gels',   DEFAULT_TYPES, gels),        &
     ('?gelss',  DEFAULT_TYPES, gelss),       &

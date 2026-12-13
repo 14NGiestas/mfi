@@ -11,7 +11,9 @@ subroutine test_${f77 + suffix}$
     ${type(wp)}$ :: A(N,N), A_copy(N,N), Z(N,N), Z_rf(N,N)
     ${real(wp)}$ :: W(N), W_rf(N)
     ${type(wp)}$, allocatable :: work(:)
+#:if wp in ['c','z']
     ${real(wp)}$, allocatable :: rwork(:)
+#:endif
     integer, allocatable :: iwork(:), isuppz(:)
     integer :: info, info_rf, info_mfi, M, M_rf
     character :: jobz = 'V', uplo = 'U', range = 'A'
@@ -32,12 +34,19 @@ subroutine test_${f77 + suffix}$
 #:endif
 
     ! Test f77 interface
+#:if wp in ['c','z']
     allocate(work(26*N), rwork(24*N), iwork(10*N), isuppz(N*2))
+#:else
+    allocate(work(26*N), iwork(10*N), isuppz(N*2))
+#:endif
     call ${f77}$(jobz, range, uplo, N, A_copy, N, vl, vu, il, iu, abstol, &
-                 M_rf, W_rf, Z_rf, N, isuppz, work, size(work), rwork, size(rwork), iwork, size(iwork), info_rf)
+                 M_rf, W_rf, Z_rf, N, isuppz, work, size(work)${', rwork, size(rwork)' if wp in ['c','z'] else ''}$, iwork, size(iwork), info_rf)
 
     if (info_rf /= 0) then
-        deallocate(work, rwork, iwork, isuppz)
+        deallocate(work, iwork, isuppz)
+#:if wp in ['c','z']
+        deallocate(rwork)
+#:endif
         return
     end if
 
@@ -56,7 +65,10 @@ subroutine test_${f77 + suffix}$
                 "different eigenvalues for ${mfi}$")
 
     ! Clean up
-    deallocate(work, rwork, iwork, isuppz)
+    deallocate(work, iwork, isuppz)
+#:if wp in ['c','z']
+    deallocate(rwork)
+#:endif
 
     call mfi_force_cpu()
 end subroutine
