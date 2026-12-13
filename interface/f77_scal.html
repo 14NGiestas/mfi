@@ -191,7 +191,7 @@ SSCAL scales a vector by a constant.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~1028"></span>
+              <span class="anchor" id="variable-n~1050"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -206,7 +206,7 @@ SSCAL scales a vector by a constant.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~675"></span>
+              <span class="anchor" id="variable-a~679"></span>
               real(kind=REAL32),
             </td>
 <td>intent(in)</td>
@@ -221,7 +221,7 @@ SSCAL scales a vector by a constant.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~247"></span>
+              <span class="anchor" id="variable-x~245"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -236,7 +236,7 @@ SSCAL scales a vector by a constant.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-incx~237"></span>
+              <span class="anchor" id="variable-incx~235"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -277,7 +277,7 @@ DSCAL scales a vector by a constant.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~1029"></span>
+              <span class="anchor" id="variable-n~1051"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -292,7 +292,7 @@ DSCAL scales a vector by a constant.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~676"></span>
+              <span class="anchor" id="variable-a~680"></span>
               real(kind=REAL64),
             </td>
 <td>intent(in)</td>
@@ -307,7 +307,7 @@ DSCAL scales a vector by a constant.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~248"></span>
+              <span class="anchor" id="variable-x~246"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -322,7 +322,7 @@ DSCAL scales a vector by a constant.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-incx~238"></span>
+              <span class="anchor" id="variable-incx~236"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -363,7 +363,7 @@ CSCAL scales a vector by a constant.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~1030"></span>
+              <span class="anchor" id="variable-n~1052"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -378,8 +378,180 @@ CSCAL scales a vector by a constant.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~677"></span>
+              <span class="anchor" id="variable-a~681"></span>
               complex(kind=REAL32),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>a</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~247"></span>
+              complex(kind=REAL32),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-incx~237"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>incx</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+            <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-zscal"></span> <h3>public pure subroutine zscal(n, a, x, incx)  
+</h3></div>
+    <div class="card-body">
+        <p>Original interface for ZSCAL
+See also: <a href="../interface/mfi_scal.html">mfi_scal</a>, <a>scal</a>.
+ZSCAL scales a vector by a constant.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~1053"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~682"></span>
+              complex(kind=REAL64),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>a</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~248"></span>
+              complex(kind=REAL64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-incx~238"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>incx</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+            <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-csscal"></span> <h3>public pure subroutine csscal(n, a, x, incx)  
+</h3></div>
+    <div class="card-body">
+        <p>Original interface for CSSCAL
+See also: <a href="../interface/mfi_scal.html">mfi_scal</a>, <a>scal</a>.
+CSSCAL scales a vector by a constant.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~1054"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~683"></span>
+              real(kind=REAL32),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -429,12 +601,12 @@ CSCAL scales a vector by a constant.</p>
   </div>
 
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-zscal"></span> <h3>public pure subroutine zscal(n, a, x, incx)  
+    <div class="card-header codesum"><span class="anchor" id="proc-zdscal"></span> <h3>public pure subroutine zdscal(n, a, x, incx)  
 </h3></div>
     <div class="card-body">
-        <p>Original interface for ZSCAL
+        <p>Original interface for ZDSCAL
 See also: <a href="../interface/mfi_scal.html">mfi_scal</a>, <a>scal</a>.
-ZSCAL scales a vector by a constant.</p>
+ZDSCAL scales a vector by a constant.</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -449,7 +621,7 @@ ZSCAL scales a vector by a constant.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~1031"></span>
+              <span class="anchor" id="variable-n~1055"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -464,8 +636,8 @@ ZSCAL scales a vector by a constant.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~678"></span>
-              complex(kind=REAL64),
+              <span class="anchor" id="variable-a~684"></span>
+              real(kind=REAL64),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -495,178 +667,6 @@ ZSCAL scales a vector by a constant.</p>
         <tr>
             <td>
               <span class="anchor" id="variable-incx~240"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>incx</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-csscal"></span> <h3>public pure subroutine csscal(n, a, x, incx)  
-</h3></div>
-    <div class="card-body">
-        <p>Original interface for CSSCAL
-See also: <a href="../interface/mfi_scal.html">mfi_scal</a>, <a>scal</a>.
-CSSCAL scales a vector by a constant.</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-n~1032"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>n</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-a~679"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>a</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-x~251"></span>
-              complex(kind=REAL32),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>x</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-incx~241"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>incx</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-zdscal"></span> <h3>public pure subroutine zdscal(n, a, x, incx)  
-</h3></div>
-    <div class="card-body">
-        <p>Original interface for ZDSCAL
-See also: <a href="../interface/mfi_scal.html">mfi_scal</a>, <a>scal</a>.
-ZDSCAL scales a vector by a constant.</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-n~1033"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>n</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-a~680"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>a</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-x~252"></span>
-              complex(kind=REAL64),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>x</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-incx~242"></span>
               integer,
             </td>
 <td>intent(in)</td>

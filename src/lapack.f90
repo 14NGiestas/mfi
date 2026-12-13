@@ -81,6 +81,7 @@ module f77_lapack
     use f77_lapack_ungrq
     use f77_lapack_lartg
     use f77_lapack_larfg
+    use f77_lapack_larf
     use f77_lapack_trtrs
     use f77_lapack_trcon
     use f77_lapack_trtri

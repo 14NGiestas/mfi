@@ -853,6 +853,14 @@ See also: <a href="../interface/mfi_iamin.html">mfi_iamin</a>, <a href="../inter
                  <td></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_larf.html'>f77_larf</a></td>
+                 <td><a href='../module/f77_lapack_larf.html'>f77_lapack_larf</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for LARF.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_larf.html">mfi_larf</a>, <a href="../interface/f77_larf.html#proc-slarf">slarf</a>, <a href="../interface/f77_larf.html#proc-dlarf">dlarf</a>, <a href="../interface/f77_larf.html#proc-clarf">clarf</a>, <a href="../interface/f77_larf.html#proc-zlarf">zlarf</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_larfg.html'>f77_larfg</a></td>
                  <td><a href='../module/f77_lapack_larfg.html'>f77_lapack_larfg</a></td>
                  <td>Interface</td>
@@ -2339,6 +2347,17 @@ matrix in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code
 it, as in LAPACK95).</p><a href="../proc/mfi_chptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_clarf.html'>mfi_clarf</a></td>
+                 <td><a href='../module/mfi_lapack_larf.html'>mfi_lapack_larf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_larf.html">f77_larf</a>.
+See also: <a href="../interface/mfi_larf.html">mfi_larf</a>, <a href="../interface/f77_larf.html">f77_larf</a>.
+Applies the elementary reflector <script type="math/tex"> H = I - \tau v v^T </script> ( <script type="math/tex"> v v^H </script>
+for complex types) to the matrix <code>c</code> from the left (<code>side='L'</code>, the
+default) or the right (<code>side='R'</code>). <code>v</code> is the reflector vector (length
+at least <code>m</code> for <code>'L'</code>, <code>n</code> for <code>'R'</code>) with unit stride.</p><a href="../proc/mfi_clarf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_clarfg.html'>mfi_clarfg</a></td>
                  <td><a href='../module/mfi_lapack_larfg.html'>mfi_lapack_larfg</a></td>
                  <td>Subroutine</td>
@@ -3403,6 +3422,17 @@ complex types) using the factors from <a href="../interface/mfi_gttrf.html">mfi_
                  <td>Function</td>
                  <td><p>Modern interface for <a>f77_lamch</a>.
 See also: <a href="../interface/mfi_lamch.html">mfi_lamch</a>, <a>f77_lamch</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dlarf.html'>mfi_dlarf</a></td>
+                 <td><a href='../module/mfi_lapack_larf.html'>mfi_lapack_larf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_larf.html">f77_larf</a>.
+See also: <a href="../interface/mfi_larf.html">mfi_larf</a>, <a href="../interface/f77_larf.html">f77_larf</a>.
+Applies the elementary reflector <script type="math/tex"> H = I - \tau v v^T </script> ( <script type="math/tex"> v v^H </script>
+for complex types) to the matrix <code>c</code> from the left (<code>side='L'</code>, the
+default) or the right (<code>side='R'</code>). <code>v</code> is the reflector vector (length
+at least <code>m</code> for <code>'L'</code>, <code>n</code> for <code>'R'</code>) with unit stride.</p><a href="../proc/mfi_dlarf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dlarfg.html'>mfi_dlarfg</a></td>
@@ -4898,6 +4928,15 @@ See also:
 <a>f77_lamch</a>, <a>f77_lamch</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_larf.html'>mfi_larf</a></td>
+                 <td><a href='../module/mfi_lapack_larf.html'>mfi_lapack_larf</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for LARF.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_larf.html#proc-slarf">slarf</a>, <a href="../interface/f77_larf.html#proc-dlarf">dlarf</a>, <a href="../interface/f77_larf.html#proc-clarf">clarf</a>, <a href="../interface/f77_larf.html#proc-zlarf">zlarf</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_larfg.html'>mfi_larfg</a></td>
                  <td><a href='../module/mfi_lapack_larfg.html'>mfi_lapack_larfg</a></td>
                  <td>Interface</td>
@@ -5721,6 +5760,17 @@ complex types) using the factors from <a href="../interface/mfi_gttrf.html">mfi_
                  <td>Function</td>
                  <td><p>Modern interface for <a>f77_lamch</a>.
 See also: <a href="../interface/mfi_lamch.html">mfi_lamch</a>, <a>f77_lamch</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_slarf.html'>mfi_slarf</a></td>
+                 <td><a href='../module/mfi_lapack_larf.html'>mfi_lapack_larf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_larf.html">f77_larf</a>.
+See also: <a href="../interface/mfi_larf.html">mfi_larf</a>, <a href="../interface/f77_larf.html">f77_larf</a>.
+Applies the elementary reflector <script type="math/tex"> H = I - \tau v v^T </script> ( <script type="math/tex"> v v^H </script>
+for complex types) to the matrix <code>c</code> from the left (<code>side='L'</code>, the
+default) or the right (<code>side='R'</code>). <code>v</code> is the reflector vector (length
+at least <code>m</code> for <code>'L'</code>, <code>n</code> for <code>'R'</code>) with unit stride.</p><a href="../proc/mfi_slarf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_slarfg.html'>mfi_slarfg</a></td>
@@ -7573,6 +7623,17 @@ See also: <a href="../interface/mfi_hptrf.html">mfi_hptrf</a>, <a href="../inter
 Computes the Bunch-Kaufman factorization of a Hermitian indefinite
 matrix in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code>n</code> is derived from
 it, as in LAPACK95).</p><a href="../proc/mfi_zhptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zlarf.html'>mfi_zlarf</a></td>
+                 <td><a href='../module/mfi_lapack_larf.html'>mfi_lapack_larf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_larf.html">f77_larf</a>.
+See also: <a href="../interface/mfi_larf.html">mfi_larf</a>, <a href="../interface/f77_larf.html">f77_larf</a>.
+Applies the elementary reflector <script type="math/tex"> H = I - \tau v v^T </script> ( <script type="math/tex"> v v^H </script>
+for complex types) to the matrix <code>c</code> from the left (<code>side='L'</code>, the
+default) or the right (<code>side='R'</code>). <code>v</code> is the reflector vector (length
+at least <code>m</code> for <code>'L'</code>, <code>n</code> for <code>'R'</code>) with unit stride.</p><a href="../proc/mfi_zlarf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zlarfg.html'>mfi_zlarfg</a></td>
