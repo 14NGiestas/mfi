@@ -1621,6 +1621,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_trsv.html">mfi_trsv</a>, <a href="../interface/f77_trsv.html#proc-strsv">strsv</a>, <a href="../interface/f77_trsv.html#proc-dtrsv">dtrsv</a>, <a href="../interface/f77_trsv.html#proc-ctrsv">ctrsv</a>, <a href="../interface/f77_trsv.html#proc-ztrsv">ztrsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_trsyl.html'>f77_trsyl</a></td>
+                 <td><a href='../module/f77_lapack_trsyl.html'>f77_lapack_trsyl</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for TRSYL.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_trsyl.html">mfi_trsyl</a>, <a href="../interface/f77_trsyl.html#proc-strsyl">strsyl</a>, <a href="../interface/f77_trsyl.html#proc-dtrsyl">dtrsyl</a>, <a href="../interface/f77_trsyl.html#proc-ctrsyl">ctrsyl</a>, <a href="../interface/f77_trsyl.html#proc-ztrsyl">ztrsyl</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_trti2.html'>f77_trti2</a></td>
                  <td><a href='../module/f77_lapack_trti2.html'>f77_lapack_trti2</a></td>
                  <td>Interface</td>
@@ -2941,6 +2949,17 @@ See also: <a href="../interface/mfi_trsm.html">mfi_trsm</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_trsv.html">f77_trsv</a>.
 See also: <a href="../interface/mfi_trsv.html">mfi_trsv</a>, <a href="../interface/f77_trsv.html">f77_trsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_ctrsyl.html'>mfi_ctrsyl</a></td>
+                 <td><a href='../module/mfi_lapack_trsyl.html'>mfi_lapack_trsyl</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_trsyl.html">f77_trsyl</a>.
+See also: <a href="../interface/mfi_trsyl.html">mfi_trsyl</a>, <a href="../interface/f77_trsyl.html">f77_trsyl</a>.
+Solves the triangular Sylvester equation
+<script type="math/tex"> A X + \mathrm{isgn} \, X B = \alpha C </script>, where <code>a</code> and <code>b</code> are
+quasi-triangular (real) or triangular (complex) and <code>isgn</code> (<code>+1</code>
+default) selects <code>+1</code> or <code>-1</code>.</p><a href="../proc/mfi_ctrsyl.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_ctrti2.html'>mfi_ctrti2</a></td>
@@ -4499,6 +4518,17 @@ See also: <a href="../interface/mfi_trsm.html">mfi_trsm</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_trsv.html">f77_trsv</a>.
 See also: <a href="../interface/mfi_trsv.html">mfi_trsv</a>, <a href="../interface/f77_trsv.html">f77_trsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dtrsyl.html'>mfi_dtrsyl</a></td>
+                 <td><a href='../module/mfi_lapack_trsyl.html'>mfi_lapack_trsyl</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_trsyl.html">f77_trsyl</a>.
+See also: <a href="../interface/mfi_trsyl.html">mfi_trsyl</a>, <a href="../interface/f77_trsyl.html">f77_trsyl</a>.
+Solves the triangular Sylvester equation
+<script type="math/tex"> A X + \mathrm{isgn} \, X B = \alpha C </script>, where <code>a</code> and <code>b</code> are
+quasi-triangular (real) or triangular (complex) and <code>isgn</code> (<code>+1</code>
+default) selects <code>+1</code> or <code>-1</code>.</p><a href="../proc/mfi_dtrsyl.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dtrti2.html'>mfi_dtrti2</a></td>
@@ -7126,6 +7156,17 @@ See also: <a href="../interface/mfi_trsm.html">mfi_trsm</a>, <a href="../interfa
 See also: <a href="../interface/mfi_trsv.html">mfi_trsv</a>, <a href="../interface/f77_trsv.html">f77_trsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_strsyl.html'>mfi_strsyl</a></td>
+                 <td><a href='../module/mfi_lapack_trsyl.html'>mfi_lapack_trsyl</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_trsyl.html">f77_trsyl</a>.
+See also: <a href="../interface/mfi_trsyl.html">mfi_trsyl</a>, <a href="../interface/f77_trsyl.html">f77_trsyl</a>.
+Solves the triangular Sylvester equation
+<script type="math/tex"> A X + \mathrm{isgn} \, X B = \alpha C </script>, where <code>a</code> and <code>b</code> are
+quasi-triangular (real) or triangular (complex) and <code>isgn</code> (<code>+1</code>
+default) selects <code>+1</code> or <code>-1</code>.</p><a href="../proc/mfi_strsyl.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_strti2.html'>mfi_strti2</a></td>
                  <td><a href='../module/mfi_lapack_trti2.html'>mfi_lapack_trti2</a></td>
                  <td>Subroutine</td>
@@ -7420,6 +7461,15 @@ See also:
 Supports s, d, c, z.
 See also:
 <a href="../interface/f77_trsv.html#proc-strsv">strsv</a>, <a href="../interface/f77_trsv.html#proc-dtrsv">dtrsv</a>, <a href="../interface/f77_trsv.html#proc-ctrsv">ctrsv</a>, <a href="../interface/f77_trsv.html#proc-ztrsv">ztrsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_trsyl.html'>mfi_trsyl</a></td>
+                 <td><a href='../module/mfi_lapack_trsyl.html'>mfi_lapack_trsyl</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for TRSYL.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_trsyl.html#proc-strsyl">strsyl</a>, <a href="../interface/f77_trsyl.html#proc-dtrsyl">dtrsyl</a>, <a href="../interface/f77_trsyl.html#proc-ctrsyl">ctrsyl</a>, <a href="../interface/f77_trsyl.html#proc-ztrsyl">ztrsyl</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_trti2.html'>mfi_trti2</a></td>
@@ -8679,6 +8729,17 @@ See also: <a href="../interface/mfi_trsm.html">mfi_trsm</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_trsv.html">f77_trsv</a>.
 See also: <a href="../interface/mfi_trsv.html">mfi_trsv</a>, <a href="../interface/f77_trsv.html">f77_trsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_ztrsyl.html'>mfi_ztrsyl</a></td>
+                 <td><a href='../module/mfi_lapack_trsyl.html'>mfi_lapack_trsyl</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_trsyl.html">f77_trsyl</a>.
+See also: <a href="../interface/mfi_trsyl.html">mfi_trsyl</a>, <a href="../interface/f77_trsyl.html">f77_trsyl</a>.
+Solves the triangular Sylvester equation
+<script type="math/tex"> A X + \mathrm{isgn} \, X B = \alpha C </script>, where <code>a</code> and <code>b</code> are
+quasi-triangular (real) or triangular (complex) and <code>isgn</code> (<code>+1</code>
+default) selects <code>+1</code> or <code>-1</code>.</p><a href="../proc/mfi_ztrsyl.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_ztrti2.html'>mfi_ztrti2</a></td>
