@@ -1,0 +1,11 @@
+#:def laswp(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ applies a sequence of row interchanges to a matrix.
+pure subroutine ${NAME}$(n, a, lda, k1, k2, ipiv, incx)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(lda,*))
+@:args(integer, in, ipiv(*))
+@:args(integer, in, n, lda, k1, k2, incx)
+end subroutine
+#:enddef

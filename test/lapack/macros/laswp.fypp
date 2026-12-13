@@ -1,0 +1,52 @@
+#:def laswp(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 4, N = 3
+    ${type(wp)}$ :: A(M,N), A_rf(M,N), A_mfi(M,N)
+    integer :: IPIV(M)
+    integer :: i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    A = 0.0_wp
+    do j = 1, N
+        do i = 1, M
+            A(i,j) = real(i*10+j, wp)
+        end do
+    end do
+    IPIV = [3, 1, 4, 2]
+
+    A_rf = A
+    call ${f77}$(N, A_rf, M, 1, M, IPIV, 1)
+
+    A_mfi = A
+    call mfi_${f77}$(A_mfi, IPIV, 1, M)
+    call assert(all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry, stride 1 explicit
+    A_mfi = A
+    call ${mfi}$(A_mfi, IPIV, 1, M, incx=1)
+    call assert(all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$")
+
+    ! Partial range k1=2, k2=3
+    A_rf = A
+    call ${f77}$(N, A_rf, M, 2, 3, IPIV, 1)
+    A_mfi = A
+    call mfi_${f77}$(A_mfi, IPIV, 2, 3)
+    call assert(all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "partial-range results differ for mfi_${f77}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

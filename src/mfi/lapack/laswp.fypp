@@ -1,0 +1,24 @@
+#:def laswp(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Applies the row interchanges `ipiv(k1:k2)` to the matrix `a` (as
+!> returned by `?getrf`). `incx` (default 1) is the stride over `ipiv`.
+pure subroutine ${MFI_NAME}$(a, ipiv, k1, k2, incx)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(:,:))
+@:args(integer, in, ipiv(:))
+@:args(integer, in, k1, k2)
+@:optional(integer, in, incx)
+    integer :: n, m, lda, l_incx
+    n = size(a,2)
+    m = size(a,1)
+    lda = max(1,m)
+    if (present(incx)) then
+        l_incx = incx
+    else
+        l_incx = 1
+    end if
+    if (l_incx == 0) return
+    if (size(ipiv) < 1 + max(0,k2-k1)*abs(l_incx)) return
+    call ${F77_NAME}$(n, a, lda, k1, k2, ipiv, l_incx)
+end subroutine
+#:enddef
