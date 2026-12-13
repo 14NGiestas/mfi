@@ -8,7 +8,8 @@ subroutine test_${f77 + suffix}$
     integer, parameter :: wp = ${kind(wp)}$
     integer, parameter :: M = 3, N = 2
     ${type(wp)}$ :: A(M,M), B(N,N), C_rf(M,N), C_mfi(M,N), C_in(M,N)
-    ${real(wp)}$ :: scale_rf
+    ${type(wp)}$ :: A_save(M,M), B_save(N,N)
+    ${real(wp)}$ :: scale_rf, scale_mfi
     integer :: info_rf, info_mfi, i, j
 
 #:if suffix
@@ -30,7 +31,16 @@ subroutine test_${f77 + suffix}$
             B(i,j) = -0.5_wp
         end do
     end do
+#:if wp in ['c','z']
+    A(1,2) = cmplx(1.0_wp, -0.5_wp, wp)
+    B(1,2) = cmplx(-0.5_wp, 1.0_wp, wp)
+    C_in = cmplx(1.0_wp, 1.0_wp, wp)
+    C_in(1,2) = cmplx(-1.0_wp, 0.5_wp, wp)
+#:else
     C_in = 1.0_wp
+#:endif
+    A_save = A
+    B_save = B
 
     ! Reference: A X + X B = C
     C_rf = C_in
@@ -38,35 +48,39 @@ subroutine test_${f77 + suffix}$
     call assert(info_rf == 0, "f77 ${f77}$ failed")
     call assert(abs(scale_rf - 1.0_wp) < sqrt(epsilon(1.0_wp)), "unexpected scale from f77 ${f77}$")
 
-    ! MFI
+    ! MFI (the solution is already scaled by the same LAPACK path)
     C_mfi = C_in
-    call mfi_${f77}$(A, B, C_mfi, info=info_mfi)
-    call assert(info_mfi == info_rf .and. &
-                all(abs(C_mfi*scale_rf - C_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(C_rf)))), &
+    call mfi_${f77}$(A, B, C_mfi, scale=scale_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(scale_mfi - scale_rf) < sqrt(epsilon(1.0_wp)) .and. &
+                all(abs(C_mfi - C_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(C_rf)))), &
                 "different results for mfi_${f77}$")
+    call assert(all(A == A_save) .and. all(B == B_save), "mfi_${f77}$ modified a or b")
 
-    ! Transposed A, isgn = -1, via the generic entry
+    ! Transposed (conjugate for complex) A and B, isgn = -1
     C_rf = C_in
 #:if wp in ['c','z']
-    call ${f77}$('C', 'N', -1, M, N, A, M, B, N, C_rf, M, scale_rf, info_rf)
+    call ${f77}$('C', 'C', -1, M, N, A, M, B, N, C_rf, M, scale_rf, info_rf)
 #:else
-    call ${f77}$('T', 'N', -1, M, N, A, M, B, N, C_rf, M, scale_rf, info_rf)
+    call ${f77}$('T', 'T', -1, M, N, A, M, B, N, C_rf, M, scale_rf, info_rf)
 #:endif
-    call assert(info_rf == 0, "f77 ${f77}$ failed (transa='T', isgn=-1)")
+    call assert(info_rf == 0, "f77 ${f77}$ failed (transposed, isgn=-1)")
     C_mfi = C_in
 #:if wp in ['c','z']
-    call ${mfi}$(A, B, C_mfi, trana='C', isgn=-1, info=info_mfi)
+    call ${mfi}$(A, B, C_mfi, trana='C', tranb='C', isgn=-1, info=info_mfi)
 #:else
-    call ${mfi}$(A, B, C_mfi, trana='T', isgn=-1, info=info_mfi)
+    call ${mfi}$(A, B, C_mfi, trana='T', tranb='T', isgn=-1, info=info_mfi)
 #:endif
     call assert(info_mfi == info_rf .and. &
-                all(abs(C_mfi*scale_rf - C_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(C_rf)))), &
+                all(abs(C_mfi - C_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(C_rf)))), &
                 "transposed results differ for ${mfi}$")
 
-    ! Invalid selector is rejected
+    ! Invalid selector and isgn are rejected, leaving c untouched
     C_mfi = C_in
     call mfi_${f77}$(A, B, C_mfi, trana='X', info=info_mfi)
-    call assert(info_mfi == -1001, "invalid trana not rejected by mfi_${f77}$")
+    call assert(info_mfi == -1001 .and. all(C_mfi == C_in), &
+        "invalid trana not rejected by mfi_${f77}$")
+    call mfi_${f77}$(A, B, C_mfi, isgn=0, info=info_mfi)
+    call assert(info_mfi == -1001, "invalid isgn not rejected by mfi_${f77}$")
 
 #:if suffix
     call mfi_force_cpu()

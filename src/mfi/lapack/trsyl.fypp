@@ -11,8 +11,8 @@
 !> (`<= 1`, returned when requested); `info` is 1 if the equation is
 !> (nearly) singular.
 !>
-!> MFI's own errors are `-1001` (invalid selector/`isgn` or `a`/`b` too
-!> small) and `-1000` (nothing allocated here, reserved).
+!> MFI's own error is `-1001` (invalid selector/`isgn` or `a`/`b` too
+!> small).
 pure subroutine ${MFI_NAME}$(a, b, c, trana, tranb, isgn, scale, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, in, a(:,:), b(:,:))
@@ -34,8 +34,13 @@ pure subroutine ${MFI_NAME}$(a, b, c, trana, tranb, isgn, scale, info)
         l_isgn = 1
     end if
 @:defaults(trana='N', tranb='N')
+#:if wp in ['c','z']
+    if (index('NnCc', local_trana) == 0 .or. index('NnCc', local_tranb) == 0 .or. &
+        (l_isgn /= 1 .and. l_isgn /= -1)) then
+#:else
     if (index('NnTtCc', local_trana) == 0 .or. index('NnTtCc', local_tranb) == 0 .or. &
         (l_isgn /= 1 .and. l_isgn /= -1)) then
+#:endif
         local_info = -1001
     else if (size(a,1) < m .or. size(a,2) < m .or. size(b,1) < n .or. size(b,2) < n) then
         local_info = -1001
