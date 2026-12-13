@@ -1,0 +1,79 @@
+#:def gbequ(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 5, N = 5, KL = 1, KU = 1, LDAB = KL+KU+1
+    ${type(wp)}$ :: AB(LDAB,N)
+    ${real(wp)}$ :: R(M), R_rf(M), R_mfi(M), C(N), C_rf(N), C_mfi(N)
+    ${real(wp)}$ :: rc_rf, cc_rf, am_rf, rc_mfi, cc_mfi, am_mfi
+    integer :: info_rf, info_mfi, i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Band storage of a tridiagonal matrix with a magnitude spread
+    AB = 0.0_wp
+    do j = 1, N
+        AB(KU+1, j) = real(j + 1, wp)
+        if (j < N) AB(KU, j+1) = real(j, wp)
+        if (j < N) AB(KU+2, j) = 0.5_wp
+    end do
+
+    ! Test f77 interface
+    call ${f77}$(M, N, KL, KU, AB, LDAB, R_rf, C_rf, rc_rf, cc_rf, am_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface
+    call mfi_${f77}$(AB, R_mfi, C_mfi, rowcnd=rc_mfi, colcnd=cc_mfi, amax=am_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(R_mfi - R_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(C_mfi - C_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                abs(rc_mfi - rc_rf) < sqrt(epsilon(1.0_wp)) .and. &
+                abs(cc_mfi - cc_rf) < sqrt(epsilon(1.0_wp)) .and. &
+                abs(am_mfi - am_rf) < sqrt(epsilon(1.0_wp)), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry, diagnostics omitted
+    R_mfi = -1.0_wp
+    C_mfi = -1.0_wp
+    call ${mfi}$(AB, R_mfi, C_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(R_mfi - R_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$ without diagnostics")
+
+    ! A zero row reports info > 0 like the reference
+    block
+        ${type(wp)}$ :: AB0(LDAB,N)
+        integer :: info_s, info_s_rf
+        real(wp) :: r0(M), c0(N), rc0, cc0, am0
+        AB0 = AB
+        AB0(:,3) = 0.0_wp
+        call ${f77}$(M, N, KL, KU, AB0, LDAB, r0, c0, rc0, cc0, am0, info_s_rf)
+        call mfi_${f77}$(AB0, r0, c0, info=info_s)
+        call assert(info_s == info_s_rf .and. info_s > 0, &
+            "zero row not reported by mfi_${f77}$")
+    end block
+
+    ! Short r/c and invalid band parameters are rejected
+    block
+        ${real(wp)}$ :: R_bad(1), C_bad(1)
+        integer :: info0
+        R_bad = 0.0_wp
+        C_bad = 0.0_wp
+        call mfi_${f77}$(AB, R_bad, C_mfi, info=info0)
+        call assert(info0 == -1001, "short r not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AB, R_mfi, C_bad, info=info0)
+        call assert(info0 == -1001, "short c not rejected by mfi_${f77}$")
+        call mfi_${f77}$(AB, R_mfi, C_mfi, kl=2, info=info0)
+        call assert(info0 == -1001, "oversized kl not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

@@ -60,6 +60,7 @@
 #:include "src/mfi/lapack/gecon.fypp"
 #:include "src/mfi/lapack/laswp.fypp"
 #:include "src/mfi/lapack/geequ.fypp"
+#:include "src/mfi/lapack/gbequ.fypp"
 #:include "src/mfi/lapack/gesv.fypp"
 #:include "src/mfi/lapack/gtsv.fypp"
 #:include "src/mfi/lapack/gttrf.fypp"
@@ -195,6 +196,7 @@
     ('?laswp',  DEFAULT_TYPES, laswp),       &
     ('?geequ',  DEFAULT_TYPES, geequ),       &
     ('?geequb',  DEFAULT_TYPES, geequ),      &
+    ('?gbequ',  DEFAULT_TYPES, gbequ),       &
     ('?gesv',   DEFAULT_TYPES, gesv),        &
     ('?gtsv',   DEFAULT_TYPES, gtsv),        &
     ('?gttrf',  DEFAULT_TYPES, gttrf),       &
