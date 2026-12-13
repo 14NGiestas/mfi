@@ -213,327 +213,7 @@ SGEHRD reduces a general matrix to upper Hessenberg form.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~504"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>n</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ilo~25"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ilo</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ihi~25"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ihi</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-a~337"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>a</strong>(lda,*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-lda~331"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>lda</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-tau~95"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>tau</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-work~223"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>work</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-lwork~155"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>lwork</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-info~354"></span>
-              integer,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-          </li>
-          <li class="list-group-item">
-                <h3>
-    public pure subroutine dgehrd(n, ilo, ihi, a, lda, tau, work, lwork, info)  
-
-    </h3>
-  <p>Original interface for DGEHRD
-See also: <a href="../interface/mfi_gehrd.html">mfi_gehrd</a>, <a>gehrd</a>.
-DGEHRD reduces a general matrix to upper Hessenberg form.</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-n~505"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>n</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ilo~26"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ilo</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ihi~26"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ihi</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-a~338"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>a</strong>(lda,*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-lda~332"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>lda</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-tau~96"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>tau</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-work~224"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>work</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-lwork~156"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>lwork</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-info~355"></span>
-              integer,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-          </li>
-          <li class="list-group-item">
-                <h3>
-    public pure subroutine cgehrd(n, ilo, ihi, a, lda, tau, work, lwork, info)  
-
-    </h3>
-  <p>Original interface for CGEHRD
-See also: <a href="../interface/mfi_gehrd.html">mfi_gehrd</a>, <a>gehrd</a>.
-CGEHRD reduces a general matrix to upper Hessenberg form.</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-n~506"></span>
+              <span class="anchor" id="variable-n~834"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -578,8 +258,8 @@ CGEHRD reduces a general matrix to upper Hessenberg form.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~339"></span>
-              complex(kind=REAL32),
+              <span class="anchor" id="variable-a~557"></span>
+              real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
@@ -593,7 +273,7 @@ CGEHRD reduces a general matrix to upper Hessenberg form.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-lda~333"></span>
+              <span class="anchor" id="variable-lda~539"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -608,8 +288,8 @@ CGEHRD reduces a general matrix to upper Hessenberg form.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-tau~97"></span>
-              complex(kind=REAL32),
+              <span class="anchor" id="variable-tau~151"></span>
+              real(kind=REAL32),
             </td>
 <td>intent(out)</td>
               <td></td>            <td>
@@ -623,8 +303,8 @@ CGEHRD reduces a general matrix to upper Hessenberg form.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-work~225"></span>
-              complex(kind=REAL32),
+              <span class="anchor" id="variable-work~343"></span>
+              real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
@@ -638,7 +318,7 @@ CGEHRD reduces a general matrix to upper Hessenberg form.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-lwork~157"></span>
+              <span class="anchor" id="variable-lwork~247"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -653,7 +333,7 @@ CGEHRD reduces a general matrix to upper Hessenberg form.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~356"></span>
+              <span class="anchor" id="variable-info~580"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -673,12 +353,12 @@ CGEHRD reduces a general matrix to upper Hessenberg form.</p>
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine zgehrd(n, ilo, ihi, a, lda, tau, work, lwork, info)  
+    public pure subroutine dgehrd(n, ilo, ihi, a, lda, tau, work, lwork, info)  
 
     </h3>
-  <p>Original interface for ZGEHRD
+  <p>Original interface for DGEHRD
 See also: <a href="../interface/mfi_gehrd.html">mfi_gehrd</a>, <a>gehrd</a>.
-ZGEHRD reduces a general matrix to upper Hessenberg form.</p>
+DGEHRD reduces a general matrix to upper Hessenberg form.</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -693,7 +373,7 @@ ZGEHRD reduces a general matrix to upper Hessenberg form.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~507"></span>
+              <span class="anchor" id="variable-n~835"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -738,8 +418,8 @@ ZGEHRD reduces a general matrix to upper Hessenberg form.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~340"></span>
-              complex(kind=REAL64),
+              <span class="anchor" id="variable-a~558"></span>
+              real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
@@ -753,7 +433,7 @@ ZGEHRD reduces a general matrix to upper Hessenberg form.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-lda~334"></span>
+              <span class="anchor" id="variable-lda~540"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -768,8 +448,8 @@ ZGEHRD reduces a general matrix to upper Hessenberg form.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-tau~98"></span>
-              complex(kind=REAL64),
+              <span class="anchor" id="variable-tau~152"></span>
+              real(kind=REAL64),
             </td>
 <td>intent(out)</td>
               <td></td>            <td>
@@ -783,8 +463,8 @@ ZGEHRD reduces a general matrix to upper Hessenberg form.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-work~226"></span>
-              complex(kind=REAL64),
+              <span class="anchor" id="variable-work~344"></span>
+              real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
@@ -798,7 +478,7 @@ ZGEHRD reduces a general matrix to upper Hessenberg form.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-lwork~158"></span>
+              <span class="anchor" id="variable-lwork~248"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -813,7 +493,327 @@ ZGEHRD reduces a general matrix to upper Hessenberg form.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~357"></span>
+              <span class="anchor" id="variable-info~581"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    public pure subroutine cgehrd(n, ilo, ihi, a, lda, tau, work, lwork, info)  
+
+    </h3>
+  <p>Original interface for CGEHRD
+See also: <a href="../interface/mfi_gehrd.html">mfi_gehrd</a>, <a>gehrd</a>.
+CGEHRD reduces a general matrix to upper Hessenberg form.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~836"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ilo~29"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ilo</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ihi~29"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ihi</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~559"></span>
+              complex(kind=REAL32),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>a</strong>(lda,*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lda~541"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>lda</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tau~153"></span>
+              complex(kind=REAL32),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>tau</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-work~345"></span>
+              complex(kind=REAL32),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>work</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lwork~249"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>lwork</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~582"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    public pure subroutine zgehrd(n, ilo, ihi, a, lda, tau, work, lwork, info)  
+
+    </h3>
+  <p>Original interface for ZGEHRD
+See also: <a href="../interface/mfi_gehrd.html">mfi_gehrd</a>, <a>gehrd</a>.
+ZGEHRD reduces a general matrix to upper Hessenberg form.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~837"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ilo~30"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ilo</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ihi~30"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ihi</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~560"></span>
+              complex(kind=REAL64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>a</strong>(lda,*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lda~542"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>lda</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tau~154"></span>
+              complex(kind=REAL64),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>tau</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-work~346"></span>
+              complex(kind=REAL64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>work</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lwork~250"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>lwork</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~583"></span>
               integer,
             </td>
 <td>intent(out)</td>
