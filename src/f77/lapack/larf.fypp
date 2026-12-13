@@ -1,0 +1,13 @@
+#:def larf(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ applies an elementary reflector to a general matrix.
+pure subroutine ${NAME}$(side, m, n, v, incv, tau, c, ldc, work)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, side)
+@:args(${type(wp)}$, in, v(*), tau)
+@:args(${type(wp)}$, inout, c(ldc,*))
+@:args(${type(wp)}$, out, work(*))
+@:args(integer, in, m, n, incv, ldc)
+end subroutine
+#:enddef

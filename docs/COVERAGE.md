@@ -272,4 +272,5 @@ LAPACK coverage is growing — routines are implemented as needed.
 |-----------|-------|-------------|
 | mfi_lartg | s, d, c, z | Generate plane rotation |
 | mfi_larfg | s, d, c, z | Generate Householder reflector |
+| mfi_larf | s, d, c, z | Apply Householder reflector |
 | mfi_laswp | s, d, c, z | Apply row interchanges |
