@@ -313,6 +313,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_gbtrs.html">mfi_gbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-sgbtrs">sgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-dgbtrs">dgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-cgbtrs">cgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-zgbtrs">zgbtrs</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_gebak.html'>f77_gebak</a></td>
+                 <td><a href='../module/f77_lapack_gebak.html'>f77_lapack_gebak</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GEBAK.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_gebak.html">mfi_gebak</a>, <a href="../interface/f77_gebak.html#proc-sgebak">sgebak</a>, <a href="../interface/f77_gebak.html#proc-dgebak">dgebak</a>, <a href="../interface/f77_gebak.html#proc-cgebak">cgebak</a>, <a href="../interface/f77_gebak.html#proc-zgebak">zgebak</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_gebal.html'>f77_gebal</a></td>
                  <td><a href='../module/f77_lapack_gebal.html'>f77_lapack_gebal</a></td>
                  <td>Interface</td>
@@ -1748,6 +1756,18 @@ Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the d
 complex types) using the factors from <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>.</p><a href="../proc/mfi_cgbtrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cgebak.html'>mfi_cgebak</a></td>
+                 <td><a href='../module/mfi_lapack_gebak.html'>mfi_lapack_gebak</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gebak.html">f77_gebak</a>.
+See also: <a href="../interface/mfi_gebak.html">mfi_gebak</a>, <a href="../interface/f77_gebak.html">f77_gebak</a>.
+Back-transforms the eigenvectors <code>v</code> (<code>n x m</code>) of a matrix balanced by
+<a href="../interface/mfi_gebal.html">mfi_gebal</a>: <code>scale</code>, <code>ilo</code> and <code>ihi</code> are its outputs. <code>job</code>
+(<code>'B'</code> default) selects permutation+scaling, <code>'P'</code>, <code>'S'</code> or <code>'N'</code>, and
+<code>side</code> (<code>'L'</code> default, like LAPACK95) whether the left or right
+eigenvectors are transformed (<code>v</code> is scaled by <code>scale</code> or <code>1/scale</code>).</p><a href="../proc/mfi_cgebak.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cgebal.html'>mfi_cgebal</a></td>
                  <td><a href='../module/mfi_lapack_gebal.html'>mfi_lapack_gebal</a></td>
                  <td>Subroutine</td>
@@ -2949,6 +2969,18 @@ Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the d
 complex types) using the factors from <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>.</p><a href="../proc/mfi_dgbtrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dgebak.html'>mfi_dgebak</a></td>
+                 <td><a href='../module/mfi_lapack_gebak.html'>mfi_lapack_gebak</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gebak.html">f77_gebak</a>.
+See also: <a href="../interface/mfi_gebak.html">mfi_gebak</a>, <a href="../interface/f77_gebak.html">f77_gebak</a>.
+Back-transforms the eigenvectors <code>v</code> (<code>n x m</code>) of a matrix balanced by
+<a href="../interface/mfi_gebal.html">mfi_gebal</a>: <code>scale</code>, <code>ilo</code> and <code>ihi</code> are its outputs. <code>job</code>
+(<code>'B'</code> default) selects permutation+scaling, <code>'P'</code>, <code>'S'</code> or <code>'N'</code>, and
+<code>side</code> (<code>'L'</code> default, like LAPACK95) whether the left or right
+eigenvectors are transformed (<code>v</code> is scaled by <code>scale</code> or <code>1/scale</code>).</p><a href="../proc/mfi_dgebak.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dgebal.html'>mfi_dgebal</a></td>
                  <td><a href='../module/mfi_lapack_gebal.html'>mfi_lapack_gebal</a></td>
                  <td>Subroutine</td>
@@ -4074,6 +4106,15 @@ See also:
 <a href="../interface/f77_gbtrs.html#proc-sgbtrs">sgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-dgbtrs">dgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-cgbtrs">cgbtrs</a>, <a href="../interface/f77_gbtrs.html#proc-zgbtrs">zgbtrs</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_gebak.html'>mfi_gebak</a></td>
+                 <td><a href='../module/mfi_lapack_gebak.html'>mfi_lapack_gebak</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GEBAK.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_gebak.html#proc-sgebak">sgebak</a>, <a href="../interface/f77_gebak.html#proc-dgebak">dgebak</a>, <a href="../interface/f77_gebak.html#proc-cgebak">cgebak</a>, <a href="../interface/f77_gebak.html#proc-zgebak">zgebak</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_gebal.html'>mfi_gebal</a></td>
                  <td><a href='../module/mfi_lapack_gebal.html'>mfi_lapack_gebal</a></td>
                  <td>Interface</td>
@@ -5148,6 +5189,18 @@ See also: <a href="../interface/mfi_gbtrs.html">mfi_gbtrs</a>, <a href="../inter
 Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the default), <script type="math/tex"> A^T X = B </script>
 (<code>trans='T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for
 complex types) using the factors from <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>.</p><a href="../proc/mfi_sgbtrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sgebak.html'>mfi_sgebak</a></td>
+                 <td><a href='../module/mfi_lapack_gebak.html'>mfi_lapack_gebak</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gebak.html">f77_gebak</a>.
+See also: <a href="../interface/mfi_gebak.html">mfi_gebak</a>, <a href="../interface/f77_gebak.html">f77_gebak</a>.
+Back-transforms the eigenvectors <code>v</code> (<code>n x m</code>) of a matrix balanced by
+<a href="../interface/mfi_gebal.html">mfi_gebal</a>: <code>scale</code>, <code>ilo</code> and <code>ihi</code> are its outputs. <code>job</code>
+(<code>'B'</code> default) selects permutation+scaling, <code>'P'</code>, <code>'S'</code> or <code>'N'</code>, and
+<code>side</code> (<code>'L'</code> default, like LAPACK95) whether the left or right
+eigenvectors are transformed (<code>v</code> is scaled by <code>scale</code> or <code>1/scale</code>).</p><a href="../proc/mfi_sgebak.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sgebal.html'>mfi_sgebal</a></td>
@@ -6739,6 +6792,18 @@ See also: <a href="../interface/mfi_gbtrs.html">mfi_gbtrs</a>, <a href="../inter
 Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the default), <script type="math/tex"> A^T X = B </script>
 (<code>trans='T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for
 complex types) using the factors from <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>.</p><a href="../proc/mfi_zgbtrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zgebak.html'>mfi_zgebak</a></td>
+                 <td><a href='../module/mfi_lapack_gebak.html'>mfi_lapack_gebak</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gebak.html">f77_gebak</a>.
+See also: <a href="../interface/mfi_gebak.html">mfi_gebak</a>, <a href="../interface/f77_gebak.html">f77_gebak</a>.
+Back-transforms the eigenvectors <code>v</code> (<code>n x m</code>) of a matrix balanced by
+<a href="../interface/mfi_gebal.html">mfi_gebal</a>: <code>scale</code>, <code>ilo</code> and <code>ihi</code> are its outputs. <code>job</code>
+(<code>'B'</code> default) selects permutation+scaling, <code>'P'</code>, <code>'S'</code> or <code>'N'</code>, and
+<code>side</code> (<code>'L'</code> default, like LAPACK95) whether the left or right
+eigenvectors are transformed (<code>v</code> is scaled by <code>scale</code> or <code>1/scale</code>).</p><a href="../proc/mfi_zgebak.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zgebal.html'>mfi_zgebal</a></td>
