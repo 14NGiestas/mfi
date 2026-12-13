@@ -853,6 +853,14 @@ See also: <a href="../interface/mfi_iamin.html">mfi_iamin</a>, <a href="../inter
                  <td></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_lacpy.html'>f77_lacpy</a></td>
+                 <td><a href='../module/f77_lapack_lacpy.html'>f77_lapack_lacpy</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for LACPY.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_lacpy.html">mfi_lacpy</a>, <a href="../interface/f77_lacpy.html#proc-slacpy">slacpy</a>, <a href="../interface/f77_lacpy.html#proc-dlacpy">dlacpy</a>, <a href="../interface/f77_lacpy.html#proc-clacpy">clacpy</a>, <a href="../interface/f77_lacpy.html#proc-zlacpy">zlacpy</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_larf.html'>f77_larf</a></td>
                  <td><a href='../module/f77_lapack_larf.html'>f77_lapack_larf</a></td>
                  <td>Interface</td>
@@ -2347,6 +2355,16 @@ matrix in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code
 it, as in LAPACK95).</p><a href="../proc/mfi_chptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_clacpy.html'>mfi_clacpy</a></td>
+                 <td><a href='../module/mfi_lapack_lacpy.html'>mfi_lapack_lacpy</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_lacpy.html">f77_lacpy</a>.
+See also: <a href="../interface/mfi_lacpy.html">mfi_lacpy</a>, <a href="../interface/f77_lacpy.html">f77_lacpy</a>.
+Copies the matrix <code>a</code> into <code>b</code>. <code>uplo</code> (<code>'A'</code> default) selects the whole
+matrix, or only the upper (<code>'U'</code>) or lower (<code>'L'</code>) triangle (the rest of
+<code>b</code> is untouched).</p><a href="../proc/mfi_clacpy.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_clarf.html'>mfi_clarf</a></td>
                  <td><a href='../module/mfi_lapack_larf.html'>mfi_lapack_larf</a></td>
                  <td>Subroutine</td>
@@ -3415,6 +3433,16 @@ See also: <a href="../interface/mfi_gttrs.html">mfi_gttrs</a>, <a href="../inter
 Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the default), <script type="math/tex"> A^T X = B </script>
 (<code>trans='T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for
 complex types) using the factors from <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>.</p><a href="../proc/mfi_dgttrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dlacpy.html'>mfi_dlacpy</a></td>
+                 <td><a href='../module/mfi_lapack_lacpy.html'>mfi_lapack_lacpy</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_lacpy.html">f77_lacpy</a>.
+See also: <a href="../interface/mfi_lacpy.html">mfi_lacpy</a>, <a href="../interface/f77_lacpy.html">f77_lacpy</a>.
+Copies the matrix <code>a</code> into <code>b</code>. <code>uplo</code> (<code>'A'</code> default) selects the whole
+matrix, or only the upper (<code>'U'</code>) or lower (<code>'L'</code>) triangle (the rest of
+<code>b</code> is untouched).</p><a href="../proc/mfi_dlacpy.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dlamch.html'>mfi_dlamch</a></td>
@@ -4919,6 +4947,15 @@ See also: <a href="../interface/mfi_iamax.html">mfi_iamax</a>, <a href="../inter
 See also: <a href="../interface/mfi_iamin.html">mfi_iamin</a>, <a href="../interface/f77_iamin.html">f77_iamin</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_lacpy.html'>mfi_lacpy</a></td>
+                 <td><a href='../module/mfi_lapack_lacpy.html'>mfi_lapack_lacpy</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for LACPY.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_lacpy.html#proc-slacpy">slacpy</a>, <a href="../interface/f77_lacpy.html#proc-dlacpy">dlacpy</a>, <a href="../interface/f77_lacpy.html#proc-clacpy">clacpy</a>, <a href="../interface/f77_lacpy.html#proc-zlacpy">zlacpy</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_lamch.html'>mfi_lamch</a></td>
                  <td><a href='../module/mfi_blas_lamch.html'>mfi_blas_lamch</a></td>
                  <td>Interface</td>
@@ -5753,6 +5790,16 @@ See also: <a href="../interface/mfi_gttrs.html">mfi_gttrs</a>, <a href="../inter
 Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the default), <script type="math/tex"> A^T X = B </script>
 (<code>trans='T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for
 complex types) using the factors from <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>.</p><a href="../proc/mfi_sgttrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_slacpy.html'>mfi_slacpy</a></td>
+                 <td><a href='../module/mfi_lapack_lacpy.html'>mfi_lapack_lacpy</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_lacpy.html">f77_lacpy</a>.
+See also: <a href="../interface/mfi_lacpy.html">mfi_lacpy</a>, <a href="../interface/f77_lacpy.html">f77_lacpy</a>.
+Copies the matrix <code>a</code> into <code>b</code>. <code>uplo</code> (<code>'A'</code> default) selects the whole
+matrix, or only the upper (<code>'U'</code>) or lower (<code>'L'</code>) triangle (the rest of
+<code>b</code> is untouched).</p><a href="../proc/mfi_slacpy.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_slamch.html'>mfi_slamch</a></td>
@@ -7623,6 +7670,16 @@ See also: <a href="../interface/mfi_hptrf.html">mfi_hptrf</a>, <a href="../inter
 Computes the Bunch-Kaufman factorization of a Hermitian indefinite
 matrix in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code>n</code> is derived from
 it, as in LAPACK95).</p><a href="../proc/mfi_zhptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zlacpy.html'>mfi_zlacpy</a></td>
+                 <td><a href='../module/mfi_lapack_lacpy.html'>mfi_lapack_lacpy</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_lacpy.html">f77_lacpy</a>.
+See also: <a href="../interface/mfi_lacpy.html">mfi_lacpy</a>, <a href="../interface/f77_lacpy.html">f77_lacpy</a>.
+Copies the matrix <code>a</code> into <code>b</code>. <code>uplo</code> (<code>'A'</code> default) selects the whole
+matrix, or only the upper (<code>'U'</code>) or lower (<code>'L'</code>) triangle (the rest of
+<code>b</code> is untouched).</p><a href="../proc/mfi_zlacpy.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zlarf.html'>mfi_zlarf</a></td>
