@@ -53,7 +53,7 @@ drivers.
 **234** base names are auxiliary: the `?la*`/`?ila*` internal helpers
 (work-array manipulation, norms, Givens rotations, Householder
 generation/application, deflation) plus `DISNA`/`DISNAN`. These are
-implementation details and are not planned for wrapping.
+implementation details; the handful exposed so far (`?lartg`, `?larfg`, `?laswp`) are wrapped as needed.
 
 ## Recently completed
 
