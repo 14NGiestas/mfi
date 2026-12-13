@@ -124,6 +124,8 @@ module mfi_lapack
     use mfi_lapack_hpsv
     use mfi_lapack_ptsv
     use mfi_lapack_pttrf
+    use mfi_lapack_ptcon
+    use mfi_lapack_gtcon
     use mfi_lapack_pttrs
     use mfi_lapack_sysv
     use mfi_lapack_sytrs

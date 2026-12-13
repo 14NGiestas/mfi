@@ -123,6 +123,8 @@ module f77_lapack
     use f77_lapack_hpsv
     use f77_lapack_ptsv
     use f77_lapack_pttrf
+    use f77_lapack_ptcon
+    use f77_lapack_gtcon
     use f77_lapack_pttrs
     use f77_lapack_sysv
     use f77_lapack_sytrs
