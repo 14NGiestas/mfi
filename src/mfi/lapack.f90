@@ -90,6 +90,7 @@ module mfi_lapack
     use mfi_lapack_hetrd
     use mfi_lapack_sycon
     use mfi_lapack_gecon
+    use mfi_lapack_laswp
     use mfi_lapack_geequ
     use mfi_lapack_geequb
     use mfi_lapack_gesv
