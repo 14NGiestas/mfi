@@ -47,6 +47,7 @@ module f77_lapack
     use f77_lapack_pocon
     use f77_lapack_heevx
     use f77_lapack_heevr
+    use f77_lapack_syevr
     use f77_lapack_gels
     use f77_lapack_gelst
     use f77_lapack_getsls

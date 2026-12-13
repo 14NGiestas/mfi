@@ -17,7 +17,8 @@ contains
 
 !> Modern interface for [[f77_heevr:f77_heevr]].
 !> See also: [[mfi_heevr]], [[f77_heevr]].
-!> Computes selected eigenvalues and, optionally, eigenvectors of a Hermitian matrix using RRR
+!> Computes selected eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix using RRR.
 pure subroutine mfi_cheevr(a, w, jobz, uplo, range, vl, vu, il, iu, abstol, m, z, isuppz, info)
     integer, parameter :: wp = REAL32
     complex(REAL32), intent(inout) :: a(:,:)
@@ -167,7 +168,8 @@ pure subroutine mfi_cheevr(a, w, jobz, uplo, range, vl, vu, il, iu, abstol, m, z
 end subroutine
 !> Modern interface for [[f77_heevr:f77_heevr]].
 !> See also: [[mfi_heevr]], [[f77_heevr]].
-!> Computes selected eigenvalues and, optionally, eigenvectors of a Hermitian matrix using RRR
+!> Computes selected eigenvalues and, optionally, eigenvectors of a
+!> symmetric/Hermitian matrix using RRR.
 pure subroutine mfi_zheevr(a, w, jobz, uplo, range, vl, vu, il, iu, abstol, m, z, isuppz, info)
     integer, parameter :: wp = REAL64
     complex(REAL64), intent(inout) :: a(:,:)

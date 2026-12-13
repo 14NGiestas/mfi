@@ -109,11 +109,11 @@ subroutine test_cheevr
     integer :: il = 1, iu = N
     real(REAL32) :: abstol = 0.0_wp
 
-    ! Create a Hermitian test matrix
+    ! Create a symmetric/Hermitian test matrix
     A = 0.0_wp
-    A(1,1) = cmplx(3.0_wp, 0.0_wp); A(1,2) = cmplx(1.0_wp, 0.5_wp); A(1,3) = cmplx(1.0_wp, -0.3_wp)
-    A(2,1) = cmplx(1.0_wp, -0.5_wp); A(2,2) = cmplx(2.0_wp, 0.0_wp); A(2,3) = cmplx(0.5_wp, 0.2_wp)
-    A(3,1) = cmplx(1.0_wp, 0.3_wp); A(3,2) = cmplx(0.5_wp, -0.2_wp); A(3,3) = cmplx(4.0_wp, 0.0_wp)
+    A(1,1) = cmplx(3.0_wp, 0.0_wp, wp); A(1,2) = cmplx(1.0_wp, 0.5_wp, wp); A(1,3) = cmplx(1.0_wp, -0.3_wp, wp)
+    A(2,1) = cmplx(1.0_wp, -0.5_wp, wp); A(2,2) = cmplx(2.0_wp, 0.0_wp, wp); A(2,3) = cmplx(0.5_wp, 0.2_wp, wp)
+    A(3,1) = cmplx(1.0_wp, 0.3_wp, wp); A(3,2) = cmplx(0.5_wp, -0.2_wp, wp); A(3,3) = cmplx(4.0_wp, 0.0_wp, wp)
     
     A_copy = A
 
@@ -124,7 +124,8 @@ subroutine test_cheevr
                  M_rf, W_rf, Z_rf, N, isuppz, work, size(work), rwork, size(rwork), iwork, size(iwork), info_rf)
 
     if (info_rf /= 0) then
-        deallocate(work, rwork, iwork, isuppz)
+        deallocate(work, iwork, isuppz)
+        deallocate(rwork)
         return
     end if
 
@@ -143,7 +144,8 @@ subroutine test_cheevr
                 "different eigenvalues for mfi_heevr")
 
     ! Clean up
-    deallocate(work, rwork, iwork, isuppz)
+    deallocate(work, iwork, isuppz)
+    deallocate(rwork)
 
     call mfi_force_cpu()
 end subroutine
@@ -166,11 +168,11 @@ subroutine test_zheevr
     integer :: il = 1, iu = N
     real(REAL64) :: abstol = 0.0_wp
 
-    ! Create a Hermitian test matrix
+    ! Create a symmetric/Hermitian test matrix
     A = 0.0_wp
-    A(1,1) = cmplx(3.0_wp, 0.0_wp); A(1,2) = cmplx(1.0_wp, 0.5_wp); A(1,3) = cmplx(1.0_wp, -0.3_wp)
-    A(2,1) = cmplx(1.0_wp, -0.5_wp); A(2,2) = cmplx(2.0_wp, 0.0_wp); A(2,3) = cmplx(0.5_wp, 0.2_wp)
-    A(3,1) = cmplx(1.0_wp, 0.3_wp); A(3,2) = cmplx(0.5_wp, -0.2_wp); A(3,3) = cmplx(4.0_wp, 0.0_wp)
+    A(1,1) = cmplx(3.0_wp, 0.0_wp, wp); A(1,2) = cmplx(1.0_wp, 0.5_wp, wp); A(1,3) = cmplx(1.0_wp, -0.3_wp, wp)
+    A(2,1) = cmplx(1.0_wp, -0.5_wp, wp); A(2,2) = cmplx(2.0_wp, 0.0_wp, wp); A(2,3) = cmplx(0.5_wp, 0.2_wp, wp)
+    A(3,1) = cmplx(1.0_wp, 0.3_wp, wp); A(3,2) = cmplx(0.5_wp, -0.2_wp, wp); A(3,3) = cmplx(4.0_wp, 0.0_wp, wp)
     
     A_copy = A
 
@@ -181,7 +183,8 @@ subroutine test_zheevr
                  M_rf, W_rf, Z_rf, N, isuppz, work, size(work), rwork, size(rwork), iwork, size(iwork), info_rf)
 
     if (info_rf /= 0) then
-        deallocate(work, rwork, iwork, isuppz)
+        deallocate(work, iwork, isuppz)
+        deallocate(rwork)
         return
     end if
 
@@ -200,7 +203,8 @@ subroutine test_zheevr
                 "different eigenvalues for mfi_heevr")
 
     ! Clean up
-    deallocate(work, rwork, iwork, isuppz)
+    deallocate(work, iwork, isuppz)
+    deallocate(rwork)
 
     call mfi_force_cpu()
 end subroutine
