@@ -50,18 +50,53 @@ subroutine test_${f77 + suffix}$
     AP_mfi = AP
     BP_mfi = BP
     call mfi_${f77}$(AP_mfi, BP_mfi, W_mfi, info=info_mfi)
+    call assert(info_rf == 0, "f77 ${f77}$ failed (eigenvalues only)")
     call assert(info_mfi == info_rf .and. &
                 all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(W_rf)))), &
                 "eigenvalue-only results differ for mfi_${f77}$")
+
+    ! Lower packed storage gives the same eigenvalues
+    block
+        ${type(wp)}$ :: APL(NP), BPL(NP)
+        ${real(wp)}$ :: WL(N), WL_rf(N)
+        integer :: info_L, info_L_rf
+        APL(1) = 4.0_wp; APL(2) = 1.0_wp; APL(3) = 0.5_wp; APL(4) = 4.0_wp; APL(5) = 1.0_wp; APL(6) = 4.0_wp
+        BPL = 0.0_wp; BPL(1) = 2.0_wp; BPL(4) = 2.0_wp; BPL(6) = 2.0_wp
+        call ${f77}$(1, 'N', 'L', N, APL, BPL, WL_rf, Z_dummy, 1, work${', rwork' if wp in ['c','z'] else ''}$, info_L_rf)
+        call assert(info_L_rf == 0, "f77 ${f77}$ failed (uplo='L')")
+        APL(1) = 4.0_wp; APL(2) = 1.0_wp; APL(3) = 0.5_wp; APL(4) = 4.0_wp; APL(5) = 1.0_wp; APL(6) = 4.0_wp
+        BPL = 0.0_wp; BPL(1) = 2.0_wp; BPL(4) = 2.0_wp; BPL(6) = 2.0_wp
+        call mfi_${f77}$(APL, BPL, WL, uplo='L', info=info_L)
+        call assert(info_L == info_L_rf .and. &
+                    all(abs(WL - WL_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(WL_rf)))), &
+                    "uplo='L' results differ for mfi_${f77}$")
+    end block
+
+    ! n=0 and n=1
+    block
+        ${type(wp)}$ :: AP0(0), BP0(0), AP1(1), BP1(1)
+        ${real(wp)}$ :: W0(0), W1(1)
+        integer :: info0
+        call mfi_${f77}$(AP0, BP0, W0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+        AP1 = 3.0_wp; BP1 = 2.0_wp
+        call mfi_${f77}$(AP1, BP1, W1, info=info0)
+        call assert(info0 == 0 .and. abs(W1(1) - 1.5_wp) < sqrt(epsilon(1.0_wp)), &
+            "n=1 results differ for mfi_${f77}$")
+    end block
 
     ! Invalid itype / short w are rejected
     call mfi_${f77}$(AP, BP, W_mfi, itype=4, info=info_mfi)
     call assert(info_mfi == -1001, "invalid itype not rejected by mfi_${f77}$")
     block
         ${real(wp)}$ :: W_bad(1)
+        ${type(wp)}$ :: Z_bad(2,3)
         W_bad = 0.0_wp
         call mfi_${f77}$(AP, BP, W_bad, info=info_mfi)
         call assert(info_mfi == -1001, "short w not rejected by mfi_${f77}$")
+        Z_bad = 0.0_wp
+        call mfi_${f77}$(AP, BP, W_mfi, z=Z_bad, info=info_mfi)
+        call assert(info_mfi == -1001, "short z not rejected by mfi_${f77}$")
     end block
 
 #:if suffix
