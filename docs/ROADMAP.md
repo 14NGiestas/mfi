@@ -12,7 +12,7 @@ Regenerate the source listing with:
 gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | grep -E '\.(f|f90)$'
 ```
 
-**Summary:** 697 LAPACK base routines · 126 covered by MFI · 571 missing · 232 of the missing are auxiliary helpers.
+**Summary:** 697 LAPACK base routines · 127 covered by MFI · 570 missing · 231 of the missing are auxiliary helpers.
 
 (`docs/COVERAGE.md` also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
 
@@ -53,7 +53,7 @@ drivers.
 **234** base names are auxiliary: the `?la*`/`?ila*` internal helpers
 (work-array manipulation, norms, Givens rotations, Householder
 generation/application, deflation) plus `DISNA`/`DISNAN`. These are
-implementation details and are not planned for wrapping.
+implementation details; the handful exposed so far (`?lartg`, `?larfg`, `?laswp`) are wrapped as needed.
 
 ## Recently completed
 
@@ -63,6 +63,7 @@ implementation details and are not planned for wrapping.
   F77 interface is listed in `docs/COVERAGE.md`.
 - Constrained least squares / linear model: `?gglse`, `?ggglm` (F77 interfaces).
 - `?lartg` plane-rotation generation, exposed as `mfi_lartg`.
+- `?larfg` Householder reflector generation, exposed as `mfi_larfg`.
 - `?gesdd` divide-and-conquer SVD.
 - `?geev` general eigenproblem driver.
 - `?ggev` generalized eigenproblem driver.
