@@ -1,7 +1,7 @@
 #:def ptcon_gtcon(f77,f90,mfi,pfxs,suffix='')
 #:set wp = pfxs[0]
 subroutine test_${f77 + suffix}$
-    use f77_lapack, only: ${f77}$
+    use f77_lapack, only: ${f77}$, ${wp}$pttrf, ${wp}$gttrf
     use mfi_blas
     use mfi_lapack, only: ${mfi}$, mfi_${f77}$
 
@@ -46,7 +46,7 @@ subroutine test_${f77 + suffix}$
     DL = -2.0_wp
     D = 4.0_wp
     DU = -1.0_wp
-    anorm = 7.0_wp
+    anorm = 7.0_wp  ! 1-norm of the tridiagonal matrix
     block
         ${type(wp)}$ :: DL_f(N-1), D_f(N), DU_f(N-1), DU2_f(N-2)
         integer :: info_f
@@ -121,6 +121,23 @@ subroutine test_${f77 + suffix}$
             "infinity-norm results differ for mfi_${f77}$")
     end block
 #:endif
+
+    ! Short buffers are rejected
+    block
+#:if 'ptcon' in f77
+        ${type(wp)}$ :: E_bad(1)
+        integer :: info0
+        E_bad = 0.0_wp
+        call mfi_${f77}$(D, E_bad, anorm, rcond_mfi, info=info0)
+        call assert(info0 == -1001, "short e not rejected by mfi_${f77}$")
+#:else
+        integer :: info0
+        call mfi_${f77}$(DL(1:1), D, DU, DU2, IPIV, anorm, rcond_mfi, info=info0)
+        call assert(info0 == -1001, "short dl not rejected by mfi_${f77}$")
+        call mfi_${f77}$(DL, D, DU, DU2, IPIV(1:1), anorm, rcond_mfi, info=info0)
+        call assert(info0 == -1001, "short ipiv not rejected by mfi_${f77}$")
+#:endif
+    end block
 
 #:if suffix
     call mfi_force_cpu()
