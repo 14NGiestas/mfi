@@ -80,7 +80,8 @@ subroutine test_${f77 + suffix}$
     call assert(info_mfi == -1001 .and. all(C_mfi == C_in), &
         "invalid trana not rejected by mfi_${f77}$")
     call mfi_${f77}$(A, B, C_mfi, isgn=0, info=info_mfi)
-    call assert(info_mfi == -1001, "invalid isgn not rejected by mfi_${f77}$")
+    call assert(info_mfi == -1001 .and. all(C_mfi == C_in), &
+        "invalid isgn not rejected by mfi_${f77}$")
 
 #:if suffix
     call mfi_force_cpu()
