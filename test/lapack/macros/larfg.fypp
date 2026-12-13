@@ -51,7 +51,8 @@ subroutine test_${f77 + suffix}$
         ALPHA_mfi = 0.0_wp
         X_mfi = 0.0_wp
         call mfi_${f77}$(ALPHA_mfi, X_mfi, TAU0)
-        call assert(TAU0 == 0.0_wp, "all-zero input should give tau=0 for mfi_${f77}$")
+        call assert(TAU0 == 0.0_wp .and. ALPHA_mfi == 0.0_wp .and. all(X_mfi == 0.0_wp), &
+            "all-zero input should give tau=0 for mfi_${f77}$")
     end block
 
 #:if suffix

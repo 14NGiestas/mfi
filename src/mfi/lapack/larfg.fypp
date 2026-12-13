@@ -1,19 +1,19 @@
 #:def larfg(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
-!> Generates the elementary Householder reflector \( H \) such that
-!> \( H ( \alpha, x )^T = ( \beta, 0 )^T \): `alpha` and `x` are overwritten
-!> (with the reflector stored in `x` and `tau`) and `tau` receives the
-!> scalar. The vector length is `n = size(x)+1`, `incx` is 1.
+!> Generates the elementary Householder reflector
+!> \( H = I - \tau (1, v)^T (1, v) \) ( \( (1, v)^H \) for complex types)
+!> such that \( H (\alpha, x)^T = (\beta, 0)^T \) for real types and
+!> \( H^H (\alpha, x)^T = (\beta, 0)^T \) for complex ones. `alpha` and `x`
+!> are overwritten and `tau` receives the reflector scalar.
 !>
-!> `x` must have at least one element (`n >= 2`).
-pure subroutine ${MFI_NAME}$(alpha, x, tau, info)
+!> The vector length is `n = size(x) + 1` and `incx` is 1. For `n = 1`
+!> (empty `x`) LAPACK returns `tau = 0` and leaves `alpha` unchanged.
+pure subroutine ${MFI_NAME}$(alpha, x, tau)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, inout, alpha, x(:))
 @:args(${type(wp)}$, out, tau)
-@:optional(integer, out, info)
     integer :: n
     n = size(x) + 1
     call ${F77_NAME}$(n, alpha, x, 1, tau)
-    if (present(info)) info = 0
 end subroutine
 #:enddef
