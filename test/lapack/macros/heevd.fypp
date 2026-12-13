@@ -12,14 +12,20 @@ subroutine test_${f77 + suffix}$
     ${real(wp)}$ :: W(N), W_rf(N), W_mfi(N)
     integer :: info, info_rf, info_mfi
     ${type(wp)}$, allocatable :: work(:)
+#:if wp in ['c','z']
     ${real(wp)}$, allocatable :: rwork(:)
+#:endif
     integer, allocatable :: iwork(:)
+#:if wp in ['c','z']
     integer :: lwork, lrwork, liwork
+#:else
+    integer :: lwork, liwork
+#:endif
 #:if suffix
     call mfi_force_gpu()
 #:endif
 
-    ! Create a Hermitian matrix for testing
+    ! Create a symmetric/Hermitian matrix for testing
     A = reshape([3.0_wp, 1.0_wp, 1.0_wp, &
                  1.0_wp, 3.0_wp, 1.0_wp, &
                  1.0_wp, 1.0_wp, 3.0_wp], [N,N])
@@ -27,32 +33,52 @@ subroutine test_${f77 + suffix}$
     ! Test f77 interface - workspace query
     A_in = A
     allocate(work(1))
+#:if wp in ['c','z']
     allocate(rwork(1))
+#:endif
     allocate(iwork(1))
     lwork = -1
+#:if wp in ['c','z']
     lrwork = -1
+#:endif
     liwork = -1
-    call ${f77}$('N', 'U', N, A_in, N, W, work, lwork, rwork, lrwork, iwork, liwork, info)
+    call ${f77}$('N', 'U', N, A_in, N, W, work, lwork${', rwork, lrwork' if wp in ['c','z'] else ''}$, iwork, liwork, info)
 
     if (info == 0) then
         lwork = int(real(work(1), wp))  ! Get workspace size
+#:if wp in ['c','z']
         lrwork = int(rwork(1))
+#:endif
         liwork = iwork(1)
-        deallocate(work, rwork, iwork)
+        deallocate(work, iwork)
+#:if wp in ['c','z']
+        deallocate(rwork)
+#:endif
         allocate(work(max(1, lwork)))
+#:if wp in ['c','z']
         allocate(rwork(max(1, lrwork)))
+#:endif
         allocate(iwork(max(1, liwork)))
 
         ! Actually call the routine
         A_in = A
-        call ${f77}$('N', 'U', N, A_in, N, W, work, lwork, rwork, lrwork, iwork, liwork, info)
+        call ${f77}$('N', 'U', N, A_in, N, W, work, lwork${', rwork, lrwork' if wp in ['c','z'] else ''}$, iwork, liwork, info)
         A_rf = A_in
         W_rf = W
         info_rf = info
-        deallocate(work, rwork, iwork)
+        deallocate(work, iwork)
+#:if wp in ['c','z']
+        deallocate(rwork)
+#:endif
     else
-        ! If workspace query failed, skip this test
-        deallocate(work, rwork, iwork)
+        deallocate(work, iwork)
+#:if wp in ['c','z']
+        deallocate(rwork)
+#:endif
+#:if suffix
+        call mfi_force_cpu()
+#:endif
+        call assert(.false., "workspace query failed for ${f77}$")
         return
     end if
 
@@ -69,6 +95,50 @@ subroutine test_${f77 + suffix}$
     call ${mfi}$(A_in, W_mfi, info=info_mfi)
     call assert(info_mfi == info_rf, "different info results for ${mfi}$")
     @:assert_close_1d(W_mfi, W_rf, '${mfi}$:W', ${wp}$)
+
+    ! Eigenvectors: A is overwritten with orthonormal eigenvectors
+    block
+        ${type(wp)}$ :: A_v(N,N)
+        ${real(wp)}$ :: W_v(N), ident(N,N)
+        integer :: info_v, k
+        A_v = A
+        W_v = 0.0_wp
+        call mfi_${f77}$(A_v, W_v, jobz='V', info=info_v)
+        call assert(info_v == 0, "jobz='V' failed for mfi_${f77}$")
+        @:assert_close_1d(W_v, W_rf, 'mfi_${f77}$:W (jobz=V)', ${wp}$)
+        ident = 0.0_wp
+        do k = 1, N
+            ident(k,k) = 1.0_wp
+        end do
+#:if wp in ['c','z']
+        call assert(all(abs(matmul(conjg(transpose(A_v)), A_v) - ident) < sqrt(epsilon(1.0_wp))), &
+                    "eigenvectors are not orthonormal for mfi_${f77}$")
+#:else
+        call assert(all(abs(matmul(transpose(A_v), A_v) - ident) < sqrt(epsilon(1.0_wp))), &
+                    "eigenvectors are not orthonormal for mfi_${f77}$")
+#:endif
+    end block
+
+    ! Lower triangle gives the same eigenvalues
+    block
+        ${real(wp)}$ :: W_l(N)
+        integer :: info_l
+        A_in = A
+        W_l = 0.0_wp
+        call mfi_${f77}$(A_in, W_l, uplo='L', info=info_l)
+        call assert(info_l == 0, "uplo='L' failed for mfi_${f77}$")
+        @:assert_close_1d(W_l, W_rf, 'mfi_${f77}$:W (uplo=L)', ${wp}$)
+    end block
+
+    ! Short W must be rejected
+    block
+        ${real(wp)}$ :: W_short(1)
+        integer :: info_s
+        A_in = A
+        W_short = 0.0_wp
+        call mfi_${f77}$(A_in, W_short, info=info_s)
+        call assert(info_s == -1001, "short w not rejected by mfi_${f77}$")
+    end block
 
 #:if suffix
     call mfi_force_cpu()
