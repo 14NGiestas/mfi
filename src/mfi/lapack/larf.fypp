@@ -6,7 +6,8 @@
 !> at least `m` for `'L'`, `n` for `'R'`) with unit stride.
 !>
 !> `info` is `0` on success and `-1001` for an invalid `side` or a `v` that
-!> is too short.
+!> is too short; without `info` the error is reported through `mfi_error`
+!> (as in the rest of the library).
 pure subroutine ${MFI_NAME}$(v, tau, c, side, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, in, v(:), tau)

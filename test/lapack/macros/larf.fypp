@@ -61,6 +61,16 @@ subroutine test_${f77 + suffix}$
     C_mfi = C
     call mfi_${f77}$(V(1:NRHS), TAU, C_mfi, side='R', info=k)
     call assert(k == 0, "side='R' should accept v of length n")
+    ! side='R' rejects a v shorter than n
+    C_mfi = C
+    call mfi_${f77}$(V(1:1), TAU, C_mfi, side='R', info=k)
+    call assert(k == -1001 .and. all(C_mfi == C), "short v (side='R') not reported by mfi_${f77}$")
+    ! empty C is a no-op
+    block
+        ${type(wp)}$ :: C0(0,0)
+        call mfi_${f77}$(V, TAU, C0, info=k)
+        call assert(k == 0, "empty C should succeed for mfi_${f77}$")
+    end block
     ! tau = 0 leaves C unchanged
     C_mfi = C
     call mfi_${f77}$(V, ${zero_expr}$, C_mfi, info=k)
