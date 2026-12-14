@@ -933,6 +933,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_laswp.html">mfi_laswp</a>, <a href="../interface/f77_laswp.html#proc-slaswp">slaswp</a>, <a href="../interface/f77_laswp.html#proc-dlaswp">dlaswp</a>, <a href="../interface/f77_laswp.html#proc-claswp">claswp</a>, <a href="../interface/f77_laswp.html#proc-zlaswp">zlaswp</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_latbs.html'>f77_latbs</a></td>
+                 <td><a href='../module/f77_lapack_latbs.html'>f77_lapack_latbs</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for LATBS.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_latbs.html">mfi_latbs</a>, <a href="../interface/f77_latbs.html#proc-slatbs">slatbs</a>, <a href="../interface/f77_latbs.html#proc-dlatbs">dlatbs</a>, <a href="../interface/f77_latbs.html#proc-clatbs">clatbs</a>, <a href="../interface/f77_latbs.html#proc-zlatbs">zlatbs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_latrs.html'>f77_latrs</a></td>
                  <td><a href='../module/f77_lapack_latrs.html'>f77_lapack_latrs</a></td>
                  <td>Interface</td>
@@ -2611,6 +2619,16 @@ the indexed positions stay in bounds. Invalid input (<code>incx=0</code>, <code>
 k2</code>, or an <code>ipiv</code> too short for the range) is ignored.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_clatbs.html'>mfi_clatbs</a></td>
+                 <td><a href='../module/mfi_lapack_latbs.html'>mfi_lapack_latbs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_latbs.html">f77_latbs</a>.
+See also: <a href="../interface/mfi_latbs.html">mfi_latbs</a>, <a href="../interface/f77_latbs.html">f77_latbs</a>.
+Solves the triangular band system <script type="math/tex"> A x = s b </script> with <code>a</code> stored in
+band form (<code>ab</code>, <code>kd</code> = number of sub/superdiagonals, <code>n = size(x)</code>),
+scaling by <code>scale</code> (usually <code>&lt;= 1</code>) when needed to avoid overflow.</p><a href="../proc/mfi_clatbs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_clatrs.html'>mfi_clatrs</a></td>
                  <td><a href='../module/mfi_lapack_latrs.html'>mfi_lapack_latrs</a></td>
                  <td>Subroutine</td>
@@ -3815,6 +3833,16 @@ for <code>incx &gt; 1</code> the pivots used are <code>ipiv(k1 + (k-k1)*incx)</c
 <code>incx</code> is accepted by LAPACK but requires <code>ipiv</code> to be shifted so that
 the indexed positions stay in bounds. Invalid input (<code>incx=0</code>, <code>k1 &gt;
 k2</code>, or an <code>ipiv</code> too short for the range) is ignored.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dlatbs.html'>mfi_dlatbs</a></td>
+                 <td><a href='../module/mfi_lapack_latbs.html'>mfi_lapack_latbs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_latbs.html">f77_latbs</a>.
+See also: <a href="../interface/mfi_latbs.html">mfi_latbs</a>, <a href="../interface/f77_latbs.html">f77_latbs</a>.
+Solves the triangular band system <script type="math/tex"> A x = s b </script> with <code>a</code> stored in
+band form (<code>ab</code>, <code>kd</code> = number of sub/superdiagonals, <code>n = size(x)</code>),
+scaling by <code>scale</code> (usually <code>&lt;= 1</code>) when needed to avoid overflow.</p><a href="../proc/mfi_dlatbs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dlatrs.html'>mfi_dlatrs</a></td>
@@ -5489,6 +5517,15 @@ See also:
 <a href="../interface/f77_laswp.html#proc-slaswp">slaswp</a>, <a href="../interface/f77_laswp.html#proc-dlaswp">dlaswp</a>, <a href="../interface/f77_laswp.html#proc-claswp">claswp</a>, <a href="../interface/f77_laswp.html#proc-zlaswp">zlaswp</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_latbs.html'>mfi_latbs</a></td>
+                 <td><a href='../module/mfi_lapack_latbs.html'>mfi_lapack_latbs</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for LATBS.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_latbs.html#proc-slatbs">slatbs</a>, <a href="../interface/f77_latbs.html#proc-dlatbs">dlatbs</a>, <a href="../interface/f77_latbs.html#proc-clatbs">clatbs</a>, <a href="../interface/f77_latbs.html#proc-zlatbs">zlatbs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_latrs.html'>mfi_latrs</a></td>
                  <td><a href='../module/mfi_lapack_latrs.html'>mfi_lapack_latrs</a></td>
                  <td>Interface</td>
@@ -6410,6 +6447,16 @@ for <code>incx &gt; 1</code> the pivots used are <code>ipiv(k1 + (k-k1)*incx)</c
 <code>incx</code> is accepted by LAPACK but requires <code>ipiv</code> to be shifted so that
 the indexed positions stay in bounds. Invalid input (<code>incx=0</code>, <code>k1 &gt;
 k2</code>, or an <code>ipiv</code> too short for the range) is ignored.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_slatbs.html'>mfi_slatbs</a></td>
+                 <td><a href='../module/mfi_lapack_latbs.html'>mfi_lapack_latbs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_latbs.html">f77_latbs</a>.
+See also: <a href="../interface/mfi_latbs.html">mfi_latbs</a>, <a href="../interface/f77_latbs.html">f77_latbs</a>.
+Solves the triangular band system <script type="math/tex"> A x = s b </script> with <code>a</code> stored in
+band form (<code>ab</code>, <code>kd</code> = number of sub/superdiagonals, <code>n = size(x)</code>),
+scaling by <code>scale</code> (usually <code>&lt;= 1</code>) when needed to avoid overflow.</p><a href="../proc/mfi_slatbs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_slatrs.html'>mfi_slatrs</a></td>
@@ -8544,6 +8591,16 @@ for <code>incx &gt; 1</code> the pivots used are <code>ipiv(k1 + (k-k1)*incx)</c
 <code>incx</code> is accepted by LAPACK but requires <code>ipiv</code> to be shifted so that
 the indexed positions stay in bounds. Invalid input (<code>incx=0</code>, <code>k1 &gt;
 k2</code>, or an <code>ipiv</code> too short for the range) is ignored.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zlatbs.html'>mfi_zlatbs</a></td>
+                 <td><a href='../module/mfi_lapack_latbs.html'>mfi_lapack_latbs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_latbs.html">f77_latbs</a>.
+See also: <a href="../interface/mfi_latbs.html">mfi_latbs</a>, <a href="../interface/f77_latbs.html">f77_latbs</a>.
+Solves the triangular band system <script type="math/tex"> A x = s b </script> with <code>a</code> stored in
+band form (<code>ab</code>, <code>kd</code> = number of sub/superdiagonals, <code>n = size(x)</code>),
+scaling by <code>scale</code> (usually <code>&lt;= 1</code>) when needed to avoid overflow.</p><a href="../proc/mfi_zlatbs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zlatrs.html'>mfi_zlatrs</a></td>
