@@ -63,6 +63,7 @@
 #:include "test/lapack/macros/orghr_unghr.fypp"
 #:include "test/lapack/macros/ormhr_unmhr.fypp"
 #:include "test/lapack/macros/ggev.fypp"
+#:include "test/lapack/macros/ggqrf_ggrqf.fypp"
 #:include "test/lapack/macros/gesdd.fypp"
 #:include "test/lapack/macros/gesvd.fypp"
 #:include "test/lapack/macros/getrf.fypp"
@@ -143,6 +144,8 @@
      ('?unghr',  COMPLEX_TYPES,    orghr_unghr),                                  &
      ('?unmhr',  COMPLEX_TYPES,    ormhr_unmhr),                                  &
      ('?ggev',  DEFAULT_TYPES,    ggev),                                    &
+     ('?ggqrf',  DEFAULT_TYPES,    ggqrf_ggrqf),                            &
+     ('?ggrqf',  DEFAULT_TYPES,    ggqrf_ggrqf),                            &
      ('?gesdd', DEFAULT_TYPES,    gesdd),                                   &
      ('?gesvd', DEFAULT_TYPES,    gesvd),                                   &
      ('?gecon', DEFAULT_TYPES,    gecon),                                   &

@@ -19,6 +19,7 @@
 #:include "src/f77/lapack/orghr_unghr.fypp"
 #:include "src/f77/lapack/ormhr_unmhr.fypp"
 #:include "src/f77/lapack/ggev.fypp"
+#:include "src/f77/lapack/ggqrf_ggrqf.fypp"
 #:include "src/f77/lapack/gesdd.fypp"
 #:include "src/f77/lapack/getrf.fypp"
 #:include "src/f77/lapack/getri.fypp"
@@ -134,6 +135,8 @@
     ('?unghr',   COMPLEX_TYPES, orghr_unghr),            &
     ('?unmhr',   COMPLEX_TYPES, ormhr_unmhr),            &
     ('?ggev',   DEFAULT_TYPES, ggev),              &
+    ('?ggqrf',   DEFAULT_TYPES, ggqrf_ggrqf),      &
+    ('?ggrqf',   DEFAULT_TYPES, ggqrf_ggrqf),      &
     ('?gesdd',  DEFAULT_TYPES, gesdd),             &
     ('?gesvd',  DEFAULT_TYPES, gesvd),             &
     ('?potrf',  DEFAULT_TYPES, potrf_potri),       &

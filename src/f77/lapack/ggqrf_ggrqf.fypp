@@ -1,0 +1,18 @@
+#:def ggqrf_ggrqf(NAME,pfxs)
+#:set wp=pfxs[0]
+#:if 'ggqrf' in NAME
+!> ${NAME.upper()}$ computes a generalized QR factorization of an N-by-M
+!> matrix A and an N-by-P matrix B.
+pure subroutine ${NAME}$(n, m, p, a, lda, taua, b, ldb, taub, work, lwork, info)
+#:else
+!> ${NAME.upper()}$ computes a generalized RQ factorization of an M-by-N
+!> matrix A and a P-by-N matrix B.
+pure subroutine ${NAME}$(m, p, n, a, lda, taua, b, ldb, taub, work, lwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(lda,*), b(ldb,*), taua(*), taub(*), work(*))
+@:args(integer, out, info)
+@:args(integer, in, n, m, p, lda, ldb, lwork)
+end subroutine
+#:enddef
