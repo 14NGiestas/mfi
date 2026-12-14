@@ -105,6 +105,17 @@ subroutine test_${f77 + suffix}$
                 all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(W_rf)))), &
                 "generic entry differs for ${mfi}$")
 
+    ! Short w must be rejected
+    block
+        ${real(wp)}$ :: W_bad(1)
+        integer :: info0
+        W_bad = 0.0_wp
+        A_mfi = A
+        B_mfi = B
+        call mfi_${f77}$(A_mfi, B_mfi, W_bad, info=info0)
+        call assert(info0 == -1001, "short w not rejected by mfi_${f77}$")
+    end block
+
 #:if suffix
     call mfi_force_cpu()
 #:endif

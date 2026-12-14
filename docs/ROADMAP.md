@@ -27,7 +27,7 @@ gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | g
 | Generalized symmetric/Hermitian eigen | ?hegvx, ?hbgv, ?hbgvd, ?hbgvx, ?hpgvd, ?hpgvx, ?sygvx, ?sbgv, ?sbgvd, ?sbgvx, ?spgvd, ?spgvx |
 | CS decomposition | ?bbcsd, ?orcsd, ?uncsd |
 
-`?hegv` is already covered and is not listed. `?sposv` and `?sgesv` are the
+`?hegv`, `?hegvd` and `?sygvd` are already covered and are not listed. `?sposv` and `?sgesv` are the
 mixed-precision iterative-refinement drivers.
 
 Variant-specific routines (`?*_2stage`, `?*_aa`, `?*_rk`, `?*_rook`, `?*xx`)
