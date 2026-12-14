@@ -30,7 +30,7 @@ subroutine test_${f77 + suffix}$
     ! Test mfi interface with explicit sizes
     AB_mfi = AB
     IPIV_mfi = 0
-    call mfi_${f77}$(AB_mfi, IPIV_mfi, m=M, kl=KL, ku=KU, info=info_mfi)
+    call mfi_${f77}$(AB_mfi, ipiv=IPIV_mfi, m=M, kl=KL, ku=KU, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(AB_mfi - AB_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "different results for mfi_${f77}$")
@@ -57,7 +57,7 @@ subroutine test_${f77 + suffix}$
         A2_rf = A2
         call ${f77}$(3, N, KL, KU, A2_rf, LDAB, IP2_rf, info_rf)
         call assert(info_rf == 0, "f77 ${f77}$ failed (m<n)")
-        call mfi_${f77}$(A2, IP2, m=3, kl=KL, ku=KU, info=info2)
+        call mfi_${f77}$(A2, ipiv=IP2, m=3, kl=KL, ku=KU, info=info2)
         call assert(info2 == info_rf .and. &
                     all(abs(A2 - A2_rf) < sqrt(epsilon(1.0_wp))) .and. &
                     all(IP2 == IP2_rf), "m<n results differ for mfi_${f77}$")
@@ -76,7 +76,7 @@ subroutine test_${f77 + suffix}$
         A3_rf = A3
         call ${f77}$(N2, N2, KL2, KU2, A3_rf, LD2, IP3_rf, info_rf)
         call assert(info_rf == 0, "f77 ${f77}$ failed (kl=2)")
-        call mfi_${f77}$(A3, IP3, kl=KL2, ku=KU2, info=info3)
+        call mfi_${f77}$(A3, ipiv=IP3, kl=KL2, ku=KU2, info=info3)
         call assert(info3 == info_rf .and. &
                     all(abs(A3 - A3_rf) < sqrt(epsilon(1.0_wp))) .and. &
                     all(IP3 == IP3_rf), "kl=2 results differ for mfi_${f77}$")
@@ -89,7 +89,7 @@ subroutine test_${f77 + suffix}$
         A4 = 0.0_wp
         A4_rf = A4
         call ${f77}$(N, N, KL, KU, A4_rf, LDAB, IP4_rf, info_rf)
-        call mfi_${f77}$(A4, IP4, kl=KL, ku=KU, info=info4)
+        call mfi_${f77}$(A4, ipiv=IP4, kl=KL, ku=KU, info=info4)
         call assert(info4 == info_rf .and. info4 > 0, &
                     "singular band not reported by mfi_${f77}$")
     end block
@@ -109,7 +109,7 @@ subroutine test_${f77 + suffix}$
         call assert(info0 == -1001, "negative kl not rejected by mfi_${f77}$")
         call mfi_${f77}$(AB_mfi, kl=2, ku=KU, info=info0)
         call assert(info0 == -1001, "oversized kl not rejected by mfi_${f77}$")
-        call mfi_${f77}$(AB_mfi, IPIV_rf(1:1), info=info0)
+        call mfi_${f77}$(AB_mfi, ipiv=IPIV_rf(1:1), info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_${f77}$")
     end block
 

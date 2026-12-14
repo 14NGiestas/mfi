@@ -3,7 +3,7 @@
 !> Computes all eigenvalues and, optionally, eigenvectors of a
 !> symmetric/Hermitian matrix in packed storage. The problem size is
 !> taken from the size of W.
-pure subroutine ${MFI_NAME}$(ap, w, z, jobz, uplo, info)
+pure subroutine ${MFI_NAME}$(ap, w, jobz, uplo, z, info)
 @:args(${type(wp)}$, inout, ap(:))
 @:args(${real(wp)}$,   out, w(:))
     ${type(wp)}$, intent(out), optional :: z(:,:)

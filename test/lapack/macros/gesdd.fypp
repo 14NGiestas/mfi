@@ -64,7 +64,7 @@ subroutine test_${f77 + suffix}$
     S_mfi = 0.0_wp
     U = 0.0_wp
     VT = 0.0_wp
-    call ${mfi}$(A_in, S_mfi, U, VT, jobz='S', info=info_mfi)
+    call ${mfi}$(A_in, S_mfi, jobz='S', u=U, vt=VT, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for ${mfi}$ (jobz='S')")
     ! Singular vectors are only unique up to signs, so check the reconstruction
@@ -77,7 +77,7 @@ subroutine test_${f77 + suffix}$
         ${type(wp)}$ :: U_bad(1,1)
         U_bad = 0.0_wp
         A_in = A
-        call mfi_${f77}$(A_in, S_mfi, U_bad, jobz='S', info=info_mfi)
+        call mfi_${f77}$(A_in, S_mfi, jobz='S', u=U_bad, info=info_mfi)
         call assert(info_mfi == -1001 .and. all(A_in == A), &
             "undersized u not rejected by mfi_${f77}$")
     end block
@@ -87,7 +87,7 @@ subroutine test_${f77 + suffix}$
         ${type(wp)}$ :: U_A(M,M), VT_A(N,N)
         A_in = A
         S_mfi = 0.0_wp
-        call ${mfi}$(A_in, S_mfi, U_A, VT_A, jobz='A', info=info_mfi)
+        call ${mfi}$(A_in, S_mfi, jobz='A', u=U_A, vt=VT_A, info=info_mfi)
         call assert(info_mfi == 0 .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
             "jobz='A' results differ for ${mfi}$")
         call assert(all(abs(matmul(U_A(:,1:K) * spread(S_mfi, 1, M), VT_A(1:K,:)) - A) &
@@ -116,7 +116,7 @@ subroutine test_${f77 + suffix}$
         AT_in = AT
         S2 = 0.0_wp
         U_O = 0.0_wp
-        call mfi_${f77}$(AT_in, S2, U_O, jobz='O', info=info_mfi)
+        call mfi_${f77}$(AT_in, S2, jobz='O', u=U_O, info=info_mfi)
         call assert(info_mfi == 0, "jobz='O' (M<N) failed for mfi_${f77}$")
         call assert(all(abs(matmul(U_O * spread(S2, 1, M2), AT_in(1:K2,:)) - AT) &
             < sqrt(epsilon(1.0_wp)) * maxval(abs(AT))), "SVD reconstruction failed for jobz='O' (M<N)")
@@ -143,7 +143,7 @@ subroutine test_${f77 + suffix}$
             "short s not rejected by mfi_${f77}$")
         VT_bad = 0.0_wp
         A_in = A
-        call mfi_${f77}$(A_in, S_mfi, U, VT_bad, jobz='S', info=info_mfi)
+        call mfi_${f77}$(A_in, S_mfi, jobz='S', u=U, vt=VT_bad, info=info_mfi)
         call assert(info_mfi == -1001 .and. all(A_in == A), &
             "undersized vt not rejected by mfi_${f77}$")
     end block

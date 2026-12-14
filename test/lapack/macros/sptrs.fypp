@@ -34,7 +34,7 @@ subroutine test_${f77 + suffix}$
     call assert(info_rf == 0, "f77 ${f77}$ failed")
 
     ! MFI: factor with the wrapper, then solve
-    call mfi_sptrf(AP, IPIV_mfi, info=info_mfi)
+    call mfi_sptrf(AP, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == 0, "mfi_sptrf failed")
     B_mfi = B
     call mfi_${f77}$(AP, IPIV_mfi, B_mfi, info=info_mfi)
@@ -59,7 +59,7 @@ subroutine test_${f77 + suffix}$
         B_L_rf = B
         call ${f77}$('L', N, NRHS, AP_L_rf, IPIV_L, B_L_rf, N, info_L_rf)
         call assert(info_L_rf == 0, "f77 ${f77}$ failed (uplo='L')")
-        call mfi_sptrf(AP_L, IPIV_L_mfi, uplo='L', info=info_L)
+        call mfi_sptrf(AP_L, uplo='L', ipiv=IPIV_L_mfi, info=info_L)
         B_L = B
         call mfi_${f77}$(AP_L, IPIV_L_mfi, B_L, uplo='L', info=info_L)
         call assert(info_L == info_L_rf .and. &

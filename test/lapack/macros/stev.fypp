@@ -43,7 +43,7 @@ subroutine test_${f77 + suffix}$
     E_in = E
     W_mfi = 0.0_wp
     Z = 0.0_wp
-    call ${mfi}$(D_in, E_in, Z, jobz='V', info=info_mfi)
+    call ${mfi}$(D_in, E_in, jobz='V', z=Z, info=info_mfi)
     W_mfi = D_in
     call assert(info_mfi == info_rf .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for ${mfi}$")
@@ -58,7 +58,7 @@ subroutine test_${f77 + suffix}$
     block
         ${real(wp)}$ :: D_empty(0), E_empty(0), W_empty(0), Z_empty(0,0)
         integer :: info_empty
-        call mfi_${f77}$(D_empty, E_empty, Z_empty, jobz='V', info=info_empty)
+        call mfi_${f77}$(D_empty, E_empty, jobz='V', z=Z_empty, info=info_empty)
         call assert(info_empty == 0, "n=0 should succeed for mfi_${f77}$")
     end block
 
@@ -69,7 +69,7 @@ subroutine test_${f77 + suffix}$
     call assert(info_mfi == -1001, "jobz='V' without z not rejected by mfi_${f77}$")
 
     Z_short = 0.0_wp
-    call mfi_${f77}$(D_in, E_in, Z_short, jobz='V', info=info_mfi)
+    call mfi_${f77}$(D_in, E_in, jobz='V', z=Z_short, info=info_mfi)
     call assert(info_mfi == -1001, "short z not rejected by mfi_${f77}$")
 
     D_in = D

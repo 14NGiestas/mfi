@@ -1,6 +1,6 @@
 #:def gesvd(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
-pure subroutine ${MFI_NAME}$(a, s, u, vt, ww, job, info)
+pure subroutine ${MFI_NAME}$(a, s, job, u, vt, ww, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$,      inout, a(:,:))
 @:args(${real(wp)}$, out, s(:))

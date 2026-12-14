@@ -12,6 +12,9 @@ subroutine test_${f77 + suffix}$
     ${type(wp)}$ :: A(M,N), A_in(M,N), A_rf(M,N)
     ${type(wp)}$ :: U_temp(M,M), VT_temp(N,N)  ! Temporary arrays to avoid intent conflicts
     ${real(wp)}$ :: S(min(M,N)), S_rf(min(M,N)), S_mfi(min(M,N))
+    ${type(wp)}$ :: U(M,M), VT(N,N)
+    ${real(wp)}$ :: WW(max(0,min(M,N)-2))
+    ${type(wp)}$ :: U_rf(M,M), VT_rf(N,N), WW_rf(max(M,N))
     integer :: info, info_rf, info_mfi
     ${type(wp)}$, allocatable :: work(:)
     ${real(wp)}$, allocatable :: rwork(:)  ! Needed for complex types
@@ -41,6 +44,9 @@ subroutine test_${f77 + suffix}$
     ${type(wp)}$ :: A(M,N), A_in(M,N), A_rf(M,N)
     ${type(wp)}$ :: U_temp(M,M), VT_temp(N,N)  ! Temporary arrays to avoid intent conflicts
     ${real(wp)}$ :: S(min(M,N)), S_rf(min(M,N)), S_mfi(min(M,N))
+    ${type(wp)}$ :: U(M,M), VT(N,N)
+    ${real(wp)}$ :: WW(max(0,min(M,N)-2))
+    ${type(wp)}$ :: U_rf(M,M), VT_rf(N,N), WW_rf(max(M,N))
     integer :: info, info_rf, info_mfi
     ${type(wp)}$, allocatable :: work(:)
     integer :: lwork
@@ -104,6 +110,16 @@ subroutine test_${f77 + suffix}$
     A_in = A
     call ${mfi}$(A_in, S_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), "different results for ${mfi}$")
+
+    ! The reordered optional outputs can be passed by keyword
+    A_in = A
+    S_mfi = 0.0_wp
+    U = 0.0_wp
+    VT = 0.0_wp
+    WW = 0.0_wp
+    call mfi_${f77}$(A_in, S_mfi, u=U, vt=VT, ww=WW, job='S', info=info_mfi)
+    call assert(info_mfi == 0 .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
+                "keyword outputs differ for mfi_${f77}$")
 
     call mfi_force_cpu()
 end subroutine

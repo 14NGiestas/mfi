@@ -2,7 +2,7 @@
 #:set wp = pfxs[0]
 !> Computes all eigenvalues and, optionally, eigenvectors of a
 !> symmetric/Hermitian band matrix.
-pure subroutine ${MFI_NAME}$(ab, w, z, jobz, uplo, info)
+pure subroutine ${MFI_NAME}$(ab, w, jobz, uplo, z, info)
 @:args(${type(wp)}$, inout, ab(:,:))
 @:args(${real(wp)}$,   out, w(:))
     ${type(wp)}$, intent(out), optional :: z(:,:)
