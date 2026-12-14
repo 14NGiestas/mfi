@@ -11,7 +11,7 @@
 !> `info < 0` reports an illegal argument; a singular `a` yields
 !> `scale = 0`.
 !> MFI's own errors are `-1000` (allocation failure) and `-1001` (invalid
-!> selector, short `ab`, or `normin='Y'` without `cnorm`).
+!> selector, invalid `kd`, short `ab`, or `normin='Y'` without `cnorm`).
 pure subroutine ${MFI_NAME}$(ab, x, kd, uplo, trans, diag, normin, cnorm, scale, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, in, ab(:,:))
@@ -30,7 +30,7 @@ pure subroutine ${MFI_NAME}$(ab, x, kd, uplo, trans, diag, normin, cnorm, scale,
     if (index('UuLl', local_uplo) == 0 .or. index('NnTtCc', local_trans) == 0 .or. &
         index('NnUu', local_diag) == 0 .or. index('NnYy', local_normin) == 0) then
         local_info = -1001
-    else if (kd < 0 .or. kd > ldab-1) then
+    else if (kd < 0 .or. size(ab,1) < kd+1) then
         local_info = -1001
     else if (size(ab,2) < n) then
         local_info = -1001

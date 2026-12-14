@@ -18,8 +18,13 @@ subroutine test_${f77 + suffix}$
 
     ! Upper triangular band matrix (diagonal 2,4,6; superdiagonal 1,2)
     AB = 0.0_wp
+#:if wp in ['c','z']
     AB(1,2) = cmplx(1.0_wp, 0.5_wp, wp)
     AB(1,3) = cmplx(2.0_wp, -1.0_wp, wp)
+#:else
+    AB(1,2) = 1.0_wp
+    AB(1,3) = 2.0_wp
+#:endif
     AB(2,1) = 2.0_wp
     AB(2,2) = 4.0_wp
     AB(2,3) = 6.0_wp
@@ -30,11 +35,13 @@ subroutine test_${f77 + suffix}$
     call ${f77}$('U', 'N', 'N', 'N', N, KD, AB, LDAB, X_rf, scale_rf, CN_rf, info_rf)
     call assert(info_rf == 0, "f77 ${f77}$ failed")
 
-    ! MFI (cnorm internal)
+    ! MFI (cnorm returned as an output)
     X_mfi = 1.0_wp
-    call mfi_${f77}$(AB, X_mfi, KD, scale=scale_mfi, info=info_mfi)
+    CN_mfi = 0.0_wp
+    call mfi_${f77}$(AB, X_mfi, KD, cnorm=CN_mfi, scale=scale_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
-                all(abs(X_mfi*scale_mfi - X_rf*scale_rf) < sqrt(epsilon(1.0_wp))), &
+                all(abs(X_mfi*scale_mfi - X_rf*scale_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(CN_mfi - CN_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_${f77}$")
 
     ! normin='Y' with the norms from the previous call
@@ -67,6 +74,28 @@ subroutine test_${f77 + suffix}$
                     "scaled solve differs for mfi_${f77}$")
     end block
 
+    ! Lower triangle, transposed, diag='U' (band layout differs for 'L')
+    block
+        ${type(wp)}$ :: AB_L(LDAB,N)
+        ${type(wp)}$ :: XL_rf(N), XL_mfi(N)
+        ${real(wp)}$ :: sc_l_rf, sc_l_mfi, cn_l(N)
+        AB_L = 0.0_wp
+        AB_L(1,1) = 2.0_wp
+        AB_L(1,2) = 4.0_wp
+        AB_L(1,3) = 6.0_wp
+        AB_L(2,1) = 1.0_wp
+        AB_L(2,2) = 2.0_wp
+        XL_rf = 1.0_wp
+        cn_l = 0.0_wp
+        call ${f77}$('L', 'N', 'N', 'N', N, KD, AB_L, LDAB, XL_rf, sc_l_rf, cn_l, info_rf)
+        call assert(info_rf == 0, "f77 ${f77}$ failed (uplo='L')")
+        XL_mfi = 1.0_wp
+        call mfi_${f77}$(AB_L, XL_mfi, KD, uplo='L', scale=sc_l_mfi, info=info_mfi)
+        call assert(info_mfi == info_rf .and. &
+                    all(abs(XL_mfi*sc_l_mfi - XL_rf*sc_l_rf) < sqrt(epsilon(1.0_wp))), &
+                    "uplo='L' results differ for mfi_${f77}$")
+    end block
+
     ! Invalid arguments
     X_mfi = 1.0_wp
     call mfi_${f77}$(AB, X_mfi, KD, uplo='X', info=info_mfi)
@@ -74,6 +103,14 @@ subroutine test_${f77 + suffix}$
     X_mfi = 1.0_wp
     call mfi_${f77}$(AB, X_mfi, -1, info=info_mfi)
     call assert(info_mfi == -1001, "negative kd not rejected by mfi_${f77}$")
+    call mfi_${f77}$(AB, X_mfi, KD, normin='Y', info=info_mfi)
+    call assert(info_mfi == -1001, "normin='Y' without cnorm not rejected by mfi_${f77}$")
+    block
+        ${type(wp)}$ :: AB_short(1,N)
+        AB_short = 0.0_wp
+        call mfi_${f77}$(AB_short, X_mfi, KD, info=info_mfi)
+        call assert(info_mfi == -1001, "short ab not rejected by mfi_${f77}$")
+    end block
 
 #:if suffix
     call mfi_force_cpu()
