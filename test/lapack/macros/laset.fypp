@@ -28,12 +28,12 @@ subroutine test_${f77 + suffix}$
         call assert(all(A_mfi == A_rf), "laset differs for ${mfi}$ (uplo="//uplo//")")
     end do
 
-    ! Default alpha/beta (0 on the diagonal, 1 elsewhere)
+    ! Default alpha/beta (beta=1 on the diagonal, alpha=0 elsewhere)
     A_rf = -9.0_wp
     call ${f77}$('A', M, N, ${zero}$, ${one}$, A_rf, M)
     A_mfi = -9.0_wp
-    call mfi_${f77}$(A_mfi)
-    call assert(all(A_mfi == A_rf), "laset defaults differ for mfi_${f77}$")
+    call mfi_${f77}$(A_mfi, info=info)
+    call assert(info == 0 .and. all(A_mfi == A_rf), "laset defaults differ for mfi_${f77}$")
 
     ! Invalid uplo is reported
     A_mfi = -9.0_wp

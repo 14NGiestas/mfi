@@ -17,7 +17,11 @@ subroutine test_${f77 + suffix}$
     A_rf = 0.0_wp
     do j = 1, N
         do i = 1, M
+#:if wp in ['c','z']
+            A_rf(i,j) = cmplx(real(i+j, wp), real(i-j, wp), wp)
+#:else
             A_rf(i,j) = real(i+j, wp)
+#:endif
         end do
     end do
     A_mfi = A_rf
@@ -29,15 +33,27 @@ subroutine test_${f77 + suffix}$
     call assert(info_mfi == info_rf .and. all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_${f77}$")
 
-    ! Divide by 2 (mul='M')
-    call ${f77}$('G', 0, 0, 2.0_wp, 1.0_wp, M, N, A_rf, M, info_rf)
-    call mfi_${f77}$(A_mfi, 2.0_wp, 1.0_wp, mul='M', info=info_mfi)
+    ! mul='M' multiplies by cfrom/cto, i.e. the inverse of the default
+    call ${f77}$('G', 0, 0, 1.0_wp, 2.0_wp, M, N, A_rf, M, info_rf)
+    A_mfi = A_rf*2.0_wp
+    call ${mfi}$(A_mfi, 1.0_wp, 2.0_wp, mul='M', info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
-                "mul='M' results differ for mfi_${f77}$")
+                "mul='M' results differ for ${mfi}$")
 
-    ! Invalid selector is reported
+    ! Invalid selector is reported and leaves a untouched; 'Z' (band) is valid
+    A_mfi = A_rf
     call mfi_${f77}$(A_mfi, 1.0_wp, 2.0_wp, type='X', info=info_mfi)
-    call assert(info_mfi == -1001, "invalid type not reported by mfi_${f77}$")
+    call assert(info_mfi == -1001 .and. all(A_mfi == A_rf), "invalid type not reported by mfi_${f77}$")
+    block
+        ${type(wp)}$ :: AB_z(3,4), AB_z_rf(3,4)
+        integer :: info_z, info_z_rf
+        AB_z = 1.0_wp
+        AB_z_rf = AB_z
+        call ${f77}$('Z', 1, 1, 1.0_wp, 4.0_wp, 4, 4, AB_z_rf, 3, info_z_rf)
+        call mfi_${f77}$(AB_z, 1.0_wp, 4.0_wp, type='Z', kl=1, ku=1, m=4, info=info_z)
+        call assert(info_z == info_z_rf .and. all(abs(AB_z - AB_z_rf) < sqrt(epsilon(1.0_wp))), &
+            "band (Z) results differ for mfi_${f77}$")
+    end block
 
 #:if suffix
     call mfi_force_cpu()
