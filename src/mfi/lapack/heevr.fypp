@@ -3,8 +3,10 @@
 !> Computes selected eigenvalues and, optionally, eigenvectors of a
 !> symmetric/Hermitian matrix using RRR.
 pure subroutine ${MFI_NAME}$(a, w, jobz, uplo, range, vl, vu, il, iu, abstol, m, z, isuppz, info)
+    use iso_c_binding, only: c_loc, c_intptr_t
 @:parameter(integer, wp=${kind(wp)}$)
-@:args(${type(wp)}$,      inout, a(:,:))
+    integer(c_intptr_t) :: pa, pz
+    ${type(wp)}$, intent(inout), target :: a(:,:)
 @:args(${real(wp)}$, out, w(:))
     ${type(wp)}$,      intent(out), optional, target :: z(:,:)
     integer,           intent(out), optional, target :: isuppz(:)
@@ -40,6 +42,18 @@ pure subroutine ${MFI_NAME}$(a, w, jobz, uplo, range, vl, vu, il, iu, abstol, m,
            il=1, iu=size(a,1), abstol=0.0_wp)
     lda = max(1,size(a,1))
     n   = size(a,2)
+    ! Best-effort aliasing guard: LAPACK destroys A before writing Z, so a==z
+    ! silently corrupts the selected eigenvectors (only reliable for whole
+    ! contiguous arrays).
+    if (present(z)) then
+        if (n > 0) then
+            pa = transfer(c_loc(a(1,1)), pa)
+            pz = transfer(c_loc(z(1,1)), pz)
+            if (pa == pz) then
+                error stop "mfi_heevx/mfi_heevr: 'z' must not alias 'a' (LAPACK destroys A before writing Z). Allocate a separate array for z."
+            end if
+        end if
+    end if
     if (present(z)) then
         ldz = max(1,size(z,1))
     else
