@@ -11,7 +11,7 @@ subroutine test_${f77 + suffix}$
 #:if 'ggqrf' in f77
     integer, parameter :: BR = N, BC = P
 #:else
-    integer, parameter :: BR = P, BC = N
+    integer, parameter :: BR = P, BC = M
 #:endif
     ${type(wp)}$ :: A(N,M), B(BR,BC)
     ${type(wp)}$ :: A_rf(N,M), B_rf(BR,BC), A_mfi(N,M), B_mfi(BR,BC)
@@ -26,12 +26,20 @@ subroutine test_${f77 + suffix}$
 
     do j = 1, M
         do i = 1, N
+#:if wp in ['c','z']
+            A(i,j) = cmplx(real(i + 2*j, wp), real(i - j, wp), wp)
+#:else
             A(i,j) = real(i + 2*j, wp)
+#:endif
         end do
     end do
     do j = 1, BC
         do i = 1, BR
+#:if wp in ['c','z']
+            B(i,j) = cmplx(real(i - j, wp), -real(i + j, wp), wp)
+#:else
             B(i,j) = real(i - j, wp)
+#:endif
         end do
     end do
 
@@ -79,8 +87,16 @@ subroutine test_${f77 + suffix}$
         integer :: info0
         A_mfi = A
         B_mfi = B
+        A_mfi = A
+        B_mfi = B
         call mfi_${f77}$(A_mfi, B_mfi, taua=TAU_short, info=info0)
-        call assert(info0 == -1001, "short taua not rejected by mfi_${f77}$")
+        call assert(info0 == -1001 .and. all(A_mfi == A) .and. all(B_mfi == B), &
+            "short taua not rejected by mfi_${f77}$")
+        A_mfi = A
+        B_mfi = B
+        call mfi_${f77}$(A_mfi, B_mfi, taub=TAU_short, info=info0)
+        call assert(info0 == -1001 .and. all(A_mfi == A) .and. all(B_mfi == B), &
+            "short taub not rejected by mfi_${f77}$")
     end block
 
 #:if suffix

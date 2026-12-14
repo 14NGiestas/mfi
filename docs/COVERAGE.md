@@ -235,6 +235,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gesdd | Singular value decomposition (divide & conquer) |
 | :+1: | gesvd | Singular value decomposition |
 | :+1: | ggev  | Generalized eigenvalues and eigenvectors |
+| :+1: | ggqrf | Generalized QR factorization |
+| :+1: | ggrqf | Generalized RQ factorization |
 | :+1: | hbev  | Hermitian band eigenvalues |
 | :+1: | heev  | Hermitian eigenvalues |
 | :+1: | heevd | Hermitian eigenvalues (divide & conquer) |

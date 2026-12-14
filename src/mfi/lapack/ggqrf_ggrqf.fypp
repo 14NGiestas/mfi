@@ -33,6 +33,15 @@ pure subroutine ${MFI_NAME}$(a, b, taua, taub, info)
     p = size(b,1)
 #:endif
     ldb = max(1,size(b,1))
+    local_info = 0
+#:if 'ggqrf' in F77_NAME
+    if (size(b,1) < n) then
+#:else
+    if (size(b,2) < n) then
+#:endif
+        local_info = -1001
+        goto 404
+    end if
     if (present(taua)) then
         if (size(taua) < min(n,m)) then
             local_info = -1001

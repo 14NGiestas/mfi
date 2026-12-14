@@ -11,7 +11,8 @@ pure subroutine ${NAME}$(m, p, n, a, lda, taua, b, ldb, taub, work, lwork, info)
 #:endif
     import :: ${kind(wp)}$
 @:parameter(integer, wp=${kind(wp)}$)
-@:args(${type(wp)}$, inout, a(lda,*), b(ldb,*), taua(*), taub(*), work(*))
+@:args(${type(wp)}$, inout, a(lda,*), b(ldb,*), work(*))
+@:args(${type(wp)}$, out, taua(*), taub(*))
 @:args(integer, out, info)
 @:args(integer, in, n, m, p, lda, ldb, lwork)
 end subroutine
