@@ -721,6 +721,14 @@ Supports c, z.
 See also: <a href="../interface/mfi_hegv.html">mfi_hegv</a>, <a href="../interface/f77_hegv.html#proc-chegv">chegv</a>, <a href="../interface/f77_hegv.html#proc-zhegv">zhegv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_hegvd.html'>f77_hegvd</a></td>
+                 <td><a href='../module/f77_lapack_hegvd.html'>f77_lapack_hegvd</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for HEGVD.
+Supports c, z.
+See also: <a href="../interface/mfi_hegvd.html">mfi_hegvd</a>, <a href="../interface/f77_hegvd.html#proc-chegvd">chegvd</a>, <a href="../interface/f77_hegvd.html#proc-zhegvd">zhegvd</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_hemm.html'>f77_hemm</a></td>
                  <td><a href='../module/f77_blas_hemm.html'>f77_blas_hemm</a></td>
                  <td>Interface</td>
@@ -1443,6 +1451,14 @@ See also: <a href="../interface/mfi_syevr.html">mfi_syevr</a>, <a href="../inter
                  <td><p>Generic old style interface for SYGV.
 Supports s, d.
 See also: <a href="../interface/mfi_sygv.html">mfi_sygv</a>, <a href="../interface/f77_sygv.html#proc-ssygv">ssygv</a>, <a href="../interface/f77_sygv.html#proc-dsygv">dsygv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_sygvd.html'>f77_sygvd</a></td>
+                 <td><a href='../module/f77_lapack_sygvd.html'>f77_lapack_sygvd</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for SYGVD.
+Supports s, d.
+See also: <a href="../interface/mfi_sygvd.html">mfi_sygvd</a>, <a href="../interface/f77_sygvd.html#proc-ssygvd">ssygvd</a>, <a href="../interface/f77_sygvd.html#proc-dsygvd">dsygvd</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_symm.html'>f77_symm</a></td>
@@ -2376,6 +2392,17 @@ of a complex Hermitian matrix.</p></td>
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_hegv.html">f77_hegv</a>.
 See also: <a href="../interface/mfi_hegv.html">mfi_hegv</a>, <a href="../interface/f77_hegv.html">f77_hegv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_chegvd.html'>mfi_chegvd</a></td>
+                 <td><a href='../module/mfi_lapack_hegvd.html'>mfi_lapack_hegvd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hegvd.html">f77_hegvd</a>.
+See also: <a href="../interface/mfi_hegvd.html">mfi_hegvd</a>, <a href="../interface/f77_hegvd.html">f77_hegvd</a>.
+Computes all eigenvalues and, optionally, eigenvectors of a generalized
+symmetric/Hermitian definite eigenproblem <script type="math/tex"> A x = \lambda B x </script>
+(<code>itype</code> 1, the default; 2 and 3 as for <a href="../interface/mfi_hegv.html">mfi_hegv</a>) using divide and
+conquer.</p><a href="../proc/mfi_chegvd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_chemm.html'>mfi_chemm</a></td>
@@ -4365,6 +4392,17 @@ symmetric/Hermitian matrix using RRR.</p></td>
 See also: <a href="../interface/mfi_sygv.html">mfi_sygv</a>, <a href="../interface/f77_sygv.html">f77_sygv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dsygvd.html'>mfi_dsygvd</a></td>
+                 <td><a href='../module/mfi_lapack_sygvd.html'>mfi_lapack_sygvd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sygvd.html">f77_sygvd</a>.
+See also: <a href="../interface/mfi_sygvd.html">mfi_sygvd</a>, <a href="../interface/f77_sygvd.html">f77_sygvd</a>.
+Computes all eigenvalues and, optionally, eigenvectors of a generalized
+symmetric/Hermitian definite eigenproblem <script type="math/tex"> A x = \lambda B x </script>
+(<code>itype</code> 1, the default; 2 and 3 as for <a href="../interface/mfi_hegv.html">mfi_hegv</a>) using divide and
+conquer.</p><a href="../proc/mfi_dsygvd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dsymm.html'>mfi_dsymm</a></td>
                  <td><a href='../module/mfi_blas_symm.html'>mfi_blas_symm</a></td>
                  <td>Subroutine</td>
@@ -5131,6 +5169,15 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_hegv.html#proc-chegv">chegv</a>, <a href="../interface/f77_hegv.html#proc-zhegv">zhegv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_hegvd.html'>mfi_hegvd</a></td>
+                 <td><a href='../module/mfi_lapack_hegvd.html'>mfi_lapack_hegvd</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for HEGVD.
+Supports c, z.
+See also:
+<a href="../interface/f77_hegvd.html#proc-chegvd">chegvd</a>, <a href="../interface/f77_hegvd.html#proc-zhegvd">zhegvd</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_hemm.html'>mfi_hemm</a></td>
@@ -6975,6 +7022,17 @@ symmetric/Hermitian matrix using RRR.</p></td>
 See also: <a href="../interface/mfi_sygv.html">mfi_sygv</a>, <a href="../interface/f77_sygv.html">f77_sygv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_ssygvd.html'>mfi_ssygvd</a></td>
+                 <td><a href='../module/mfi_lapack_sygvd.html'>mfi_lapack_sygvd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sygvd.html">f77_sygvd</a>.
+See also: <a href="../interface/mfi_sygvd.html">mfi_sygvd</a>, <a href="../interface/f77_sygvd.html">f77_sygvd</a>.
+Computes all eigenvalues and, optionally, eigenvectors of a generalized
+symmetric/Hermitian definite eigenproblem <script type="math/tex"> A x = \lambda B x </script>
+(<code>itype</code> 1, the default; 2 and 3 as for <a href="../interface/mfi_hegv.html">mfi_hegv</a>) using divide and
+conquer.</p><a href="../proc/mfi_ssygvd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_ssymm.html'>mfi_ssymm</a></td>
                  <td><a href='../module/mfi_blas_symm.html'>mfi_blas_symm</a></td>
                  <td>Subroutine</td>
@@ -7301,6 +7359,15 @@ See also:
 Supports s, d.
 See also:
 <a href="../interface/f77_sygv.html#proc-ssygv">ssygv</a>, <a href="../interface/f77_sygv.html#proc-dsygv">dsygv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_sygvd.html'>mfi_sygvd</a></td>
+                 <td><a href='../module/mfi_lapack_sygvd.html'>mfi_lapack_sygvd</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for SYGVD.
+Supports s, d.
+See also:
+<a href="../interface/f77_sygvd.html#proc-ssygvd">ssygvd</a>, <a href="../interface/f77_sygvd.html#proc-dsygvd">dsygvd</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_symm.html'>mfi_symm</a></td>
@@ -8221,6 +8288,17 @@ of a complex Hermitian matrix.</p></td>
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_hegv.html">f77_hegv</a>.
 See also: <a href="../interface/mfi_hegv.html">mfi_hegv</a>, <a href="../interface/f77_hegv.html">f77_hegv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zhegvd.html'>mfi_zhegvd</a></td>
+                 <td><a href='../module/mfi_lapack_hegvd.html'>mfi_lapack_hegvd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hegvd.html">f77_hegvd</a>.
+See also: <a href="../interface/mfi_hegvd.html">mfi_hegvd</a>, <a href="../interface/f77_hegvd.html">f77_hegvd</a>.
+Computes all eigenvalues and, optionally, eigenvectors of a generalized
+symmetric/Hermitian definite eigenproblem <script type="math/tex"> A x = \lambda B x </script>
+(<code>itype</code> 1, the default; 2 and 3 as for <a href="../interface/mfi_hegv.html">mfi_hegv</a>) using divide and
+conquer.</p><a href="../proc/mfi_zhegvd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zhemm.html'>mfi_zhemm</a></td>
