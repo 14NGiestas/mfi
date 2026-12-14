@@ -2,6 +2,11 @@
 #:set wp = pfxs[0]
 !> Computes selected eigenvalues and, optionally, eigenvectors
 !> of a complex Hermitian matrix.
+!>
+!> `a` is overwritten. `z` must not alias `a` (LAPACK destroys `a` before
+!> writing `z`, which silently corrupts the selected eigenvectors). The
+!> alias check is best-effort: it compares the first element's address, so
+!> overlapping sections or strided views may go undetected.
 pure subroutine ${MFI_NAME}$(a, w, uplo, vl, vu, il, iu, abstol, z, m, ifail, info)
     use iso_c_binding, only: c_loc, c_intptr_t
 @:parameter(integer, wp=${kind(wp)}$)
@@ -38,15 +43,16 @@ pure subroutine ${MFI_NAME}$(a, w, uplo, vl, vu, il, iu, abstol, z, m, ifail, in
         local_uplo = 'U'
     end if
     n = size(a, 1)
-    ! Best-effort aliasing guard: LAPACK destroys A before writing Z, so a==z
-    ! silently corrupts the selected eigenvectors (only reliable for whole
-    ! contiguous arrays).
+    ! Best-effort aliasing guard (compares the first element only):
+    ! LAPACK destroys A before writing Z, so a==z silently corrupts the
+    ! selected eigenvectors.
     if (present(z)) then
-        if (n > 0) then
+        if (n > 0 .and. size(a,1) > 0 .and. size(a,2) > 0 .and. &
+            size(z,1) > 0 .and. size(z,2) > 0) then
             pa = transfer(c_loc(a(1,1)), pa)
             pz = transfer(c_loc(z(1,1)), pz)
             if (pa == pz) then
-                error stop "mfi_heevx/mfi_heevr: 'z' must not alias 'a' (LAPACK destroys A before writing Z). Allocate a separate array for z."
+                error stop "${MFI_NAME}$: 'z' must not alias 'a' (LAPACK destroys A before writing Z). Allocate a separate array for z."
             end if
         end if
     end if
