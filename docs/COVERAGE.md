@@ -228,6 +228,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | geev  | General eigenvalues and eigenvectors |
 | :+1: | gehd2 | Hessenberg reduction (unblocked) |
 | :+1: | gehrd | Hessenberg reduction |
+| :+1: | hseqr | Schur factorization of Hessenberg matrix |
 | :+1: | orghr | Generate Q from Hessenberg reduction (real) |
 | :+1: | ormhr | Multiply by Q from Hessenberg reduction (real) |
 | :+1: | unghr | Generate Q from Hessenberg reduction (complex) |

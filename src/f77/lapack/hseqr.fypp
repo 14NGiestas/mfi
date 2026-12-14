@@ -1,0 +1,22 @@
+#:def hseqr(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the eigenvalues and Schur factorization of an
+!> upper Hessenberg matrix.
+#:if wp in ['c','z']
+pure subroutine ${NAME}$(job, compz, n, ilo, ihi, h, ldh, w, z, ldz, work, lwork, info)
+#:else
+pure subroutine ${NAME}$(job, compz, n, ilo, ihi, h, ldh, wr, wi, z, ldz, work, lwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, job, compz)
+@:args(${type(wp)}$, inout, h(ldh,*), z(ldz,*), work(*))
+#:if wp in ['c','z']
+@:args(${type(wp)}$, out, w(*))
+#:else
+@:args(${real(wp)}$, out, wr(*), wi(*))
+#:endif
+@:args(integer, out, info)
+@:args(integer, in, n, ilo, ihi, ldh, ldz, lwork)
+end subroutine
+#:enddef

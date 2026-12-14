@@ -1,0 +1,164 @@
+#:def hseqr(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes the eigenvalues (`job='E'`, the default) and, optionally, the
+!> Schur factorization (`job='S'`) of an upper Hessenberg matrix `h`.
+!> `ilo`/`ihi` (optional, default `1`/`n`) come from [[mfi_gebal]].
+!>
+#:if wp in ['c','z']
+!> `z` (optional) accumulates the Schur vectors (`compz='I'`, i.e. it is
+!> initialized here); use the f77 interface to update existing vectors.
+#:else
+!> For real types the eigenvalues are returned as `wr`/`wi` (conjugate
+!> pairs for complex eigenvalues) and `z` (optional) accumulates the Schur
+!> vectors (`compz='I'`).
+#:endif
+!>
+!> `info` follows the LAPACK convention (`> 0`: the QR algorithm failed to
+!> converge); MFI's errors are `-1000` (allocation failure) and `-1001`
+!> (invalid range or short eigenvalue buffer).
+#:if wp not in ['c','z']
+pure subroutine ${MFI_NAME}$(h, wr, wi, z, job, ilo, ihi, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, h(:,:))
+@:args(${real(wp)}$, out, wr(:), wi(:))
+    ${type(wp)}$, intent(inout), optional :: z(:,:)
+@:optional(character, in, job)
+@:optional(integer, in, ilo, ihi)
+@:optional(integer, out, info)
+    integer :: n, ldh, ldz, lwork, allocation_status, deallocation_status
+    character :: local_compz
+    ${type(wp)}$, pointer :: work(:)
+    ${type(wp)}$ :: s_work(1), s_z(1,1)
+    work => null()
+    n = size(h,2)
+    ldh = max(1,size(h,1))
+@:defaults(ilo=1, ihi=n)
+    if (present(job)) then
+        local_job = job
+    else
+        local_job = 'E'
+    end if
+    if (present(z)) then
+        if (n > 0 .and. (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+        local_compz = 'I'
+        ldz = max(1,size(z,1))
+    else
+        local_compz = 'N'
+        ldz = 1
+    end if
+    if (size(h,1) < n .or. size(wr) < n .or. size(wi) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    if (local_ilo < 1 .or. local_ilo > max(1,n) .or. &
+        local_ihi < min(local_ilo,n) .or. local_ihi > n) then
+        local_info = -1001
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call ${F77_NAME}$(local_job, local_compz, n, local_ilo, local_ihi, h, ldh, wr, wi, &
+                      s_z, ldz, s_work, lwork, local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        if (present(z)) then
+            call ${F77_NAME}$(local_job, local_compz, n, local_ilo, local_ihi, h, ldh, wr, wi, &
+                              z, ldz, work, lwork, local_info)
+        else
+            call ${F77_NAME}$(local_job, local_compz, n, local_ilo, local_ihi, h, ldh, wr, wi, &
+                              s_z, ldz, work, lwork, local_info)
+        end if
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:else
+pure subroutine ${MFI_NAME}$(h, w, z, job, ilo, ihi, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, h(:,:))
+@:args(${type(wp)}$, out, w(:))
+    ${type(wp)}$, intent(inout), optional :: z(:,:)
+@:optional(character, in, job)
+@:optional(integer, in, ilo, ihi)
+@:optional(integer, out, info)
+    integer :: n, ldh, ldz, lwork, allocation_status, deallocation_status
+    character :: local_compz
+    ${type(wp)}$, pointer :: work(:)
+    ${type(wp)}$ :: s_work(1), s_z(1,1)
+    work => null()
+    n = size(h,2)
+    ldh = max(1,size(h,1))
+@:defaults(ilo=1, ihi=n)
+    if (present(job)) then
+        local_job = job
+    else
+        local_job = 'E'
+    end if
+    if (present(z)) then
+        if (n > 0 .and. (size(z,1) < max(1,n) .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+        local_compz = 'I'
+        ldz = max(1,size(z,1))
+    else
+        local_compz = 'N'
+        ldz = 1
+    end if
+    if (size(h,1) < n .or. size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    if (local_ilo < 1 .or. local_ilo > max(1,n) .or. &
+        local_ihi < min(local_ilo,n) .or. local_ihi > n) then
+        local_info = -1001
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call ${F77_NAME}$(local_job, local_compz, n, local_ilo, local_ihi, h, ldh, w, &
+                      s_z, ldz, s_work, lwork, local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        if (present(z)) then
+            call ${F77_NAME}$(local_job, local_compz, n, local_ilo, local_ihi, h, ldh, w, &
+                              z, ldz, work, lwork, local_info)
+        else
+            call ${F77_NAME}$(local_job, local_compz, n, local_ilo, local_ihi, h, ldh, w, &
+                              s_z, ldz, work, lwork, local_info)
+        end if
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:endif
+#:enddef
