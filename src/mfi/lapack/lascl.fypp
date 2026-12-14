@@ -4,8 +4,8 @@
 !> `mul='M'`), protecting against overflow: `type` (`'G'` default) selects
 !> the storage - `'G'`eneral, `'L'`ower triangle, `'U'`pper triangle,
 !> `'H'` upper Hessenberg, `'B'` lower band (`kl`), `'Q'` upper band (`ku`)
-!> or `'Z'` band (`kl` and `ku`). `m` (optional) is the matrix order for
-!> band storage (default `size(a,2)`).
+!> or `'Z'` band (`kl` and `ku`). `m` (optional) is the matrix order
+!> (default `size(a,1)`, or `size(a,2)` for band storage).
 !>
 !> `info` follows the LAPACK convention (`< 0`: illegal argument);
 !> MFI's own error is `-1001` (invalid selector).
