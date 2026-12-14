@@ -78,7 +78,7 @@ subroutine test_${f77 + suffix}$
     call assert(info_mfi == -1001 .and. all(V_mfi == V), "short rscale not rejected by mfi_${f77}$")
     V_mfi = V
     call mfi_${f77}$(V_mfi, LSCALE, RSCALE, ilo=3, ihi=1, info=info_mfi)
-    call assert(info_mfi == -1001, "invalid range not rejected by mfi_${f77}$")
+    call assert(info_mfi == -1001 .and. all(V_mfi == V), "invalid range not rejected by mfi_${f77}$")
 
 #:if suffix
     call mfi_force_cpu()
