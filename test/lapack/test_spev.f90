@@ -147,7 +147,7 @@ subroutine test_sspev
     AP_in = AP
     W_mfi = 0.0_wp
     Z = 0.0_wp
-    call mfi_sspev(AP_in, W_mfi, Z, jobz='V', uplo='U', info=info_mfi)
+    call mfi_sspev(AP_in, W_mfi, z=Z, jobz='V', uplo='U', info=info_mfi)
     call assert(info_mfi == 0 .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
         "jobz='V' results differ for mfi_sspev")
     call assert(all(abs(matmul(transpose(Z), Z) - ident) < sqrt(epsilon(1.0_wp))), &
@@ -158,7 +158,7 @@ subroutine test_sspev
     call assert(info_mfi == -1001, "jobz='V' without z not rejected by mfi_sspev")
 
     Z_short = 0.0_wp
-    call mfi_sspev(AP_in, W_mfi, Z_short, jobz='V', info=info_mfi)
+    call mfi_sspev(AP_in, W_mfi, z=Z_short, jobz='V', info=info_mfi)
     call assert(info_mfi == -1001, "short z not rejected by mfi_sspev")
 
     AP_short = 0.0_wp
@@ -172,7 +172,7 @@ subroutine test_sspev
         integer :: info_empty
         call mfi_sspev(AP_empty, W_empty, info=info_empty)
         call assert(info_empty == 0, "n=0 should succeed for mfi_sspev")
-        call mfi_sspev(AP_empty, W_empty, Z_empty, jobz='V', info=info_empty)
+        call mfi_sspev(AP_empty, W_empty, z=Z_empty, jobz='V', info=info_empty)
         call assert(info_empty == 0, "n=0 with z should succeed for mfi_sspev")
         call mfi_sspev(AP_empty, W_empty, jobz='X', info=info_empty)
         call assert(info_empty == -1001, "invalid jobz not rejected by mfi_sspev")
@@ -246,7 +246,7 @@ subroutine test_dspev
     AP_in = AP
     W_mfi = 0.0_wp
     Z = 0.0_wp
-    call mfi_dspev(AP_in, W_mfi, Z, jobz='V', uplo='U', info=info_mfi)
+    call mfi_dspev(AP_in, W_mfi, z=Z, jobz='V', uplo='U', info=info_mfi)
     call assert(info_mfi == 0 .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
         "jobz='V' results differ for mfi_dspev")
     call assert(all(abs(matmul(transpose(Z), Z) - ident) < sqrt(epsilon(1.0_wp))), &
@@ -257,7 +257,7 @@ subroutine test_dspev
     call assert(info_mfi == -1001, "jobz='V' without z not rejected by mfi_dspev")
 
     Z_short = 0.0_wp
-    call mfi_dspev(AP_in, W_mfi, Z_short, jobz='V', info=info_mfi)
+    call mfi_dspev(AP_in, W_mfi, z=Z_short, jobz='V', info=info_mfi)
     call assert(info_mfi == -1001, "short z not rejected by mfi_dspev")
 
     AP_short = 0.0_wp
@@ -271,7 +271,7 @@ subroutine test_dspev
         integer :: info_empty
         call mfi_dspev(AP_empty, W_empty, info=info_empty)
         call assert(info_empty == 0, "n=0 should succeed for mfi_dspev")
-        call mfi_dspev(AP_empty, W_empty, Z_empty, jobz='V', info=info_empty)
+        call mfi_dspev(AP_empty, W_empty, z=Z_empty, jobz='V', info=info_empty)
         call assert(info_empty == 0, "n=0 with z should succeed for mfi_dspev")
         call mfi_dspev(AP_empty, W_empty, jobz='X', info=info_empty)
         call assert(info_empty == -1001, "invalid jobz not rejected by mfi_dspev")

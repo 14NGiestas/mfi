@@ -19,7 +19,7 @@ contains
 !> See also: [[mfi_hbev]], [[f77_hbev]].
 !> Computes all eigenvalues and, optionally, eigenvectors of a
 !> symmetric/Hermitian band matrix.
-pure subroutine mfi_chbev(ab, w, z, jobz, uplo, info)
+pure subroutine mfi_chbev(ab, w, jobz, uplo, z, info)
     complex(REAL32), intent(inout) :: ab(:,:)
     real(REAL32), intent(out) :: w(:)
     complex(REAL32), intent(out), optional :: z(:,:)
@@ -97,7 +97,7 @@ end subroutine
 !> See also: [[mfi_hbev]], [[f77_hbev]].
 !> Computes all eigenvalues and, optionally, eigenvectors of a
 !> symmetric/Hermitian band matrix.
-pure subroutine mfi_zhbev(ab, w, z, jobz, uplo, info)
+pure subroutine mfi_zhbev(ab, w, jobz, uplo, z, info)
     complex(REAL64), intent(inout) :: ab(:,:)
     real(REAL64), intent(out) :: w(:)
     complex(REAL64), intent(out), optional :: z(:,:)

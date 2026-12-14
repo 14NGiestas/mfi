@@ -191,7 +191,7 @@ subroutine test_sgbtrf
     ! Test mfi interface with explicit sizes
     AB_mfi = AB
     IPIV_mfi = 0
-    call mfi_sgbtrf(AB_mfi, IPIV_mfi, m=M, kl=KL, ku=KU, info=info_mfi)
+    call mfi_sgbtrf(AB_mfi, ipiv=IPIV_mfi, m=M, kl=KL, ku=KU, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(AB_mfi - AB_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "different results for mfi_sgbtrf")
@@ -218,7 +218,7 @@ subroutine test_sgbtrf
         A2_rf = A2
         call sgbtrf(3, N, KL, KU, A2_rf, LDAB, IP2_rf, info_rf)
         call assert(info_rf == 0, "f77 sgbtrf failed (m<n)")
-        call mfi_sgbtrf(A2, IP2, m=3, kl=KL, ku=KU, info=info2)
+        call mfi_sgbtrf(A2, ipiv=IP2, m=3, kl=KL, ku=KU, info=info2)
         call assert(info2 == info_rf .and. &
                     all(abs(A2 - A2_rf) < sqrt(epsilon(1.0_wp))) .and. &
                     all(IP2 == IP2_rf), "m<n results differ for mfi_sgbtrf")
@@ -237,7 +237,7 @@ subroutine test_sgbtrf
         A3_rf = A3
         call sgbtrf(N2, N2, KL2, KU2, A3_rf, LD2, IP3_rf, info_rf)
         call assert(info_rf == 0, "f77 sgbtrf failed (kl=2)")
-        call mfi_sgbtrf(A3, IP3, kl=KL2, ku=KU2, info=info3)
+        call mfi_sgbtrf(A3, ipiv=IP3, kl=KL2, ku=KU2, info=info3)
         call assert(info3 == info_rf .and. &
                     all(abs(A3 - A3_rf) < sqrt(epsilon(1.0_wp))) .and. &
                     all(IP3 == IP3_rf), "kl=2 results differ for mfi_sgbtrf")
@@ -250,7 +250,7 @@ subroutine test_sgbtrf
         A4 = 0.0_wp
         A4_rf = A4
         call sgbtrf(N, N, KL, KU, A4_rf, LDAB, IP4_rf, info_rf)
-        call mfi_sgbtrf(A4, IP4, kl=KL, ku=KU, info=info4)
+        call mfi_sgbtrf(A4, ipiv=IP4, kl=KL, ku=KU, info=info4)
         call assert(info4 == info_rf .and. info4 > 0, &
                     "singular band not reported by mfi_sgbtrf")
     end block
@@ -270,7 +270,7 @@ subroutine test_sgbtrf
         call assert(info0 == -1001, "negative kl not rejected by mfi_sgbtrf")
         call mfi_sgbtrf(AB_mfi, kl=2, ku=KU, info=info0)
         call assert(info0 == -1001, "oversized kl not rejected by mfi_sgbtrf")
-        call mfi_sgbtrf(AB_mfi, IPIV_rf(1:1), info=info0)
+        call mfi_sgbtrf(AB_mfi, ipiv=IPIV_rf(1:1), info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_sgbtrf")
     end block
 
@@ -302,7 +302,7 @@ subroutine test_dgbtrf
     ! Test mfi interface with explicit sizes
     AB_mfi = AB
     IPIV_mfi = 0
-    call mfi_dgbtrf(AB_mfi, IPIV_mfi, m=M, kl=KL, ku=KU, info=info_mfi)
+    call mfi_dgbtrf(AB_mfi, ipiv=IPIV_mfi, m=M, kl=KL, ku=KU, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(AB_mfi - AB_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "different results for mfi_dgbtrf")
@@ -329,7 +329,7 @@ subroutine test_dgbtrf
         A2_rf = A2
         call dgbtrf(3, N, KL, KU, A2_rf, LDAB, IP2_rf, info_rf)
         call assert(info_rf == 0, "f77 dgbtrf failed (m<n)")
-        call mfi_dgbtrf(A2, IP2, m=3, kl=KL, ku=KU, info=info2)
+        call mfi_dgbtrf(A2, ipiv=IP2, m=3, kl=KL, ku=KU, info=info2)
         call assert(info2 == info_rf .and. &
                     all(abs(A2 - A2_rf) < sqrt(epsilon(1.0_wp))) .and. &
                     all(IP2 == IP2_rf), "m<n results differ for mfi_dgbtrf")
@@ -348,7 +348,7 @@ subroutine test_dgbtrf
         A3_rf = A3
         call dgbtrf(N2, N2, KL2, KU2, A3_rf, LD2, IP3_rf, info_rf)
         call assert(info_rf == 0, "f77 dgbtrf failed (kl=2)")
-        call mfi_dgbtrf(A3, IP3, kl=KL2, ku=KU2, info=info3)
+        call mfi_dgbtrf(A3, ipiv=IP3, kl=KL2, ku=KU2, info=info3)
         call assert(info3 == info_rf .and. &
                     all(abs(A3 - A3_rf) < sqrt(epsilon(1.0_wp))) .and. &
                     all(IP3 == IP3_rf), "kl=2 results differ for mfi_dgbtrf")
@@ -361,7 +361,7 @@ subroutine test_dgbtrf
         A4 = 0.0_wp
         A4_rf = A4
         call dgbtrf(N, N, KL, KU, A4_rf, LDAB, IP4_rf, info_rf)
-        call mfi_dgbtrf(A4, IP4, kl=KL, ku=KU, info=info4)
+        call mfi_dgbtrf(A4, ipiv=IP4, kl=KL, ku=KU, info=info4)
         call assert(info4 == info_rf .and. info4 > 0, &
                     "singular band not reported by mfi_dgbtrf")
     end block
@@ -381,7 +381,7 @@ subroutine test_dgbtrf
         call assert(info0 == -1001, "negative kl not rejected by mfi_dgbtrf")
         call mfi_dgbtrf(AB_mfi, kl=2, ku=KU, info=info0)
         call assert(info0 == -1001, "oversized kl not rejected by mfi_dgbtrf")
-        call mfi_dgbtrf(AB_mfi, IPIV_rf(1:1), info=info0)
+        call mfi_dgbtrf(AB_mfi, ipiv=IPIV_rf(1:1), info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_dgbtrf")
     end block
 
@@ -413,7 +413,7 @@ subroutine test_cgbtrf
     ! Test mfi interface with explicit sizes
     AB_mfi = AB
     IPIV_mfi = 0
-    call mfi_cgbtrf(AB_mfi, IPIV_mfi, m=M, kl=KL, ku=KU, info=info_mfi)
+    call mfi_cgbtrf(AB_mfi, ipiv=IPIV_mfi, m=M, kl=KL, ku=KU, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(AB_mfi - AB_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "different results for mfi_cgbtrf")
@@ -440,7 +440,7 @@ subroutine test_cgbtrf
         A2_rf = A2
         call cgbtrf(3, N, KL, KU, A2_rf, LDAB, IP2_rf, info_rf)
         call assert(info_rf == 0, "f77 cgbtrf failed (m<n)")
-        call mfi_cgbtrf(A2, IP2, m=3, kl=KL, ku=KU, info=info2)
+        call mfi_cgbtrf(A2, ipiv=IP2, m=3, kl=KL, ku=KU, info=info2)
         call assert(info2 == info_rf .and. &
                     all(abs(A2 - A2_rf) < sqrt(epsilon(1.0_wp))) .and. &
                     all(IP2 == IP2_rf), "m<n results differ for mfi_cgbtrf")
@@ -459,7 +459,7 @@ subroutine test_cgbtrf
         A3_rf = A3
         call cgbtrf(N2, N2, KL2, KU2, A3_rf, LD2, IP3_rf, info_rf)
         call assert(info_rf == 0, "f77 cgbtrf failed (kl=2)")
-        call mfi_cgbtrf(A3, IP3, kl=KL2, ku=KU2, info=info3)
+        call mfi_cgbtrf(A3, ipiv=IP3, kl=KL2, ku=KU2, info=info3)
         call assert(info3 == info_rf .and. &
                     all(abs(A3 - A3_rf) < sqrt(epsilon(1.0_wp))) .and. &
                     all(IP3 == IP3_rf), "kl=2 results differ for mfi_cgbtrf")
@@ -472,7 +472,7 @@ subroutine test_cgbtrf
         A4 = 0.0_wp
         A4_rf = A4
         call cgbtrf(N, N, KL, KU, A4_rf, LDAB, IP4_rf, info_rf)
-        call mfi_cgbtrf(A4, IP4, kl=KL, ku=KU, info=info4)
+        call mfi_cgbtrf(A4, ipiv=IP4, kl=KL, ku=KU, info=info4)
         call assert(info4 == info_rf .and. info4 > 0, &
                     "singular band not reported by mfi_cgbtrf")
     end block
@@ -492,7 +492,7 @@ subroutine test_cgbtrf
         call assert(info0 == -1001, "negative kl not rejected by mfi_cgbtrf")
         call mfi_cgbtrf(AB_mfi, kl=2, ku=KU, info=info0)
         call assert(info0 == -1001, "oversized kl not rejected by mfi_cgbtrf")
-        call mfi_cgbtrf(AB_mfi, IPIV_rf(1:1), info=info0)
+        call mfi_cgbtrf(AB_mfi, ipiv=IPIV_rf(1:1), info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_cgbtrf")
     end block
 
@@ -524,7 +524,7 @@ subroutine test_zgbtrf
     ! Test mfi interface with explicit sizes
     AB_mfi = AB
     IPIV_mfi = 0
-    call mfi_zgbtrf(AB_mfi, IPIV_mfi, m=M, kl=KL, ku=KU, info=info_mfi)
+    call mfi_zgbtrf(AB_mfi, ipiv=IPIV_mfi, m=M, kl=KL, ku=KU, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(AB_mfi - AB_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "different results for mfi_zgbtrf")
@@ -551,7 +551,7 @@ subroutine test_zgbtrf
         A2_rf = A2
         call zgbtrf(3, N, KL, KU, A2_rf, LDAB, IP2_rf, info_rf)
         call assert(info_rf == 0, "f77 zgbtrf failed (m<n)")
-        call mfi_zgbtrf(A2, IP2, m=3, kl=KL, ku=KU, info=info2)
+        call mfi_zgbtrf(A2, ipiv=IP2, m=3, kl=KL, ku=KU, info=info2)
         call assert(info2 == info_rf .and. &
                     all(abs(A2 - A2_rf) < sqrt(epsilon(1.0_wp))) .and. &
                     all(IP2 == IP2_rf), "m<n results differ for mfi_zgbtrf")
@@ -570,7 +570,7 @@ subroutine test_zgbtrf
         A3_rf = A3
         call zgbtrf(N2, N2, KL2, KU2, A3_rf, LD2, IP3_rf, info_rf)
         call assert(info_rf == 0, "f77 zgbtrf failed (kl=2)")
-        call mfi_zgbtrf(A3, IP3, kl=KL2, ku=KU2, info=info3)
+        call mfi_zgbtrf(A3, ipiv=IP3, kl=KL2, ku=KU2, info=info3)
         call assert(info3 == info_rf .and. &
                     all(abs(A3 - A3_rf) < sqrt(epsilon(1.0_wp))) .and. &
                     all(IP3 == IP3_rf), "kl=2 results differ for mfi_zgbtrf")
@@ -583,7 +583,7 @@ subroutine test_zgbtrf
         A4 = 0.0_wp
         A4_rf = A4
         call zgbtrf(N, N, KL, KU, A4_rf, LDAB, IP4_rf, info_rf)
-        call mfi_zgbtrf(A4, IP4, kl=KL, ku=KU, info=info4)
+        call mfi_zgbtrf(A4, ipiv=IP4, kl=KL, ku=KU, info=info4)
         call assert(info4 == info_rf .and. info4 > 0, &
                     "singular band not reported by mfi_zgbtrf")
     end block
@@ -603,7 +603,7 @@ subroutine test_zgbtrf
         call assert(info0 == -1001, "negative kl not rejected by mfi_zgbtrf")
         call mfi_zgbtrf(AB_mfi, kl=2, ku=KU, info=info0)
         call assert(info0 == -1001, "oversized kl not rejected by mfi_zgbtrf")
-        call mfi_zgbtrf(AB_mfi, IPIV_rf(1:1), info=info0)
+        call mfi_zgbtrf(AB_mfi, ipiv=IPIV_rf(1:1), info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_zgbtrf")
     end block
 

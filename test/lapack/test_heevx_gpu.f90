@@ -189,6 +189,14 @@ subroutine test_cheevx_gpu
     Z = 0.0_wp
     call mfi_heevx (A_in, W, uplo=uplo, z=Z, info=info_mfi)
 
+    ! The reordered optional outputs can be passed by keyword
+    A_in = A
+    W = 0.0_wp
+    Z = 0.0_wp
+    ifail = 0
+    call mfi_cheevx(A_in, W, uplo=uplo, abstol=abstol, z=Z, m=m, ifail=ifail, info=info_mfi)
+    call assert(info_mfi == 0, "keyword outputs differ for mfi_cheevx")
+
     ! Compare eigenvalues against the f77 reference
     call assert(maxval(abs(W - W_rf)) < 2.0 * sqrt(epsilon(1.0_REAL32)), 'eigenvalues' // ": mismatch")
 
@@ -308,6 +316,14 @@ subroutine test_zheevx_gpu
     W = 0.0_wp
     Z = 0.0_wp
     call mfi_heevx (A_in, W, uplo=uplo, z=Z, info=info_mfi)
+
+    ! The reordered optional outputs can be passed by keyword
+    A_in = A
+    W = 0.0_wp
+    Z = 0.0_wp
+    ifail = 0
+    call mfi_zheevx(A_in, W, uplo=uplo, abstol=abstol, z=Z, m=m, ifail=ifail, info=info_mfi)
+    call assert(info_mfi == 0, "keyword outputs differ for mfi_zheevx")
 
     ! Compare eigenvalues against the f77 reference
     call assert(maxval(abs(W - W_rf)) < 2.0 * sqrt(epsilon(1.0_REAL64)), 'eigenvalues' // ": mismatch")

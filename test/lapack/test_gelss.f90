@@ -208,7 +208,7 @@ subroutine test_sgelss
     A_in = A
     B_in = B
     S_in = 0.0_wp
-    call mfi_sgelss(A_in, B_in, S_in, rank=rank_mfi, info=info_mfi)
+    call mfi_sgelss(A_in, B_in, s=S_in, rank=rank_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. rank_mfi == rank_ref .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
         all(abs(S_in - S_rf) < sqrt(epsilon(1.0_wp))), &
@@ -218,7 +218,7 @@ subroutine test_sgelss
     A_in = A
     B_in = B
     S_in = 0.0_wp
-    call mfi_gelss(A_in, B_in, S_in, rcond=rcond, rank=rank_mfi, info=info_mfi)
+    call mfi_gelss(A_in, B_in, rcond=rcond, s=S_in, rank=rank_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. rank_mfi == rank_ref .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
         all(abs(S_in - S_rf) < sqrt(epsilon(1.0_wp))), &
@@ -236,7 +236,7 @@ subroutine test_sgelss
     A_in = A
     B_in = B
     S_short = 0.0_wp
-    call mfi_sgelss(A_in, B_in, S_short, info=info_mfi)
+    call mfi_sgelss(A_in, B_in, s=S_short, info=info_mfi)
     call assert(info_mfi == -1001 .and. all(A_in == A) .and. all(B_in == B), &
         "undersized s not rejected by mfi_sgelss")
 
@@ -270,7 +270,7 @@ subroutine test_sgelss
         call assert(info_u_rf == 0, "f77 sgelss failed (underdetermined)")
 
         Au_in = Au
-        call mfi_sgelss(Au_in, Bu, Su, rank=rank_u, info=info_u_mfi)
+        call mfi_sgelss(Au_in, Bu, s=Su, rank=rank_u, info=info_u_mfi)
         call assert(info_u_mfi == info_u_rf .and. rank_u == rank_u_rf .and. &
             all(abs(Bu - Bu_rf) < sqrt(epsilon(1.0_wp))) .and. &
             all(abs(Su - Su_rf) < sqrt(epsilon(1.0_wp))), &
@@ -331,7 +331,7 @@ subroutine test_dgelss
     A_in = A
     B_in = B
     S_in = 0.0_wp
-    call mfi_dgelss(A_in, B_in, S_in, rank=rank_mfi, info=info_mfi)
+    call mfi_dgelss(A_in, B_in, s=S_in, rank=rank_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. rank_mfi == rank_ref .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
         all(abs(S_in - S_rf) < sqrt(epsilon(1.0_wp))), &
@@ -341,7 +341,7 @@ subroutine test_dgelss
     A_in = A
     B_in = B
     S_in = 0.0_wp
-    call mfi_gelss(A_in, B_in, S_in, rcond=rcond, rank=rank_mfi, info=info_mfi)
+    call mfi_gelss(A_in, B_in, rcond=rcond, s=S_in, rank=rank_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. rank_mfi == rank_ref .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
         all(abs(S_in - S_rf) < sqrt(epsilon(1.0_wp))), &
@@ -359,7 +359,7 @@ subroutine test_dgelss
     A_in = A
     B_in = B
     S_short = 0.0_wp
-    call mfi_dgelss(A_in, B_in, S_short, info=info_mfi)
+    call mfi_dgelss(A_in, B_in, s=S_short, info=info_mfi)
     call assert(info_mfi == -1001 .and. all(A_in == A) .and. all(B_in == B), &
         "undersized s not rejected by mfi_dgelss")
 
@@ -393,7 +393,7 @@ subroutine test_dgelss
         call assert(info_u_rf == 0, "f77 dgelss failed (underdetermined)")
 
         Au_in = Au
-        call mfi_dgelss(Au_in, Bu, Su, rank=rank_u, info=info_u_mfi)
+        call mfi_dgelss(Au_in, Bu, s=Su, rank=rank_u, info=info_u_mfi)
         call assert(info_u_mfi == info_u_rf .and. rank_u == rank_u_rf .and. &
             all(abs(Bu - Bu_rf) < sqrt(epsilon(1.0_wp))) .and. &
             all(abs(Su - Su_rf) < sqrt(epsilon(1.0_wp))), &
@@ -456,7 +456,7 @@ subroutine test_cgelss
     A_in = A
     B_in = B
     S_in = 0.0_wp
-    call mfi_cgelss(A_in, B_in, S_in, rank=rank_mfi, info=info_mfi)
+    call mfi_cgelss(A_in, B_in, s=S_in, rank=rank_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. rank_mfi == rank_ref .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
         all(abs(S_in - S_rf) < sqrt(epsilon(1.0_wp))), &
@@ -466,7 +466,7 @@ subroutine test_cgelss
     A_in = A
     B_in = B
     S_in = 0.0_wp
-    call mfi_gelss(A_in, B_in, S_in, rcond=rcond, rank=rank_mfi, info=info_mfi)
+    call mfi_gelss(A_in, B_in, rcond=rcond, s=S_in, rank=rank_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. rank_mfi == rank_ref .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
         all(abs(S_in - S_rf) < sqrt(epsilon(1.0_wp))), &
@@ -484,7 +484,7 @@ subroutine test_cgelss
     A_in = A
     B_in = B
     S_short = 0.0_wp
-    call mfi_cgelss(A_in, B_in, S_short, info=info_mfi)
+    call mfi_cgelss(A_in, B_in, s=S_short, info=info_mfi)
     call assert(info_mfi == -1001 .and. all(A_in == A) .and. all(B_in == B), &
         "undersized s not rejected by mfi_cgelss")
 
@@ -519,7 +519,7 @@ subroutine test_cgelss
         call assert(info_u_rf == 0, "f77 cgelss failed (underdetermined)")
 
         Au_in = Au
-        call mfi_cgelss(Au_in, Bu, Su, rank=rank_u, info=info_u_mfi)
+        call mfi_cgelss(Au_in, Bu, s=Su, rank=rank_u, info=info_u_mfi)
         call assert(info_u_mfi == info_u_rf .and. rank_u == rank_u_rf .and. &
             all(abs(Bu - Bu_rf) < sqrt(epsilon(1.0_wp))) .and. &
             all(abs(Su - Su_rf) < sqrt(epsilon(1.0_wp))), &
@@ -583,7 +583,7 @@ subroutine test_zgelss
     A_in = A
     B_in = B
     S_in = 0.0_wp
-    call mfi_zgelss(A_in, B_in, S_in, rank=rank_mfi, info=info_mfi)
+    call mfi_zgelss(A_in, B_in, s=S_in, rank=rank_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. rank_mfi == rank_ref .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
         all(abs(S_in - S_rf) < sqrt(epsilon(1.0_wp))), &
@@ -593,7 +593,7 @@ subroutine test_zgelss
     A_in = A
     B_in = B
     S_in = 0.0_wp
-    call mfi_gelss(A_in, B_in, S_in, rcond=rcond, rank=rank_mfi, info=info_mfi)
+    call mfi_gelss(A_in, B_in, rcond=rcond, s=S_in, rank=rank_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. rank_mfi == rank_ref .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
         all(abs(S_in - S_rf) < sqrt(epsilon(1.0_wp))), &
@@ -611,7 +611,7 @@ subroutine test_zgelss
     A_in = A
     B_in = B
     S_short = 0.0_wp
-    call mfi_zgelss(A_in, B_in, S_short, info=info_mfi)
+    call mfi_zgelss(A_in, B_in, s=S_short, info=info_mfi)
     call assert(info_mfi == -1001 .and. all(A_in == A) .and. all(B_in == B), &
         "undersized s not rejected by mfi_zgelss")
 
@@ -646,7 +646,7 @@ subroutine test_zgelss
         call assert(info_u_rf == 0, "f77 zgelss failed (underdetermined)")
 
         Au_in = Au
-        call mfi_zgelss(Au_in, Bu, Su, rank=rank_u, info=info_u_mfi)
+        call mfi_zgelss(Au_in, Bu, s=Su, rank=rank_u, info=info_u_mfi)
         call assert(info_u_mfi == info_u_rf .and. rank_u == rank_u_rf .and. &
             all(abs(Bu - Bu_rf) < sqrt(epsilon(1.0_wp))) .and. &
             all(abs(Su - Su_rf) < sqrt(epsilon(1.0_wp))), &

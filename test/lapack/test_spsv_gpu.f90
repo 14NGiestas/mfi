@@ -197,7 +197,7 @@ subroutine test_sspsv_gpu
     AP_mfi = AP
     B_mfi = B
     IPIV_mfi = 0
-    call mfi_sspsv(AP_mfi, B_mfi, IPIV_mfi, info=info_mfi)
+    call mfi_sspsv(AP_mfi, B_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))) .and. &
@@ -303,7 +303,7 @@ subroutine test_sspsv_gpu
         B_bad = 0.0_wp
         IPIV_bad = 0
         AP_mfi = AP
-        call mfi_sspsv(AP_mfi, B_mfi, IPIV_bad, info=info0)
+        call mfi_sspsv(AP_mfi, B_mfi, ipiv=IPIV_bad, info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_sspsv")
         call mfi_sspsv(AP_mfi, B_bad, info=info0)
         call assert(info0 == -1001, "short b not rejected by mfi_sspsv")
@@ -346,7 +346,7 @@ subroutine test_dspsv_gpu
     AP_mfi = AP
     B_mfi = B
     IPIV_mfi = 0
-    call mfi_dspsv(AP_mfi, B_mfi, IPIV_mfi, info=info_mfi)
+    call mfi_dspsv(AP_mfi, B_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))) .and. &
@@ -452,7 +452,7 @@ subroutine test_dspsv_gpu
         B_bad = 0.0_wp
         IPIV_bad = 0
         AP_mfi = AP
-        call mfi_dspsv(AP_mfi, B_mfi, IPIV_bad, info=info0)
+        call mfi_dspsv(AP_mfi, B_mfi, ipiv=IPIV_bad, info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_dspsv")
         call mfi_dspsv(AP_mfi, B_bad, info=info0)
         call assert(info0 == -1001, "short b not rejected by mfi_dspsv")
@@ -495,7 +495,7 @@ subroutine test_cspsv_gpu
     AP_mfi = AP
     B_mfi = B
     IPIV_mfi = 0
-    call mfi_cspsv(AP_mfi, B_mfi, IPIV_mfi, info=info_mfi)
+    call mfi_cspsv(AP_mfi, B_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))) .and. &
@@ -601,7 +601,7 @@ subroutine test_cspsv_gpu
         B_bad = 0.0_wp
         IPIV_bad = 0
         AP_mfi = AP
-        call mfi_cspsv(AP_mfi, B_mfi, IPIV_bad, info=info0)
+        call mfi_cspsv(AP_mfi, B_mfi, ipiv=IPIV_bad, info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_cspsv")
         call mfi_cspsv(AP_mfi, B_bad, info=info0)
         call assert(info0 == -1001, "short b not rejected by mfi_cspsv")
@@ -644,7 +644,7 @@ subroutine test_zspsv_gpu
     AP_mfi = AP
     B_mfi = B
     IPIV_mfi = 0
-    call mfi_zspsv(AP_mfi, B_mfi, IPIV_mfi, info=info_mfi)
+    call mfi_zspsv(AP_mfi, B_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))) .and. &
@@ -750,7 +750,7 @@ subroutine test_zspsv_gpu
         B_bad = 0.0_wp
         IPIV_bad = 0
         AP_mfi = AP
-        call mfi_zspsv(AP_mfi, B_mfi, IPIV_bad, info=info0)
+        call mfi_zspsv(AP_mfi, B_mfi, ipiv=IPIV_bad, info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_zspsv")
         call mfi_zspsv(AP_mfi, B_bad, info=info0)
         call assert(info0 == -1001, "short b not rejected by mfi_zspsv")

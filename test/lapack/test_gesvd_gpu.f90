@@ -175,6 +175,9 @@ subroutine test_sgesvd_gpu
     real(REAL32) :: A(M,N), A_in(M,N), A_rf(M,N)
     real(REAL32) :: U_temp(M,M), VT_temp(N,N)  ! Temporary arrays to avoid intent conflicts
     real(REAL32) :: S(min(M,N)), S_rf(min(M,N)), S_mfi(min(M,N))
+    real(REAL32) :: U(M,M), VT(N,N)
+    real(REAL32) :: WW(max(0,min(M,N)-2))
+    real(REAL32) :: U_rf(M,M), VT_rf(N,N), WW_rf(max(M,N))
     integer :: info, info_rf, info_mfi
     real(REAL32), allocatable :: work(:)
     integer :: lwork
@@ -222,6 +225,16 @@ subroutine test_sgesvd_gpu
     call mfi_gesvd(A_in, S_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), "different results for mfi_gesvd")
 
+    ! The reordered optional outputs can be passed by keyword
+    A_in = A
+    S_mfi = 0.0_wp
+    U = 0.0_wp
+    VT = 0.0_wp
+    WW = 0.0_wp
+    call mfi_sgesvd(A_in, S_mfi, u=U, vt=VT, ww=WW, job='S', info=info_mfi)
+    call assert(info_mfi == 0 .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
+                "keyword outputs differ for mfi_sgesvd")
+
     call mfi_force_cpu()
 end subroutine
 subroutine test_dgesvd_gpu
@@ -235,6 +248,9 @@ subroutine test_dgesvd_gpu
     real(REAL64) :: A(M,N), A_in(M,N), A_rf(M,N)
     real(REAL64) :: U_temp(M,M), VT_temp(N,N)  ! Temporary arrays to avoid intent conflicts
     real(REAL64) :: S(min(M,N)), S_rf(min(M,N)), S_mfi(min(M,N))
+    real(REAL64) :: U(M,M), VT(N,N)
+    real(REAL64) :: WW(max(0,min(M,N)-2))
+    real(REAL64) :: U_rf(M,M), VT_rf(N,N), WW_rf(max(M,N))
     integer :: info, info_rf, info_mfi
     real(REAL64), allocatable :: work(:)
     integer :: lwork
@@ -282,6 +298,16 @@ subroutine test_dgesvd_gpu
     call mfi_gesvd(A_in, S_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), "different results for mfi_gesvd")
 
+    ! The reordered optional outputs can be passed by keyword
+    A_in = A
+    S_mfi = 0.0_wp
+    U = 0.0_wp
+    VT = 0.0_wp
+    WW = 0.0_wp
+    call mfi_dgesvd(A_in, S_mfi, u=U, vt=VT, ww=WW, job='S', info=info_mfi)
+    call assert(info_mfi == 0 .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
+                "keyword outputs differ for mfi_dgesvd")
+
     call mfi_force_cpu()
 end subroutine
 subroutine test_cgesvd_gpu
@@ -295,6 +321,9 @@ subroutine test_cgesvd_gpu
     complex(REAL32) :: A(M,N), A_in(M,N), A_rf(M,N)
     complex(REAL32) :: U_temp(M,M), VT_temp(N,N)  ! Temporary arrays to avoid intent conflicts
     real(REAL32) :: S(min(M,N)), S_rf(min(M,N)), S_mfi(min(M,N))
+    complex(REAL32) :: U(M,M), VT(N,N)
+    real(REAL32) :: WW(max(0,min(M,N)-2))
+    complex(REAL32) :: U_rf(M,M), VT_rf(N,N), WW_rf(max(M,N))
     integer :: info, info_rf, info_mfi
     complex(REAL32), allocatable :: work(:)
     real(REAL32), allocatable :: rwork(:)  ! Needed for complex types
@@ -348,6 +377,16 @@ subroutine test_cgesvd_gpu
     call mfi_gesvd(A_in, S_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), "different results for mfi_gesvd")
 
+    ! The reordered optional outputs can be passed by keyword
+    A_in = A
+    S_mfi = 0.0_wp
+    U = 0.0_wp
+    VT = 0.0_wp
+    WW = 0.0_wp
+    call mfi_cgesvd(A_in, S_mfi, u=U, vt=VT, ww=WW, job='S', info=info_mfi)
+    call assert(info_mfi == 0 .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
+                "keyword outputs differ for mfi_cgesvd")
+
     call mfi_force_cpu()
 end subroutine
 subroutine test_zgesvd_gpu
@@ -361,6 +400,9 @@ subroutine test_zgesvd_gpu
     complex(REAL64) :: A(M,N), A_in(M,N), A_rf(M,N)
     complex(REAL64) :: U_temp(M,M), VT_temp(N,N)  ! Temporary arrays to avoid intent conflicts
     real(REAL64) :: S(min(M,N)), S_rf(min(M,N)), S_mfi(min(M,N))
+    complex(REAL64) :: U(M,M), VT(N,N)
+    real(REAL64) :: WW(max(0,min(M,N)-2))
+    complex(REAL64) :: U_rf(M,M), VT_rf(N,N), WW_rf(max(M,N))
     integer :: info, info_rf, info_mfi
     complex(REAL64), allocatable :: work(:)
     real(REAL64), allocatable :: rwork(:)  ! Needed for complex types
@@ -413,6 +455,16 @@ subroutine test_zgesvd_gpu
     A_in = A
     call mfi_gesvd(A_in, S_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), "different results for mfi_gesvd")
+
+    ! The reordered optional outputs can be passed by keyword
+    A_in = A
+    S_mfi = 0.0_wp
+    U = 0.0_wp
+    VT = 0.0_wp
+    WW = 0.0_wp
+    call mfi_zgesvd(A_in, S_mfi, u=U, vt=VT, ww=WW, job='S', info=info_mfi)
+    call assert(info_mfi == 0 .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
+                "keyword outputs differ for mfi_zgesvd")
 
     call mfi_force_cpu()
 end subroutine

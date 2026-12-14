@@ -19,7 +19,7 @@ contains
 !> See also: [[mfi_heevx]], [[f77_heevx]].
 !> Computes selected eigenvalues and, optionally, eigenvectors
 !> of a complex Hermitian matrix.
-pure subroutine mfi_cheevx(a, w, uplo, z, vl, vu, il, iu, m, ifail, abstol, info)
+pure subroutine mfi_cheevx(a, w, uplo, vl, vu, il, iu, abstol, z, m, ifail, info)
     integer, parameter :: wp = REAL32
     complex(REAL32), intent(inout) :: a(:,:)
     real(REAL32), intent(out) :: w(:)
@@ -133,7 +133,7 @@ end subroutine
 !> See also: [[mfi_heevx]], [[f77_heevx]].
 !> Computes selected eigenvalues and, optionally, eigenvectors
 !> of a complex Hermitian matrix.
-pure subroutine mfi_zheevx(a, w, uplo, z, vl, vu, il, iu, m, ifail, abstol, info)
+pure subroutine mfi_zheevx(a, w, uplo, vl, vu, il, iu, abstol, z, m, ifail, info)
     integer, parameter :: wp = REAL64
     complex(REAL64), intent(inout) :: a(:,:)
     real(REAL64), intent(out) :: w(:)

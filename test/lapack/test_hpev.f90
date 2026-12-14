@@ -149,7 +149,7 @@ subroutine test_chpev
     AP_in = AP
     W_mfi = 0.0_wp
     Z = 0.0_wp
-    call mfi_chpev(AP_in, W_mfi, Z, jobz='V', uplo='U', info=info_mfi)
+    call mfi_chpev(AP_in, W_mfi, z=Z, jobz='V', uplo='U', info=info_mfi)
     call assert(info_mfi == 0 .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
         "jobz='V' results differ for mfi_chpev")
     call assert(all(abs(matmul(conjg(transpose(Z)), Z) - ident) < sqrt(epsilon(1.0_wp))), &
@@ -160,7 +160,7 @@ subroutine test_chpev
     call assert(info_mfi == -1001, "jobz='V' without z not rejected by mfi_chpev")
 
     Z_short = 0.0_wp
-    call mfi_chpev(AP_in, W_mfi, Z_short, jobz='V', info=info_mfi)
+    call mfi_chpev(AP_in, W_mfi, z=Z_short, jobz='V', info=info_mfi)
     call assert(info_mfi == -1001, "short z not rejected by mfi_chpev")
 
     AP_short = 0.0_wp
@@ -174,7 +174,7 @@ subroutine test_chpev
         integer :: info_empty
         call mfi_chpev(AP_empty, W_empty, info=info_empty)
         call assert(info_empty == 0, "n=0 should succeed for mfi_chpev")
-        call mfi_chpev(AP_empty, W_empty, Z_empty, jobz='V', info=info_empty)
+        call mfi_chpev(AP_empty, W_empty, z=Z_empty, jobz='V', info=info_empty)
         call assert(info_empty == 0, "n=0 with z should succeed for mfi_chpev")
         call mfi_chpev(AP_empty, W_empty, jobz='X', info=info_empty)
         call assert(info_empty == -1001, "invalid jobz not rejected by mfi_chpev")
@@ -250,7 +250,7 @@ subroutine test_zhpev
     AP_in = AP
     W_mfi = 0.0_wp
     Z = 0.0_wp
-    call mfi_zhpev(AP_in, W_mfi, Z, jobz='V', uplo='U', info=info_mfi)
+    call mfi_zhpev(AP_in, W_mfi, z=Z, jobz='V', uplo='U', info=info_mfi)
     call assert(info_mfi == 0 .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
         "jobz='V' results differ for mfi_zhpev")
     call assert(all(abs(matmul(conjg(transpose(Z)), Z) - ident) < sqrt(epsilon(1.0_wp))), &
@@ -261,7 +261,7 @@ subroutine test_zhpev
     call assert(info_mfi == -1001, "jobz='V' without z not rejected by mfi_zhpev")
 
     Z_short = 0.0_wp
-    call mfi_zhpev(AP_in, W_mfi, Z_short, jobz='V', info=info_mfi)
+    call mfi_zhpev(AP_in, W_mfi, z=Z_short, jobz='V', info=info_mfi)
     call assert(info_mfi == -1001, "short z not rejected by mfi_zhpev")
 
     AP_short = 0.0_wp
@@ -275,7 +275,7 @@ subroutine test_zhpev
         integer :: info_empty
         call mfi_zhpev(AP_empty, W_empty, info=info_empty)
         call assert(info_empty == 0, "n=0 should succeed for mfi_zhpev")
-        call mfi_zhpev(AP_empty, W_empty, Z_empty, jobz='V', info=info_empty)
+        call mfi_zhpev(AP_empty, W_empty, z=Z_empty, jobz='V', info=info_empty)
         call assert(info_empty == 0, "n=0 with z should succeed for mfi_zhpev")
         call mfi_zhpev(AP_empty, W_empty, jobz='X', info=info_empty)
         call assert(info_empty == -1001, "invalid jobz not rejected by mfi_zhpev")

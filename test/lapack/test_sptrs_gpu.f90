@@ -196,7 +196,7 @@ subroutine test_ssptrs_gpu
     call assert(info_rf == 0, "f77 ssptrs failed")
 
     ! MFI: factor with the wrapper, then solve
-    call mfi_sptrf(AP, IPIV_mfi, info=info_mfi)
+    call mfi_sptrf(AP, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == 0, "mfi_sptrf failed")
     B_mfi = B
     call mfi_ssptrs(AP, IPIV_mfi, B_mfi, info=info_mfi)
@@ -221,7 +221,7 @@ subroutine test_ssptrs_gpu
         B_L_rf = B
         call ssptrs('L', N, NRHS, AP_L_rf, IPIV_L, B_L_rf, N, info_L_rf)
         call assert(info_L_rf == 0, "f77 ssptrs failed (uplo='L')")
-        call mfi_sptrf(AP_L, IPIV_L_mfi, uplo='L', info=info_L)
+        call mfi_sptrf(AP_L, uplo='L', ipiv=IPIV_L_mfi, info=info_L)
         B_L = B
         call mfi_ssptrs(AP_L, IPIV_L_mfi, B_L, uplo='L', info=info_L)
         call assert(info_L == info_L_rf .and. &
@@ -327,7 +327,7 @@ subroutine test_dsptrs_gpu
     call assert(info_rf == 0, "f77 dsptrs failed")
 
     ! MFI: factor with the wrapper, then solve
-    call mfi_sptrf(AP, IPIV_mfi, info=info_mfi)
+    call mfi_sptrf(AP, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == 0, "mfi_sptrf failed")
     B_mfi = B
     call mfi_dsptrs(AP, IPIV_mfi, B_mfi, info=info_mfi)
@@ -352,7 +352,7 @@ subroutine test_dsptrs_gpu
         B_L_rf = B
         call dsptrs('L', N, NRHS, AP_L_rf, IPIV_L, B_L_rf, N, info_L_rf)
         call assert(info_L_rf == 0, "f77 dsptrs failed (uplo='L')")
-        call mfi_sptrf(AP_L, IPIV_L_mfi, uplo='L', info=info_L)
+        call mfi_sptrf(AP_L, uplo='L', ipiv=IPIV_L_mfi, info=info_L)
         B_L = B
         call mfi_dsptrs(AP_L, IPIV_L_mfi, B_L, uplo='L', info=info_L)
         call assert(info_L == info_L_rf .and. &
@@ -458,7 +458,7 @@ subroutine test_csptrs_gpu
     call assert(info_rf == 0, "f77 csptrs failed")
 
     ! MFI: factor with the wrapper, then solve
-    call mfi_sptrf(AP, IPIV_mfi, info=info_mfi)
+    call mfi_sptrf(AP, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == 0, "mfi_sptrf failed")
     B_mfi = B
     call mfi_csptrs(AP, IPIV_mfi, B_mfi, info=info_mfi)
@@ -483,7 +483,7 @@ subroutine test_csptrs_gpu
         B_L_rf = B
         call csptrs('L', N, NRHS, AP_L_rf, IPIV_L, B_L_rf, N, info_L_rf)
         call assert(info_L_rf == 0, "f77 csptrs failed (uplo='L')")
-        call mfi_sptrf(AP_L, IPIV_L_mfi, uplo='L', info=info_L)
+        call mfi_sptrf(AP_L, uplo='L', ipiv=IPIV_L_mfi, info=info_L)
         B_L = B
         call mfi_csptrs(AP_L, IPIV_L_mfi, B_L, uplo='L', info=info_L)
         call assert(info_L == info_L_rf .and. &
@@ -589,7 +589,7 @@ subroutine test_zsptrs_gpu
     call assert(info_rf == 0, "f77 zsptrs failed")
 
     ! MFI: factor with the wrapper, then solve
-    call mfi_sptrf(AP, IPIV_mfi, info=info_mfi)
+    call mfi_sptrf(AP, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == 0, "mfi_sptrf failed")
     B_mfi = B
     call mfi_zsptrs(AP, IPIV_mfi, B_mfi, info=info_mfi)
@@ -614,7 +614,7 @@ subroutine test_zsptrs_gpu
         B_L_rf = B
         call zsptrs('L', N, NRHS, AP_L_rf, IPIV_L, B_L_rf, N, info_L_rf)
         call assert(info_L_rf == 0, "f77 zsptrs failed (uplo='L')")
-        call mfi_sptrf(AP_L, IPIV_L_mfi, uplo='L', info=info_L)
+        call mfi_sptrf(AP_L, uplo='L', ipiv=IPIV_L_mfi, info=info_L)
         B_L = B
         call mfi_zsptrs(AP_L, IPIV_L_mfi, B_L, uplo='L', info=info_L)
         call assert(info_L == info_L_rf .and. &

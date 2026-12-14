@@ -25,7 +25,7 @@ contains
 !> pivots. `info` follows the LAPACK convention (`> 0`: D(i,i) is exactly
 !> zero); MFI's own errors are `-1000` (allocation failure) and `-1001`
 !> (invalid `uplo`, or short `b`/`ipiv`).
-pure subroutine mfi_chpsv(ap, b, ipiv, uplo, info)
+pure subroutine mfi_chpsv(ap, b, uplo, ipiv, info)
     integer, parameter :: wp = REAL32
     complex(REAL32), intent(inout) :: ap(:)
     complex(REAL32), intent(inout) :: b(:,:)
@@ -92,7 +92,7 @@ end subroutine
 !> pivots. `info` follows the LAPACK convention (`> 0`: D(i,i) is exactly
 !> zero); MFI's own errors are `-1000` (allocation failure) and `-1001`
 !> (invalid `uplo`, or short `b`/`ipiv`).
-pure subroutine mfi_zhpsv(ap, b, ipiv, uplo, info)
+pure subroutine mfi_zhpsv(ap, b, uplo, ipiv, info)
     integer, parameter :: wp = REAL64
     complex(REAL64), intent(inout) :: ap(:)
     complex(REAL64), intent(inout) :: b(:,:)

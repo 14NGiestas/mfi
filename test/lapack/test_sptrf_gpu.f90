@@ -191,7 +191,7 @@ subroutine test_ssptrf_gpu
     ! Test mfi interface (ipiv present)
     AP_mfi = AP
     IPIV_mfi = 0
-    call mfi_ssptrf(AP_mfi, IPIV_mfi, info=info_mfi)
+    call mfi_ssptrf(AP_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "different results for mfi_ssptrf")
@@ -211,7 +211,7 @@ subroutine test_ssptrf_gpu
         AP_L_rf = AP_L
         call ssptrf('L', N, AP_L_rf, IPIV_L, info_L)
         call assert(info_L == 0, "f77 ssptrf failed (uplo='L')")
-        call mfi_ssptrf(AP_L, IPIV_L_mfi, uplo='L', info=info_mfi)
+        call mfi_ssptrf(AP_L, uplo='L', ipiv=IPIV_L_mfi, info=info_mfi)
         call assert(info_mfi == info_L .and. &
                     all(abs(AP_L - AP_L_rf) < sqrt(epsilon(1.0_wp))) .and. &
                     all(IPIV_L_mfi == IPIV_L), "uplo='L' results differ for mfi_ssptrf")
@@ -226,7 +226,7 @@ subroutine test_ssptrf_gpu
         AP1 = 4.0_wp
         AP1_rf = AP1
         call ssptrf('U', 1, AP1_rf, IPIV1_rf, info1_rf)
-        call mfi_ssptrf(AP1, IPIV1, info=info0)
+        call mfi_ssptrf(AP1, ipiv=IPIV1, info=info0)
         call assert(info0 == info1_rf .and. abs(AP1(1) - AP1_rf(1)) < sqrt(epsilon(1.0_wp)) .and. &
                     all(IPIV1 == IPIV1_rf), "n=1 results differ for mfi_ssptrf")
         AP_extra = -99.0_wp
@@ -244,7 +244,7 @@ subroutine test_ssptrf_gpu
         AP_s = 0.0_wp
         AP_s_rf = AP_s
         call ssptrf('U', N, AP_s_rf, IP_s_rf, info_s_rf)
-        call mfi_ssptrf(AP_s, IP_s, info=info_s)
+        call mfi_ssptrf(AP_s, ipiv=IP_s, info=info_s)
         call assert(info_s == info_s_rf .and. info_s > 0, &
             "singular factor not reported by mfi_ssptrf")
     end block
@@ -254,7 +254,7 @@ subroutine test_ssptrf_gpu
         integer :: IPIV_bad(1), info0
         IPIV_bad = 0
         AP_mfi = AP
-        call mfi_ssptrf(AP_mfi, IPIV_bad, info=info0)
+        call mfi_ssptrf(AP_mfi, ipiv=IPIV_bad, info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_ssptrf")
         call mfi_ssptrf(AP_mfi, uplo='X', info=info0)
         call assert(info0 == -1001, "invalid uplo not rejected by mfi_ssptrf")
@@ -289,7 +289,7 @@ subroutine test_dsptrf_gpu
     ! Test mfi interface (ipiv present)
     AP_mfi = AP
     IPIV_mfi = 0
-    call mfi_dsptrf(AP_mfi, IPIV_mfi, info=info_mfi)
+    call mfi_dsptrf(AP_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "different results for mfi_dsptrf")
@@ -309,7 +309,7 @@ subroutine test_dsptrf_gpu
         AP_L_rf = AP_L
         call dsptrf('L', N, AP_L_rf, IPIV_L, info_L)
         call assert(info_L == 0, "f77 dsptrf failed (uplo='L')")
-        call mfi_dsptrf(AP_L, IPIV_L_mfi, uplo='L', info=info_mfi)
+        call mfi_dsptrf(AP_L, uplo='L', ipiv=IPIV_L_mfi, info=info_mfi)
         call assert(info_mfi == info_L .and. &
                     all(abs(AP_L - AP_L_rf) < sqrt(epsilon(1.0_wp))) .and. &
                     all(IPIV_L_mfi == IPIV_L), "uplo='L' results differ for mfi_dsptrf")
@@ -324,7 +324,7 @@ subroutine test_dsptrf_gpu
         AP1 = 4.0_wp
         AP1_rf = AP1
         call dsptrf('U', 1, AP1_rf, IPIV1_rf, info1_rf)
-        call mfi_dsptrf(AP1, IPIV1, info=info0)
+        call mfi_dsptrf(AP1, ipiv=IPIV1, info=info0)
         call assert(info0 == info1_rf .and. abs(AP1(1) - AP1_rf(1)) < sqrt(epsilon(1.0_wp)) .and. &
                     all(IPIV1 == IPIV1_rf), "n=1 results differ for mfi_dsptrf")
         AP_extra = -99.0_wp
@@ -342,7 +342,7 @@ subroutine test_dsptrf_gpu
         AP_s = 0.0_wp
         AP_s_rf = AP_s
         call dsptrf('U', N, AP_s_rf, IP_s_rf, info_s_rf)
-        call mfi_dsptrf(AP_s, IP_s, info=info_s)
+        call mfi_dsptrf(AP_s, ipiv=IP_s, info=info_s)
         call assert(info_s == info_s_rf .and. info_s > 0, &
             "singular factor not reported by mfi_dsptrf")
     end block
@@ -352,7 +352,7 @@ subroutine test_dsptrf_gpu
         integer :: IPIV_bad(1), info0
         IPIV_bad = 0
         AP_mfi = AP
-        call mfi_dsptrf(AP_mfi, IPIV_bad, info=info0)
+        call mfi_dsptrf(AP_mfi, ipiv=IPIV_bad, info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_dsptrf")
         call mfi_dsptrf(AP_mfi, uplo='X', info=info0)
         call assert(info0 == -1001, "invalid uplo not rejected by mfi_dsptrf")
@@ -387,7 +387,7 @@ subroutine test_csptrf_gpu
     ! Test mfi interface (ipiv present)
     AP_mfi = AP
     IPIV_mfi = 0
-    call mfi_csptrf(AP_mfi, IPIV_mfi, info=info_mfi)
+    call mfi_csptrf(AP_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "different results for mfi_csptrf")
@@ -407,7 +407,7 @@ subroutine test_csptrf_gpu
         AP_L_rf = AP_L
         call csptrf('L', N, AP_L_rf, IPIV_L, info_L)
         call assert(info_L == 0, "f77 csptrf failed (uplo='L')")
-        call mfi_csptrf(AP_L, IPIV_L_mfi, uplo='L', info=info_mfi)
+        call mfi_csptrf(AP_L, uplo='L', ipiv=IPIV_L_mfi, info=info_mfi)
         call assert(info_mfi == info_L .and. &
                     all(abs(AP_L - AP_L_rf) < sqrt(epsilon(1.0_wp))) .and. &
                     all(IPIV_L_mfi == IPIV_L), "uplo='L' results differ for mfi_csptrf")
@@ -422,7 +422,7 @@ subroutine test_csptrf_gpu
         AP1 = 4.0_wp
         AP1_rf = AP1
         call csptrf('U', 1, AP1_rf, IPIV1_rf, info1_rf)
-        call mfi_csptrf(AP1, IPIV1, info=info0)
+        call mfi_csptrf(AP1, ipiv=IPIV1, info=info0)
         call assert(info0 == info1_rf .and. abs(AP1(1) - AP1_rf(1)) < sqrt(epsilon(1.0_wp)) .and. &
                     all(IPIV1 == IPIV1_rf), "n=1 results differ for mfi_csptrf")
         AP_extra = -99.0_wp
@@ -440,7 +440,7 @@ subroutine test_csptrf_gpu
         AP_s = 0.0_wp
         AP_s_rf = AP_s
         call csptrf('U', N, AP_s_rf, IP_s_rf, info_s_rf)
-        call mfi_csptrf(AP_s, IP_s, info=info_s)
+        call mfi_csptrf(AP_s, ipiv=IP_s, info=info_s)
         call assert(info_s == info_s_rf .and. info_s > 0, &
             "singular factor not reported by mfi_csptrf")
     end block
@@ -450,7 +450,7 @@ subroutine test_csptrf_gpu
         integer :: IPIV_bad(1), info0
         IPIV_bad = 0
         AP_mfi = AP
-        call mfi_csptrf(AP_mfi, IPIV_bad, info=info0)
+        call mfi_csptrf(AP_mfi, ipiv=IPIV_bad, info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_csptrf")
         call mfi_csptrf(AP_mfi, uplo='X', info=info0)
         call assert(info0 == -1001, "invalid uplo not rejected by mfi_csptrf")
@@ -485,7 +485,7 @@ subroutine test_zsptrf_gpu
     ! Test mfi interface (ipiv present)
     AP_mfi = AP
     IPIV_mfi = 0
-    call mfi_zsptrf(AP_mfi, IPIV_mfi, info=info_mfi)
+    call mfi_zsptrf(AP_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
                 all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(IPIV_mfi == IPIV_rf), "different results for mfi_zsptrf")
@@ -505,7 +505,7 @@ subroutine test_zsptrf_gpu
         AP_L_rf = AP_L
         call zsptrf('L', N, AP_L_rf, IPIV_L, info_L)
         call assert(info_L == 0, "f77 zsptrf failed (uplo='L')")
-        call mfi_zsptrf(AP_L, IPIV_L_mfi, uplo='L', info=info_mfi)
+        call mfi_zsptrf(AP_L, uplo='L', ipiv=IPIV_L_mfi, info=info_mfi)
         call assert(info_mfi == info_L .and. &
                     all(abs(AP_L - AP_L_rf) < sqrt(epsilon(1.0_wp))) .and. &
                     all(IPIV_L_mfi == IPIV_L), "uplo='L' results differ for mfi_zsptrf")
@@ -520,7 +520,7 @@ subroutine test_zsptrf_gpu
         AP1 = 4.0_wp
         AP1_rf = AP1
         call zsptrf('U', 1, AP1_rf, IPIV1_rf, info1_rf)
-        call mfi_zsptrf(AP1, IPIV1, info=info0)
+        call mfi_zsptrf(AP1, ipiv=IPIV1, info=info0)
         call assert(info0 == info1_rf .and. abs(AP1(1) - AP1_rf(1)) < sqrt(epsilon(1.0_wp)) .and. &
                     all(IPIV1 == IPIV1_rf), "n=1 results differ for mfi_zsptrf")
         AP_extra = -99.0_wp
@@ -538,7 +538,7 @@ subroutine test_zsptrf_gpu
         AP_s = 0.0_wp
         AP_s_rf = AP_s
         call zsptrf('U', N, AP_s_rf, IP_s_rf, info_s_rf)
-        call mfi_zsptrf(AP_s, IP_s, info=info_s)
+        call mfi_zsptrf(AP_s, ipiv=IP_s, info=info_s)
         call assert(info_s == info_s_rf .and. info_s > 0, &
             "singular factor not reported by mfi_zsptrf")
     end block
@@ -548,7 +548,7 @@ subroutine test_zsptrf_gpu
         integer :: IPIV_bad(1), info0
         IPIV_bad = 0
         AP_mfi = AP
-        call mfi_zsptrf(AP_mfi, IPIV_bad, info=info0)
+        call mfi_zsptrf(AP_mfi, ipiv=IPIV_bad, info=info0)
         call assert(info0 == -1001, "short ipiv not rejected by mfi_zsptrf")
         call mfi_zsptrf(AP_mfi, uplo='X', info=info0)
         call assert(info0 == -1001, "invalid uplo not rejected by mfi_zsptrf")

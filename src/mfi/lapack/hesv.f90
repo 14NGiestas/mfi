@@ -18,7 +18,7 @@ contains
 !> Modern interface for [[f77_hesv:f77_hesv]].
 !> See also: [[mfi_hesv]], [[f77_hesv]].
 !> Solves the linear system \( A X = B \) for a Hermitian indefinite matrix A.
-pure subroutine mfi_chesv(a, b, ipiv, uplo, info)
+pure subroutine mfi_chesv(a, b, uplo, ipiv, info)
     integer, parameter :: wp = REAL32
     complex(REAL32), intent(inout) :: a(:,:)
     complex(REAL32), intent(inout) :: b(:,:)
@@ -87,7 +87,7 @@ end subroutine
 !> Modern interface for [[f77_hesv:f77_hesv]].
 !> See also: [[mfi_hesv]], [[f77_hesv]].
 !> Solves the linear system \( A X = B \) for a Hermitian indefinite matrix A.
-pure subroutine mfi_zhesv(a, b, ipiv, uplo, info)
+pure subroutine mfi_zhesv(a, b, uplo, ipiv, info)
     integer, parameter :: wp = REAL64
     complex(REAL64), intent(inout) :: a(:,:)
     complex(REAL64), intent(inout) :: b(:,:)

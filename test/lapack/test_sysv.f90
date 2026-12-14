@@ -206,7 +206,7 @@ subroutine test_ssysv
     A_in = A
     B_in = B
     ipiv = 0
-    call mfi_ssysv(A_in, B_in, ipiv, info=info_mfi)
+    call mfi_ssysv(A_in, B_in, ipiv=ipiv, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. all(ipiv == ipiv_in), &
         "different results for mfi_ssysv")
@@ -215,7 +215,7 @@ subroutine test_ssysv
     A_in = A
     B_in = B
     ipiv = 0
-    call mfi_sysv(A_in, B_in, ipiv, uplo='U', info=info_mfi)
+    call mfi_sysv(A_in, B_in, uplo='U', ipiv=ipiv, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. all(ipiv == ipiv_in), &
         "different results for mfi_sysv")
@@ -270,7 +270,7 @@ subroutine test_dsysv
     A_in = A
     B_in = B
     ipiv = 0
-    call mfi_dsysv(A_in, B_in, ipiv, info=info_mfi)
+    call mfi_dsysv(A_in, B_in, ipiv=ipiv, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. all(ipiv == ipiv_in), &
         "different results for mfi_dsysv")
@@ -279,7 +279,7 @@ subroutine test_dsysv
     A_in = A
     B_in = B
     ipiv = 0
-    call mfi_sysv(A_in, B_in, ipiv, uplo='U', info=info_mfi)
+    call mfi_sysv(A_in, B_in, uplo='U', ipiv=ipiv, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. all(ipiv == ipiv_in), &
         "different results for mfi_sysv")
@@ -334,7 +334,7 @@ subroutine test_csysv
     A_in = A
     B_in = B
     ipiv = 0
-    call mfi_csysv(A_in, B_in, ipiv, info=info_mfi)
+    call mfi_csysv(A_in, B_in, ipiv=ipiv, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. all(ipiv == ipiv_in), &
         "different results for mfi_csysv")
@@ -343,7 +343,7 @@ subroutine test_csysv
     A_in = A
     B_in = B
     ipiv = 0
-    call mfi_sysv(A_in, B_in, ipiv, uplo='U', info=info_mfi)
+    call mfi_sysv(A_in, B_in, uplo='U', ipiv=ipiv, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. all(ipiv == ipiv_in), &
         "different results for mfi_sysv")
@@ -398,7 +398,7 @@ subroutine test_zsysv
     A_in = A
     B_in = B
     ipiv = 0
-    call mfi_zsysv(A_in, B_in, ipiv, info=info_mfi)
+    call mfi_zsysv(A_in, B_in, ipiv=ipiv, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. all(ipiv == ipiv_in), &
         "different results for mfi_zsysv")
@@ -407,7 +407,7 @@ subroutine test_zsysv
     A_in = A
     B_in = B
     ipiv = 0
-    call mfi_sysv(A_in, B_in, ipiv, uplo='U', info=info_mfi)
+    call mfi_sysv(A_in, B_in, uplo='U', ipiv=ipiv, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. all(ipiv == ipiv_in), &
         "different results for mfi_sysv")

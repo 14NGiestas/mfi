@@ -27,7 +27,7 @@ contains
 !> convention (`> 0`: D(i,i) is exactly zero); MFI's own errors are
 !> `-1000` (allocation failure) and `-1001` (invalid `uplo`, or short
 !> `ipiv`).
-pure subroutine mfi_ssptrf(ap, ipiv, uplo, info)
+pure subroutine mfi_ssptrf(ap, uplo, ipiv, info)
     integer, parameter :: wp = REAL32
     real(REAL32), intent(inout) :: ap(:)
     integer, intent(out), optional, target :: ipiv(:)
@@ -94,7 +94,7 @@ end subroutine
 !> convention (`> 0`: D(i,i) is exactly zero); MFI's own errors are
 !> `-1000` (allocation failure) and `-1001` (invalid `uplo`, or short
 !> `ipiv`).
-pure subroutine mfi_dsptrf(ap, ipiv, uplo, info)
+pure subroutine mfi_dsptrf(ap, uplo, ipiv, info)
     integer, parameter :: wp = REAL64
     real(REAL64), intent(inout) :: ap(:)
     integer, intent(out), optional, target :: ipiv(:)
@@ -161,7 +161,7 @@ end subroutine
 !> convention (`> 0`: D(i,i) is exactly zero); MFI's own errors are
 !> `-1000` (allocation failure) and `-1001` (invalid `uplo`, or short
 !> `ipiv`).
-pure subroutine mfi_csptrf(ap, ipiv, uplo, info)
+pure subroutine mfi_csptrf(ap, uplo, ipiv, info)
     integer, parameter :: wp = REAL32
     complex(REAL32), intent(inout) :: ap(:)
     integer, intent(out), optional, target :: ipiv(:)
@@ -228,7 +228,7 @@ end subroutine
 !> convention (`> 0`: D(i,i) is exactly zero); MFI's own errors are
 !> `-1000` (allocation failure) and `-1001` (invalid `uplo`, or short
 !> `ipiv`).
-pure subroutine mfi_zsptrf(ap, ipiv, uplo, info)
+pure subroutine mfi_zsptrf(ap, uplo, ipiv, info)
     integer, parameter :: wp = REAL64
     complex(REAL64), intent(inout) :: ap(:)
     integer, intent(out), optional, target :: ipiv(:)

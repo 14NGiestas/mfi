@@ -198,7 +198,7 @@ subroutine test_sgbtrs
 
     ! MFI: factor with the wrapper, then solve (default trans)
     AB_mfi = AB
-    call mfi_gbtrf(AB_mfi, IPIV_mfi, info=info_mfi)
+    call mfi_gbtrf(AB_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == 0, "mfi_gbtrf failed")
     B_mfi = B
     call mfi_sgbtrs(AB_mfi, IPIV_mfi, B_mfi, info=info_mfi)
@@ -240,7 +240,7 @@ subroutine test_sgbtrs
         call assert(info == 0, "f77 sgbtrf failed (kl=2)")
         B3_rf = B
         call sgbtrs('N', N, KL2, KU2, NRHS, A3_rf, LD2, IP3_rf, B3_rf, N, info_rf)
-        call mfi_gbtrf(A3, IP3, kl=KL2, ku=KU2, info=info3)
+        call mfi_gbtrf(A3, ipiv=IP3, kl=KL2, ku=KU2, info=info3)
         B3 = B
         call mfi_sgbtrs(A3, IP3, B3, kl=KL2, ku=KU2, info=info3)
         call assert(info3 == info_rf .and. all(abs(B3 - B3_rf) < sqrt(epsilon(1.0_wp))), &
@@ -310,7 +310,7 @@ subroutine test_dgbtrs
 
     ! MFI: factor with the wrapper, then solve (default trans)
     AB_mfi = AB
-    call mfi_gbtrf(AB_mfi, IPIV_mfi, info=info_mfi)
+    call mfi_gbtrf(AB_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == 0, "mfi_gbtrf failed")
     B_mfi = B
     call mfi_dgbtrs(AB_mfi, IPIV_mfi, B_mfi, info=info_mfi)
@@ -352,7 +352,7 @@ subroutine test_dgbtrs
         call assert(info == 0, "f77 dgbtrf failed (kl=2)")
         B3_rf = B
         call dgbtrs('N', N, KL2, KU2, NRHS, A3_rf, LD2, IP3_rf, B3_rf, N, info_rf)
-        call mfi_gbtrf(A3, IP3, kl=KL2, ku=KU2, info=info3)
+        call mfi_gbtrf(A3, ipiv=IP3, kl=KL2, ku=KU2, info=info3)
         B3 = B
         call mfi_dgbtrs(A3, IP3, B3, kl=KL2, ku=KU2, info=info3)
         call assert(info3 == info_rf .and. all(abs(B3 - B3_rf) < sqrt(epsilon(1.0_wp))), &
@@ -422,7 +422,7 @@ subroutine test_cgbtrs
 
     ! MFI: factor with the wrapper, then solve (default trans)
     AB_mfi = AB
-    call mfi_gbtrf(AB_mfi, IPIV_mfi, info=info_mfi)
+    call mfi_gbtrf(AB_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == 0, "mfi_gbtrf failed")
     B_mfi = B
     call mfi_cgbtrs(AB_mfi, IPIV_mfi, B_mfi, info=info_mfi)
@@ -464,7 +464,7 @@ subroutine test_cgbtrs
         call assert(info == 0, "f77 cgbtrf failed (kl=2)")
         B3_rf = B
         call cgbtrs('N', N, KL2, KU2, NRHS, A3_rf, LD2, IP3_rf, B3_rf, N, info_rf)
-        call mfi_gbtrf(A3, IP3, kl=KL2, ku=KU2, info=info3)
+        call mfi_gbtrf(A3, ipiv=IP3, kl=KL2, ku=KU2, info=info3)
         B3 = B
         call mfi_cgbtrs(A3, IP3, B3, kl=KL2, ku=KU2, info=info3)
         call assert(info3 == info_rf .and. all(abs(B3 - B3_rf) < sqrt(epsilon(1.0_wp))), &
@@ -534,7 +534,7 @@ subroutine test_zgbtrs
 
     ! MFI: factor with the wrapper, then solve (default trans)
     AB_mfi = AB
-    call mfi_gbtrf(AB_mfi, IPIV_mfi, info=info_mfi)
+    call mfi_gbtrf(AB_mfi, ipiv=IPIV_mfi, info=info_mfi)
     call assert(info_mfi == 0, "mfi_gbtrf failed")
     B_mfi = B
     call mfi_zgbtrs(AB_mfi, IPIV_mfi, B_mfi, info=info_mfi)
@@ -576,7 +576,7 @@ subroutine test_zgbtrs
         call assert(info == 0, "f77 zgbtrf failed (kl=2)")
         B3_rf = B
         call zgbtrs('N', N, KL2, KU2, NRHS, A3_rf, LD2, IP3_rf, B3_rf, N, info_rf)
-        call mfi_gbtrf(A3, IP3, kl=KL2, ku=KU2, info=info3)
+        call mfi_gbtrf(A3, ipiv=IP3, kl=KL2, ku=KU2, info=info3)
         B3 = B
         call mfi_zgbtrs(A3, IP3, B3, kl=KL2, ku=KU2, info=info3)
         call assert(info3 == info_rf .and. all(abs(B3 - B3_rf) < sqrt(epsilon(1.0_wp))), &

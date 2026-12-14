@@ -20,7 +20,7 @@ contains
 !> Computes all eigenvalues and, optionally, eigenvectors of a
 !> symmetric/Hermitian matrix in packed storage. The problem size is
 !> taken from the size of W.
-pure subroutine mfi_chpev(ap, w, z, jobz, uplo, info)
+pure subroutine mfi_chpev(ap, w, jobz, uplo, z, info)
     complex(REAL32), intent(inout) :: ap(:)
     real(REAL32), intent(out) :: w(:)
     complex(REAL32), intent(out), optional :: z(:,:)
@@ -93,7 +93,7 @@ end subroutine
 !> Computes all eigenvalues and, optionally, eigenvectors of a
 !> symmetric/Hermitian matrix in packed storage. The problem size is
 !> taken from the size of W.
-pure subroutine mfi_zhpev(ap, w, z, jobz, uplo, info)
+pure subroutine mfi_zhpev(ap, w, jobz, uplo, z, info)
     complex(REAL64), intent(inout) :: ap(:)
     real(REAL64), intent(out) :: w(:)
     complex(REAL64), intent(out), optional :: z(:,:)

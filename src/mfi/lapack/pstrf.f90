@@ -28,7 +28,7 @@ contains
 !> `info` follows the LAPACK convention: `> 0` means A is rank deficient
 !> (with the computed rank) or not positive semidefinite; MFI's own errors
 !> are `-1000` (allocation failure) and `-1001` (invalid wrapper argument).
-pure subroutine mfi_spstrf(a, piv, rank, tol, uplo, info)
+pure subroutine mfi_spstrf(a, uplo, tol, piv, rank, info)
     integer, parameter :: wp = REAL32
     real(REAL32), intent(inout) :: a(:,:)
     integer, intent(out), optional, target :: piv(:)
@@ -102,7 +102,7 @@ end subroutine
 !> `info` follows the LAPACK convention: `> 0` means A is rank deficient
 !> (with the computed rank) or not positive semidefinite; MFI's own errors
 !> are `-1000` (allocation failure) and `-1001` (invalid wrapper argument).
-pure subroutine mfi_dpstrf(a, piv, rank, tol, uplo, info)
+pure subroutine mfi_dpstrf(a, uplo, tol, piv, rank, info)
     integer, parameter :: wp = REAL64
     real(REAL64), intent(inout) :: a(:,:)
     integer, intent(out), optional, target :: piv(:)
@@ -176,7 +176,7 @@ end subroutine
 !> `info` follows the LAPACK convention: `> 0` means A is rank deficient
 !> (with the computed rank) or not positive semidefinite; MFI's own errors
 !> are `-1000` (allocation failure) and `-1001` (invalid wrapper argument).
-pure subroutine mfi_cpstrf(a, piv, rank, tol, uplo, info)
+pure subroutine mfi_cpstrf(a, uplo, tol, piv, rank, info)
     integer, parameter :: wp = REAL32
     complex(REAL32), intent(inout) :: a(:,:)
     integer, intent(out), optional, target :: piv(:)
@@ -250,7 +250,7 @@ end subroutine
 !> `info` follows the LAPACK convention: `> 0` means A is rank deficient
 !> (with the computed rank) or not positive semidefinite; MFI's own errors
 !> are `-1000` (allocation failure) and `-1001` (invalid wrapper argument).
-pure subroutine mfi_zpstrf(a, piv, rank, tol, uplo, info)
+pure subroutine mfi_zpstrf(a, uplo, tol, piv, rank, info)
     integer, parameter :: wp = REAL64
     complex(REAL64), intent(inout) :: a(:,:)
     integer, intent(out), optional, target :: piv(:)

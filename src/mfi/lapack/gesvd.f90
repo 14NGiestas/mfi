@@ -19,7 +19,7 @@ contains
 
 !> Modern interface for [[f77_gesvd:f77_gesvd]].
 !> See also: [[mfi_gesvd]], [[f77_gesvd]].
-pure subroutine mfi_sgesvd(a, s, u, vt, ww, job, info)
+pure subroutine mfi_sgesvd(a, s, job, u, vt, ww, info)
     integer, parameter :: wp = REAL32
     real(REAL32), intent(inout) :: a(:,:)
     real(REAL32), intent(out) :: s(:)
@@ -108,7 +108,7 @@ pure subroutine mfi_sgesvd(a, s, u, vt, ww, job, info)
 end subroutine
 !> Modern interface for [[f77_gesvd:f77_gesvd]].
 !> See also: [[mfi_gesvd]], [[f77_gesvd]].
-pure subroutine mfi_dgesvd(a, s, u, vt, ww, job, info)
+pure subroutine mfi_dgesvd(a, s, job, u, vt, ww, info)
     integer, parameter :: wp = REAL64
     real(REAL64), intent(inout) :: a(:,:)
     real(REAL64), intent(out) :: s(:)
@@ -197,7 +197,7 @@ pure subroutine mfi_dgesvd(a, s, u, vt, ww, job, info)
 end subroutine
 !> Modern interface for [[f77_gesvd:f77_gesvd]].
 !> See also: [[mfi_gesvd]], [[f77_gesvd]].
-pure subroutine mfi_cgesvd(a, s, u, vt, ww, job, info)
+pure subroutine mfi_cgesvd(a, s, job, u, vt, ww, info)
     integer, parameter :: wp = REAL32
     complex(REAL32), intent(inout) :: a(:,:)
     real(REAL32), intent(out) :: s(:)
@@ -289,7 +289,7 @@ pure subroutine mfi_cgesvd(a, s, u, vt, ww, job, info)
 end subroutine
 !> Modern interface for [[f77_gesvd:f77_gesvd]].
 !> See also: [[mfi_gesvd]], [[f77_gesvd]].
-pure subroutine mfi_zgesvd(a, s, u, vt, ww, job, info)
+pure subroutine mfi_zgesvd(a, s, job, u, vt, ww, info)
     integer, parameter :: wp = REAL64
     complex(REAL64), intent(inout) :: a(:,:)
     real(REAL64), intent(out) :: s(:)

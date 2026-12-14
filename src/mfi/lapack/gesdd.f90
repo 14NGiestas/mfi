@@ -34,7 +34,7 @@ contains
 !> `A` is overwritten. `info` follows the LAPACK convention (negative:
 !> invalid argument, positive: SVD did not converge); MFI's own errors use
 !> `-1000` (allocation failure) and `-1001` (invalid wrapper argument).
-pure subroutine mfi_sgesdd(a, s, u, vt, jobz, info)
+pure subroutine mfi_sgesdd(a, s, jobz, u, vt, info)
     integer, parameter :: wp = REAL32
     real(REAL32), intent(inout) :: a(:,:)
     real(REAL32), intent(out) :: s(:)
@@ -162,7 +162,7 @@ end subroutine
 !> `A` is overwritten. `info` follows the LAPACK convention (negative:
 !> invalid argument, positive: SVD did not converge); MFI's own errors use
 !> `-1000` (allocation failure) and `-1001` (invalid wrapper argument).
-pure subroutine mfi_dgesdd(a, s, u, vt, jobz, info)
+pure subroutine mfi_dgesdd(a, s, jobz, u, vt, info)
     integer, parameter :: wp = REAL64
     real(REAL64), intent(inout) :: a(:,:)
     real(REAL64), intent(out) :: s(:)
@@ -290,7 +290,7 @@ end subroutine
 !> `A` is overwritten. `info` follows the LAPACK convention (negative:
 !> invalid argument, positive: SVD did not converge); MFI's own errors use
 !> `-1000` (allocation failure) and `-1001` (invalid wrapper argument).
-pure subroutine mfi_cgesdd(a, s, u, vt, jobz, info)
+pure subroutine mfi_cgesdd(a, s, jobz, u, vt, info)
     integer, parameter :: wp = REAL32
     complex(REAL32), intent(inout) :: a(:,:)
     real(REAL32), intent(out) :: s(:)
@@ -424,7 +424,7 @@ end subroutine
 !> `A` is overwritten. `info` follows the LAPACK convention (negative:
 !> invalid argument, positive: SVD did not converge); MFI's own errors use
 !> `-1000` (allocation failure) and `-1001` (invalid wrapper argument).
-pure subroutine mfi_zgesdd(a, s, u, vt, jobz, info)
+pure subroutine mfi_zgesdd(a, s, jobz, u, vt, info)
     integer, parameter :: wp = REAL64
     complex(REAL64), intent(inout) :: a(:,:)
     real(REAL64), intent(out) :: s(:)

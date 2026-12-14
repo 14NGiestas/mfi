@@ -21,7 +21,7 @@ contains
 !> See also: [[mfi_gelss]], [[f77_gelss]].
 !> Computes the minimum-norm solution to a linear least squares problem
 !> using the singular value decomposition.
-pure subroutine mfi_sgelss(a, b, s, rcond, rank, info)
+pure subroutine mfi_sgelss(a, b, rcond, s, rank, info)
     integer, parameter :: wp = REAL32
     real(REAL32), intent(inout) :: a(:,:)
     real(REAL32), intent(inout) :: b(:,:)
@@ -102,7 +102,7 @@ end subroutine
 !> See also: [[mfi_gelss]], [[f77_gelss]].
 !> Computes the minimum-norm solution to a linear least squares problem
 !> using the singular value decomposition.
-pure subroutine mfi_dgelss(a, b, s, rcond, rank, info)
+pure subroutine mfi_dgelss(a, b, rcond, s, rank, info)
     integer, parameter :: wp = REAL64
     real(REAL64), intent(inout) :: a(:,:)
     real(REAL64), intent(inout) :: b(:,:)
@@ -183,7 +183,7 @@ end subroutine
 !> See also: [[mfi_gelss]], [[f77_gelss]].
 !> Computes the minimum-norm solution to a linear least squares problem
 !> using the singular value decomposition.
-pure subroutine mfi_cgelss(a, b, s, rcond, rank, info)
+pure subroutine mfi_cgelss(a, b, rcond, s, rank, info)
     integer, parameter :: wp = REAL32
     complex(REAL32), intent(inout) :: a(:,:)
     complex(REAL32), intent(inout) :: b(:,:)
@@ -269,7 +269,7 @@ end subroutine
 !> See also: [[mfi_gelss]], [[f77_gelss]].
 !> Computes the minimum-norm solution to a linear least squares problem
 !> using the singular value decomposition.
-pure subroutine mfi_zgelss(a, b, s, rcond, rank, info)
+pure subroutine mfi_zgelss(a, b, rcond, s, rank, info)
     integer, parameter :: wp = REAL64
     complex(REAL64), intent(inout) :: a(:,:)
     complex(REAL64), intent(inout) :: b(:,:)

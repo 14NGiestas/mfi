@@ -212,7 +212,7 @@ subroutine test_sgesdd_gpu
     S_mfi = 0.0_wp
     U = 0.0_wp
     VT = 0.0_wp
-    call mfi_gesdd(A_in, S_mfi, U, VT, jobz='S', info=info_mfi)
+    call mfi_gesdd(A_in, S_mfi, jobz='S', u=U, vt=VT, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_gesdd (jobz='S')")
     ! Singular vectors are only unique up to signs, so check the reconstruction
@@ -225,7 +225,7 @@ subroutine test_sgesdd_gpu
         real(REAL32) :: U_bad(1,1)
         U_bad = 0.0_wp
         A_in = A
-        call mfi_sgesdd(A_in, S_mfi, U_bad, jobz='S', info=info_mfi)
+        call mfi_sgesdd(A_in, S_mfi, jobz='S', u=U_bad, info=info_mfi)
         call assert(info_mfi == -1001 .and. all(A_in == A), &
             "undersized u not rejected by mfi_sgesdd")
     end block
@@ -235,7 +235,7 @@ subroutine test_sgesdd_gpu
         real(REAL32) :: U_A(M,M), VT_A(N,N)
         A_in = A
         S_mfi = 0.0_wp
-        call mfi_gesdd(A_in, S_mfi, U_A, VT_A, jobz='A', info=info_mfi)
+        call mfi_gesdd(A_in, S_mfi, jobz='A', u=U_A, vt=VT_A, info=info_mfi)
         call assert(info_mfi == 0 .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
             "jobz='A' results differ for mfi_gesdd")
         call assert(all(abs(matmul(U_A(:,1:K) * spread(S_mfi, 1, M), VT_A(1:K,:)) - A) &
@@ -264,7 +264,7 @@ subroutine test_sgesdd_gpu
         AT_in = AT
         S2 = 0.0_wp
         U_O = 0.0_wp
-        call mfi_sgesdd(AT_in, S2, U_O, jobz='O', info=info_mfi)
+        call mfi_sgesdd(AT_in, S2, jobz='O', u=U_O, info=info_mfi)
         call assert(info_mfi == 0, "jobz='O' (M<N) failed for mfi_sgesdd")
         call assert(all(abs(matmul(U_O * spread(S2, 1, M2), AT_in(1:K2,:)) - AT) &
             < sqrt(epsilon(1.0_wp)) * maxval(abs(AT))), "SVD reconstruction failed for jobz='O' (M<N)")
@@ -291,7 +291,7 @@ subroutine test_sgesdd_gpu
             "short s not rejected by mfi_sgesdd")
         VT_bad = 0.0_wp
         A_in = A
-        call mfi_sgesdd(A_in, S_mfi, U, VT_bad, jobz='S', info=info_mfi)
+        call mfi_sgesdd(A_in, S_mfi, jobz='S', u=U, vt=VT_bad, info=info_mfi)
         call assert(info_mfi == -1001 .and. all(A_in == A), &
             "undersized vt not rejected by mfi_sgesdd")
     end block
@@ -348,7 +348,7 @@ subroutine test_dgesdd_gpu
     S_mfi = 0.0_wp
     U = 0.0_wp
     VT = 0.0_wp
-    call mfi_gesdd(A_in, S_mfi, U, VT, jobz='S', info=info_mfi)
+    call mfi_gesdd(A_in, S_mfi, jobz='S', u=U, vt=VT, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_gesdd (jobz='S')")
     ! Singular vectors are only unique up to signs, so check the reconstruction
@@ -361,7 +361,7 @@ subroutine test_dgesdd_gpu
         real(REAL64) :: U_bad(1,1)
         U_bad = 0.0_wp
         A_in = A
-        call mfi_dgesdd(A_in, S_mfi, U_bad, jobz='S', info=info_mfi)
+        call mfi_dgesdd(A_in, S_mfi, jobz='S', u=U_bad, info=info_mfi)
         call assert(info_mfi == -1001 .and. all(A_in == A), &
             "undersized u not rejected by mfi_dgesdd")
     end block
@@ -371,7 +371,7 @@ subroutine test_dgesdd_gpu
         real(REAL64) :: U_A(M,M), VT_A(N,N)
         A_in = A
         S_mfi = 0.0_wp
-        call mfi_gesdd(A_in, S_mfi, U_A, VT_A, jobz='A', info=info_mfi)
+        call mfi_gesdd(A_in, S_mfi, jobz='A', u=U_A, vt=VT_A, info=info_mfi)
         call assert(info_mfi == 0 .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
             "jobz='A' results differ for mfi_gesdd")
         call assert(all(abs(matmul(U_A(:,1:K) * spread(S_mfi, 1, M), VT_A(1:K,:)) - A) &
@@ -400,7 +400,7 @@ subroutine test_dgesdd_gpu
         AT_in = AT
         S2 = 0.0_wp
         U_O = 0.0_wp
-        call mfi_dgesdd(AT_in, S2, U_O, jobz='O', info=info_mfi)
+        call mfi_dgesdd(AT_in, S2, jobz='O', u=U_O, info=info_mfi)
         call assert(info_mfi == 0, "jobz='O' (M<N) failed for mfi_dgesdd")
         call assert(all(abs(matmul(U_O * spread(S2, 1, M2), AT_in(1:K2,:)) - AT) &
             < sqrt(epsilon(1.0_wp)) * maxval(abs(AT))), "SVD reconstruction failed for jobz='O' (M<N)")
@@ -427,7 +427,7 @@ subroutine test_dgesdd_gpu
             "short s not rejected by mfi_dgesdd")
         VT_bad = 0.0_wp
         A_in = A
-        call mfi_dgesdd(A_in, S_mfi, U, VT_bad, jobz='S', info=info_mfi)
+        call mfi_dgesdd(A_in, S_mfi, jobz='S', u=U, vt=VT_bad, info=info_mfi)
         call assert(info_mfi == -1001 .and. all(A_in == A), &
             "undersized vt not rejected by mfi_dgesdd")
     end block
@@ -486,7 +486,7 @@ subroutine test_cgesdd_gpu
     S_mfi = 0.0_wp
     U = 0.0_wp
     VT = 0.0_wp
-    call mfi_gesdd(A_in, S_mfi, U, VT, jobz='S', info=info_mfi)
+    call mfi_gesdd(A_in, S_mfi, jobz='S', u=U, vt=VT, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_gesdd (jobz='S')")
     ! Singular vectors are only unique up to signs, so check the reconstruction
@@ -499,7 +499,7 @@ subroutine test_cgesdd_gpu
         complex(REAL32) :: U_bad(1,1)
         U_bad = 0.0_wp
         A_in = A
-        call mfi_cgesdd(A_in, S_mfi, U_bad, jobz='S', info=info_mfi)
+        call mfi_cgesdd(A_in, S_mfi, jobz='S', u=U_bad, info=info_mfi)
         call assert(info_mfi == -1001 .and. all(A_in == A), &
             "undersized u not rejected by mfi_cgesdd")
     end block
@@ -509,7 +509,7 @@ subroutine test_cgesdd_gpu
         complex(REAL32) :: U_A(M,M), VT_A(N,N)
         A_in = A
         S_mfi = 0.0_wp
-        call mfi_gesdd(A_in, S_mfi, U_A, VT_A, jobz='A', info=info_mfi)
+        call mfi_gesdd(A_in, S_mfi, jobz='A', u=U_A, vt=VT_A, info=info_mfi)
         call assert(info_mfi == 0 .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
             "jobz='A' results differ for mfi_gesdd")
         call assert(all(abs(matmul(U_A(:,1:K) * spread(S_mfi, 1, M), VT_A(1:K,:)) - A) &
@@ -538,7 +538,7 @@ subroutine test_cgesdd_gpu
         AT_in = AT
         S2 = 0.0_wp
         U_O = 0.0_wp
-        call mfi_cgesdd(AT_in, S2, U_O, jobz='O', info=info_mfi)
+        call mfi_cgesdd(AT_in, S2, jobz='O', u=U_O, info=info_mfi)
         call assert(info_mfi == 0, "jobz='O' (M<N) failed for mfi_cgesdd")
         call assert(all(abs(matmul(U_O * spread(S2, 1, M2), AT_in(1:K2,:)) - AT) &
             < sqrt(epsilon(1.0_wp)) * maxval(abs(AT))), "SVD reconstruction failed for jobz='O' (M<N)")
@@ -565,7 +565,7 @@ subroutine test_cgesdd_gpu
             "short s not rejected by mfi_cgesdd")
         VT_bad = 0.0_wp
         A_in = A
-        call mfi_cgesdd(A_in, S_mfi, U, VT_bad, jobz='S', info=info_mfi)
+        call mfi_cgesdd(A_in, S_mfi, jobz='S', u=U, vt=VT_bad, info=info_mfi)
         call assert(info_mfi == -1001 .and. all(A_in == A), &
             "undersized vt not rejected by mfi_cgesdd")
     end block
@@ -625,7 +625,7 @@ subroutine test_zgesdd_gpu
     S_mfi = 0.0_wp
     U = 0.0_wp
     VT = 0.0_wp
-    call mfi_gesdd(A_in, S_mfi, U, VT, jobz='S', info=info_mfi)
+    call mfi_gesdd(A_in, S_mfi, jobz='S', u=U, vt=VT, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_gesdd (jobz='S')")
     ! Singular vectors are only unique up to signs, so check the reconstruction
@@ -638,7 +638,7 @@ subroutine test_zgesdd_gpu
         complex(REAL64) :: U_bad(1,1)
         U_bad = 0.0_wp
         A_in = A
-        call mfi_zgesdd(A_in, S_mfi, U_bad, jobz='S', info=info_mfi)
+        call mfi_zgesdd(A_in, S_mfi, jobz='S', u=U_bad, info=info_mfi)
         call assert(info_mfi == -1001 .and. all(A_in == A), &
             "undersized u not rejected by mfi_zgesdd")
     end block
@@ -648,7 +648,7 @@ subroutine test_zgesdd_gpu
         complex(REAL64) :: U_A(M,M), VT_A(N,N)
         A_in = A
         S_mfi = 0.0_wp
-        call mfi_gesdd(A_in, S_mfi, U_A, VT_A, jobz='A', info=info_mfi)
+        call mfi_gesdd(A_in, S_mfi, jobz='A', u=U_A, vt=VT_A, info=info_mfi)
         call assert(info_mfi == 0 .and. all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
             "jobz='A' results differ for mfi_gesdd")
         call assert(all(abs(matmul(U_A(:,1:K) * spread(S_mfi, 1, M), VT_A(1:K,:)) - A) &
@@ -677,7 +677,7 @@ subroutine test_zgesdd_gpu
         AT_in = AT
         S2 = 0.0_wp
         U_O = 0.0_wp
-        call mfi_zgesdd(AT_in, S2, U_O, jobz='O', info=info_mfi)
+        call mfi_zgesdd(AT_in, S2, jobz='O', u=U_O, info=info_mfi)
         call assert(info_mfi == 0, "jobz='O' (M<N) failed for mfi_zgesdd")
         call assert(all(abs(matmul(U_O * spread(S2, 1, M2), AT_in(1:K2,:)) - AT) &
             < sqrt(epsilon(1.0_wp)) * maxval(abs(AT))), "SVD reconstruction failed for jobz='O' (M<N)")
@@ -704,7 +704,7 @@ subroutine test_zgesdd_gpu
             "short s not rejected by mfi_zgesdd")
         VT_bad = 0.0_wp
         A_in = A
-        call mfi_zgesdd(A_in, S_mfi, U, VT_bad, jobz='S', info=info_mfi)
+        call mfi_zgesdd(A_in, S_mfi, jobz='S', u=U, vt=VT_bad, info=info_mfi)
         call assert(info_mfi == -1001 .and. all(A_in == A), &
             "undersized vt not rejected by mfi_zgesdd")
     end block

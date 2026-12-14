@@ -19,7 +19,7 @@ contains
 !> See also: [[mfi_stev]], [[f77_stev]].
 !> Computes all eigenvalues and, optionally, eigenvectors of a real
 !> symmetric tridiagonal matrix.
-pure subroutine mfi_sstev(d, e, z, jobz, info)
+pure subroutine mfi_sstev(d, e, jobz, z, info)
     real(REAL32), intent(inout) :: d(:)
     real(REAL32), intent(inout) :: e(:)
     real(REAL32), intent(out), optional :: z(:,:)
@@ -80,7 +80,7 @@ end subroutine
 !> See also: [[mfi_stev]], [[f77_stev]].
 !> Computes all eigenvalues and, optionally, eigenvectors of a real
 !> symmetric tridiagonal matrix.
-pure subroutine mfi_dstev(d, e, z, jobz, info)
+pure subroutine mfi_dstev(d, e, jobz, z, info)
     real(REAL64), intent(inout) :: d(:)
     real(REAL64), intent(inout) :: e(:)
     real(REAL64), intent(out), optional :: z(:,:)

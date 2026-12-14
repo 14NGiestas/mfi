@@ -130,7 +130,7 @@ subroutine test_sstev
     E_in = E
     W_mfi = 0.0_wp
     Z = 0.0_wp
-    call mfi_stev(D_in, E_in, Z, jobz='V', info=info_mfi)
+    call mfi_stev(D_in, E_in, jobz='V', z=Z, info=info_mfi)
     W_mfi = D_in
     call assert(info_mfi == info_rf .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_stev")
@@ -145,7 +145,7 @@ subroutine test_sstev
     block
         real(REAL32) :: D_empty(0), E_empty(0), W_empty(0), Z_empty(0,0)
         integer :: info_empty
-        call mfi_sstev(D_empty, E_empty, Z_empty, jobz='V', info=info_empty)
+        call mfi_sstev(D_empty, E_empty, jobz='V', z=Z_empty, info=info_empty)
         call assert(info_empty == 0, "n=0 should succeed for mfi_sstev")
     end block
 
@@ -156,7 +156,7 @@ subroutine test_sstev
     call assert(info_mfi == -1001, "jobz='V' without z not rejected by mfi_sstev")
 
     Z_short = 0.0_wp
-    call mfi_sstev(D_in, E_in, Z_short, jobz='V', info=info_mfi)
+    call mfi_sstev(D_in, E_in, jobz='V', z=Z_short, info=info_mfi)
     call assert(info_mfi == -1001, "short z not rejected by mfi_sstev")
 
     D_in = D
@@ -204,7 +204,7 @@ subroutine test_dstev
     E_in = E
     W_mfi = 0.0_wp
     Z = 0.0_wp
-    call mfi_stev(D_in, E_in, Z, jobz='V', info=info_mfi)
+    call mfi_stev(D_in, E_in, jobz='V', z=Z, info=info_mfi)
     W_mfi = D_in
     call assert(info_mfi == info_rf .and. all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))), &
                 "different results for mfi_stev")
@@ -219,7 +219,7 @@ subroutine test_dstev
     block
         real(REAL64) :: D_empty(0), E_empty(0), W_empty(0), Z_empty(0,0)
         integer :: info_empty
-        call mfi_dstev(D_empty, E_empty, Z_empty, jobz='V', info=info_empty)
+        call mfi_dstev(D_empty, E_empty, jobz='V', z=Z_empty, info=info_empty)
         call assert(info_empty == 0, "n=0 should succeed for mfi_dstev")
     end block
 
@@ -230,7 +230,7 @@ subroutine test_dstev
     call assert(info_mfi == -1001, "jobz='V' without z not rejected by mfi_dstev")
 
     Z_short = 0.0_wp
-    call mfi_dstev(D_in, E_in, Z_short, jobz='V', info=info_mfi)
+    call mfi_dstev(D_in, E_in, jobz='V', z=Z_short, info=info_mfi)
     call assert(info_mfi == -1001, "short z not rejected by mfi_dstev")
 
     D_in = D

@@ -32,7 +32,7 @@ contains
 !> `info` follows the LAPACK convention (`> 0`: U(i,i) is exactly zero);
 !> MFI's own errors are `-1000` (allocation failure) and `-1001` (invalid
 !> sizes or `ipiv` too short).
-pure subroutine mfi_sgbtrf(ab, ipiv, m, kl, ku, info)
+pure subroutine mfi_sgbtrf(ab, m, kl, ku, ipiv, info)
     real(REAL32), intent(inout) :: ab(:,:)
     integer, intent(out), optional, target :: ipiv(:)
     integer, intent(in), optional :: m
@@ -109,7 +109,7 @@ end subroutine
 !> `info` follows the LAPACK convention (`> 0`: U(i,i) is exactly zero);
 !> MFI's own errors are `-1000` (allocation failure) and `-1001` (invalid
 !> sizes or `ipiv` too short).
-pure subroutine mfi_dgbtrf(ab, ipiv, m, kl, ku, info)
+pure subroutine mfi_dgbtrf(ab, m, kl, ku, ipiv, info)
     real(REAL64), intent(inout) :: ab(:,:)
     integer, intent(out), optional, target :: ipiv(:)
     integer, intent(in), optional :: m
@@ -186,7 +186,7 @@ end subroutine
 !> `info` follows the LAPACK convention (`> 0`: U(i,i) is exactly zero);
 !> MFI's own errors are `-1000` (allocation failure) and `-1001` (invalid
 !> sizes or `ipiv` too short).
-pure subroutine mfi_cgbtrf(ab, ipiv, m, kl, ku, info)
+pure subroutine mfi_cgbtrf(ab, m, kl, ku, ipiv, info)
     complex(REAL32), intent(inout) :: ab(:,:)
     integer, intent(out), optional, target :: ipiv(:)
     integer, intent(in), optional :: m
@@ -263,7 +263,7 @@ end subroutine
 !> `info` follows the LAPACK convention (`> 0`: U(i,i) is exactly zero);
 !> MFI's own errors are `-1000` (allocation failure) and `-1001` (invalid
 !> sizes or `ipiv` too short).
-pure subroutine mfi_zgbtrf(ab, ipiv, m, kl, ku, info)
+pure subroutine mfi_zgbtrf(ab, m, kl, ku, ipiv, info)
     complex(REAL64), intent(inout) :: ab(:,:)
     integer, intent(out), optional, target :: ipiv(:)
     integer, intent(in), optional :: m

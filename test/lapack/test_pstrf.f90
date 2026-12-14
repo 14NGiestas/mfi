@@ -207,7 +207,7 @@ subroutine test_spstrf
     A_in = A
     piv_mfi = 0
     rank_mfi = 0
-    call mfi_pstrf(A_in, piv_mfi, rank=rank_mfi, tol=tol, uplo='U', info=info_mfi)
+    call mfi_pstrf(A_in, uplo='U', tol=tol, piv=piv_mfi, rank=rank_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(piv_mfi == piv_rf) .and. rank_mfi == rank_ref, &
                 "different results for mfi_pstrf")
@@ -262,7 +262,7 @@ subroutine test_spstrf
         integer :: piv_bad(1)
         piv_bad = 0
         A_in = A
-        call mfi_spstrf(A_in, piv_bad, info=info_mfi)
+        call mfi_spstrf(A_in, piv=piv_bad, info=info_mfi)
         call assert(info_mfi == -1001 .and. all(A_in == A), &
             "undersized piv not rejected by mfi_spstrf")
     end block
@@ -311,7 +311,7 @@ subroutine test_dpstrf
     A_in = A
     piv_mfi = 0
     rank_mfi = 0
-    call mfi_pstrf(A_in, piv_mfi, rank=rank_mfi, tol=tol, uplo='U', info=info_mfi)
+    call mfi_pstrf(A_in, uplo='U', tol=tol, piv=piv_mfi, rank=rank_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(piv_mfi == piv_rf) .and. rank_mfi == rank_ref, &
                 "different results for mfi_pstrf")
@@ -366,7 +366,7 @@ subroutine test_dpstrf
         integer :: piv_bad(1)
         piv_bad = 0
         A_in = A
-        call mfi_dpstrf(A_in, piv_bad, info=info_mfi)
+        call mfi_dpstrf(A_in, piv=piv_bad, info=info_mfi)
         call assert(info_mfi == -1001 .and. all(A_in == A), &
             "undersized piv not rejected by mfi_dpstrf")
     end block
@@ -415,7 +415,7 @@ subroutine test_cpstrf
     A_in = A
     piv_mfi = 0
     rank_mfi = 0
-    call mfi_pstrf(A_in, piv_mfi, rank=rank_mfi, tol=tol, uplo='U', info=info_mfi)
+    call mfi_pstrf(A_in, uplo='U', tol=tol, piv=piv_mfi, rank=rank_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(piv_mfi == piv_rf) .and. rank_mfi == rank_ref, &
                 "different results for mfi_pstrf")
@@ -470,7 +470,7 @@ subroutine test_cpstrf
         integer :: piv_bad(1)
         piv_bad = 0
         A_in = A
-        call mfi_cpstrf(A_in, piv_bad, info=info_mfi)
+        call mfi_cpstrf(A_in, piv=piv_bad, info=info_mfi)
         call assert(info_mfi == -1001 .and. all(A_in == A), &
             "undersized piv not rejected by mfi_cpstrf")
     end block
@@ -519,7 +519,7 @@ subroutine test_zpstrf
     A_in = A
     piv_mfi = 0
     rank_mfi = 0
-    call mfi_pstrf(A_in, piv_mfi, rank=rank_mfi, tol=tol, uplo='U', info=info_mfi)
+    call mfi_pstrf(A_in, uplo='U', tol=tol, piv=piv_mfi, rank=rank_mfi, info=info_mfi)
     call assert(info_mfi == info_rf .and. all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))) .and. &
                 all(piv_mfi == piv_rf) .and. rank_mfi == rank_ref, &
                 "different results for mfi_pstrf")
@@ -574,7 +574,7 @@ subroutine test_zpstrf
         integer :: piv_bad(1)
         piv_bad = 0
         A_in = A
-        call mfi_zpstrf(A_in, piv_bad, info=info_mfi)
+        call mfi_zpstrf(A_in, piv=piv_bad, info=info_mfi)
         call assert(info_mfi == -1001 .and. all(A_in == A), &
             "undersized piv not rejected by mfi_zpstrf")
     end block

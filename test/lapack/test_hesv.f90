@@ -132,7 +132,7 @@ subroutine test_chesv
     A_in = A
     B_in = B
     ipiv = 0
-    call mfi_chesv(A_in, B_in, ipiv, info=info_mfi)
+    call mfi_chesv(A_in, B_in, ipiv=ipiv, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. all(ipiv == ipiv_in), &
         "different results for mfi_chesv")
@@ -141,7 +141,7 @@ subroutine test_chesv
     A_in = A
     B_in = B
     ipiv = 0
-    call mfi_hesv(A_in, B_in, ipiv, uplo='U', info=info_mfi)
+    call mfi_hesv(A_in, B_in, uplo='U', ipiv=ipiv, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. all(ipiv == ipiv_in), &
         "different results for mfi_hesv")
@@ -196,7 +196,7 @@ subroutine test_zhesv
     A_in = A
     B_in = B
     ipiv = 0
-    call mfi_zhesv(A_in, B_in, ipiv, info=info_mfi)
+    call mfi_zhesv(A_in, B_in, ipiv=ipiv, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. all(ipiv == ipiv_in), &
         "different results for mfi_zhesv")
@@ -205,7 +205,7 @@ subroutine test_zhesv
     A_in = A
     B_in = B
     ipiv = 0
-    call mfi_hesv(A_in, B_in, ipiv, uplo='U', info=info_mfi)
+    call mfi_hesv(A_in, B_in, uplo='U', ipiv=ipiv, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. all(ipiv == ipiv_in), &
         "different results for mfi_hesv")
