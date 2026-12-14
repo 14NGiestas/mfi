@@ -8,8 +8,8 @@
 !> `jobz` (`'N'` default) and `uplo` (`'U'` default) are optional. WORK,
 !> IWORK (and RWORK for complex) are sized from LAPACK's query.
 !>
-!> `info` follows the LAPACK convention; MFI's own error is `-1000`
-!> (allocation failure).
+!> `info` follows the LAPACK convention; MFI's own errors are `-1000`
+!> (allocation failure) and `-1001` (short `w`/`a`/`b`).
 pure subroutine ${MFI_NAME}$(a, b, w, itype, jobz, uplo, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, inout, a(:,:), b(:,:))
@@ -40,6 +40,10 @@ pure subroutine ${MFI_NAME}$(a, b, w, itype, jobz, uplo, info)
     lda = max(1,size(a,1))
     ldb = max(1,size(b,1))
     n = size(a,2)
+    if (size(w) < n .or. size(a,1) < n .or. size(b,1) < n .or. size(b,2) < n) then
+        local_info = -1001
+        goto 404
+    end if
     allocation_status = 0
     lwork = -1
     liwork = -1

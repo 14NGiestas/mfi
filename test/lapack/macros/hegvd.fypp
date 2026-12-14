@@ -8,7 +8,7 @@ subroutine test_${f77 + suffix}$
     integer, parameter :: wp = ${kind(wp)}$
     integer, parameter :: N = 3
     ${type(wp)}$ :: A(N,N), B(N,N), A_rf(N,N), B_rf(N,N), A_mfi(N,N), B_mfi(N,N)
-    ${real(wp)}$ :: W(N), W_rf(N), W_mfi(N)
+    ${real(wp)}$ :: W_rf(N), W_mfi(N)
     ${type(wp)}$ :: work(64*N)
 #:if wp in ['c','z']
     ${real(wp)}$ :: rwork(64*N)
@@ -71,14 +71,10 @@ subroutine test_${f77 + suffix}$
 
     ! Generalized eigen-residual: A Z = B Z diag(W), using the vectors
     block
-        ${type(wp)}$ :: Az(N,N), Bz(N,N), Z_rf(N,N)
+        ${type(wp)}$ :: Az(N,N), Bz(N,N)
         ${real(wp)}$ :: Wv(N)
         integer :: info_z, info_z_rf, j
         real(wp) :: dmax
-        Z_rf = 0.0_wp
-        do j = 1, N
-            Z_rf(j,j) = 1.0_wp
-        end do
         A_rf = A
         B_rf = B
 #:if wp in ['c','z']
@@ -89,10 +85,6 @@ subroutine test_${f77 + suffix}$
         call assert(info_z_rf == 0, "f77 ${f77}$ failed (jobz='V')")
         A_mfi = A
         B_mfi = B
-        Z_rf = 0.0_wp
-        do j = 1, N
-            Z_rf(j,j) = 1.0_wp
-        end do
         call mfi_${f77}$(A_mfi, B_mfi, Wv, jobz='V', info=info_z)
         call assert(info_z == 0, "mfi_${f77}$ failed (jobz='V')")
         Az = matmul(A, A_mfi)
@@ -104,6 +96,14 @@ subroutine test_${f77 + suffix}$
         call assert(dmax < 10.0_wp*sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(A))), &
             "generalized eigen-residual too large for mfi_${f77}$")
     end block
+
+    ! Generic interface resolves too
+    A_mfi = A
+    B_mfi = B
+    call ${mfi}$(A_mfi, B_mfi, W_mfi, info=info_mfi)
+    call assert(info_mfi == 0 .and. &
+                all(abs(W_mfi - W_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(W_rf)))), &
+                "generic entry differs for ${mfi}$")
 
 #:if suffix
     call mfi_force_cpu()

@@ -1,7 +1,7 @@
 #:def hegvd(NAME,pfxs)
 #:set wp=pfxs[0]
 !> ${NAME.upper()}$ computes all eigenvalues and, optionally, eigenvectors of
-!> a generalized Hermitian eigenproblem using divide and conquer.
+!> a generalized symmetric/Hermitian eigenproblem using divide and conquer.
 #:if wp in ['c','z']
 pure subroutine ${NAME}$(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, rwork, lrwork, iwork, liwork, info)
 #:else
