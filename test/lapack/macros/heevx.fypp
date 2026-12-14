@@ -99,6 +99,14 @@ subroutine test_${f77 + suffix}$
     Z = 0.0_wp
     call ${mfi}$ (A_in, W, uplo=uplo, z=Z, info=info_mfi)
 
+    ! The reordered optional outputs can be passed by keyword
+    A_in = A
+    W = 0.0_wp
+    Z = 0.0_wp
+    ifail = 0
+    call mfi_${f77}$(A_in, W, uplo=uplo, abstol=abstol, z=Z, m=m, ifail=ifail, info=info_mfi)
+    call assert(info_mfi == 0, "keyword outputs differ for mfi_${f77}$")
+
     ! Compare eigenvalues against the f77 reference
     @:assert_close_1d(W, W_rf, 'eigenvalues', ${wp}$)
 
