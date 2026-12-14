@@ -289,6 +289,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | mfi_larfg | s, d, c, z | Generate Householder reflector |
 | mfi_larf | s, d, c, z | Apply Householder reflector |
 | mfi_lacpy | s, d, c, z | Copy a matrix |
+| mfi_laset | s, d, c, z | Initialize a matrix |
+| mfi_lascl | s, d, c, z | Scale a matrix safely |
 | mfi_tfttp | s, d, c, z | RFP to packed conversion |
 | mfi_tpttf | s, d, c, z | Packed to RFP conversion |
 | mfi_tfttr | s, d, c, z | RFP to full conversion |

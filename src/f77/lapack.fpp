@@ -6,6 +6,8 @@
 #:include "src/f77/lapack/larfg.fypp"
 #:include "src/f77/lapack/larf.fypp"
 #:include "src/f77/lapack/lacpy.fypp"
+#:include "src/f77/lapack/laset.fypp"
+#:include "src/f77/lapack/lascl.fypp"
 #:include "src/f77/lapack/geqp3.fypp"
 #:include "src/f77/lapack/geqr2_gerq2.fypp"
 #:include "src/f77/lapack/geqrf_gerqf.fypp"
@@ -191,6 +193,8 @@
     ('?larfg',  DEFAULT_TYPES, larfg),             &
     ('?larf',  DEFAULT_TYPES, larf),               &
     ('?lacpy',  DEFAULT_TYPES, lacpy),             &
+    ('?laset',  DEFAULT_TYPES, laset),             &
+    ('?lascl',  DEFAULT_TYPES, lascl),             &
     ('?trtrs',  DEFAULT_TYPES, trtrs),             &
     ('?trcon',  DEFAULT_TYPES, trcon),             &
     ('?trtri',  DEFAULT_TYPES, trtri),             &

@@ -1,0 +1,13 @@
+#:def laset(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ initializes a matrix (or its upper/lower triangle) to
+!> constants.
+pure subroutine ${NAME}$(uplo, m, n, alpha, beta, a, lda)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo)
+@:args(${type(wp)}$, in, alpha, beta)
+@:args(${type(wp)}$, inout, a(lda,*))
+@:args(integer, in, m, n, lda)
+end subroutine
+#:enddef
