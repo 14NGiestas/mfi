@@ -281,6 +281,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_gbcon.html">mfi_gbcon</a>, <a href="../interface/f77_gbcon.html#proc-sgbcon">sgbcon</a>, <a href="../interface/f77_gbcon.html#proc-dgbcon">dgbcon</a>, <a href="../interface/f77_gbcon.html#proc-cgbcon">cgbcon</a>, <a href="../interface/f77_gbcon.html#proc-zgbcon">zgbcon</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_gbequ.html'>f77_gbequ</a></td>
+                 <td><a href='../module/f77_lapack_gbequ.html'>f77_lapack_gbequ</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GBEQU.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_gbequ.html">mfi_gbequ</a>, <a href="../interface/f77_gbequ.html#proc-sgbequ">sgbequ</a>, <a href="../interface/f77_gbequ.html#proc-dgbequ">dgbequ</a>, <a href="../interface/f77_gbequ.html#proc-cgbequ">cgbequ</a>, <a href="../interface/f77_gbequ.html#proc-zgbequ">zgbequ</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_gbmv.html'>f77_gbmv</a></td>
                  <td><a href='../module/f77_blas_gbmv.html'>f77_blas_gbmv</a></td>
                  <td>Interface</td>
@@ -1883,6 +1891,16 @@ from the LU factors (<code>ab</code> and <code>ipiv</code> as produced by <a hre
 <code>anorm</code> is the 1-norm (or infinity-norm) of the original matrix.</p><a href="../proc/mfi_cgbcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cgbequ.html'>mfi_cgbequ</a></td>
+                 <td><a href='../module/mfi_lapack_gbequ.html'>mfi_lapack_gbequ</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gbequ.html">f77_gbequ</a>.
+See also: <a href="../interface/mfi_gbequ.html">mfi_gbequ</a>, <a href="../interface/f77_gbequ.html">f77_gbequ</a>.
+Computes row (<code>r</code>, length <code>m</code>) and column (<code>c</code>, length <code>n</code>) scaling
+factors to equilibrate a general band matrix stored with at least
+<code>kl+ku+1</code> rows (<code>A(i,j)</code> at <code>ab(ku+1+i-j, j)</code>).</p><a href="../proc/mfi_cgbequ.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cgbmv.html'>mfi_cgbmv</a></td>
                  <td><a href='../module/mfi_blas_gbmv.html'>mfi_blas_gbmv</a></td>
                  <td>Subroutine</td>
@@ -3279,6 +3297,16 @@ from the LU factors (<code>ab</code> and <code>ipiv</code> as produced by <a hre
 <code>anorm</code> is the 1-norm (or infinity-norm) of the original matrix.</p><a href="../proc/mfi_dgbcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dgbequ.html'>mfi_dgbequ</a></td>
+                 <td><a href='../module/mfi_lapack_gbequ.html'>mfi_lapack_gbequ</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gbequ.html">f77_gbequ</a>.
+See also: <a href="../interface/mfi_gbequ.html">mfi_gbequ</a>, <a href="../interface/f77_gbequ.html">f77_gbequ</a>.
+Computes row (<code>r</code>, length <code>m</code>) and column (<code>c</code>, length <code>n</code>) scaling
+factors to equilibrate a general band matrix stored with at least
+<code>kl+ku+1</code> rows (<code>A(i,j)</code> at <code>ab(ku+1+i-j, j)</code>).</p><a href="../proc/mfi_dgbequ.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dgbmv.html'>mfi_dgbmv</a></td>
                  <td><a href='../module/mfi_blas_gbmv.html'>mfi_blas_gbmv</a></td>
                  <td>Subroutine</td>
@@ -4619,6 +4647,15 @@ See also:
 <a href="../interface/f77_gbcon.html#proc-sgbcon">sgbcon</a>, <a href="../interface/f77_gbcon.html#proc-dgbcon">dgbcon</a>, <a href="../interface/f77_gbcon.html#proc-cgbcon">cgbcon</a>, <a href="../interface/f77_gbcon.html#proc-zgbcon">zgbcon</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_gbequ.html'>mfi_gbequ</a></td>
+                 <td><a href='../module/mfi_lapack_gbequ.html'>mfi_lapack_gbequ</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GBEQU.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_gbequ.html#proc-sgbequ">sgbequ</a>, <a href="../interface/f77_gbequ.html#proc-dgbequ">dgbequ</a>, <a href="../interface/f77_gbequ.html#proc-cgbequ">cgbequ</a>, <a href="../interface/f77_gbequ.html#proc-zgbequ">zgbequ</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_gbmv.html'>mfi_gbmv</a></td>
                  <td><a href='../module/mfi_blas_gbmv.html'>mfi_blas_gbmv</a></td>
                  <td>Interface</td>
@@ -5814,6 +5851,16 @@ See also: <a href="../interface/mfi_gbcon.html">mfi_gbcon</a>, <a href="../inter
 Estimates the reciprocal condition number of a general band matrix
 from the LU factors (<code>ab</code> and <code>ipiv</code> as produced by <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>).
 <code>anorm</code> is the 1-norm (or infinity-norm) of the original matrix.</p><a href="../proc/mfi_sgbcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sgbequ.html'>mfi_sgbequ</a></td>
+                 <td><a href='../module/mfi_lapack_gbequ.html'>mfi_lapack_gbequ</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gbequ.html">f77_gbequ</a>.
+See also: <a href="../interface/mfi_gbequ.html">mfi_gbequ</a>, <a href="../interface/f77_gbequ.html">f77_gbequ</a>.
+Computes row (<code>r</code>, length <code>m</code>) and column (<code>c</code>, length <code>n</code>) scaling
+factors to equilibrate a general band matrix stored with at least
+<code>kl+ku+1</code> rows (<code>A(i,j)</code> at <code>ab(ku+1+i-j, j)</code>).</p><a href="../proc/mfi_sgbequ.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sgbmv.html'>mfi_sgbmv</a></td>
@@ -7687,6 +7734,16 @@ See also: <a href="../interface/mfi_gbcon.html">mfi_gbcon</a>, <a href="../inter
 Estimates the reciprocal condition number of a general band matrix
 from the LU factors (<code>ab</code> and <code>ipiv</code> as produced by <a href="../interface/mfi_gbtrf.html">mfi_gbtrf</a>).
 <code>anorm</code> is the 1-norm (or infinity-norm) of the original matrix.</p><a href="../proc/mfi_zgbcon.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zgbequ.html'>mfi_zgbequ</a></td>
+                 <td><a href='../module/mfi_lapack_gbequ.html'>mfi_lapack_gbequ</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gbequ.html">f77_gbequ</a>.
+See also: <a href="../interface/mfi_gbequ.html">mfi_gbequ</a>, <a href="../interface/f77_gbequ.html">f77_gbequ</a>.
+Computes row (<code>r</code>, length <code>m</code>) and column (<code>c</code>, length <code>n</code>) scaling
+factors to equilibrate a general band matrix stored with at least
+<code>kl+ku+1</code> rows (<code>A(i,j)</code> at <code>ab(ku+1+i-j, j)</code>).</p><a href="../proc/mfi_zgbequ.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zgbmv.html'>mfi_zgbmv</a></td>
