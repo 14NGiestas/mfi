@@ -1,0 +1,90 @@
+#:def hegvd(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes all eigenvalues and, optionally, eigenvectors of a generalized
+!> symmetric/Hermitian definite eigenproblem \( A x = \lambda B x \)
+!> (`itype` 1, the default; 2 and 3 as for [[mfi_hegv]]) using divide and
+!> conquer.
+!>
+!> `jobz` (`'N'` default) and `uplo` (`'U'` default) are optional. WORK,
+!> IWORK (and RWORK for complex) are sized from LAPACK's query.
+!>
+!> `info` follows the LAPACK convention; MFI's own error is `-1000`
+!> (allocation failure).
+pure subroutine ${MFI_NAME}$(a, b, w, itype, jobz, uplo, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(:,:), b(:,:))
+@:args(${real(wp)}$, out, w(:))
+@:optional(integer,   in, itype)
+@:optional(character, in, jobz, uplo)
+@:optional(integer, out, info)
+    ${type(wp)}$,      pointer :: work(:)
+#:if wp in ['c','z']
+    ${real(wp)}$, pointer :: rwork(:)
+#:endif
+    integer,       pointer :: iwork(:)
+    ${type(wp)}$ :: s_work(1)
+#:if wp in ['c','z']
+    ${real(wp)}$ :: s_rwork(1)
+#:endif
+    integer       :: s_iwork(1)
+    integer :: n, lda, ldb, lwork, liwork, allocation_status, deallocation_status
+#:if wp in ['c','z']
+    integer :: lrwork
+#:endif
+    work => null()
+#:if wp in ['c','z']
+    rwork => null()
+#:endif
+    iwork => null()
+@:defaults(itype=1, jobz='N', uplo='U')
+    lda = max(1,size(a,1))
+    ldb = max(1,size(b,1))
+    n = size(a,2)
+    allocation_status = 0
+    lwork = -1
+    liwork = -1
+#:if wp in ['c','z']
+    lrwork = -1
+    call ${F77_NAME}$(local_itype, local_jobz, local_uplo, n, a, lda, b, ldb, w, &
+                      s_work, lwork, s_rwork, lrwork, s_iwork, liwork, local_info)
+#:else
+    call ${F77_NAME}$(local_itype, local_jobz, local_uplo, n, a, lda, b, ldb, w, &
+                      s_work, lwork, s_iwork, liwork, local_info)
+#:endif
+    if (local_info /= 0) goto 404
+    lwork = max(1, int(real(s_work(1), wp)))
+    liwork = max(1, s_iwork(1))
+#:if wp in ['c','z']
+    lrwork = max(1, int(real(s_rwork(1), wp)))
+#:endif
+    allocate(work(lwork), iwork(liwork), stat=allocation_status)
+#:if wp in ['c','z']
+    if (allocation_status == 0) &
+        allocate(rwork(lrwork), stat=allocation_status)
+#:endif
+    if (allocation_status == 0) then
+#:if wp in ['c','z']
+        call ${F77_NAME}$(local_itype, local_jobz, local_uplo, n, a, lda, b, ldb, w, &
+                          work, lwork, rwork, lrwork, iwork, liwork, local_info)
+#:else
+        call ${F77_NAME}$(local_itype, local_jobz, local_uplo, n, a, lda, b, ldb, w, &
+                          work, lwork, iwork, liwork, local_info)
+#:endif
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(iwork)) deallocate(iwork, stat=deallocation_status)
+#:if wp in ['c','z']
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+#:endif
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef

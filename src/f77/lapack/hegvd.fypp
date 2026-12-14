@@ -1,0 +1,23 @@
+#:def hegvd(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes all eigenvalues and, optionally, eigenvectors of
+!> a generalized Hermitian eigenproblem using divide and conquer.
+#:if wp in ['c','z']
+pure subroutine ${NAME}$(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, rwork, lrwork, iwork, liwork, info)
+#:else
+pure subroutine ${NAME}$(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, iwork, liwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(lda,*), b(ldb,*), work(*))
+@:args(${real(wp)}$, out, w(*))
+@:args(integer, out, info)
+@:args(character, in, jobz, uplo)
+@:args(integer, in, n, itype, lda, ldb, lwork, liwork)
+#:if wp in ['c','z']
+@:args(${real(wp)}$, inout, rwork(*))
+@:args(integer, in, lrwork)
+#:endif
+@:args(integer, inout, iwork(*))
+end subroutine
+#:enddef

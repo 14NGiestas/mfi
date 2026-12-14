@@ -240,6 +240,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | heevd | Hermitian eigenvalues (divide & conquer) |
 | :+1: | syevd | Symmetric eigenvalues (divide & conquer) |
 | :+1: | hegv  | Generalized Hermitian eigenproblem |
+| :+1: | hegvd | Generalized Hermitian eigenproblem (D\&C) |
+| :+1: | sygvd | Generalized symmetric eigenproblem (D\&C) |
 | :+1: | spgv  | Generalized symmetric eigenproblem (packed) |
 | :+1: | hpgv  | Generalized Hermitian eigenproblem (packed) |
 | :+1: | sygv  | Generalized symmetric eigenproblem |
