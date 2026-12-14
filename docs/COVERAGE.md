@@ -284,6 +284,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | Name      | Types | Description |
 |-----------|-------|-------------|
 | mfi_lartg | s, d, c, z | Generate plane rotation |
+| mfi_latrs | s, d, c, z | Solve triangular system with scaling |
 | mfi_larfg | s, d, c, z | Generate Householder reflector |
 | mfi_larf | s, d, c, z | Apply Householder reflector |
 | mfi_lacpy | s, d, c, z | Copy a matrix |
