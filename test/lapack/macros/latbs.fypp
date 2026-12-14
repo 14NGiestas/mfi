@@ -74,7 +74,7 @@ subroutine test_${f77 + suffix}$
                     "scaled solve differs for mfi_${f77}$")
     end block
 
-    ! Lower triangle, transposed, diag='U' (band layout differs for 'L')
+    ! Lower triangle (band layout differs for 'L')
     block
         ${type(wp)}$ :: AB_L(LDAB,N)
         ${type(wp)}$ :: XL_rf(N), XL_mfi(N)
