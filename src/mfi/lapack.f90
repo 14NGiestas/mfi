@@ -6,6 +6,7 @@ module mfi_lapack
     use mfi_lapack_geqr2
     use mfi_lapack_lartg
     use mfi_lapack_latrs
+    use mfi_lapack_latbs
     use mfi_lapack_larfg
     use mfi_lapack_larf
     use mfi_lapack_lacpy
