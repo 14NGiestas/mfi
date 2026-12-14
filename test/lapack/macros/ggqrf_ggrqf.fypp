@@ -87,8 +87,6 @@ subroutine test_${f77 + suffix}$
         integer :: info0
         A_mfi = A
         B_mfi = B
-        A_mfi = A
-        B_mfi = B
         call mfi_${f77}$(A_mfi, B_mfi, taua=TAU_short, info=info0)
         call assert(info0 == -1001 .and. all(A_mfi == A) .and. all(B_mfi == B), &
             "short taua not rejected by mfi_${f77}$")
