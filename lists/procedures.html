@@ -625,6 +625,22 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_gglse.html">mfi_gglse</a>, <a href="../interface/f77_gglse.html#proc-sgglse">sgglse</a>, <a href="../interface/f77_gglse.html#proc-dgglse">dgglse</a>, <a href="../interface/f77_gglse.html#proc-cgglse">cgglse</a>, <a href="../interface/f77_gglse.html#proc-zgglse">zgglse</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_ggqrf.html'>f77_ggqrf</a></td>
+                 <td><a href='../module/f77_lapack_ggqrf.html'>f77_lapack_ggqrf</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GGQRF.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_ggqrf.html">mfi_ggqrf</a>, <a href="../interface/f77_ggqrf.html#proc-sggqrf">sggqrf</a>, <a href="../interface/f77_ggqrf.html#proc-dggqrf">dggqrf</a>, <a href="../interface/f77_ggqrf.html#proc-cggqrf">cggqrf</a>, <a href="../interface/f77_ggqrf.html#proc-zggqrf">zggqrf</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_ggrqf.html'>f77_ggrqf</a></td>
+                 <td><a href='../module/f77_lapack_ggrqf.html'>f77_lapack_ggrqf</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GGRQF.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_ggrqf.html">mfi_ggrqf</a>, <a href="../interface/f77_ggrqf.html#proc-sggrqf">sggrqf</a>, <a href="../interface/f77_ggrqf.html#proc-dggrqf">dggrqf</a>, <a href="../interface/f77_ggrqf.html#proc-cggrqf">cggrqf</a>, <a href="../interface/f77_ggrqf.html#proc-zggrqf">zggrqf</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_gtcon.html'>f77_gtcon</a></td>
                  <td><a href='../module/f77_lapack_gtcon.html'>f77_lapack_gtcon</a></td>
                  <td>Interface</td>
@@ -2319,6 +2335,26 @@ Solves the linear equality-constrained least squares problem
 minimize <script type="math/tex"> \| c - A x \|_2 </script> subject to <script type="math/tex"> B x = d </script>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cggqrf.html'>mfi_cggqrf</a></td>
+                 <td><a href='../module/mfi_lapack_ggqrf.html'>mfi_lapack_ggqrf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ggqrf.html">f77_ggqrf</a>.
+See also: <a href="../interface/mfi_ggqrf.html">mfi_ggqrf</a>, <a href="../interface/f77_ggqrf.html">f77_ggqrf</a>.
+Computes a generalized QR factorization of the <code>n x m</code> matrix <code>a</code> and
+the <code>n x p</code> matrix <code>b</code>: <code>a = Q R</code> and <code>b = Q T</code> (<code>Q</code> of order <code>n</code>).
+<code>taua</code> and <code>taub</code> (optional) receive the Householder scalars.</p><a href="../proc/mfi_cggqrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_cggrqf.html'>mfi_cggrqf</a></td>
+                 <td><a href='../module/mfi_lapack_ggrqf.html'>mfi_lapack_ggrqf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ggrqf.html">f77_ggrqf</a>.
+See also: <a href="../interface/mfi_ggrqf.html">mfi_ggrqf</a>, <a href="../interface/f77_ggrqf.html">f77_ggrqf</a>.
+Computes a generalized RQ factorization of the <code>n x m</code> matrix <code>a</code> and
+the <code>p x n</code> matrix <code>b</code>: <code>a = R Q</code> and <code>b = T Q</code> (<code>Q</code> of order <code>n</code>).
+<code>taua</code> and <code>taub</code> (optional) receive the Householder scalars.</p><a href="../proc/mfi_cggrqf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cgtcon.html'>mfi_cgtcon</a></td>
                  <td><a href='../module/mfi_lapack_gtcon.html'>mfi_lapack_gtcon</a></td>
                  <td>Subroutine</td>
@@ -3772,6 +3808,26 @@ Solves the linear equality-constrained least squares problem
 minimize <script type="math/tex"> \| c - A x \|_2 </script> subject to <script type="math/tex"> B x = d </script>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dggqrf.html'>mfi_dggqrf</a></td>
+                 <td><a href='../module/mfi_lapack_ggqrf.html'>mfi_lapack_ggqrf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ggqrf.html">f77_ggqrf</a>.
+See also: <a href="../interface/mfi_ggqrf.html">mfi_ggqrf</a>, <a href="../interface/f77_ggqrf.html">f77_ggqrf</a>.
+Computes a generalized QR factorization of the <code>n x m</code> matrix <code>a</code> and
+the <code>n x p</code> matrix <code>b</code>: <code>a = Q R</code> and <code>b = Q T</code> (<code>Q</code> of order <code>n</code>).
+<code>taua</code> and <code>taub</code> (optional) receive the Householder scalars.</p><a href="../proc/mfi_dggqrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dggrqf.html'>mfi_dggrqf</a></td>
+                 <td><a href='../module/mfi_lapack_ggrqf.html'>mfi_lapack_ggrqf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ggrqf.html">f77_ggrqf</a>.
+See also: <a href="../interface/mfi_ggrqf.html">mfi_ggrqf</a>, <a href="../interface/f77_ggrqf.html">f77_ggrqf</a>.
+Computes a generalized RQ factorization of the <code>n x m</code> matrix <code>a</code> and
+the <code>p x n</code> matrix <code>b</code>: <code>a = R Q</code> and <code>b = T Q</code> (<code>Q</code> of order <code>n</code>).
+<code>taua</code> and <code>taub</code> (optional) receive the Householder scalars.</p><a href="../proc/mfi_dggrqf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dgtcon.html'>mfi_dgtcon</a></td>
                  <td><a href='../module/mfi_lapack_gtcon.html'>mfi_lapack_gtcon</a></td>
                  <td>Subroutine</td>
@@ -5181,6 +5237,24 @@ See also:
 <a href="../interface/f77_gglse.html#proc-sgglse">sgglse</a>, <a href="../interface/f77_gglse.html#proc-dgglse">dgglse</a>, <a href="../interface/f77_gglse.html#proc-cgglse">cgglse</a>, <a href="../interface/f77_gglse.html#proc-zgglse">zgglse</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_ggqrf.html'>mfi_ggqrf</a></td>
+                 <td><a href='../module/mfi_lapack_ggqrf.html'>mfi_lapack_ggqrf</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GGQRF.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_ggqrf.html#proc-sggqrf">sggqrf</a>, <a href="../interface/f77_ggqrf.html#proc-dggqrf">dggqrf</a>, <a href="../interface/f77_ggqrf.html#proc-cggqrf">cggqrf</a>, <a href="../interface/f77_ggqrf.html#proc-zggqrf">zggqrf</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_ggrqf.html'>mfi_ggrqf</a></td>
+                 <td><a href='../module/mfi_lapack_ggrqf.html'>mfi_lapack_ggrqf</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GGRQF.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_ggrqf.html#proc-sggrqf">sggrqf</a>, <a href="../interface/f77_ggrqf.html#proc-dggrqf">dggrqf</a>, <a href="../interface/f77_ggrqf.html#proc-cggrqf">cggrqf</a>, <a href="../interface/f77_ggrqf.html#proc-zggrqf">zggrqf</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_gtcon.html'>mfi_gtcon</a></td>
                  <td><a href='../module/mfi_lapack_gtcon.html'>mfi_lapack_gtcon</a></td>
                  <td>Interface</td>
@@ -6425,6 +6499,26 @@ minimize <script type="math/tex"> \| y \|_2 </script> subject to <script type="m
 See also: <a href="../interface/mfi_gglse.html">mfi_gglse</a>, <a href="../interface/f77_gglse.html">f77_gglse</a>.
 Solves the linear equality-constrained least squares problem
 minimize <script type="math/tex"> \| c - A x \|_2 </script> subject to <script type="math/tex"> B x = d </script>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sggqrf.html'>mfi_sggqrf</a></td>
+                 <td><a href='../module/mfi_lapack_ggqrf.html'>mfi_lapack_ggqrf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ggqrf.html">f77_ggqrf</a>.
+See also: <a href="../interface/mfi_ggqrf.html">mfi_ggqrf</a>, <a href="../interface/f77_ggqrf.html">f77_ggqrf</a>.
+Computes a generalized QR factorization of the <code>n x m</code> matrix <code>a</code> and
+the <code>n x p</code> matrix <code>b</code>: <code>a = Q R</code> and <code>b = Q T</code> (<code>Q</code> of order <code>n</code>).
+<code>taua</code> and <code>taub</code> (optional) receive the Householder scalars.</p><a href="../proc/mfi_sggqrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sggrqf.html'>mfi_sggrqf</a></td>
+                 <td><a href='../module/mfi_lapack_ggrqf.html'>mfi_lapack_ggrqf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ggrqf.html">f77_ggrqf</a>.
+See also: <a href="../interface/mfi_ggrqf.html">mfi_ggrqf</a>, <a href="../interface/f77_ggrqf.html">f77_ggrqf</a>.
+Computes a generalized RQ factorization of the <code>n x m</code> matrix <code>a</code> and
+the <code>p x n</code> matrix <code>b</code>: <code>a = R Q</code> and <code>b = T Q</code> (<code>Q</code> of order <code>n</code>).
+<code>taua</code> and <code>taub</code> (optional) receive the Householder scalars.</p><a href="../proc/mfi_sggrqf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sgtcon.html'>mfi_sgtcon</a></td>
@@ -8378,6 +8472,26 @@ minimize <script type="math/tex"> \| y \|_2 </script> subject to <script type="m
 See also: <a href="../interface/mfi_gglse.html">mfi_gglse</a>, <a href="../interface/f77_gglse.html">f77_gglse</a>.
 Solves the linear equality-constrained least squares problem
 minimize <script type="math/tex"> \| c - A x \|_2 </script> subject to <script type="math/tex"> B x = d </script>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zggqrf.html'>mfi_zggqrf</a></td>
+                 <td><a href='../module/mfi_lapack_ggqrf.html'>mfi_lapack_ggqrf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ggqrf.html">f77_ggqrf</a>.
+See also: <a href="../interface/mfi_ggqrf.html">mfi_ggqrf</a>, <a href="../interface/f77_ggqrf.html">f77_ggqrf</a>.
+Computes a generalized QR factorization of the <code>n x m</code> matrix <code>a</code> and
+the <code>n x p</code> matrix <code>b</code>: <code>a = Q R</code> and <code>b = Q T</code> (<code>Q</code> of order <code>n</code>).
+<code>taua</code> and <code>taub</code> (optional) receive the Householder scalars.</p><a href="../proc/mfi_zggqrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zggrqf.html'>mfi_zggrqf</a></td>
+                 <td><a href='../module/mfi_lapack_ggrqf.html'>mfi_lapack_ggrqf</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ggrqf.html">f77_ggrqf</a>.
+See also: <a href="../interface/mfi_ggrqf.html">mfi_ggrqf</a>, <a href="../interface/f77_ggrqf.html">f77_ggrqf</a>.
+Computes a generalized RQ factorization of the <code>n x m</code> matrix <code>a</code> and
+the <code>p x n</code> matrix <code>b</code>: <code>a = R Q</code> and <code>b = T Q</code> (<code>Q</code> of order <code>n</code>).
+<code>taua</code> and <code>taub</code> (optional) receive the Householder scalars.</p><a href="../proc/mfi_zggrqf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zgtcon.html'>mfi_zgtcon</a></td>
