@@ -933,6 +933,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_laswp.html">mfi_laswp</a>, <a href="../interface/f77_laswp.html#proc-slaswp">slaswp</a>, <a href="../interface/f77_laswp.html#proc-dlaswp">dlaswp</a>, <a href="../interface/f77_laswp.html#proc-claswp">claswp</a>, <a href="../interface/f77_laswp.html#proc-zlaswp">zlaswp</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_latrs.html'>f77_latrs</a></td>
+                 <td><a href='../module/f77_lapack_latrs.html'>f77_lapack_latrs</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for LATRS.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_latrs.html">mfi_latrs</a>, <a href="../interface/f77_latrs.html#proc-slatrs">slatrs</a>, <a href="../interface/f77_latrs.html#proc-dlatrs">dlatrs</a>, <a href="../interface/f77_latrs.html#proc-clatrs">clatrs</a>, <a href="../interface/f77_latrs.html#proc-zlatrs">zlatrs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_nrm2.html'>f77_nrm2</a></td>
                  <td><a href='../module/f77_blas_nrm2.html'>f77_blas_nrm2</a></td>
                  <td>Interface</td>
@@ -2603,6 +2611,16 @@ the indexed positions stay in bounds. Invalid input (<code>incx=0</code>, <code>
 k2</code>, or an <code>ipiv</code> too short for the range) is ignored.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_clatrs.html'>mfi_clatrs</a></td>
+                 <td><a href='../module/mfi_lapack_latrs.html'>mfi_lapack_latrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_latrs.html">f77_latrs</a>.
+See also: <a href="../interface/mfi_latrs.html">mfi_latrs</a>, <a href="../interface/f77_latrs.html">f77_latrs</a>.
+Solves the triangular system <script type="math/tex"> A x = s b </script> with <code>a</code> triangular
+(<code>uplo</code>, <code>diag</code>) and <code>x</code> holding <code>b</code> on entry, scaling by <code>scale</code>
+(usually <code>&lt;= 1</code>) when needed to avoid overflow.</p><a href="../proc/mfi_clatrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_copy.html'>mfi_copy</a></td>
                  <td><a href='../module/mfi_blas_copy.html'>mfi_blas_copy</a></td>
                  <td>Interface</td>
@@ -3797,6 +3815,16 @@ for <code>incx &gt; 1</code> the pivots used are <code>ipiv(k1 + (k-k1)*incx)</c
 <code>incx</code> is accepted by LAPACK but requires <code>ipiv</code> to be shifted so that
 the indexed positions stay in bounds. Invalid input (<code>incx=0</code>, <code>k1 &gt;
 k2</code>, or an <code>ipiv</code> too short for the range) is ignored.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dlatrs.html'>mfi_dlatrs</a></td>
+                 <td><a href='../module/mfi_lapack_latrs.html'>mfi_lapack_latrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_latrs.html">f77_latrs</a>.
+See also: <a href="../interface/mfi_latrs.html">mfi_latrs</a>, <a href="../interface/f77_latrs.html">f77_latrs</a>.
+Solves the triangular system <script type="math/tex"> A x = s b </script> with <code>a</code> triangular
+(<code>uplo</code>, <code>diag</code>) and <code>x</code> holding <code>b</code> on entry, scaling by <code>scale</code>
+(usually <code>&lt;= 1</code>) when needed to avoid overflow.</p><a href="../proc/mfi_dlatrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dnrm2.html'>mfi_dnrm2</a></td>
@@ -5461,6 +5489,15 @@ See also:
 <a href="../interface/f77_laswp.html#proc-slaswp">slaswp</a>, <a href="../interface/f77_laswp.html#proc-dlaswp">dlaswp</a>, <a href="../interface/f77_laswp.html#proc-claswp">claswp</a>, <a href="../interface/f77_laswp.html#proc-zlaswp">zlaswp</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_latrs.html'>mfi_latrs</a></td>
+                 <td><a href='../module/mfi_lapack_latrs.html'>mfi_lapack_latrs</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for LATRS.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_latrs.html#proc-slatrs">slatrs</a>, <a href="../interface/f77_latrs.html#proc-dlatrs">dlatrs</a>, <a href="../interface/f77_latrs.html#proc-clatrs">clatrs</a>, <a href="../interface/f77_latrs.html#proc-zlatrs">zlatrs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_nrm2.html'>mfi_nrm2</a></td>
                  <td><a href='../module/mfi_blas_nrm2.html'>mfi_blas_nrm2</a></td>
                  <td>Interface</td>
@@ -6373,6 +6410,16 @@ for <code>incx &gt; 1</code> the pivots used are <code>ipiv(k1 + (k-k1)*incx)</c
 <code>incx</code> is accepted by LAPACK but requires <code>ipiv</code> to be shifted so that
 the indexed positions stay in bounds. Invalid input (<code>incx=0</code>, <code>k1 &gt;
 k2</code>, or an <code>ipiv</code> too short for the range) is ignored.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_slatrs.html'>mfi_slatrs</a></td>
+                 <td><a href='../module/mfi_lapack_latrs.html'>mfi_lapack_latrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_latrs.html">f77_latrs</a>.
+See also: <a href="../interface/mfi_latrs.html">mfi_latrs</a>, <a href="../interface/f77_latrs.html">f77_latrs</a>.
+Solves the triangular system <script type="math/tex"> A x = s b </script> with <code>a</code> triangular
+(<code>uplo</code>, <code>diag</code>) and <code>x</code> holding <code>b</code> on entry, scaling by <code>scale</code>
+(usually <code>&lt;= 1</code>) when needed to avoid overflow.</p><a href="../proc/mfi_slatrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_snrm2.html'>mfi_snrm2</a></td>
@@ -8497,6 +8544,16 @@ for <code>incx &gt; 1</code> the pivots used are <code>ipiv(k1 + (k-k1)*incx)</c
 <code>incx</code> is accepted by LAPACK but requires <code>ipiv</code> to be shifted so that
 the indexed positions stay in bounds. Invalid input (<code>incx=0</code>, <code>k1 &gt;
 k2</code>, or an <code>ipiv</code> too short for the range) is ignored.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zlatrs.html'>mfi_zlatrs</a></td>
+                 <td><a href='../module/mfi_lapack_latrs.html'>mfi_lapack_latrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_latrs.html">f77_latrs</a>.
+See also: <a href="../interface/mfi_latrs.html">mfi_latrs</a>, <a href="../interface/f77_latrs.html">f77_latrs</a>.
+Solves the triangular system <script type="math/tex"> A x = s b </script> with <code>a</code> triangular
+(<code>uplo</code>, <code>diag</code>) and <code>x</code> holding <code>b</code> on entry, scaling by <code>scale</code>
+(usually <code>&lt;= 1</code>) when needed to avoid overflow.</p><a href="../proc/mfi_zlatrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zpbcon.html'>mfi_zpbcon</a></td>
