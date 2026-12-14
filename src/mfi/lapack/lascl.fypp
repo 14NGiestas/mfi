@@ -19,13 +19,15 @@ pure subroutine ${MFI_NAME}$(a, cfrom, cto, type, kl, ku, mul, m, info)
     integer :: l_m, n, lda, l_kl, l_ku
     n = size(a,2)
     lda = max(1,size(a,1))
-    l_m = n
-    if (present(m)) l_m = m
     l_kl = 0
     if (present(kl)) l_kl = kl
     l_ku = 0
     if (present(ku)) l_ku = ku
 @:defaults(type='G', mul='D')
+    ! Band storage is (kl+1), (ku+1) or (kl+ku+1) rows of an order-m matrix
+    l_m = size(a,1)
+    if (index('BbQqZz', local_type) > 0) l_m = n
+    if (present(m)) l_m = m
     if (index('GgLlUuHhBbQqZz', local_type) == 0 .or. index('DdMm', local_mul) == 0) then
         local_info = -1001
     else if (local_mul == 'M' .or. local_mul == 'm') then

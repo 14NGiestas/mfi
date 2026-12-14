@@ -40,18 +40,34 @@ subroutine test_${f77 + suffix}$
     call assert(info_mfi == info_rf .and. all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
                 "mul='M' results differ for ${mfi}$")
 
+    ! Non-square general matrix: every row is scaled
+    block
+        ${type(wp)}$ :: A_ns(5,3), A_ns_rf(5,3)
+        integer :: info_ns, info_ns_rf, i2, j2
+        do j2 = 1, 3
+            do i2 = 1, 5
+                A_ns(i2,j2) = real(i2+j2, wp)
+            end do
+        end do
+        A_ns_rf = A_ns
+        call ${f77}$('G', 0, 0, 1.0_wp, 3.0_wp, 5, 3, A_ns_rf, 5, info_ns_rf)
+        call mfi_${f77}$(A_ns, 1.0_wp, 3.0_wp, info=info_ns)
+        call assert(info_ns == info_ns_rf .and. all(abs(A_ns - A_ns_rf) < sqrt(epsilon(1.0_wp))), &
+            "non-square results differ for mfi_${f77}$")
+    end block
+
     ! Invalid selector is reported and leaves a untouched; 'Z' (band) is valid
     A_mfi = A_rf
     call mfi_${f77}$(A_mfi, 1.0_wp, 2.0_wp, type='X', info=info_mfi)
     call assert(info_mfi == -1001 .and. all(A_mfi == A_rf), "invalid type not reported by mfi_${f77}$")
     block
-        ${type(wp)}$ :: AB_z(3,4), AB_z_rf(3,4)
+        ${type(wp)}$ :: AB_z(4,4), AB_z_rf(4,4)
         integer :: info_z, info_z_rf
         AB_z = 1.0_wp
         AB_z_rf = AB_z
-        call ${f77}$('Z', 1, 1, 1.0_wp, 4.0_wp, 4, 4, AB_z_rf, 3, info_z_rf)
+        call ${f77}$('Z', 1, 1, 1.0_wp, 4.0_wp, 4, 4, AB_z_rf, 4, info_z_rf)
         call mfi_${f77}$(AB_z, 1.0_wp, 4.0_wp, type='Z', kl=1, ku=1, m=4, info=info_z)
-        call assert(info_z == info_z_rf .and. all(abs(AB_z - AB_z_rf) < sqrt(epsilon(1.0_wp))), &
+        call assert(info_z == 0 .and. info_z_rf == 0 .and. all(abs(AB_z - AB_z_rf) < sqrt(epsilon(1.0_wp))), &
             "band (Z) results differ for mfi_${f77}$")
     end block
 
