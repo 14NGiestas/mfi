@@ -1,7 +1,7 @@
 #:def ggbak(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
 !> Back-transforms the eigenvectors `v` (`n x m`) of a matrix pair balanced by
-!> [[mfi_ggbal]]: `lscale`, `rscale`, `ilo` and `ihi` are its outputs.
+!> `?ggbal`: `lscale`, `rscale`, `ilo` and `ihi` are its outputs.
 !>
 !> `job` (`'B'` default) selects permutation+scaling, `'P'`, `'S'` or `'N'`;
 !> `side` (`'L'` default, like LAPACK95) whether left or right eigenvectors
