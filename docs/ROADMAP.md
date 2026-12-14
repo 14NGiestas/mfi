@@ -12,7 +12,7 @@ Regenerate the source listing with:
 gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | grep -E '\.(f|f90)$'
 ```
 
-**Summary:** 697 LAPACK base routines · 146 covered by MFI · 551 missing · 229 of the missing are auxiliary helpers.
+**Summary:** 697 LAPACK base routines · 147 covered by MFI · 550 missing · 228 of the missing are auxiliary helpers.
 
 (`docs/COVERAGE.md` also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
 

@@ -1,6 +1,7 @@
 #:mute
 #:include "common.fpp"
 #:include "src/f77/lapack/lartg.fypp"
+#:include "src/f77/lapack/latrs.fypp"
 #:include "src/f77/lapack/larfg.fypp"
 #:include "src/f77/lapack/larf.fypp"
 #:include "src/f77/lapack/lacpy.fypp"
@@ -184,6 +185,7 @@
     ('?ungql',  COMPLEX_TYPES, orgqr_orgrq_ungqr_ungrq), &
     ('?ungrq',  COMPLEX_TYPES, orgqr_orgrq_ungqr_ungrq), &
     ('?lartg',  DEFAULT_TYPES, lartg),             &
+    ('?latrs',  DEFAULT_TYPES, latrs),             &
     ('?larfg',  DEFAULT_TYPES, larfg),             &
     ('?larf',  DEFAULT_TYPES, larf),               &
     ('?lacpy',  DEFAULT_TYPES, lacpy),             &

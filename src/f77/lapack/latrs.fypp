@@ -1,0 +1,16 @@
+#:def latrs(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ solves a triangular system with scaling to prevent
+!> overflow.
+pure subroutine ${NAME}$(uplo, trans, diag, normin, n, a, lda, x, scale, cnorm, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo, trans, diag, normin)
+@:args(${type(wp)}$, in, a(lda,*))
+@:args(${type(wp)}$, inout, x(*))
+@:args(${real(wp)}$, inout, cnorm(*))
+@:args(${real(wp)}$, out, scale)
+@:args(integer, out, info)
+@:args(integer, in, n, lda)
+end subroutine
+#:enddef

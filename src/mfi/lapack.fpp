@@ -3,6 +3,7 @@
 #:include "src/mfi/lapack/geqp3.fypp"
 #:include "src/mfi/lapack/geqr2_gerq2.fypp"
 #:include "src/mfi/lapack/lartg.fypp"
+#:include "src/mfi/lapack/latrs.fypp"
 #:include "src/mfi/lapack/larfg.fypp"
 #:include "src/mfi/lapack/larf.fypp"
 #:include "src/mfi/lapack/lacpy.fypp"
@@ -101,6 +102,7 @@
     ('?geqp3',  DEFAULT_TYPES, geqp3),       &
     ('?geqr2',  DEFAULT_TYPES, geqr2_gerq2), &
     ('?lartg',  DEFAULT_TYPES, lartg),       &
+    ('?latrs',  DEFAULT_TYPES, latrs),       &
     ('?larfg',  DEFAULT_TYPES, larfg),       &
     ('?larf',  DEFAULT_TYPES, larf),         &
     ('?lacpy',  DEFAULT_TYPES, lacpy),       &
