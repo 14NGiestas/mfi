@@ -19,9 +19,16 @@ contains
 !> See also: [[mfi_syevr]], [[f77_syevr]].
 !> Computes selected eigenvalues and, optionally, eigenvectors of a
 !> symmetric/Hermitian matrix using RRR.
+!>
+!> `a` is overwritten. `z` must not alias `a` (LAPACK destroys `a` before
+!> writing `z`). The alias check is best-effort: it compares the first
+!> element's address, so overlapping sections or strided views may go
+!> undetected.
 pure subroutine mfi_ssyevr(a, w, jobz, uplo, range, vl, vu, il, iu, abstol, m, z, isuppz, info)
+    use iso_c_binding, only: c_loc, c_intptr_t
     integer, parameter :: wp = REAL32
-    real(REAL32), intent(inout) :: a(:,:)
+    integer(c_intptr_t) :: pa, pz
+    real(REAL32), intent(inout), target :: a(:,:)
     real(REAL32), intent(out) :: w(:)
     real(REAL32),      intent(out), optional, target :: z(:,:)
     integer,           intent(out), optional, target :: isuppz(:)
@@ -96,6 +103,20 @@ pure subroutine mfi_ssyevr(a, w, jobz, uplo, range, vl, vu, il, iu, abstol, m, z
     end if
     lda = max(1,size(a,1))
     n   = size(a,2)
+    ! Best-effort aliasing guard (compares the first element only):
+    ! LAPACK destroys A before writing Z, so a==z silently corrupts the
+    ! selected eigenvectors.
+    if (present(z)) then
+        if (n > 0 .and. size(a,1) > 0 .and. size(a,2) > 0 .and. &
+            size(z,1) > 0 .and. size(z,2) > 0) then
+            pa = transfer(c_loc(a(1,1)), pa)
+            pz = transfer(c_loc(z(1,1)), pz)
+            if (pa == pz) then
+                error stop "mfi_ssyevr: 'z' must not alias 'a' (LAPACK destroys A before writing Z). Allocate a separate array for&
+                    & z."
+            end if
+        end if
+    end if
     if (present(z)) then
         ldz = max(1,size(z,1))
     else
@@ -163,9 +184,16 @@ end subroutine
 !> See also: [[mfi_syevr]], [[f77_syevr]].
 !> Computes selected eigenvalues and, optionally, eigenvectors of a
 !> symmetric/Hermitian matrix using RRR.
+!>
+!> `a` is overwritten. `z` must not alias `a` (LAPACK destroys `a` before
+!> writing `z`). The alias check is best-effort: it compares the first
+!> element's address, so overlapping sections or strided views may go
+!> undetected.
 pure subroutine mfi_dsyevr(a, w, jobz, uplo, range, vl, vu, il, iu, abstol, m, z, isuppz, info)
+    use iso_c_binding, only: c_loc, c_intptr_t
     integer, parameter :: wp = REAL64
-    real(REAL64), intent(inout) :: a(:,:)
+    integer(c_intptr_t) :: pa, pz
+    real(REAL64), intent(inout), target :: a(:,:)
     real(REAL64), intent(out) :: w(:)
     real(REAL64),      intent(out), optional, target :: z(:,:)
     integer,           intent(out), optional, target :: isuppz(:)
@@ -240,6 +268,20 @@ pure subroutine mfi_dsyevr(a, w, jobz, uplo, range, vl, vu, il, iu, abstol, m, z
     end if
     lda = max(1,size(a,1))
     n   = size(a,2)
+    ! Best-effort aliasing guard (compares the first element only):
+    ! LAPACK destroys A before writing Z, so a==z silently corrupts the
+    ! selected eigenvectors.
+    if (present(z)) then
+        if (n > 0 .and. size(a,1) > 0 .and. size(a,2) > 0 .and. &
+            size(z,1) > 0 .and. size(z,2) > 0) then
+            pa = transfer(c_loc(a(1,1)), pa)
+            pz = transfer(c_loc(z(1,1)), pz)
+            if (pa == pz) then
+                error stop "mfi_dsyevr: 'z' must not alias 'a' (LAPACK destroys A before writing Z). Allocate a separate array for&
+                    & z."
+            end if
+        end if
+    end if
     if (present(z)) then
         ldz = max(1,size(z,1))
     else

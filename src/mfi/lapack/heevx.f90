@@ -19,12 +19,19 @@ contains
 !> See also: [[mfi_heevx]], [[f77_heevx]].
 !> Computes selected eigenvalues and, optionally, eigenvectors
 !> of a complex Hermitian matrix.
+!>
+!> `a` is overwritten. `z` must not alias `a` (LAPACK destroys `a` before
+!> writing `z`, which silently corrupts the selected eigenvectors). The
+!> alias check is best-effort: it compares the first element's address, so
+!> overlapping sections or strided views may go undetected.
 pure subroutine mfi_cheevx(a, w, uplo, vl, vu, il, iu, abstol, z, m, ifail, info)
+    use iso_c_binding, only: c_loc, c_intptr_t
     integer, parameter :: wp = REAL32
-    complex(REAL32), intent(inout) :: a(:,:)
+    integer(c_intptr_t) :: pa, pz
+    complex(REAL32), intent(inout), target :: a(:,:)
     real(REAL32), intent(out) :: w(:)
     character(len=1), intent(in), optional :: uplo
-    complex(REAL32),      intent(out), optional :: z(:,:)
+    complex(REAL32),      intent(out), optional, target :: z(:,:)
     real(REAL32),      intent(in), optional :: vl, vu, abstol
     integer,          intent(in), optional :: il, iu
     integer,          intent(out), optional :: m, info
@@ -53,6 +60,20 @@ pure subroutine mfi_cheevx(a, w, uplo, vl, vu, il, iu, abstol, z, m, ifail, info
         local_uplo = 'U'
     end if
     n = size(a, 1)
+    ! Best-effort aliasing guard (compares the first element only):
+    ! LAPACK destroys A before writing Z, so a==z silently corrupts the
+    ! selected eigenvectors.
+    if (present(z)) then
+        if (n > 0 .and. size(a,1) > 0 .and. size(a,2) > 0 .and. &
+            size(z,1) > 0 .and. size(z,2) > 0) then
+            pa = transfer(c_loc(a(1,1)), pa)
+            pz = transfer(c_loc(z(1,1)), pz)
+            if (pa == pz) then
+                error stop "mfi_cheevx: 'z' must not alias 'a' (LAPACK destroys A before writing Z). Allocate a separate array for&
+                    & z."
+            end if
+        end if
+    end if
     lda = max(1, n)
     if (present(z)) then
         jobz = 'V'
@@ -133,12 +154,19 @@ end subroutine
 !> See also: [[mfi_heevx]], [[f77_heevx]].
 !> Computes selected eigenvalues and, optionally, eigenvectors
 !> of a complex Hermitian matrix.
+!>
+!> `a` is overwritten. `z` must not alias `a` (LAPACK destroys `a` before
+!> writing `z`, which silently corrupts the selected eigenvectors). The
+!> alias check is best-effort: it compares the first element's address, so
+!> overlapping sections or strided views may go undetected.
 pure subroutine mfi_zheevx(a, w, uplo, vl, vu, il, iu, abstol, z, m, ifail, info)
+    use iso_c_binding, only: c_loc, c_intptr_t
     integer, parameter :: wp = REAL64
-    complex(REAL64), intent(inout) :: a(:,:)
+    integer(c_intptr_t) :: pa, pz
+    complex(REAL64), intent(inout), target :: a(:,:)
     real(REAL64), intent(out) :: w(:)
     character(len=1), intent(in), optional :: uplo
-    complex(REAL64),      intent(out), optional :: z(:,:)
+    complex(REAL64),      intent(out), optional, target :: z(:,:)
     real(REAL64),      intent(in), optional :: vl, vu, abstol
     integer,          intent(in), optional :: il, iu
     integer,          intent(out), optional :: m, info
@@ -167,6 +195,20 @@ pure subroutine mfi_zheevx(a, w, uplo, vl, vu, il, iu, abstol, z, m, ifail, info
         local_uplo = 'U'
     end if
     n = size(a, 1)
+    ! Best-effort aliasing guard (compares the first element only):
+    ! LAPACK destroys A before writing Z, so a==z silently corrupts the
+    ! selected eigenvectors.
+    if (present(z)) then
+        if (n > 0 .and. size(a,1) > 0 .and. size(a,2) > 0 .and. &
+            size(z,1) > 0 .and. size(z,2) > 0) then
+            pa = transfer(c_loc(a(1,1)), pa)
+            pz = transfer(c_loc(z(1,1)), pz)
+            if (pa == pz) then
+                error stop "mfi_zheevx: 'z' must not alias 'a' (LAPACK destroys A before writing Z). Allocate a separate array for&
+                    & z."
+            end if
+        end if
+    end if
     lda = max(1, n)
     if (present(z)) then
         jobz = 'V'
