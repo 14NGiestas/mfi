@@ -45,7 +45,7 @@ subroutine test_${f77 + suffix}$
     A_in = A
     B_in = B
     ipiv = 0
-    call mfi_${f77}$(A_in, B_in, ipiv, info=info_mfi)
+    call mfi_${f77}$(A_in, B_in, ipiv=ipiv, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. all(ipiv == ipiv_in), &
         "different results for mfi_${f77}$")
@@ -54,7 +54,7 @@ subroutine test_${f77 + suffix}$
     A_in = A
     B_in = B
     ipiv = 0
-    call ${mfi}$(A_in, B_in, ipiv, uplo='U', info=info_mfi)
+    call ${mfi}$(A_in, B_in, uplo='U', ipiv=ipiv, info=info_mfi)
     call assert(info_mfi == info_rf .and. &
         all(abs(B_in - B_rf) < sqrt(epsilon(1.0_wp))) .and. all(ipiv == ipiv_in), &
         "different results for ${mfi}$")

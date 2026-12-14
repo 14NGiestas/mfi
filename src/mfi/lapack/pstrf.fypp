@@ -9,7 +9,7 @@
 !> `info` follows the LAPACK convention: `> 0` means A is rank deficient
 !> (with the computed rank) or not positive semidefinite; MFI's own errors
 !> are `-1000` (allocation failure) and `-1001` (invalid wrapper argument).
-pure subroutine ${MFI_NAME}$(a, piv, rank, tol, uplo, info)
+pure subroutine ${MFI_NAME}$(a, uplo, tol, piv, rank, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, inout, a(:,:))
     integer, intent(out), optional, target :: piv(:)

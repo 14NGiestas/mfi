@@ -2,7 +2,7 @@
 #:set wp = pfxs[0]
 !> Computes the minimum-norm solution to a linear least squares problem
 !> using the singular value decomposition.
-pure subroutine ${MFI_NAME}$(a, b, s, rcond, rank, info)
+pure subroutine ${MFI_NAME}$(a, b, rcond, s, rank, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, inout, a(:,:))
 @:args(${type(wp)}$, inout, b(:,:))

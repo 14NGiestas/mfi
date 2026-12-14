@@ -2,7 +2,7 @@
 #:set wp = pfxs[0]
 !> Computes all eigenvalues and, optionally, eigenvectors of a real
 !> symmetric tridiagonal matrix.
-pure subroutine ${MFI_NAME}$(d, e, z, jobz, info)
+pure subroutine ${MFI_NAME}$(d, e, jobz, z, info)
 @:args(${real(wp)}$, inout, d(:), e(:))
     ${real(wp)}$, intent(out), optional :: z(:,:)
 @:optional(character, in, jobz)

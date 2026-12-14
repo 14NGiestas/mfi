@@ -1,7 +1,7 @@
 #:def hesv(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
 !> Solves the linear system \( A X = B \) for a Hermitian indefinite matrix A.
-pure subroutine ${MFI_NAME}$(a, b, ipiv, uplo, info)
+pure subroutine ${MFI_NAME}$(a, b, uplo, ipiv, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, inout, a(:,:))
 @:args(${type(wp)}$, inout, b(:,:))

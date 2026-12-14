@@ -2,7 +2,7 @@
 #:set wp = pfxs[0]
 !> Computes selected eigenvalues and, optionally, eigenvectors
 !> of a complex Hermitian matrix.
-pure subroutine ${MFI_NAME}$(a, w, uplo, z, vl, vu, il, iu, m, ifail, abstol, info)
+pure subroutine ${MFI_NAME}$(a, w, uplo, vl, vu, il, iu, abstol, z, m, ifail, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$,      inout, a(:,:))
 @:args(${real(wp)}$, out,   w(:))

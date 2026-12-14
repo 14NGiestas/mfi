@@ -15,7 +15,7 @@
 !> `A` is overwritten. `info` follows the LAPACK convention (negative:
 !> invalid argument, positive: SVD did not converge); MFI's own errors use
 !> `-1000` (allocation failure) and `-1001` (invalid wrapper argument).
-pure subroutine ${MFI_NAME}$(a, s, u, vt, jobz, info)
+pure subroutine ${MFI_NAME}$(a, s, jobz, u, vt, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, inout, a(:,:))
 @:args(${real(wp)}$,   out, s(:))
