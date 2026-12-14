@@ -53,6 +53,8 @@ module mfi_lapack
     use mfi_lapack_unghr
     use mfi_lapack_unmhr
     use mfi_lapack_ggev
+    use mfi_lapack_ggqrf
+    use mfi_lapack_ggrqf
     use mfi_lapack_gesdd
     use mfi_lapack_gesvd
     use mfi_lapack_orgqr

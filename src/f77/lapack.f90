@@ -33,6 +33,8 @@ module f77_lapack
     use f77_lapack_unghr
     use f77_lapack_unmhr
     use f77_lapack_ggev
+    use f77_lapack_ggqrf
+    use f77_lapack_ggrqf
     use f77_lapack_gesdd
     use f77_lapack_gesvd
     use f77_lapack_potrf
