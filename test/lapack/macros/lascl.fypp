@@ -1,0 +1,46 @@
+#:def lascl(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 3, N = 3
+    ${type(wp)}$ :: A_rf(M,N), A_mfi(M,N)
+    integer :: info_rf, info_mfi, i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    A_rf = 0.0_wp
+    do j = 1, N
+        do i = 1, M
+            A_rf(i,j) = real(i+j, wp)
+        end do
+    end do
+    A_mfi = A_rf
+
+    ! Multiply by 4 (cfrom=1, cto=4)
+    call ${f77}$('G', 0, 0, 1.0_wp, 4.0_wp, M, N, A_rf, M, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    call mfi_${f77}$(A_mfi, 1.0_wp, 4.0_wp, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! Divide by 2 (mul='M')
+    call ${f77}$('G', 0, 0, 2.0_wp, 1.0_wp, M, N, A_rf, M, info_rf)
+    call mfi_${f77}$(A_mfi, 2.0_wp, 1.0_wp, mul='M', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "mul='M' results differ for mfi_${f77}$")
+
+    ! Invalid selector is reported
+    call mfi_${f77}$(A_mfi, 1.0_wp, 2.0_wp, type='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid type not reported by mfi_${f77}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

@@ -1,0 +1,13 @@
+#:def lascl(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ multiplies a matrix by a scalar, with overflow protection.
+pure subroutine ${NAME}$(type, kl, ku, cfrom, cto, m, n, a, lda, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, type)
+@:args(${real(wp)}$, in, cfrom, cto)
+@:args(${type(wp)}$, inout, a(lda,*))
+@:args(integer, out, info)
+@:args(integer, in, kl, ku, m, n, lda)
+end subroutine
+#:enddef

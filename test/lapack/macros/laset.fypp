@@ -1,0 +1,47 @@
+#:def laset(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+#:set two = '2.0_wp' if wp in ['s','d'] else 'cmplx(2.0_wp, 0.0_wp, wp)'
+#:set five = '5.0_wp' if wp in ['s','d'] else 'cmplx(5.0_wp, 0.0_wp, wp)'
+#:set zero = '0.0_wp' if wp in ['s','d'] else 'cmplx(0.0_wp, 0.0_wp, wp)'
+#:set one = '1.0_wp' if wp in ['s','d'] else 'cmplx(1.0_wp, 0.0_wp, wp)'
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 3, N = 4
+    ${type(wp)}$ :: A_rf(M,N), A_mfi(M,N)
+    integer :: info, k
+    character :: uplo
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    do k = 1, 3
+        uplo = 'AUL'(k:k)
+        A_rf = -9.0_wp
+        call ${f77}$(uplo, M, N, ${two}$, ${five}$, A_rf, M)
+        A_mfi = -9.0_wp
+        call ${mfi}$(A_mfi, uplo=uplo, alpha=${two}$, beta=${five}$)
+        call assert(all(A_mfi == A_rf), "laset differs for ${mfi}$ (uplo="//uplo//")")
+    end do
+
+    ! Default alpha/beta (0 on the diagonal, 1 elsewhere)
+    A_rf = -9.0_wp
+    call ${f77}$('A', M, N, ${zero}$, ${one}$, A_rf, M)
+    A_mfi = -9.0_wp
+    call mfi_${f77}$(A_mfi)
+    call assert(all(A_mfi == A_rf), "laset defaults differ for mfi_${f77}$")
+
+    ! Invalid uplo is reported
+    A_mfi = -9.0_wp
+    call mfi_${f77}$(A_mfi, uplo='X', info=info)
+    call assert(info == -1001 .and. all(A_mfi == -9.0_wp), "invalid uplo not reported by mfi_${f77}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

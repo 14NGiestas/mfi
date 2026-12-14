@@ -1,0 +1,34 @@
+#:def lascl(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Multiplies the matrix `a` by `cto/cfrom`, protecting against overflow:
+!> `type` (`'G'` default) selects the storage (`'G'`eneral, `'L'`ower
+!> triangle, `'U'`pper triangle, `'H'` upper Hessenberg, `'B'` lower band with
+!> `kl`/`ku` (optional), ...). `mul` (`'D'` default) multiplies or `'M'`
+!> divides.
+!>
+!> `info` follows the LAPACK convention (`> 0`: overflow would occur).
+!> MFI's own error is `-1001` (invalid selector).
+pure subroutine ${MFI_NAME}$(a, cfrom, cto, type, kl, ku, mul, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${real(wp)}$, in, cfrom, cto)
+@:args(${type(wp)}$, inout, a(:,:))
+@:optional(character, in, type, mul)
+@:optional(integer, in, kl, ku)
+@:optional(integer, out, info)
+    integer :: m, n, lda, l_kl, l_ku
+    m = size(a,1)
+    n = size(a,2)
+    lda = max(1,m)
+    l_kl = 0
+    if (present(kl)) l_kl = kl
+    l_ku = 0
+    if (present(ku)) l_ku = ku
+@:defaults(type='G', mul='D')
+    if (index('GgLlUuHhBbQqRrTtPp', local_type) == 0 .or. index('DdMm', local_mul) == 0) then
+        local_info = -1001
+    else
+        call ${F77_NAME}$(local_type, l_kl, l_ku, cfrom, cto, m, n, a, lda, local_info)
+    end if
+    if (present(info)) info = local_info
+end subroutine
+#:enddef
