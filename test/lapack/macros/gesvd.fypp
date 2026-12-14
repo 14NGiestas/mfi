@@ -13,7 +13,7 @@ subroutine test_${f77 + suffix}$
     ${type(wp)}$ :: U_temp(M,M), VT_temp(N,N)  ! Temporary arrays to avoid intent conflicts
     ${real(wp)}$ :: S(min(M,N)), S_rf(min(M,N)), S_mfi(min(M,N))
     ${type(wp)}$ :: U(M,M), VT(N,N)
-    ${real(wp)}$ :: WW(max(M,N))
+    ${real(wp)}$ :: WW(max(0,min(M,N)-2))
     ${type(wp)}$ :: U_rf(M,M), VT_rf(N,N), WW_rf(max(M,N))
     integer :: info, info_rf, info_mfi
     ${type(wp)}$, allocatable :: work(:)
@@ -45,7 +45,7 @@ subroutine test_${f77 + suffix}$
     ${type(wp)}$ :: U_temp(M,M), VT_temp(N,N)  ! Temporary arrays to avoid intent conflicts
     ${real(wp)}$ :: S(min(M,N)), S_rf(min(M,N)), S_mfi(min(M,N))
     ${type(wp)}$ :: U(M,M), VT(N,N)
-    ${real(wp)}$ :: WW(max(M,N))
+    ${real(wp)}$ :: WW(max(0,min(M,N)-2))
     ${type(wp)}$ :: U_rf(M,M), VT_rf(N,N), WW_rf(max(M,N))
     integer :: info, info_rf, info_mfi
     ${type(wp)}$, allocatable :: work(:)
