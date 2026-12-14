@@ -147,7 +147,7 @@
     </div>
     
     <div class="col-md-9" id='text'>
-    <h2>public pure subroutine mfi_zsptrf(ap, ipiv, uplo, info)  
+    <h2>public pure subroutine mfi_zsptrf(ap, uplo, ipiv, info)  
 </h2>
     
 
@@ -175,7 +175,7 @@ convention (<code>&gt; 0</code>: D(i,i) is exactly zero); MFI's own errors are
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ap~70"></span>
+              <span class="anchor" id="variable-ap~34"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -190,22 +190,7 @@ convention (<code>&gt; 0</code>: D(i,i) is exactly zero); MFI's own errors are
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~100"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~318"></span>
+              <span class="anchor" id="variable-uplo~176"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -220,7 +205,22 @@ convention (<code>&gt; 0</code>: D(i,i) is exactly zero); MFI's own errors are
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~527"></span>
+              <span class="anchor" id="variable-ipiv~64"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~285"></span>
               integer,
             </td>
 <td>intent(out),</td>

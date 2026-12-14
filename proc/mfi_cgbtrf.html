@@ -147,7 +147,7 @@
     </div>
     
     <div class="col-md-9" id='text'>
-    <h2>public pure subroutine mfi_cgbtrf(ab, ipiv, m, kl, ku, info)  
+    <h2>public pure subroutine mfi_cgbtrf(ab, m, kl, ku, ipiv, info)  
 </h2>
     
 
@@ -179,7 +179,7 @@ sizes or <code>ipiv</code> too short).</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~95"></span>
+              <span class="anchor" id="variable-ab~49"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -194,22 +194,7 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~181"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-m~421"></span>
+              <span class="anchor" id="variable-m~197"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -224,7 +209,7 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~63"></span>
+              <span class="anchor" id="variable-kl~35"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -239,7 +224,7 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~63"></span>
+              <span class="anchor" id="variable-ku~35"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -254,7 +239,22 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~859"></span>
+              <span class="anchor" id="variable-ipiv~91"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~388"></span>
               integer,
             </td>
 <td>intent(out),</td>

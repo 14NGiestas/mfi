@@ -147,7 +147,7 @@
     </div>
     
     <div class="col-md-9" id='text'>
-    <h2>public pure subroutine mfi_cgesdd(a, s, u, vt, jobz, info)  
+    <h2>public pure subroutine mfi_cgesdd(a, s, jobz, u, vt, info)  
 </h2>
     
 
@@ -181,7 +181,7 @@ invalid argument, positive: SVD did not converge); MFI's own errors use
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~559"></span>
+              <span class="anchor" id="variable-a~71"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -196,7 +196,7 @@ invalid argument, positive: SVD did not converge); MFI's own errors use
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-s~29"></span>
+              <span class="anchor" id="variable-s~13"></span>
               real(kind=REAL32),
             </td>
 <td>intent(out)</td>
@@ -211,37 +211,7 @@ invalid argument, positive: SVD did not converge); MFI's own errors use
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-u~7"></span>
-              complex(kind=REAL32),
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>u</strong>(:,:)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-vt~7"></span>
-              complex(kind=REAL32),
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>vt</strong>(:,:)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-jobz~51"></span>
+              <span class="anchor" id="variable-jobz~11"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -256,7 +226,37 @@ invalid argument, positive: SVD did not converge); MFI's own errors use
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~610"></span>
+              <span class="anchor" id="variable-u~3"></span>
+              complex(kind=REAL32),
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>u</strong>(:,:)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vt~3"></span>
+              complex(kind=REAL32),
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>vt</strong>(:,:)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~94"></span>
               integer,
             </td>
 <td>intent(out),</td>

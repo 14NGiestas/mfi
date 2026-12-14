@@ -179,8 +179,8 @@
             <li class="list-group-item">
               <ul class="list-inline">
                   <li class="list-inline-item"><a href='f77_lapack.html'>f77_lapack</a></li>
-                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
                   <li class="list-inline-item"><a href='mfi_lapack_util.html'>mfi_lapack_util</a></li>
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
               </ul>
             </li>
         </ul>
@@ -210,7 +210,7 @@ See also:
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_ssysv.html'>mfi_ssysv</a>(a, b, ipiv, uplo, info)  
+    public pure subroutine <a href='../proc/mfi_ssysv.html'>mfi_ssysv</a>(a, b, uplo, ipiv, info)  
 
     </h3>
     
@@ -231,7 +231,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~387"></span>
+              <span class="anchor" id="variable-a~551"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -246,7 +246,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~155"></span>
+              <span class="anchor" id="variable-b~239"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -261,22 +261,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~79"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~243"></span>
+              <span class="anchor" id="variable-uplo~405"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -291,7 +276,22 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~435"></span>
+              <span class="anchor" id="variable-ipiv~135"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~642"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -311,7 +311,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_dsysv.html'>mfi_dsysv</a>(a, b, ipiv, uplo, info)  
+    public pure subroutine <a href='../proc/mfi_dsysv.html'>mfi_dsysv</a>(a, b, uplo, ipiv, info)  
 
     </h3>
     
@@ -332,7 +332,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~388"></span>
+              <span class="anchor" id="variable-a~552"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -347,7 +347,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~156"></span>
+              <span class="anchor" id="variable-b~240"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -362,22 +362,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~80"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~244"></span>
+              <span class="anchor" id="variable-uplo~406"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -392,7 +377,22 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~436"></span>
+              <span class="anchor" id="variable-ipiv~136"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~643"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -412,7 +412,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_csysv.html'>mfi_csysv</a>(a, b, ipiv, uplo, info)  
+    public pure subroutine <a href='../proc/mfi_csysv.html'>mfi_csysv</a>(a, b, uplo, ipiv, info)  
 
     </h3>
     
@@ -433,7 +433,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~389"></span>
+              <span class="anchor" id="variable-a~553"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -448,7 +448,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~157"></span>
+              <span class="anchor" id="variable-b~241"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -463,22 +463,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~81"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~245"></span>
+              <span class="anchor" id="variable-uplo~407"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -493,7 +478,22 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~437"></span>
+              <span class="anchor" id="variable-ipiv~137"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~644"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -513,7 +513,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_zsysv.html'>mfi_zsysv</a>(a, b, ipiv, uplo, info)  
+    public pure subroutine <a href='../proc/mfi_zsysv.html'>mfi_zsysv</a>(a, b, uplo, ipiv, info)  
 
     </h3>
     
@@ -534,7 +534,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~390"></span>
+              <span class="anchor" id="variable-a~554"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -549,7 +549,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~158"></span>
+              <span class="anchor" id="variable-b~242"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -564,22 +564,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~82"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~246"></span>
+              <span class="anchor" id="variable-uplo~408"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -594,7 +579,22 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~438"></span>
+              <span class="anchor" id="variable-ipiv~138"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~645"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -624,7 +624,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         <section>
           <h2>Subroutines</h2>
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_ssysv"></span> <h3>public pure subroutine <a href='../proc/mfi_ssysv.html'>mfi_ssysv</a>(a, b, ipiv, uplo, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_ssysv"></span> <h3>public pure subroutine <a href='../proc/mfi_ssysv.html'>mfi_ssysv</a>(a, b, uplo, ipiv, info)  
 </h3></div>
     <div class="card-body">
           
@@ -645,7 +645,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~387"></span>
+              <span class="anchor" id="variable-a~551"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -660,7 +660,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~155"></span>
+              <span class="anchor" id="variable-b~239"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -675,22 +675,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~79"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~243"></span>
+              <span class="anchor" id="variable-uplo~405"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -705,7 +690,22 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~435"></span>
+              <span class="anchor" id="variable-ipiv~135"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~642"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -726,7 +726,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dsysv"></span> <h3>public pure subroutine <a href='../proc/mfi_dsysv.html'>mfi_dsysv</a>(a, b, ipiv, uplo, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dsysv"></span> <h3>public pure subroutine <a href='../proc/mfi_dsysv.html'>mfi_dsysv</a>(a, b, uplo, ipiv, info)  
 </h3></div>
     <div class="card-body">
           
@@ -747,7 +747,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~388"></span>
+              <span class="anchor" id="variable-a~552"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -762,7 +762,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~156"></span>
+              <span class="anchor" id="variable-b~240"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -777,22 +777,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~80"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~244"></span>
+              <span class="anchor" id="variable-uplo~406"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -807,7 +792,22 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~436"></span>
+              <span class="anchor" id="variable-ipiv~136"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~643"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -828,7 +828,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_csysv"></span> <h3>public pure subroutine <a href='../proc/mfi_csysv.html'>mfi_csysv</a>(a, b, ipiv, uplo, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_csysv"></span> <h3>public pure subroutine <a href='../proc/mfi_csysv.html'>mfi_csysv</a>(a, b, uplo, ipiv, info)  
 </h3></div>
     <div class="card-body">
           
@@ -849,7 +849,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~389"></span>
+              <span class="anchor" id="variable-a~553"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -864,7 +864,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~157"></span>
+              <span class="anchor" id="variable-b~241"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -879,22 +879,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~81"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~245"></span>
+              <span class="anchor" id="variable-uplo~407"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -909,7 +894,22 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~437"></span>
+              <span class="anchor" id="variable-ipiv~137"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~644"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -930,7 +930,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zsysv"></span> <h3>public pure subroutine <a href='../proc/mfi_zsysv.html'>mfi_zsysv</a>(a, b, ipiv, uplo, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zsysv"></span> <h3>public pure subroutine <a href='../proc/mfi_zsysv.html'>mfi_zsysv</a>(a, b, uplo, ipiv, info)  
 </h3></div>
     <div class="card-body">
           
@@ -951,7 +951,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~390"></span>
+              <span class="anchor" id="variable-a~554"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -966,7 +966,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~158"></span>
+              <span class="anchor" id="variable-b~242"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -981,22 +981,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~82"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~246"></span>
+              <span class="anchor" id="variable-uplo~408"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -1011,7 +996,22 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~438"></span>
+              <span class="anchor" id="variable-ipiv~138"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~645"></span>
               integer,
             </td>
 <td>intent(out),</td>

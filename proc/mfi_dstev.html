@@ -98,7 +98,7 @@
       <div class="col">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb justify-content-end mb-0">
-                <li class="breadcrumb-item"><a href='../sourcefile/stev.f90.html'>stev.f90</a></li>
+                <li class="breadcrumb-item"><a href='../sourcefile/stev.f90~2.html'>stev.f90</a></li>
                 <li class="breadcrumb-item"><a href='../module/mfi_lapack_stev.html'>mfi_lapack_stev</a></li>
             <li class="breadcrumb-item active" aria-current="page">mfi_dstev</li>
           </ol>
@@ -147,7 +147,7 @@
     </div>
     
     <div class="col-md-9" id='text'>
-    <h2>public pure subroutine mfi_dstev(d, e, z, jobz, info)  
+    <h2>public pure subroutine mfi_dstev(d, e, jobz, z, info)  
 </h2>
     
 
@@ -170,7 +170,7 @@ symmetric tridiagonal matrix.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-d~40"></span>
+              <span class="anchor" id="variable-d~56"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -185,7 +185,7 @@ symmetric tridiagonal matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-e~28"></span>
+              <span class="anchor" id="variable-e~36"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -200,22 +200,7 @@ symmetric tridiagonal matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-z~22"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>z</strong>(:,:)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-jobz~30"></span>
+              <span class="anchor" id="variable-jobz~34"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -230,7 +215,22 @@ symmetric tridiagonal matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~286"></span>
+              <span class="anchor" id="variable-z~36"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>z</strong>(:,:)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~483"></span>
               integer,
             </td>
 <td>intent(out),</td>

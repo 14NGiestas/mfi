@@ -147,7 +147,7 @@
     </div>
     
     <div class="col-md-9" id='text'>
-    <h2>public pure subroutine mfi_zpstrf(a, piv, rank, tol, uplo, info)  
+    <h2>public pure subroutine mfi_zpstrf(a, uplo, tol, piv, rank, info)  
 </h2>
     
 
@@ -176,7 +176,7 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~480"></span>
+              <span class="anchor" id="variable-a~616"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -191,30 +191,15 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-piv~8"></span>
-              integer,
+              <span class="anchor" id="variable-uplo~438"></span>
+              character(len=1),
             </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>piv</strong>(:)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rank~16"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
+<td>intent(in),</td>
               <td>optional</td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>rank</strong></td>
+            <td><strong>uplo</strong></td>
             <td>
                 
             </td>
@@ -236,22 +221,37 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~314"></span>
-              character(len=1),
+              <span class="anchor" id="variable-piv~8"></span>
+              integer,
             </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
             </td>
             <td>::</td>
-            <td><strong>uplo</strong></td>
+            <td><strong>piv</strong>(:)</td>
             <td>
                 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~519"></span>
+              <span class="anchor" id="variable-rank~24"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rank</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~699"></span>
               integer,
             </td>
 <td>intent(out),</td>

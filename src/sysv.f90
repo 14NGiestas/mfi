@@ -20,7 +20,7 @@ contains
 !> Modern interface for [[f77_sysv:f77_sysv]].
 !> See also: [[mfi_sysv]], [[f77_sysv]].
 !> Solves the linear system \( A X = B \) for a symmetric indefinite matrix A.
-pure subroutine mfi_ssysv(a, b, ipiv, uplo, info)
+pure subroutine mfi_ssysv(a, b, uplo, ipiv, info)
     integer, parameter :: wp = REAL32
     real(REAL32), intent(inout) :: a(:,:)
     real(REAL32), intent(inout) :: b(:,:)
@@ -89,7 +89,7 @@ end subroutine
 !> Modern interface for [[f77_sysv:f77_sysv]].
 !> See also: [[mfi_sysv]], [[f77_sysv]].
 !> Solves the linear system \( A X = B \) for a symmetric indefinite matrix A.
-pure subroutine mfi_dsysv(a, b, ipiv, uplo, info)
+pure subroutine mfi_dsysv(a, b, uplo, ipiv, info)
     integer, parameter :: wp = REAL64
     real(REAL64), intent(inout) :: a(:,:)
     real(REAL64), intent(inout) :: b(:,:)
@@ -158,7 +158,7 @@ end subroutine
 !> Modern interface for [[f77_sysv:f77_sysv]].
 !> See also: [[mfi_sysv]], [[f77_sysv]].
 !> Solves the linear system \( A X = B \) for a symmetric indefinite matrix A.
-pure subroutine mfi_csysv(a, b, ipiv, uplo, info)
+pure subroutine mfi_csysv(a, b, uplo, ipiv, info)
     integer, parameter :: wp = REAL32
     complex(REAL32), intent(inout) :: a(:,:)
     complex(REAL32), intent(inout) :: b(:,:)
@@ -227,7 +227,7 @@ end subroutine
 !> Modern interface for [[f77_sysv:f77_sysv]].
 !> See also: [[mfi_sysv]], [[f77_sysv]].
 !> Solves the linear system \( A X = B \) for a symmetric indefinite matrix A.
-pure subroutine mfi_zsysv(a, b, ipiv, uplo, info)
+pure subroutine mfi_zsysv(a, b, uplo, ipiv, info)
     integer, parameter :: wp = REAL64
     complex(REAL64), intent(inout) :: a(:,:)
     complex(REAL64), intent(inout) :: b(:,:)

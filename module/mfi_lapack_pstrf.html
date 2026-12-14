@@ -179,8 +179,8 @@
             <li class="list-group-item">
               <ul class="list-inline">
                   <li class="list-inline-item"><a href='f77_lapack.html'>f77_lapack</a></li>
-                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
                   <li class="list-inline-item"><a href='mfi_lapack_util.html'>mfi_lapack_util</a></li>
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
               </ul>
             </li>
         </ul>
@@ -210,7 +210,7 @@ See also:
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_spstrf.html'>mfi_spstrf</a>(a, piv, rank, tol, uplo, info)  
+    public pure subroutine <a href='../proc/mfi_spstrf.html'>mfi_spstrf</a>(a, uplo, tol, piv, rank, info)  
 
     </h3>
     
@@ -238,7 +238,7 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~477"></span>
+              <span class="anchor" id="variable-a~613"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -253,30 +253,15 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-piv~5"></span>
-              integer,
+              <span class="anchor" id="variable-uplo~435"></span>
+              character(len=1),
             </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>piv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rank~13"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
+<td>intent(in),</td>
               <td>optional</td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>rank</strong></td>
+            <td><strong>uplo</strong></td>
             <td>
 
             </td>
@@ -298,22 +283,37 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~311"></span>
-              character(len=1),
+              <span class="anchor" id="variable-piv~5"></span>
+              integer,
             </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
             </td>
             <td>::</td>
-            <td><strong>uplo</strong></td>
+            <td><strong>piv</strong>(:)</td>
             <td>
 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~516"></span>
+              <span class="anchor" id="variable-rank~21"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rank</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~696"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -333,7 +333,7 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_dpstrf.html'>mfi_dpstrf</a>(a, piv, rank, tol, uplo, info)  
+    public pure subroutine <a href='../proc/mfi_dpstrf.html'>mfi_dpstrf</a>(a, uplo, tol, piv, rank, info)  
 
     </h3>
     
@@ -361,7 +361,7 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~478"></span>
+              <span class="anchor" id="variable-a~614"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -376,30 +376,15 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-piv~6"></span>
-              integer,
+              <span class="anchor" id="variable-uplo~436"></span>
+              character(len=1),
             </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>piv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rank~14"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
+<td>intent(in),</td>
               <td>optional</td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>rank</strong></td>
+            <td><strong>uplo</strong></td>
             <td>
 
             </td>
@@ -421,22 +406,37 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~312"></span>
-              character(len=1),
+              <span class="anchor" id="variable-piv~6"></span>
+              integer,
             </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
             </td>
             <td>::</td>
-            <td><strong>uplo</strong></td>
+            <td><strong>piv</strong>(:)</td>
             <td>
 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~517"></span>
+              <span class="anchor" id="variable-rank~22"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rank</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~697"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -456,7 +456,7 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_cpstrf.html'>mfi_cpstrf</a>(a, piv, rank, tol, uplo, info)  
+    public pure subroutine <a href='../proc/mfi_cpstrf.html'>mfi_cpstrf</a>(a, uplo, tol, piv, rank, info)  
 
     </h3>
     
@@ -484,7 +484,7 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~479"></span>
+              <span class="anchor" id="variable-a~615"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -499,30 +499,15 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-piv~7"></span>
-              integer,
+              <span class="anchor" id="variable-uplo~437"></span>
+              character(len=1),
             </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>piv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rank~15"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
+<td>intent(in),</td>
               <td>optional</td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>rank</strong></td>
+            <td><strong>uplo</strong></td>
             <td>
 
             </td>
@@ -544,22 +529,37 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~313"></span>
-              character(len=1),
+              <span class="anchor" id="variable-piv~7"></span>
+              integer,
             </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
             </td>
             <td>::</td>
-            <td><strong>uplo</strong></td>
+            <td><strong>piv</strong>(:)</td>
             <td>
 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~518"></span>
+              <span class="anchor" id="variable-rank~23"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rank</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~698"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -579,7 +579,7 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_zpstrf.html'>mfi_zpstrf</a>(a, piv, rank, tol, uplo, info)  
+    public pure subroutine <a href='../proc/mfi_zpstrf.html'>mfi_zpstrf</a>(a, uplo, tol, piv, rank, info)  
 
     </h3>
     
@@ -607,7 +607,7 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~480"></span>
+              <span class="anchor" id="variable-a~616"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -622,30 +622,15 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-piv~8"></span>
-              integer,
+              <span class="anchor" id="variable-uplo~438"></span>
+              character(len=1),
             </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>piv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rank~16"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
+<td>intent(in),</td>
               <td>optional</td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>rank</strong></td>
+            <td><strong>uplo</strong></td>
             <td>
 
             </td>
@@ -667,22 +652,37 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~314"></span>
-              character(len=1),
+              <span class="anchor" id="variable-piv~8"></span>
+              integer,
             </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
             </td>
             <td>::</td>
-            <td><strong>uplo</strong></td>
+            <td><strong>piv</strong>(:)</td>
             <td>
 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~519"></span>
+              <span class="anchor" id="variable-rank~24"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rank</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~699"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -712,7 +712,7 @@ are <code>-1000</code> (allocation failure) and <code>-1001</code> (invalid wrap
         <section>
           <h2>Subroutines</h2>
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_spstrf"></span> <h3>public pure subroutine <a href='../proc/mfi_spstrf.html'>mfi_spstrf</a>(a, piv, rank, tol, uplo, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_spstrf"></span> <h3>public pure subroutine <a href='../proc/mfi_spstrf.html'>mfi_spstrf</a>(a, uplo, tol, piv, rank, info)  
 </h3></div>
     <div class="card-body">
           
@@ -737,7 +737,7 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~477"></span>
+              <span class="anchor" id="variable-a~613"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -752,30 +752,15 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-piv~5"></span>
-              integer,
+              <span class="anchor" id="variable-uplo~435"></span>
+              character(len=1),
             </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>piv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rank~13"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
+<td>intent(in),</td>
               <td>optional</td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>rank</strong></td>
+            <td><strong>uplo</strong></td>
             <td>
 
             </td>
@@ -797,22 +782,37 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~311"></span>
-              character(len=1),
+              <span class="anchor" id="variable-piv~5"></span>
+              integer,
             </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
             </td>
             <td>::</td>
-            <td><strong>uplo</strong></td>
+            <td><strong>piv</strong>(:)</td>
             <td>
 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~516"></span>
+              <span class="anchor" id="variable-rank~21"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rank</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~696"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -833,7 +833,7 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dpstrf"></span> <h3>public pure subroutine <a href='../proc/mfi_dpstrf.html'>mfi_dpstrf</a>(a, piv, rank, tol, uplo, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dpstrf"></span> <h3>public pure subroutine <a href='../proc/mfi_dpstrf.html'>mfi_dpstrf</a>(a, uplo, tol, piv, rank, info)  
 </h3></div>
     <div class="card-body">
           
@@ -858,7 +858,7 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~478"></span>
+              <span class="anchor" id="variable-a~614"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -873,30 +873,15 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-piv~6"></span>
-              integer,
+              <span class="anchor" id="variable-uplo~436"></span>
+              character(len=1),
             </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>piv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rank~14"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
+<td>intent(in),</td>
               <td>optional</td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>rank</strong></td>
+            <td><strong>uplo</strong></td>
             <td>
 
             </td>
@@ -918,22 +903,37 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~312"></span>
-              character(len=1),
+              <span class="anchor" id="variable-piv~6"></span>
+              integer,
             </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
             </td>
             <td>::</td>
-            <td><strong>uplo</strong></td>
+            <td><strong>piv</strong>(:)</td>
             <td>
 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~517"></span>
+              <span class="anchor" id="variable-rank~22"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rank</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~697"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -954,7 +954,7 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_cpstrf"></span> <h3>public pure subroutine <a href='../proc/mfi_cpstrf.html'>mfi_cpstrf</a>(a, piv, rank, tol, uplo, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_cpstrf"></span> <h3>public pure subroutine <a href='../proc/mfi_cpstrf.html'>mfi_cpstrf</a>(a, uplo, tol, piv, rank, info)  
 </h3></div>
     <div class="card-body">
           
@@ -979,7 +979,7 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~479"></span>
+              <span class="anchor" id="variable-a~615"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -994,30 +994,15 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-piv~7"></span>
-              integer,
+              <span class="anchor" id="variable-uplo~437"></span>
+              character(len=1),
             </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>piv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rank~15"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
+<td>intent(in),</td>
               <td>optional</td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>rank</strong></td>
+            <td><strong>uplo</strong></td>
             <td>
 
             </td>
@@ -1039,22 +1024,37 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~313"></span>
-              character(len=1),
+              <span class="anchor" id="variable-piv~7"></span>
+              integer,
             </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
             </td>
             <td>::</td>
-            <td><strong>uplo</strong></td>
+            <td><strong>piv</strong>(:)</td>
             <td>
 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~518"></span>
+              <span class="anchor" id="variable-rank~23"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rank</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~698"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -1075,7 +1075,7 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zpstrf"></span> <h3>public pure subroutine <a href='../proc/mfi_zpstrf.html'>mfi_zpstrf</a>(a, piv, rank, tol, uplo, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zpstrf"></span> <h3>public pure subroutine <a href='../proc/mfi_zpstrf.html'>mfi_zpstrf</a>(a, uplo, tol, piv, rank, info)  
 </h3></div>
     <div class="card-body">
           
@@ -1100,7 +1100,7 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~480"></span>
+              <span class="anchor" id="variable-a~616"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -1115,30 +1115,15 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-piv~8"></span>
-              integer,
+              <span class="anchor" id="variable-uplo~438"></span>
+              character(len=1),
             </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>piv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rank~16"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
+<td>intent(in),</td>
               <td>optional</td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>rank</strong></td>
+            <td><strong>uplo</strong></td>
             <td>
 
             </td>
@@ -1160,22 +1145,37 @@ uses <script type="math/tex"> n \epsilon \max(A_{kk}) </script>.</p><a href="../
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~314"></span>
-              character(len=1),
+              <span class="anchor" id="variable-piv~8"></span>
+              integer,
             </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
             </td>
             <td>::</td>
-            <td><strong>uplo</strong></td>
+            <td><strong>piv</strong>(:)</td>
             <td>
 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~519"></span>
+              <span class="anchor" id="variable-rank~24"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rank</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~699"></span>
               integer,
             </td>
 <td>intent(out),</td>

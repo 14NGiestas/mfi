@@ -147,7 +147,7 @@
     </div>
     
     <div class="col-md-9" id='text'>
-    <h2>public pure subroutine mfi_zhesv(a, b, ipiv, uplo, info)  
+    <h2>public pure subroutine mfi_zhesv(a, b, uplo, ipiv, info)  
 </h2>
     
 
@@ -169,7 +169,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a Hermit
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~84"></span>
+              <span class="anchor" id="variable-a~366"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -184,7 +184,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a Hermit
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~30"></span>
+              <span class="anchor" id="variable-b~162"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -199,22 +199,7 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a Hermit
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~22"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~46"></span>
+              <span class="anchor" id="variable-uplo~270"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -229,7 +214,22 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a Hermit
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~78"></span>
+              <span class="anchor" id="variable-ipiv~98"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~411"></span>
               integer,
             </td>
 <td>intent(out),</td>

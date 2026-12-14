@@ -179,8 +179,8 @@
             <li class="list-group-item">
               <ul class="list-inline">
                   <li class="list-inline-item"><a href='f77_lapack.html'>f77_lapack</a></li>
-                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
                   <li class="list-inline-item"><a href='mfi_lapack_util.html'>mfi_lapack_util</a></li>
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
               </ul>
             </li>
         </ul>
@@ -210,7 +210,7 @@ See also:
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_sgbtf2.html'>mfi_sgbtf2</a>(ab, ipiv, m, kl, ku, info)  
+    public pure subroutine <a href='../proc/mfi_sgbtf2.html'>mfi_sgbtf2</a>(ab, m, kl, ku, ipiv, info)  
 
     </h3>
     
@@ -241,7 +241,7 @@ sizes or <code>ipiv</code> too short).</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~5"></span>
+              <span class="anchor" id="variable-ab~59"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -256,22 +256,7 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~13"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-m~31"></span>
+              <span class="anchor" id="variable-m~243"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -286,7 +271,7 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~5"></span>
+              <span class="anchor" id="variable-kl~41"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -301,7 +286,7 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~5"></span>
+              <span class="anchor" id="variable-ku~41"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -316,7 +301,22 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~47"></span>
+              <span class="anchor" id="variable-ipiv~117"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~506"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -336,7 +336,7 @@ sizes or <code>ipiv</code> too short).</p>
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_dgbtf2.html'>mfi_dgbtf2</a>(ab, ipiv, m, kl, ku, info)  
+    public pure subroutine <a href='../proc/mfi_dgbtf2.html'>mfi_dgbtf2</a>(ab, m, kl, ku, ipiv, info)  
 
     </h3>
     
@@ -367,7 +367,7 @@ sizes or <code>ipiv</code> too short).</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~6"></span>
+              <span class="anchor" id="variable-ab~60"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -382,22 +382,7 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~14"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-m~32"></span>
+              <span class="anchor" id="variable-m~244"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -412,7 +397,7 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~6"></span>
+              <span class="anchor" id="variable-kl~42"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -427,7 +412,7 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~6"></span>
+              <span class="anchor" id="variable-ku~42"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -442,7 +427,22 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~48"></span>
+              <span class="anchor" id="variable-ipiv~118"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~507"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -462,7 +462,7 @@ sizes or <code>ipiv</code> too short).</p>
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_cgbtf2.html'>mfi_cgbtf2</a>(ab, ipiv, m, kl, ku, info)  
+    public pure subroutine <a href='../proc/mfi_cgbtf2.html'>mfi_cgbtf2</a>(ab, m, kl, ku, ipiv, info)  
 
     </h3>
     
@@ -493,7 +493,7 @@ sizes or <code>ipiv</code> too short).</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~7"></span>
+              <span class="anchor" id="variable-ab~61"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -508,22 +508,7 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~15"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-m~33"></span>
+              <span class="anchor" id="variable-m~245"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -538,7 +523,7 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~7"></span>
+              <span class="anchor" id="variable-kl~43"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -553,7 +538,7 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~7"></span>
+              <span class="anchor" id="variable-ku~43"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -568,7 +553,22 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~49"></span>
+              <span class="anchor" id="variable-ipiv~119"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~508"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -588,7 +588,7 @@ sizes or <code>ipiv</code> too short).</p>
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_zgbtf2.html'>mfi_zgbtf2</a>(ab, ipiv, m, kl, ku, info)  
+    public pure subroutine <a href='../proc/mfi_zgbtf2.html'>mfi_zgbtf2</a>(ab, m, kl, ku, ipiv, info)  
 
     </h3>
     
@@ -619,7 +619,7 @@ sizes or <code>ipiv</code> too short).</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~8"></span>
+              <span class="anchor" id="variable-ab~62"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -634,22 +634,7 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~16"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-m~34"></span>
+              <span class="anchor" id="variable-m~246"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -664,7 +649,7 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~8"></span>
+              <span class="anchor" id="variable-kl~44"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -679,7 +664,7 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~8"></span>
+              <span class="anchor" id="variable-ku~44"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -694,7 +679,22 @@ sizes or <code>ipiv</code> too short).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~50"></span>
+              <span class="anchor" id="variable-ipiv~120"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~509"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -724,7 +724,7 @@ sizes or <code>ipiv</code> too short).</p>
         <section>
           <h2>Subroutines</h2>
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_sgbtf2"></span> <h3>public pure subroutine <a href='../proc/mfi_sgbtf2.html'>mfi_sgbtf2</a>(ab, ipiv, m, kl, ku, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_sgbtf2"></span> <h3>public pure subroutine <a href='../proc/mfi_sgbtf2.html'>mfi_sgbtf2</a>(ab, m, kl, ku, ipiv, info)  
 </h3></div>
     <div class="card-body">
           
@@ -749,7 +749,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_sgbtf2.html" 
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~5"></span>
+              <span class="anchor" id="variable-ab~59"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -764,22 +764,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_sgbtf2.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~13"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-m~31"></span>
+              <span class="anchor" id="variable-m~243"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -794,7 +779,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_sgbtf2.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~5"></span>
+              <span class="anchor" id="variable-kl~41"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -809,7 +794,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_sgbtf2.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~5"></span>
+              <span class="anchor" id="variable-ku~41"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -824,7 +809,22 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_sgbtf2.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~47"></span>
+              <span class="anchor" id="variable-ipiv~117"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~506"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -845,7 +845,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_sgbtf2.html" 
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dgbtf2"></span> <h3>public pure subroutine <a href='../proc/mfi_dgbtf2.html'>mfi_dgbtf2</a>(ab, ipiv, m, kl, ku, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dgbtf2"></span> <h3>public pure subroutine <a href='../proc/mfi_dgbtf2.html'>mfi_dgbtf2</a>(ab, m, kl, ku, ipiv, info)  
 </h3></div>
     <div class="card-body">
           
@@ -870,7 +870,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_dgbtf2.html" 
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~6"></span>
+              <span class="anchor" id="variable-ab~60"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -885,22 +885,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_dgbtf2.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~14"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-m~32"></span>
+              <span class="anchor" id="variable-m~244"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -915,7 +900,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_dgbtf2.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~6"></span>
+              <span class="anchor" id="variable-kl~42"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -930,7 +915,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_dgbtf2.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~6"></span>
+              <span class="anchor" id="variable-ku~42"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -945,7 +930,22 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_dgbtf2.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~48"></span>
+              <span class="anchor" id="variable-ipiv~118"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~507"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -966,7 +966,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_dgbtf2.html" 
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_cgbtf2"></span> <h3>public pure subroutine <a href='../proc/mfi_cgbtf2.html'>mfi_cgbtf2</a>(ab, ipiv, m, kl, ku, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_cgbtf2"></span> <h3>public pure subroutine <a href='../proc/mfi_cgbtf2.html'>mfi_cgbtf2</a>(ab, m, kl, ku, ipiv, info)  
 </h3></div>
     <div class="card-body">
           
@@ -991,7 +991,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_cgbtf2.html" 
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~7"></span>
+              <span class="anchor" id="variable-ab~61"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -1006,22 +1006,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_cgbtf2.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~15"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-m~33"></span>
+              <span class="anchor" id="variable-m~245"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1036,7 +1021,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_cgbtf2.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~7"></span>
+              <span class="anchor" id="variable-kl~43"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1051,7 +1036,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_cgbtf2.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~7"></span>
+              <span class="anchor" id="variable-ku~43"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1066,7 +1051,22 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_cgbtf2.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~49"></span>
+              <span class="anchor" id="variable-ipiv~119"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~508"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -1087,7 +1087,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_cgbtf2.html" 
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zgbtf2"></span> <h3>public pure subroutine <a href='../proc/mfi_zgbtf2.html'>mfi_zgbtf2</a>(ab, ipiv, m, kl, ku, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zgbtf2"></span> <h3>public pure subroutine <a href='../proc/mfi_zgbtf2.html'>mfi_zgbtf2</a>(ab, m, kl, ku, ipiv, info)  
 </h3></div>
     <div class="card-body">
           
@@ -1112,7 +1112,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_zgbtf2.html" 
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~8"></span>
+              <span class="anchor" id="variable-ab~62"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -1127,22 +1127,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_zgbtf2.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~16"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-m~34"></span>
+              <span class="anchor" id="variable-m~246"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1157,7 +1142,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_zgbtf2.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~8"></span>
+              <span class="anchor" id="variable-kl~44"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1172,7 +1157,7 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_zgbtf2.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~8"></span>
+              <span class="anchor" id="variable-ku~44"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1187,7 +1172,22 @@ while the multipliers fill the rows below.</p><a href="../proc/mfi_zgbtf2.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~50"></span>
+              <span class="anchor" id="variable-ipiv~120"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~509"></span>
               integer,
             </td>
 <td>intent(out),</td>

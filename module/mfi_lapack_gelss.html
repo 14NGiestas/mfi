@@ -98,7 +98,7 @@
       <div class="col">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb justify-content-end mb-0">
-                <li class="breadcrumb-item"><a href='../sourcefile/gelss.f90~2.html'>gelss.f90</a></li>
+                <li class="breadcrumb-item"><a href='../sourcefile/gelss.f90.html'>gelss.f90</a></li>
             <li class="breadcrumb-item active" aria-current="page">mfi_lapack_gelss</li>
           </ol>
         </nav>
@@ -179,8 +179,8 @@
             <li class="list-group-item">
               <ul class="list-inline">
                   <li class="list-inline-item"><a href='f77_lapack.html'>f77_lapack</a></li>
-                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
                   <li class="list-inline-item"><a href='mfi_lapack_util.html'>mfi_lapack_util</a></li>
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
               </ul>
             </li>
         </ul>
@@ -210,7 +210,7 @@ See also:
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_sgelss.html'>mfi_sgelss</a>(a, b, s, rcond, rank, info)  
+    public pure subroutine <a href='../proc/mfi_sgelss.html'>mfi_sgelss</a>(a, b, rcond, s, rank, info)  
 
     </h3>
     
@@ -232,7 +232,7 @@ using the singular value decomposition.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~775"></span>
+              <span class="anchor" id="variable-a~219"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -247,7 +247,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~321"></span>
+              <span class="anchor" id="variable-b~79"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -262,22 +262,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-s~45"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>s</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rcond~81"></span>
+              <span class="anchor" id="variable-rcond~23"></span>
               real(kind=REAL32),
             </td>
 <td>intent(in),</td>
@@ -292,7 +277,22 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rank~21"></span>
+              <span class="anchor" id="variable-s~27"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>s</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rank~5"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -307,7 +307,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~867"></span>
+              <span class="anchor" id="variable-info~234"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -327,7 +327,7 @@ using the singular value decomposition.</p>
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_dgelss.html'>mfi_dgelss</a>(a, b, s, rcond, rank, info)  
+    public pure subroutine <a href='../proc/mfi_dgelss.html'>mfi_dgelss</a>(a, b, rcond, s, rank, info)  
 
     </h3>
     
@@ -349,7 +349,7 @@ using the singular value decomposition.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~776"></span>
+              <span class="anchor" id="variable-a~220"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -364,7 +364,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~322"></span>
+              <span class="anchor" id="variable-b~80"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -379,22 +379,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-s~46"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>s</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rcond~82"></span>
+              <span class="anchor" id="variable-rcond~24"></span>
               real(kind=REAL64),
             </td>
 <td>intent(in),</td>
@@ -409,7 +394,22 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rank~22"></span>
+              <span class="anchor" id="variable-s~28"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>s</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rank~6"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -424,7 +424,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~868"></span>
+              <span class="anchor" id="variable-info~235"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -444,7 +444,7 @@ using the singular value decomposition.</p>
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_cgelss.html'>mfi_cgelss</a>(a, b, s, rcond, rank, info)  
+    public pure subroutine <a href='../proc/mfi_cgelss.html'>mfi_cgelss</a>(a, b, rcond, s, rank, info)  
 
     </h3>
     
@@ -466,7 +466,7 @@ using the singular value decomposition.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~777"></span>
+              <span class="anchor" id="variable-a~221"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -481,7 +481,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~323"></span>
+              <span class="anchor" id="variable-b~81"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -496,22 +496,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-s~47"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>s</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rcond~83"></span>
+              <span class="anchor" id="variable-rcond~25"></span>
               real(kind=REAL32),
             </td>
 <td>intent(in),</td>
@@ -526,7 +511,22 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rank~23"></span>
+              <span class="anchor" id="variable-s~29"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>s</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rank~7"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -541,7 +541,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~869"></span>
+              <span class="anchor" id="variable-info~236"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -561,7 +561,7 @@ using the singular value decomposition.</p>
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine <a href='../proc/mfi_zgelss.html'>mfi_zgelss</a>(a, b, s, rcond, rank, info)  
+    public pure subroutine <a href='../proc/mfi_zgelss.html'>mfi_zgelss</a>(a, b, rcond, s, rank, info)  
 
     </h3>
     
@@ -583,7 +583,7 @@ using the singular value decomposition.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~778"></span>
+              <span class="anchor" id="variable-a~222"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -598,7 +598,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~324"></span>
+              <span class="anchor" id="variable-b~82"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -613,22 +613,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-s~48"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>s</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rcond~84"></span>
+              <span class="anchor" id="variable-rcond~26"></span>
               real(kind=REAL64),
             </td>
 <td>intent(in),</td>
@@ -643,7 +628,22 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rank~24"></span>
+              <span class="anchor" id="variable-s~30"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>s</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rank~8"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -658,7 +658,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~870"></span>
+              <span class="anchor" id="variable-info~237"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -688,7 +688,7 @@ using the singular value decomposition.</p>
         <section>
           <h2>Subroutines</h2>
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_sgelss"></span> <h3>public pure subroutine <a href='../proc/mfi_sgelss.html'>mfi_sgelss</a>(a, b, s, rcond, rank, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_sgelss"></span> <h3>public pure subroutine <a href='../proc/mfi_sgelss.html'>mfi_sgelss</a>(a, b, rcond, s, rank, info)  
 </h3></div>
     <div class="card-body">
           
@@ -710,7 +710,7 @@ using the singular value decomposition.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~775"></span>
+              <span class="anchor" id="variable-a~219"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -725,7 +725,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~321"></span>
+              <span class="anchor" id="variable-b~79"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -740,22 +740,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-s~45"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>s</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rcond~81"></span>
+              <span class="anchor" id="variable-rcond~23"></span>
               real(kind=REAL32),
             </td>
 <td>intent(in),</td>
@@ -770,7 +755,22 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rank~21"></span>
+              <span class="anchor" id="variable-s~27"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>s</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rank~5"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -785,7 +785,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~867"></span>
+              <span class="anchor" id="variable-info~234"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -806,7 +806,7 @@ using the singular value decomposition.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dgelss"></span> <h3>public pure subroutine <a href='../proc/mfi_dgelss.html'>mfi_dgelss</a>(a, b, s, rcond, rank, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dgelss"></span> <h3>public pure subroutine <a href='../proc/mfi_dgelss.html'>mfi_dgelss</a>(a, b, rcond, s, rank, info)  
 </h3></div>
     <div class="card-body">
           
@@ -828,7 +828,7 @@ using the singular value decomposition.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~776"></span>
+              <span class="anchor" id="variable-a~220"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -843,7 +843,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~322"></span>
+              <span class="anchor" id="variable-b~80"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -858,22 +858,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-s~46"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>s</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rcond~82"></span>
+              <span class="anchor" id="variable-rcond~24"></span>
               real(kind=REAL64),
             </td>
 <td>intent(in),</td>
@@ -888,7 +873,22 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rank~22"></span>
+              <span class="anchor" id="variable-s~28"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>s</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rank~6"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -903,7 +903,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~868"></span>
+              <span class="anchor" id="variable-info~235"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -924,7 +924,7 @@ using the singular value decomposition.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_cgelss"></span> <h3>public pure subroutine <a href='../proc/mfi_cgelss.html'>mfi_cgelss</a>(a, b, s, rcond, rank, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_cgelss"></span> <h3>public pure subroutine <a href='../proc/mfi_cgelss.html'>mfi_cgelss</a>(a, b, rcond, s, rank, info)  
 </h3></div>
     <div class="card-body">
           
@@ -946,7 +946,7 @@ using the singular value decomposition.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~777"></span>
+              <span class="anchor" id="variable-a~221"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -961,7 +961,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~323"></span>
+              <span class="anchor" id="variable-b~81"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -976,22 +976,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-s~47"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>s</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rcond~83"></span>
+              <span class="anchor" id="variable-rcond~25"></span>
               real(kind=REAL32),
             </td>
 <td>intent(in),</td>
@@ -1006,7 +991,22 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rank~23"></span>
+              <span class="anchor" id="variable-s~29"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>s</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rank~7"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -1021,7 +1021,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~869"></span>
+              <span class="anchor" id="variable-info~236"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -1042,7 +1042,7 @@ using the singular value decomposition.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zgelss"></span> <h3>public pure subroutine <a href='../proc/mfi_zgelss.html'>mfi_zgelss</a>(a, b, s, rcond, rank, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zgelss"></span> <h3>public pure subroutine <a href='../proc/mfi_zgelss.html'>mfi_zgelss</a>(a, b, rcond, s, rank, info)  
 </h3></div>
     <div class="card-body">
           
@@ -1064,7 +1064,7 @@ using the singular value decomposition.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~778"></span>
+              <span class="anchor" id="variable-a~222"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -1079,7 +1079,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~324"></span>
+              <span class="anchor" id="variable-b~82"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -1094,22 +1094,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-s~48"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>s</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rcond~84"></span>
+              <span class="anchor" id="variable-rcond~26"></span>
               real(kind=REAL64),
             </td>
 <td>intent(in),</td>
@@ -1124,7 +1109,22 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rank~24"></span>
+              <span class="anchor" id="variable-s~30"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>s</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rank~8"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -1139,7 +1139,7 @@ using the singular value decomposition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~870"></span>
+              <span class="anchor" id="variable-info~237"></span>
               integer,
             </td>
 <td>intent(out),</td>

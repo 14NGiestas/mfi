@@ -147,7 +147,7 @@
     </div>
     
     <div class="col-md-9" id='text'>
-    <h2>public pure subroutine mfi_sspev(ap, w, z, jobz, uplo, info)  
+    <h2>public pure subroutine mfi_sspev(ap, w, jobz, uplo, z, info)  
 </h2>
     
 
@@ -171,7 +171,7 @@ taken from the size of W.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ap~15"></span>
+              <span class="anchor" id="variable-ap~21"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -186,7 +186,7 @@ taken from the size of W.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-w~13"></span>
+              <span class="anchor" id="variable-w~9"></span>
               real(kind=REAL32),
             </td>
 <td>intent(out)</td>
@@ -195,21 +195,6 @@ taken from the size of W.</p>
             </td>
             <td>::</td>
             <td><strong>w</strong>(:)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-z~11"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>z</strong>(:,:)</td>
             <td>
                 
             </td>
@@ -231,7 +216,7 @@ taken from the size of W.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~107"></span>
+              <span class="anchor" id="variable-uplo~95"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -246,7 +231,22 @@ taken from the size of W.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~183"></span>
+              <span class="anchor" id="variable-z~7"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>z</strong>(:,:)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~132"></span>
               integer,
             </td>
 <td>intent(out),</td>
