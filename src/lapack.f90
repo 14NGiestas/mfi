@@ -25,6 +25,7 @@ module f77_lapack
     use f77_lapack_syevd
     use f77_lapack_geev
     use f77_lapack_gehrd
+    use f77_lapack_hseqr
     use f77_lapack_gehd2
     use f77_lapack_gebal
     use f77_lapack_gebak

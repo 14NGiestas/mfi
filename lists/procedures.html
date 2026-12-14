@@ -881,6 +881,14 @@ Supports c, z.
 See also: <a href="../interface/mfi_hptrf.html">mfi_hptrf</a>, <a href="../interface/f77_hptrf.html#proc-chptrf">chptrf</a>, <a href="../interface/f77_hptrf.html#proc-zhptrf">zhptrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_hseqr.html'>f77_hseqr</a></td>
+                 <td><a href='../module/f77_lapack_hseqr.html'>f77_lapack_hseqr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for HSEQR.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_hseqr.html">mfi_hseqr</a>, <a href="../interface/f77_hseqr.html#proc-shseqr">shseqr</a>, <a href="../interface/f77_hseqr.html#proc-dhseqr">dhseqr</a>, <a href="../interface/f77_hseqr.html#proc-chseqr">chseqr</a>, <a href="../interface/f77_hseqr.html#proc-zhseqr">zhseqr</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_iamax.html'>f77_iamax</a></td>
                  <td><a href='../module/f77_blas_iamax.html'>f77_blas_iamax</a></td>
                  <td>Interface</td>
@@ -2614,6 +2622,16 @@ matrix in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code
 it, as in LAPACK95).</p><a href="../proc/mfi_chptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_chseqr.html'>mfi_chseqr</a></td>
+                 <td><a href='../module/mfi_lapack_hseqr.html'>mfi_lapack_hseqr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hseqr.html">f77_hseqr</a>.
+See also: <a href="../interface/mfi_hseqr.html">mfi_hseqr</a>, <a href="../interface/f77_hseqr.html">f77_hseqr</a>.
+Computes the eigenvalues (<code>job='E'</code>, the default) and, optionally, the
+Schur factorization (<code>job='S'</code>) of an upper Hessenberg matrix <code>h</code>.
+<code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>n</code>) come from <a href="../interface/mfi_gebal.html">mfi_gebal</a>.</p><a href="../proc/mfi_chseqr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_clacpy.html'>mfi_clacpy</a></td>
                  <td><a href='../module/mfi_lapack_lacpy.html'>mfi_lapack_lacpy</a></td>
                  <td>Subroutine</td>
@@ -3864,6 +3882,16 @@ See also: <a href="../interface/mfi_gttrs.html">mfi_gttrs</a>, <a href="../inter
 Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the default), <script type="math/tex"> A^T X = B </script>
 (<code>trans='T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for
 complex types) using the factors from <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>.</p><a href="../proc/mfi_dgttrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dhseqr.html'>mfi_dhseqr</a></td>
+                 <td><a href='../module/mfi_lapack_hseqr.html'>mfi_lapack_hseqr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hseqr.html">f77_hseqr</a>.
+See also: <a href="../interface/mfi_hseqr.html">mfi_hseqr</a>, <a href="../interface/f77_hseqr.html">f77_hseqr</a>.
+Computes the eigenvalues (<code>job='E'</code>, the default) and, optionally, the
+Schur factorization (<code>job='S'</code>) of an upper Hessenberg matrix <code>h</code>.
+<code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>n</code>) come from <a href="../interface/mfi_gebal.html">mfi_gebal</a>.</p><a href="../proc/mfi_dhseqr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dlacpy.html'>mfi_dlacpy</a></td>
@@ -5525,6 +5553,15 @@ See also:
 <a href="../interface/f77_hptrf.html#proc-chptrf">chptrf</a>, <a href="../interface/f77_hptrf.html#proc-zhptrf">zhptrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_hseqr.html'>mfi_hseqr</a></td>
+                 <td><a href='../module/mfi_lapack_hseqr.html'>mfi_lapack_hseqr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for HSEQR.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_hseqr.html#proc-shseqr">shseqr</a>, <a href="../interface/f77_hseqr.html#proc-dhseqr">dhseqr</a>, <a href="../interface/f77_hseqr.html#proc-chseqr">chseqr</a>, <a href="../interface/f77_hseqr.html#proc-zhseqr">zhseqr</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_iamax.html'>mfi_iamax</a></td>
                  <td><a href='../module/mfi_blas_extensions.html'>mfi_blas_extensions</a></td>
                  <td>Interface</td>
@@ -6557,6 +6594,16 @@ See also: <a href="../interface/mfi_gttrs.html">mfi_gttrs</a>, <a href="../inter
 Solves <script type="math/tex"> A X = B </script> (<code>trans='N'</code>, the default), <script type="math/tex"> A^T X = B </script>
 (<code>trans='T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for
 complex types) using the factors from <a href="../interface/mfi_gttrf.html">mfi_gttrf</a>.</p><a href="../proc/mfi_sgttrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_shseqr.html'>mfi_shseqr</a></td>
+                 <td><a href='../module/mfi_lapack_hseqr.html'>mfi_lapack_hseqr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hseqr.html">f77_hseqr</a>.
+See also: <a href="../interface/mfi_hseqr.html">mfi_hseqr</a>, <a href="../interface/f77_hseqr.html">f77_hseqr</a>.
+Computes the eigenvalues (<code>job='E'</code>, the default) and, optionally, the
+Schur factorization (<code>job='S'</code>) of an upper Hessenberg matrix <code>h</code>.
+<code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>n</code>) come from <a href="../interface/mfi_gebal.html">mfi_gebal</a>.</p><a href="../proc/mfi_shseqr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_slacpy.html'>mfi_slacpy</a></td>
@@ -8751,6 +8798,16 @@ See also: <a href="../interface/mfi_hptrf.html">mfi_hptrf</a>, <a href="../inter
 Computes the Bunch-Kaufman factorization of a Hermitian indefinite
 matrix in packed storage (<code>ap</code>, <code>n(n+1)/2</code> elements; <code>n</code> is derived from
 it, as in LAPACK95).</p><a href="../proc/mfi_zhptrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zhseqr.html'>mfi_zhseqr</a></td>
+                 <td><a href='../module/mfi_lapack_hseqr.html'>mfi_lapack_hseqr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hseqr.html">f77_hseqr</a>.
+See also: <a href="../interface/mfi_hseqr.html">mfi_hseqr</a>, <a href="../interface/f77_hseqr.html">f77_hseqr</a>.
+Computes the eigenvalues (<code>job='E'</code>, the default) and, optionally, the
+Schur factorization (<code>job='S'</code>) of an upper Hessenberg matrix <code>h</code>.
+<code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>n</code>) come from <a href="../interface/mfi_gebal.html">mfi_gebal</a>.</p><a href="../proc/mfi_zhseqr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zlacpy.html'>mfi_zlacpy</a></td>
