@@ -86,7 +86,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="<p> 0.0% of total for procedures.</p>Including implementation: 252 statements,  0.6% of total for procedures.">4 statements</a>
+                 title="<p> 0.0% of total for procedures.</p>Including implementation: 274 statements,  0.6% of total for procedures.">4 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -98,7 +98,7 @@
       <div class="col">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb justify-content-end mb-0">
-                <li class="breadcrumb-item"><a href='../sourcefile/syevr.f90.html'>syevr.f90</a></li>
+                <li class="breadcrumb-item"><a href='../sourcefile/syevr.f90~2.html'>syevr.f90</a></li>
                 <li class="breadcrumb-item"><a href='../module/mfi_lapack_syevr.html'>mfi_lapack_syevr</a></li>
             <li class="breadcrumb-item active" aria-current="page">mfi_syevr</li>
           </ol>
@@ -176,7 +176,7 @@ See also:
   <p>Modern interface for <a href="../interface/f77_syevr.html">f77_syevr</a>.
 See also: <a href="../interface/mfi_syevr.html">mfi_syevr</a>, <a href="../interface/f77_syevr.html">f77_syevr</a>.
 Computes selected eigenvalues and, optionally, eigenvectors of a
-symmetric/Hermitian matrix using RRR.</p>
+symmetric/Hermitian matrix using RRR.</p><a href="../proc/mfi_ssyevr.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -191,12 +191,12 @@ symmetric/Hermitian matrix using RRR.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~581"></span>
+              <span class="anchor" id="variable-a~423"></span>
               real(kind=REAL32),
             </td>
-<td>intent(inout)</td>
+<td>intent(inout),</td>
               <td></td>            <td>
-              
+              target
             </td>
             <td>::</td>
             <td><strong>a</strong>(:,:)</td>
@@ -206,7 +206,7 @@ symmetric/Hermitian matrix using RRR.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-w~53"></span>
+              <span class="anchor" id="variable-w~35"></span>
               real(kind=REAL32),
             </td>
 <td>intent(out)</td>
@@ -221,7 +221,7 @@ symmetric/Hermitian matrix using RRR.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-jobz~61"></span>
+              <span class="anchor" id="variable-jobz~41"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -236,7 +236,7 @@ symmetric/Hermitian matrix using RRR.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~419"></span>
+              <span class="anchor" id="variable-uplo~259"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -341,7 +341,7 @@ symmetric/Hermitian matrix using RRR.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-m~321"></span>
+              <span class="anchor" id="variable-m~271"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -356,7 +356,7 @@ symmetric/Hermitian matrix using RRR.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-z~49"></span>
+              <span class="anchor" id="variable-z~39"></span>
               real(kind=REAL32),
             </td>
 <td>intent(out),</td>
@@ -386,7 +386,7 @@ symmetric/Hermitian matrix using RRR.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~670"></span>
+              <span class="anchor" id="variable-info~485"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -414,7 +414,7 @@ symmetric/Hermitian matrix using RRR.</p>
   <p>Modern interface for <a href="../interface/f77_syevr.html">f77_syevr</a>.
 See also: <a href="../interface/mfi_syevr.html">mfi_syevr</a>, <a href="../interface/f77_syevr.html">f77_syevr</a>.
 Computes selected eigenvalues and, optionally, eigenvectors of a
-symmetric/Hermitian matrix using RRR.</p>
+symmetric/Hermitian matrix using RRR.</p><a href="../proc/mfi_dsyevr.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -429,12 +429,12 @@ symmetric/Hermitian matrix using RRR.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~582"></span>
+              <span class="anchor" id="variable-a~424"></span>
               real(kind=REAL64),
             </td>
-<td>intent(inout)</td>
+<td>intent(inout),</td>
               <td></td>            <td>
-              
+              target
             </td>
             <td>::</td>
             <td><strong>a</strong>(:,:)</td>
@@ -444,7 +444,7 @@ symmetric/Hermitian matrix using RRR.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-w~54"></span>
+              <span class="anchor" id="variable-w~36"></span>
               real(kind=REAL64),
             </td>
 <td>intent(out)</td>
@@ -459,7 +459,7 @@ symmetric/Hermitian matrix using RRR.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-jobz~62"></span>
+              <span class="anchor" id="variable-jobz~42"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -474,7 +474,7 @@ symmetric/Hermitian matrix using RRR.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~420"></span>
+              <span class="anchor" id="variable-uplo~260"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -579,7 +579,7 @@ symmetric/Hermitian matrix using RRR.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-m~322"></span>
+              <span class="anchor" id="variable-m~272"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -594,7 +594,7 @@ symmetric/Hermitian matrix using RRR.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-z~50"></span>
+              <span class="anchor" id="variable-z~40"></span>
               real(kind=REAL64),
             </td>
 <td>intent(out),</td>
@@ -624,7 +624,7 @@ symmetric/Hermitian matrix using RRR.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~671"></span>
+              <span class="anchor" id="variable-info~486"></span>
               integer,
             </td>
 <td>intent(out),</td>

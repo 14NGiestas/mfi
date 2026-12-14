@@ -86,7 +86,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 0.6% of total for modules and submodules.">251 statements</a>
+                 title=" 0.7% of total for modules and submodules.">273 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -98,7 +98,7 @@
       <div class="col">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb justify-content-end mb-0">
-                <li class="breadcrumb-item"><a href='../sourcefile/heevx.f90~2.html'>heevx.f90</a></li>
+                <li class="breadcrumb-item"><a href='../sourcefile/heevx.f90.html'>heevx.f90</a></li>
             <li class="breadcrumb-item active" aria-current="page">mfi_lapack_heevx</li>
           </ol>
         </nav>
@@ -177,8 +177,8 @@
             <li class="list-group-item">
               <ul class="list-inline">
                   <li class="list-inline-item"><a href='f77_lapack.html'>f77_lapack</a></li>
-                  <li class="list-inline-item"><a href='mfi_lapack_util.html'>mfi_lapack_util</a></li>
                   <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
+                  <li class="list-inline-item"><a href='mfi_lapack_util.html'>mfi_lapack_util</a></li>
               </ul>
             </li>
         </ul>
@@ -216,6 +216,10 @@ See also:
 See also: <a href="../interface/mfi_heevx.html">mfi_heevx</a>, <a href="../interface/f77_heevx.html">f77_heevx</a>.
 Computes selected eigenvalues and, optionally, eigenvectors
 of a complex Hermitian matrix.</p>
+<p><code>a</code> is overwritten. <code>z</code> must not alias <code>a</code> (LAPACK destroys <code>a</code> before
+writing <code>z</code>, which silently corrupts the selected eigenvectors). The
+alias check is best-effort: it compares the first element's address, so
+overlapping sections or strided views may go undetected.</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -230,12 +234,12 @@ of a complex Hermitian matrix.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~801"></span>
+              <span class="anchor" id="variable-a~81"></span>
               complex(kind=REAL32),
             </td>
-<td>intent(inout)</td>
+<td>intent(inout),</td>
               <td></td>            <td>
-              
+              target
             </td>
             <td>::</td>
             <td><strong>a</strong>(:,:)</td>
@@ -245,7 +249,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-w~71"></span>
+              <span class="anchor" id="variable-w~7"></span>
               real(kind=REAL32),
             </td>
 <td>intent(out)</td>
@@ -260,7 +264,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~547"></span>
+              <span class="anchor" id="variable-uplo~55"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -275,7 +279,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vl~27"></span>
+              <span class="anchor" id="variable-vl"></span>
               real(kind=REAL32),
             </td>
 <td>intent(in),</td>
@@ -290,7 +294,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vu~11"></span>
+              <span class="anchor" id="variable-vu"></span>
               real(kind=REAL32),
             </td>
 <td>intent(in),</td>
@@ -305,7 +309,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-il~11"></span>
+              <span class="anchor" id="variable-il"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -320,7 +324,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-iu~11"></span>
+              <span class="anchor" id="variable-iu"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -335,7 +339,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-abstol~11"></span>
+              <span class="anchor" id="variable-abstol"></span>
               real(kind=REAL32),
             </td>
 <td>intent(in),</td>
@@ -350,12 +354,12 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-z~61"></span>
+              <span class="anchor" id="variable-z~5"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(out),</td>
-              <td>optional</td>            <td>
-              
+              <td>optional,</td>            <td>
+              target
             </td>
             <td>::</td>
             <td><strong>z</strong>(:,:)</td>
@@ -365,7 +369,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-m~433"></span>
+              <span class="anchor" id="variable-m~47"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -380,7 +384,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ifail~3"></span>
+              <span class="anchor" id="variable-ifail"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -395,7 +399,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~901"></span>
+              <span class="anchor" id="variable-info~97"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -423,6 +427,10 @@ of a complex Hermitian matrix.</p>
 See also: <a href="../interface/mfi_heevx.html">mfi_heevx</a>, <a href="../interface/f77_heevx.html">f77_heevx</a>.
 Computes selected eigenvalues and, optionally, eigenvectors
 of a complex Hermitian matrix.</p>
+<p><code>a</code> is overwritten. <code>z</code> must not alias <code>a</code> (LAPACK destroys <code>a</code> before
+writing <code>z</code>, which silently corrupts the selected eigenvectors). The
+alias check is best-effort: it compares the first element's address, so
+overlapping sections or strided views may go undetected.</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -437,12 +445,12 @@ of a complex Hermitian matrix.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~802"></span>
+              <span class="anchor" id="variable-a~82"></span>
               complex(kind=REAL64),
             </td>
-<td>intent(inout)</td>
+<td>intent(inout),</td>
               <td></td>            <td>
-              
+              target
             </td>
             <td>::</td>
             <td><strong>a</strong>(:,:)</td>
@@ -452,7 +460,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-w~72"></span>
+              <span class="anchor" id="variable-w~8"></span>
               real(kind=REAL64),
             </td>
 <td>intent(out)</td>
@@ -467,7 +475,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~548"></span>
+              <span class="anchor" id="variable-uplo~56"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -482,7 +490,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vl~28"></span>
+              <span class="anchor" id="variable-vl~2"></span>
               real(kind=REAL64),
             </td>
 <td>intent(in),</td>
@@ -497,7 +505,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vu~12"></span>
+              <span class="anchor" id="variable-vu~2"></span>
               real(kind=REAL64),
             </td>
 <td>intent(in),</td>
@@ -512,7 +520,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-il~12"></span>
+              <span class="anchor" id="variable-il~2"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -527,7 +535,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-iu~12"></span>
+              <span class="anchor" id="variable-iu~2"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -542,7 +550,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-abstol~12"></span>
+              <span class="anchor" id="variable-abstol~2"></span>
               real(kind=REAL64),
             </td>
 <td>intent(in),</td>
@@ -557,12 +565,12 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-z~62"></span>
+              <span class="anchor" id="variable-z~6"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(out),</td>
-              <td>optional</td>            <td>
-              
+              <td>optional,</td>            <td>
+              target
             </td>
             <td>::</td>
             <td><strong>z</strong>(:,:)</td>
@@ -572,7 +580,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-m~434"></span>
+              <span class="anchor" id="variable-m~48"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -587,7 +595,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ifail~4"></span>
+              <span class="anchor" id="variable-ifail~2"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -602,7 +610,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~902"></span>
+              <span class="anchor" id="variable-info~98"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -639,7 +647,7 @@ of a complex Hermitian matrix.</p>
   <p>Modern interface for <a href="../interface/f77_heevx.html">f77_heevx</a>.
 See also: <a href="../interface/mfi_heevx.html">mfi_heevx</a>, <a href="../interface/f77_heevx.html">f77_heevx</a>.
 Computes selected eigenvalues and, optionally, eigenvectors
-of a complex Hermitian matrix.</p>
+of a complex Hermitian matrix.</p><a href="../proc/mfi_cheevx.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -654,12 +662,12 @@ of a complex Hermitian matrix.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~801"></span>
+              <span class="anchor" id="variable-a~81"></span>
               complex(kind=REAL32),
             </td>
-<td>intent(inout)</td>
+<td>intent(inout),</td>
               <td></td>            <td>
-              
+              target
             </td>
             <td>::</td>
             <td><strong>a</strong>(:,:)</td>
@@ -669,7 +677,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-w~71"></span>
+              <span class="anchor" id="variable-w~7"></span>
               real(kind=REAL32),
             </td>
 <td>intent(out)</td>
@@ -684,7 +692,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~547"></span>
+              <span class="anchor" id="variable-uplo~55"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -699,7 +707,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vl~27"></span>
+              <span class="anchor" id="variable-vl"></span>
               real(kind=REAL32),
             </td>
 <td>intent(in),</td>
@@ -714,7 +722,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vu~11"></span>
+              <span class="anchor" id="variable-vu"></span>
               real(kind=REAL32),
             </td>
 <td>intent(in),</td>
@@ -729,7 +737,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-il~11"></span>
+              <span class="anchor" id="variable-il"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -744,7 +752,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-iu~11"></span>
+              <span class="anchor" id="variable-iu"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -759,7 +767,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-abstol~11"></span>
+              <span class="anchor" id="variable-abstol"></span>
               real(kind=REAL32),
             </td>
 <td>intent(in),</td>
@@ -774,12 +782,12 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-z~61"></span>
+              <span class="anchor" id="variable-z~5"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(out),</td>
-              <td>optional</td>            <td>
-              
+              <td>optional,</td>            <td>
+              target
             </td>
             <td>::</td>
             <td><strong>z</strong>(:,:)</td>
@@ -789,7 +797,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-m~433"></span>
+              <span class="anchor" id="variable-m~47"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -804,7 +812,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ifail~3"></span>
+              <span class="anchor" id="variable-ifail"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -819,7 +827,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~901"></span>
+              <span class="anchor" id="variable-info~97"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -847,7 +855,7 @@ of a complex Hermitian matrix.</p>
   <p>Modern interface for <a href="../interface/f77_heevx.html">f77_heevx</a>.
 See also: <a href="../interface/mfi_heevx.html">mfi_heevx</a>, <a href="../interface/f77_heevx.html">f77_heevx</a>.
 Computes selected eigenvalues and, optionally, eigenvectors
-of a complex Hermitian matrix.</p>
+of a complex Hermitian matrix.</p><a href="../proc/mfi_zheevx.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -862,12 +870,12 @@ of a complex Hermitian matrix.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~802"></span>
+              <span class="anchor" id="variable-a~82"></span>
               complex(kind=REAL64),
             </td>
-<td>intent(inout)</td>
+<td>intent(inout),</td>
               <td></td>            <td>
-              
+              target
             </td>
             <td>::</td>
             <td><strong>a</strong>(:,:)</td>
@@ -877,7 +885,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-w~72"></span>
+              <span class="anchor" id="variable-w~8"></span>
               real(kind=REAL64),
             </td>
 <td>intent(out)</td>
@@ -892,7 +900,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~548"></span>
+              <span class="anchor" id="variable-uplo~56"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -907,7 +915,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vl~28"></span>
+              <span class="anchor" id="variable-vl~2"></span>
               real(kind=REAL64),
             </td>
 <td>intent(in),</td>
@@ -922,7 +930,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vu~12"></span>
+              <span class="anchor" id="variable-vu~2"></span>
               real(kind=REAL64),
             </td>
 <td>intent(in),</td>
@@ -937,7 +945,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-il~12"></span>
+              <span class="anchor" id="variable-il~2"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -952,7 +960,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-iu~12"></span>
+              <span class="anchor" id="variable-iu~2"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -967,7 +975,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-abstol~12"></span>
+              <span class="anchor" id="variable-abstol~2"></span>
               real(kind=REAL64),
             </td>
 <td>intent(in),</td>
@@ -982,12 +990,12 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-z~62"></span>
+              <span class="anchor" id="variable-z~6"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(out),</td>
-              <td>optional</td>            <td>
-              
+              <td>optional,</td>            <td>
+              target
             </td>
             <td>::</td>
             <td><strong>z</strong>(:,:)</td>
@@ -997,7 +1005,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-m~434"></span>
+              <span class="anchor" id="variable-m~48"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -1012,7 +1020,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ifail~4"></span>
+              <span class="anchor" id="variable-ifail~2"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -1027,7 +1035,7 @@ of a complex Hermitian matrix.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~902"></span>
+              <span class="anchor" id="variable-info~98"></span>
               integer,
             </td>
 <td>intent(out),</td>
