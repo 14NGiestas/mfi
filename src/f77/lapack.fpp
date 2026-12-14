@@ -13,6 +13,7 @@
 #:include "src/f77/lapack/geqrf_gerqf.fypp"
 #:include "src/f77/lapack/geev.fypp"
 #:include "src/f77/lapack/gehrd.fypp"
+#:include "src/f77/lapack/hseqr.fypp"
 #:include "src/f77/lapack/gehd2.fypp"
 #:include "src/f77/lapack/gebal.fypp"
 #:include "src/f77/lapack/gebak.fypp"
@@ -127,6 +128,7 @@
     ('?syevd',  REAL_TYPES, heevd),                &
     ('?geev',   DEFAULT_TYPES, geev),              &
     ('?gehrd',   DEFAULT_TYPES, gehrd),            &
+    ('?hseqr',   DEFAULT_TYPES, hseqr),            &
     ('?gehd2',   DEFAULT_TYPES, gehd2),            &
     ('?gebal',   DEFAULT_TYPES, gebal),            &
     ('?gebak',   DEFAULT_TYPES, gebak),            &
