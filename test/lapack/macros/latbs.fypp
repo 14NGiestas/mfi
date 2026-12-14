@@ -1,0 +1,119 @@
+#:def latbs(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3, KD = 1, LDAB = KD+1
+    ${type(wp)}$ :: AB(LDAB,N)
+    ${type(wp)}$ :: X_rf(N), X_mfi(N)
+    ${real(wp)}$ :: scale_rf, scale_mfi, CN_rf(N), CN_mfi(N)
+    integer :: info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Upper triangular band matrix (diagonal 2,4,6; superdiagonal 1,2)
+    AB = 0.0_wp
+#:if wp in ['c','z']
+    AB(1,2) = cmplx(1.0_wp, 0.5_wp, wp)
+    AB(1,3) = cmplx(2.0_wp, -1.0_wp, wp)
+#:else
+    AB(1,2) = 1.0_wp
+    AB(1,3) = 2.0_wp
+#:endif
+    AB(2,1) = 2.0_wp
+    AB(2,2) = 4.0_wp
+    AB(2,3) = 6.0_wp
+
+    ! Reference (normin='N')
+    X_rf = 1.0_wp
+    CN_rf = 0.0_wp
+    call ${f77}$('U', 'N', 'N', 'N', N, KD, AB, LDAB, X_rf, scale_rf, CN_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! MFI (cnorm returned as an output)
+    X_mfi = 1.0_wp
+    CN_mfi = 0.0_wp
+    call mfi_${f77}$(AB, X_mfi, KD, cnorm=CN_mfi, scale=scale_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(X_mfi*scale_mfi - X_rf*scale_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(CN_mfi - CN_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+
+    ! normin='Y' with the norms from the previous call
+    X_rf = 1.0_wp
+    call ${f77}$('U', 'N', 'N', 'Y', N, KD, AB, LDAB, X_rf, scale_rf, CN_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed (normin='Y')")
+    X_mfi = 1.0_wp
+    CN_mfi = CN_rf
+    call mfi_${f77}$(AB, X_mfi, KD, normin='Y', cnorm=CN_mfi, scale=scale_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(X_mfi*scale_mfi - X_rf*scale_rf) < sqrt(epsilon(1.0_wp))), &
+                "normin='Y' results differ for mfi_${f77}$")
+
+    ! Overflow-prone: scaling actually kicks in
+    block
+        ${type(wp)}$ :: AB_t(LDAB,N), X_t_rf(N), X_t_mfi(N)
+        ${real(wp)}$ :: sc_rf, sc_mfi, cn_t(N)
+        AB_t = 0.0_wp
+        AB_t(2,1) = tiny(1.0_wp)
+        AB_t(2,2) = 1.0_wp
+        AB_t(2,3) = 1.0_wp
+        X_t_rf = huge(1.0_wp)/4.0_wp
+        cn_t = 0.0_wp
+        call ${f77}$('U', 'N', 'N', 'N', N, KD, AB_t, LDAB, X_t_rf, sc_rf, cn_t, info_rf)
+        call assert(info_rf == 0 .and. sc_rf /= 1.0_wp, "reference did not scale")
+        X_t_mfi = huge(1.0_wp)/4.0_wp
+        call mfi_${f77}$(AB_t, X_t_mfi, KD, scale=sc_mfi, info=info_mfi)
+        call assert(info_mfi == 0 .and. sc_mfi == sc_rf .and. &
+                    all(abs(X_t_mfi*sc_mfi - X_t_rf*sc_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(X_t_rf)))), &
+                    "scaled solve differs for mfi_${f77}$")
+    end block
+
+    ! Lower triangle (band layout differs for 'L')
+    block
+        ${type(wp)}$ :: AB_L(LDAB,N)
+        ${type(wp)}$ :: XL_rf(N), XL_mfi(N)
+        ${real(wp)}$ :: sc_l_rf, sc_l_mfi, cn_l(N)
+        AB_L = 0.0_wp
+        AB_L(1,1) = 2.0_wp
+        AB_L(1,2) = 4.0_wp
+        AB_L(1,3) = 6.0_wp
+        AB_L(2,1) = 1.0_wp
+        AB_L(2,2) = 2.0_wp
+        XL_rf = 1.0_wp
+        cn_l = 0.0_wp
+        call ${f77}$('L', 'N', 'N', 'N', N, KD, AB_L, LDAB, XL_rf, sc_l_rf, cn_l, info_rf)
+        call assert(info_rf == 0, "f77 ${f77}$ failed (uplo='L')")
+        XL_mfi = 1.0_wp
+        call mfi_${f77}$(AB_L, XL_mfi, KD, uplo='L', scale=sc_l_mfi, info=info_mfi)
+        call assert(info_mfi == info_rf .and. &
+                    all(abs(XL_mfi*sc_l_mfi - XL_rf*sc_l_rf) < sqrt(epsilon(1.0_wp))), &
+                    "uplo='L' results differ for mfi_${f77}$")
+    end block
+
+    ! Invalid arguments
+    X_mfi = 1.0_wp
+    call mfi_${f77}$(AB, X_mfi, KD, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid uplo not rejected by mfi_${f77}$")
+    X_mfi = 1.0_wp
+    call mfi_${f77}$(AB, X_mfi, -1, info=info_mfi)
+    call assert(info_mfi == -1001, "negative kd not rejected by mfi_${f77}$")
+    call mfi_${f77}$(AB, X_mfi, KD, normin='Y', info=info_mfi)
+    call assert(info_mfi == -1001, "normin='Y' without cnorm not rejected by mfi_${f77}$")
+    block
+        ${type(wp)}$ :: AB_short(1,N)
+        AB_short = 0.0_wp
+        call mfi_${f77}$(AB_short, X_mfi, KD, info=info_mfi)
+        call assert(info_mfi == -1001, "short ab not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
