@@ -841,6 +841,14 @@ Supports c, z.
 See also: <a href="../interface/mfi_hetrf.html">mfi_hetrf</a>, <a href="../interface/f77_hetrf.html#proc-chetrf">chetrf</a>, <a href="../interface/f77_hetrf.html#proc-zhetrf">zhetrf</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_hetri.html'>f77_hetri</a></td>
+                 <td><a href='../module/f77_lapack_hetri.html'>f77_lapack_hetri</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for HETRI.
+Supports c, z.
+See also: <a href="../interface/mfi_hetri.html">mfi_hetri</a>, <a href="../interface/f77_hetri.html#proc-chetri">chetri</a>, <a href="../interface/f77_hetri.html#proc-zhetri">zhetri</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_hetrs.html'>f77_hetrs</a></td>
                  <td><a href='../module/f77_lapack_hetrs.html'>f77_lapack_hetrs</a></td>
                  <td>Interface</td>
@@ -1611,6 +1619,14 @@ See also: <a href="../interface/mfi_sytrd.html">mfi_sytrd</a>, <a href="../inter
                  <td><p>Generic old style interface for SYTRF.
 Supports s, d.
 See also: <a href="../interface/mfi_sytrf.html">mfi_sytrf</a>, <a href="../interface/f77_sytrf.html#proc-ssytrf">ssytrf</a>, <a href="../interface/f77_sytrf.html#proc-dsytrf">dsytrf</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_sytri.html'>f77_sytri</a></td>
+                 <td><a href='../module/f77_lapack_sytri.html'>f77_lapack_sytri</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for SYTRI.
+Supports s, d.
+See also: <a href="../interface/mfi_sytri.html">mfi_sytri</a>, <a href="../interface/f77_sytri.html#proc-ssytri">ssytri</a>, <a href="../interface/f77_sytri.html#proc-dsytri">dsytri</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_sytrs.html'>f77_sytrs</a></td>
@@ -2595,6 +2611,17 @@ reflectors.</p><a href="../proc/mfi_chetrd.html" class="pull-right"><emph>Read m
                  <td><p>Modern interface for <a href="../interface/f77_hetrf.html">f77_hetrf</a>.
 See also: <a href="../interface/mfi_hetrf.html">mfi_hetrf</a>, <a href="../interface/f77_hetrf.html">f77_hetrf</a>.
 Computes the factorization of a Hermitian matrix using the Bunch-Kaufman diagonal pivoting method</p><a href="../proc/mfi_chetrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_chetri.html'>mfi_chetri</a></td>
+                 <td><a href='../module/mfi_lapack_hetri.html'>mfi_lapack_hetri</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hetri.html">f77_hetri</a>.
+See also: <a href="../interface/mfi_hetri.html">mfi_hetri</a>, <a href="../interface/f77_hetri.html">f77_hetri</a>.
+Computes the inverse of a symmetric/Hermitian indefinite matrix using
+the factors from <a href="../interface/mfi_sytrf.html">mfi_sytrf</a>/<a href="../interface/mfi_hetrf.html">mfi_hetrf</a> (<code>a</code> and <code>ipiv</code> are their
+outputs). Only the triangle selected by <code>uplo</code> (<code>'U'</code> default) is used
+and updated.</p><a href="../proc/mfi_chetri.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_chetrs.html'>mfi_chetrs</a></td>
@@ -4744,6 +4771,17 @@ See also: <a href="../interface/mfi_sytrf.html">mfi_sytrf</a>, <a href="../inter
 Computes the factorization of a symmetric matrix using the Bunch-Kaufman diagonal pivoting method</p><a href="../proc/mfi_dsytrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dsytri.html'>mfi_dsytri</a></td>
+                 <td><a href='../module/mfi_lapack_sytri.html'>mfi_lapack_sytri</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sytri.html">f77_sytri</a>.
+See also: <a href="../interface/mfi_sytri.html">mfi_sytri</a>, <a href="../interface/f77_sytri.html">f77_sytri</a>.
+Computes the inverse of a symmetric/Hermitian indefinite matrix using
+the factors from <a href="../interface/mfi_sytrf.html">mfi_sytrf</a>/<a href="../interface/mfi_hetrf.html">mfi_hetrf</a> (<code>a</code> and <code>ipiv</code> are their
+outputs). Only the triangle selected by <code>uplo</code> (<code>'U'</code> default) is used
+and updated.</p><a href="../proc/mfi_dsytri.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dsytrs.html'>mfi_dsytrs</a></td>
                  <td><a href='../module/mfi_lapack_sytrs.html'>mfi_lapack_sytrs</a></td>
                  <td>Subroutine</td>
@@ -5576,6 +5614,15 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_hetrf.html#proc-chetrf">chetrf</a>, <a href="../interface/f77_hetrf.html#proc-zhetrf">zhetrf</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_hetri.html'>mfi_hetri</a></td>
+                 <td><a href='../module/mfi_lapack_hetri.html'>mfi_lapack_hetri</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for HETRI.
+Supports c, z.
+See also:
+<a href="../interface/f77_hetri.html#proc-chetri">chetri</a>, <a href="../interface/f77_hetri.html#proc-zhetri">zhetri</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_hetrs.html'>mfi_hetrs</a></td>
@@ -7560,6 +7607,17 @@ See also: <a href="../interface/mfi_sytrf.html">mfi_sytrf</a>, <a href="../inter
 Computes the factorization of a symmetric matrix using the Bunch-Kaufman diagonal pivoting method</p><a href="../proc/mfi_ssytrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_ssytri.html'>mfi_ssytri</a></td>
+                 <td><a href='../module/mfi_lapack_sytri.html'>mfi_lapack_sytri</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sytri.html">f77_sytri</a>.
+See also: <a href="../interface/mfi_sytri.html">mfi_sytri</a>, <a href="../interface/f77_sytri.html">f77_sytri</a>.
+Computes the inverse of a symmetric/Hermitian indefinite matrix using
+the factors from <a href="../interface/mfi_sytrf.html">mfi_sytrf</a>/<a href="../interface/mfi_hetrf.html">mfi_hetrf</a> (<code>a</code> and <code>ipiv</code> are their
+outputs). Only the triangle selected by <code>uplo</code> (<code>'U'</code> default) is used
+and updated.</p><a href="../proc/mfi_ssytri.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_ssytrs.html'>mfi_ssytrs</a></td>
                  <td><a href='../module/mfi_lapack_sytrs.html'>mfi_lapack_sytrs</a></td>
                  <td>Subroutine</td>
@@ -7907,6 +7965,15 @@ See also:
 Supports s, d.
 See also:
 <a href="../interface/f77_sytrf.html#proc-ssytrf">ssytrf</a>, <a href="../interface/f77_sytrf.html#proc-dsytrf">dsytrf</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_sytri.html'>mfi_sytri</a></td>
+                 <td><a href='../module/mfi_lapack_sytri.html'>mfi_lapack_sytri</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for SYTRI.
+Supports s, d.
+See also:
+<a href="../interface/f77_sytri.html#proc-ssytri">ssytri</a>, <a href="../interface/f77_sytri.html#proc-dsytri">dsytri</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_sytrs.html'>mfi_sytrs</a></td>
@@ -8869,6 +8936,17 @@ reflectors.</p><a href="../proc/mfi_zhetrd.html" class="pull-right"><emph>Read m
                  <td><p>Modern interface for <a href="../interface/f77_hetrf.html">f77_hetrf</a>.
 See also: <a href="../interface/mfi_hetrf.html">mfi_hetrf</a>, <a href="../interface/f77_hetrf.html">f77_hetrf</a>.
 Computes the factorization of a Hermitian matrix using the Bunch-Kaufman diagonal pivoting method</p><a href="../proc/mfi_zhetrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zhetri.html'>mfi_zhetri</a></td>
+                 <td><a href='../module/mfi_lapack_hetri.html'>mfi_lapack_hetri</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hetri.html">f77_hetri</a>.
+See also: <a href="../interface/mfi_hetri.html">mfi_hetri</a>, <a href="../interface/f77_hetri.html">f77_hetri</a>.
+Computes the inverse of a symmetric/Hermitian indefinite matrix using
+the factors from <a href="../interface/mfi_sytrf.html">mfi_sytrf</a>/<a href="../interface/mfi_hetrf.html">mfi_hetrf</a> (<code>a</code> and <code>ipiv</code> are their
+outputs). Only the triangle selected by <code>uplo</code> (<code>'U'</code> default) is used
+and updated.</p><a href="../proc/mfi_zhetri.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zhetrs.html'>mfi_zhetrs</a></td>
