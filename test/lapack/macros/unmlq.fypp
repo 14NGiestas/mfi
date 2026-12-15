@@ -15,7 +15,7 @@ subroutine test_${f77 + suffix}$
     call mfi_force_gpu()
 #:endif
 
-    ! RQ-factorize a K x M matrix: A holds the reflectors, tau the scalars
+    ! LQ-factorize a K x M matrix: A holds the reflectors, tau the scalars
     A = reshape([cmplx(2.0_wp, 0.5_wp), cmplx(1.0_wp, -0.3_wp), cmplx(1.0_wp, 0.2_wp), &
                  cmplx(1.0_wp, -0.2_wp), cmplx(2.0_wp, 0.1_wp), cmplx(1.0_wp, -0.1_wp)], [K,M])
     allocate(work(M*N))
@@ -28,10 +28,11 @@ subroutine test_${f77 + suffix}$
                  cmplx(1.0_wp, -0.1_wp), cmplx(2.0_wp, 0.3_wp), cmplx(1.0_wp, -0.2_wp)], [M,N], order=[2,1])
     C_orig = C
 
-    ! Reference call: Q from the RQ factorization applied to C from the left
+    ! Reference call: Q from the LQ factorization applied to C from the left
     C_rf = C
     call ${f77}$('L', 'N', M, N, K, A_save, K, tau, C_rf, M, work, size(work), info_rf)
     call assert(info_rf == 0, "${f77}$ failed")
+    call assert(any(abs(C_rf - C_orig) > sqrt(epsilon(1.0_wp))), "reference transform was the identity")
 
     ! Test mfi interface (short form)
     C = C_orig
