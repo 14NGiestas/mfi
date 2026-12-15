@@ -2,6 +2,8 @@ module f77_lapack
     use iso_fortran_env
     use f77_lapack_geqp3
     use f77_lapack_geqr2
+    use f77_lapack_gelq2
+    use f77_lapack_geql2
     use f77_lapack_gerq2
     use f77_lapack_gelqf
     use f77_lapack_geqlf

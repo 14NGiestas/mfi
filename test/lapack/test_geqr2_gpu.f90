@@ -186,7 +186,7 @@ subroutine test_sgeqr2_gpu
     A(5,:) = [ 2.000000_wp, -1.000000_wp]
     A(6,:) = [ 2.000000_wp, -1.000000_wp]
 
-    ! Test f77 interface (geqr2 needs WORK(n), gerq2 needs WORK(m))
+    ! Test f77 interface (geqr2/geql2 need WORK(n), gerq2/gelq2 need WORK(m))
     A_in = A
     allocate(work(max(N,M)))
     call sgeqr2(N, M, A_in, N, tau_in, work, info)
@@ -247,7 +247,7 @@ subroutine test_dgeqr2_gpu
     A(5,:) = [ 2.000000_wp, -1.000000_wp]
     A(6,:) = [ 2.000000_wp, -1.000000_wp]
 
-    ! Test f77 interface (geqr2 needs WORK(n), gerq2 needs WORK(m))
+    ! Test f77 interface (geqr2/geql2 need WORK(n), gerq2/gelq2 need WORK(m))
     A_in = A
     allocate(work(max(N,M)))
     call dgeqr2(N, M, A_in, N, tau_in, work, info)
@@ -308,7 +308,7 @@ subroutine test_cgeqr2_gpu
     A(5,:) = [ 2.000000_wp, -1.000000_wp]
     A(6,:) = [ 2.000000_wp, -1.000000_wp]
 
-    ! Test f77 interface (geqr2 needs WORK(n), gerq2 needs WORK(m))
+    ! Test f77 interface (geqr2/geql2 need WORK(n), gerq2/gelq2 need WORK(m))
     A_in = A
     allocate(work(max(N,M)))
     call cgeqr2(N, M, A_in, N, tau_in, work, info)
@@ -369,7 +369,7 @@ subroutine test_zgeqr2_gpu
     A(5,:) = [ 2.000000_wp, -1.000000_wp]
     A(6,:) = [ 2.000000_wp, -1.000000_wp]
 
-    ! Test f77 interface (geqr2 needs WORK(n), gerq2 needs WORK(m))
+    ! Test f77 interface (geqr2/geql2 need WORK(n), gerq2/gelq2 need WORK(m))
     A_in = A
     allocate(work(max(N,M)))
     call zgeqr2(N, M, A_in, N, tau_in, work, info)

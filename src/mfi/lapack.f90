@@ -4,6 +4,8 @@ module mfi_lapack
     use mfi_lapack_util
     use mfi_lapack_geqp3
     use mfi_lapack_geqr2
+    use mfi_lapack_gelq2
+    use mfi_lapack_geql2
     use mfi_lapack_lartg
     use mfi_lapack_latrs
     use mfi_lapack_latbs
