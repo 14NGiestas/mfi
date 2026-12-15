@@ -1117,6 +1117,14 @@ Supports s, d.
 See also: <a href="../interface/mfi_ormlq.html">mfi_ormlq</a>, <a href="../interface/f77_ormlq.html#proc-sormlq">sormlq</a>, <a href="../interface/f77_ormlq.html#proc-dormlq">dormlq</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_ormql.html'>f77_ormql</a></td>
+                 <td><a href='../module/f77_lapack_ormql.html'>f77_lapack_ormql</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for ORMQL.
+Supports s, d.
+See also: <a href="../interface/mfi_ormql.html">mfi_ormql</a>, <a href="../interface/f77_ormql.html#proc-sormql">sormql</a>, <a href="../interface/f77_ormql.html#proc-dormql">dormql</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_ormqr.html'>f77_ormqr</a></td>
                  <td><a href='../module/f77_lapack_ormqr.html'>f77_lapack_ormqr</a></td>
                  <td>Interface</td>
@@ -1899,6 +1907,14 @@ See also: <a href="../interface/mfi_unmhr.html">mfi_unmhr</a>, <a href="../inter
                  <td><p>Generic old style interface for UNMLQ.
 Supports c, z.
 See also: <a href="../interface/mfi_unmlq.html">mfi_unmlq</a>, <a href="../interface/f77_unmlq.html#proc-cunmlq">cunmlq</a>, <a href="../interface/f77_unmlq.html#proc-zunmlq">zunmlq</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_unmql.html'>f77_unmql</a></td>
+                 <td><a href='../module/f77_lapack_unmql.html'>f77_lapack_unmql</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for UNMQL.
+Supports c, z.
+See also: <a href="../interface/mfi_unmql.html">mfi_unmql</a>, <a href="../interface/f77_unmql.html#proc-cunmql">cunmql</a>, <a href="../interface/f77_unmql.html#proc-zunmql">zunmql</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_unmqr.html'>f77_unmqr</a></td>
@@ -3532,6 +3548,15 @@ Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
 LQ or QL factorization</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cunmql.html'>mfi_cunmql</a></td>
+                 <td><a href='../module/mfi_lapack_unmql.html'>mfi_lapack_unmql</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_unmql.html">f77_unmql</a>.
+See also: <a href="../interface/mfi_unmql.html">mfi_unmql</a>, <a href="../interface/f77_unmql.html">f77_unmql</a>.
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cunmqr.html'>mfi_cunmqr</a></td>
                  <td><a href='../module/mfi_lapack_unmqr.html'>mfi_lapack_unmqr</a></td>
                  <td>Subroutine</td>
@@ -4279,6 +4304,15 @@ and <code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>nq
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_ormlq.html">f77_ormlq</a>.
 See also: <a href="../interface/mfi_ormlq.html">mfi_ormlq</a>, <a href="../interface/f77_ormlq.html">f77_ormlq</a>.
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dormql.html'>mfi_dormql</a></td>
+                 <td><a href='../module/mfi_lapack_ormql.html'>mfi_lapack_ormql</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ormql.html">f77_ormql</a>.
+See also: <a href="../interface/mfi_ormql.html">mfi_ormql</a>, <a href="../interface/f77_ormql.html">f77_ormql</a>.
 Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
 LQ or QL factorization</p></td>
                </tr>
@@ -6100,6 +6134,15 @@ See also:
 <a href="../interface/f77_ormlq.html#proc-sormlq">sormlq</a>, <a href="../interface/f77_ormlq.html#proc-dormlq">dormlq</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_ormql.html'>mfi_ormql</a></td>
+                 <td><a href='../module/mfi_lapack_ormql.html'>mfi_lapack_ormql</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for ORMQL.
+Supports s, d.
+See also:
+<a href="../interface/f77_ormql.html#proc-sormql">sormql</a>, <a href="../interface/f77_ormql.html#proc-dormql">dormql</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_ormqr.html'>mfi_ormqr</a></td>
                  <td><a href='../module/mfi_lapack_ormqr.html'>mfi_lapack_ormqr</a></td>
                  <td>Interface</td>
@@ -7111,6 +7154,15 @@ and <code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>nq
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_ormlq.html">f77_ormlq</a>.
 See also: <a href="../interface/mfi_ormlq.html">mfi_ormlq</a>, <a href="../interface/f77_ormlq.html">f77_ormlq</a>.
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sormql.html'>mfi_sormql</a></td>
+                 <td><a href='../module/mfi_lapack_ormql.html'>mfi_lapack_ormql</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ormql.html">f77_ormql</a>.
+See also: <a href="../interface/mfi_ormql.html">mfi_ormql</a>, <a href="../interface/f77_ormql.html">f77_ormql</a>.
 Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
 LQ or QL factorization</p></td>
                </tr>
@@ -8443,6 +8495,15 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_unmlq.html#proc-cunmlq">cunmlq</a>, <a href="../interface/f77_unmlq.html#proc-zunmlq">zunmlq</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_unmql.html'>mfi_unmql</a></td>
+                 <td><a href='../module/mfi_lapack_unmql.html'>mfi_lapack_unmql</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for UNMQL.
+Supports c, z.
+See also:
+<a href="../interface/f77_unmql.html#proc-cunmql">cunmql</a>, <a href="../interface/f77_unmql.html#proc-zunmql">zunmql</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_unmqr.html'>mfi_unmqr</a></td>
@@ -9875,6 +9936,15 @@ and <code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>nq
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_unmlq.html">f77_unmlq</a>.
 See also: <a href="../interface/mfi_unmlq.html">mfi_unmlq</a>, <a href="../interface/f77_unmlq.html">f77_unmlq</a>.
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zunmql.html'>mfi_zunmql</a></td>
+                 <td><a href='../module/mfi_lapack_unmql.html'>mfi_lapack_unmql</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_unmql.html">f77_unmql</a>.
+See also: <a href="../interface/mfi_unmql.html">mfi_unmql</a>, <a href="../interface/f77_unmql.html">f77_unmql</a>.
 Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
 LQ or QL factorization</p></td>
                </tr>
