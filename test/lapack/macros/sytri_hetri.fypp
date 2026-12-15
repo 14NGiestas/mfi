@@ -1,0 +1,70 @@
+#:def sytri_hetri(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+#:set f77_trf = f77.replace('tri','trf')
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f77_trf}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3
+    ${type(wp)}$ :: A(N,N), A_f(N,N), A_rf(N,N), A_mfi(N,N)
+    ${type(wp)}$ :: work(N)
+    integer :: IPIV(N), info, info_rf, info_mfi, lwork
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Indefinite symmetric/Hermitian matrix
+    A = 0.0_wp
+    A(1,2) = cmplx(1.0_wp, 1.0_wp, wp); A(2,1) = cmplx(1.0_wp, -1.0_wp, wp)
+    A(3,3) = 1.0_wp
+
+    ! Factorize with the reference (Bunch-Kaufman)
+    A_f = A
+    allocate_workspace: block
+        ${type(wp)}$, allocatable :: work_q(:)
+        allocate(work_q(1))
+        lwork = -1
+        call ${f77_trf}$('U', N, A_f, N, IPIV, work_q, lwork, info)
+        call assert(info == 0, "workspace query failed for ${f77_trf}$")
+        lwork = max(1, int(real(work_q(1), wp)))
+        deallocate(work_q)
+        allocate(work_q(lwork))
+        A_f = A
+        call ${f77_trf}$('U', N, A_f, N, IPIV, work_q, lwork, info)
+        call assert(info == 0, "f77 ${f77_trf}$ failed")
+        deallocate(work_q)
+    end block allocate_workspace
+
+    ! Test f77 interface
+    A_rf = A_f
+    call ${f77}$('U', N, A_rf, N, IPIV, work, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! Test mfi interface
+    A_mfi = A_f
+    call mfi_${f77}$(A_mfi, IPIV, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(A_rf)))), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry
+    A_mfi = A_f
+    call ${mfi}$(A_mfi, IPIV, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(A_rf)))), &
+                "different results for ${mfi}$")
+
+    ! Short ipiv and invalid uplo are rejected
+    call mfi_${f77}$(A_mfi, IPIV(1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short ipiv not rejected by mfi_${f77}$")
+    call mfi_${f77}$(A_mfi, IPIV, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid uplo not rejected by mfi_${f77}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
