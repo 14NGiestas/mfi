@@ -205,6 +205,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | ormqr | Multiply by Q from QR (real) |
 | :+1: | ormrq | Multiply by Q from RQ (real) |
 | :+1: | ormlq | Multiply by Q from LQ (real) |
+| :+1: | ormql | Multiply by Q from QL (real) |
 | :+1: | org2r | Generate Q from QR2 (real) |
 | :+1: | orm2r | Multiply by Q from QR2 (real) |
 | :+1: | orgr2 | Generate Q from RQ2 (real) |
@@ -218,6 +219,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | unmqr | Multiply by Q from QR (complex) |
 | :+1: | unmrq | Multiply by Q from RQ (complex) |
 | :+1: | unmlq | Multiply by Q from LQ (complex) |
+| :+1: | unmql | Multiply by Q from QL (complex) |
 | :+1: | ung2r | Generate Q from QR2 (complex) |
 | :+1: | unm2r | Multiply by Q from QR2 (complex) |
 | :+1: | ungr2 | Generate Q from RQ2 (complex) |
