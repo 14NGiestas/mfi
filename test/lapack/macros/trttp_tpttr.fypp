@@ -1,0 +1,91 @@
+#:def trttp_tpttr(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NT = N*(N+1)/2
+#:if 'trttp' in f77
+    ${type(wp)}$ :: A(N,N), AP(NT), AP_rf(NT), AP_mfi(NT)
+#:else
+    ${type(wp)}$ :: AP(NT), A(N,N), A_rf(N,N), A_mfi(N,N)
+#:endif
+    integer :: info_rf, info_mfi, i, j, k
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+#:if 'trttp' in f77
+    A = 0.0_wp
+    do j = 1, N
+        do i = 1, j
+#:if wp in ['c','z']
+            A(i,j) = cmplx(real(i+j, wp), real(i-j, wp), wp)
+#:else
+            A(i,j) = real(i*10+j, wp)
+#:endif
+        end do
+    end do
+    AP_rf = 0.0_wp
+    call ${f77}$('U', N, A, N, AP_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    AP_mfi = 0.0_wp
+    call mfi_${f77}$(A, AP_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+#:else
+    AP = 0.0_wp
+    k = 1
+    do j = 1, N
+        do i = 1, j
+#:if wp in ['c','z']
+            AP(k) = cmplx(real(i+j, wp), real(i-j, wp), wp)
+#:else
+            AP(k) = real(i*10+j, wp)
+#:endif
+            k = k + 1
+        end do
+    end do
+    A_rf = 0.0_wp
+    call ${f77}$('U', N, AP, A_rf, N, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    A_mfi = 0.0_wp
+    call mfi_${f77}$(AP, A_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for mfi_${f77}$")
+#:endif
+
+    ! Lower triangle via the generic entry
+#:if 'trttp' in f77
+    A = transpose(A)
+    AP_rf = 0.0_wp
+    call ${f77}$('L', N, A, N, AP_rf, info_rf)
+    AP_mfi = 0.0_wp
+    call ${mfi}$(A, AP_mfi, uplo='L', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(AP_mfi - AP_rf) < sqrt(epsilon(1.0_wp))), &
+                "uplo='L' results differ for ${mfi}$")
+#:else
+    A_rf = 0.0_wp
+    call ${f77}$('L', N, AP, A_rf, N, info_rf)
+    A_mfi = 0.0_wp
+    call ${mfi}$(AP, A_mfi, uplo='L', info=info_mfi)
+    call assert(info_mfi == info_rf .and. all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))), &
+                "uplo='L' results differ for ${mfi}$")
+#:endif
+
+    ! Invalid uplo is rejected
+#:if 'trttp' in f77
+    call mfi_${f77}$(A, AP_mfi, uplo='X', info=info_mfi)
+#:else
+    call mfi_${f77}$(AP, A_mfi, uplo='X', info=info_mfi)
+#:endif
+    call assert(info_mfi == -1001, "invalid uplo not rejected by mfi_${f77}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

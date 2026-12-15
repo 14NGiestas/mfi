@@ -181,6 +181,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | hetrs | Solve with Hermitian factors |
 | :+1: | trcon | Condition number estimate (triangular) |
 | :+1: | tptrs | Solve with packed triangular matrix |
+| :+1: | tpttr | Packed to full triangular conversion |
+| :+1: | trttp | Full to packed triangular conversion |
 | :+1: | trtrs | Solve with triangular matrix |
 | :+1: | trti2 | Inverse of a triangular matrix (unblocked) |
 | :+1: | trtri | Inverse of a triangular matrix |
