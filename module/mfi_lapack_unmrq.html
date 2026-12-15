@@ -86,7 +86,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 0.3% of total for modules and submodules.">107 statements</a>
+                 title=" 0.2% of total for modules and submodules.">107 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -176,9 +176,9 @@
         <ul class="list-group list-group-flush">
             <li class="list-group-item">
               <ul class="list-inline">
-                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
-                  <li class="list-inline-item"><a href='mfi_lapack_util.html'>mfi_lapack_util</a></li>
                   <li class="list-inline-item"><a href='f77_lapack.html'>f77_lapack</a></li>
+                  <li class="list-inline-item"><a href='mfi_lapack_util.html'>mfi_lapack_util</a></li>
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
               </ul>
             </li>
         </ul>
@@ -214,7 +214,8 @@ See also:
     
   <p>Modern interface for <a href="../interface/f77_unmrq.html">f77_unmrq</a>.
 See also: <a href="../interface/mfi_unmrq.html">mfi_unmrq</a>, <a href="../interface/f77_unmrq.html">f77_unmrq</a>.
-Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -229,7 +230,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~459"></span>
+              <span class="anchor" id="variable-a~839"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -244,7 +245,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-tau~131"></span>
+              <span class="anchor" id="variable-tau~235"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(in)</td>
@@ -259,7 +260,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-c~97"></span>
+              <span class="anchor" id="variable-c~153"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -274,7 +275,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-side~55"></span>
+              <span class="anchor" id="variable-side~109"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -289,7 +290,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-trans~115"></span>
+              <span class="anchor" id="variable-trans~213"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -304,7 +305,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~558"></span>
+              <span class="anchor" id="variable-info~953"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -330,7 +331,8 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
     
   <p>Modern interface for <a href="../interface/f77_unmrq.html">f77_unmrq</a>.
 See also: <a href="../interface/mfi_unmrq.html">mfi_unmrq</a>, <a href="../interface/f77_unmrq.html">f77_unmrq</a>.
-Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -345,7 +347,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~460"></span>
+              <span class="anchor" id="variable-a~840"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -360,7 +362,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-tau~132"></span>
+              <span class="anchor" id="variable-tau~236"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(in)</td>
@@ -375,7 +377,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-c~98"></span>
+              <span class="anchor" id="variable-c~154"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -390,7 +392,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-side~56"></span>
+              <span class="anchor" id="variable-side~110"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -405,7 +407,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-trans~116"></span>
+              <span class="anchor" id="variable-trans~214"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -420,7 +422,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~559"></span>
+              <span class="anchor" id="variable-info~954"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -456,7 +458,8 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
           
   <p>Modern interface for <a href="../interface/f77_unmrq.html">f77_unmrq</a>.
 See also: <a href="../interface/mfi_unmrq.html">mfi_unmrq</a>, <a href="../interface/f77_unmrq.html">f77_unmrq</a>.
-Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -471,7 +474,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~459"></span>
+              <span class="anchor" id="variable-a~839"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -486,7 +489,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-tau~131"></span>
+              <span class="anchor" id="variable-tau~235"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(in)</td>
@@ -501,7 +504,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-c~97"></span>
+              <span class="anchor" id="variable-c~153"></span>
               complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -516,7 +519,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-side~55"></span>
+              <span class="anchor" id="variable-side~109"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -531,7 +534,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-trans~115"></span>
+              <span class="anchor" id="variable-trans~213"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -546,7 +549,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~558"></span>
+              <span class="anchor" id="variable-info~953"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -573,7 +576,8 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
           
   <p>Modern interface for <a href="../interface/f77_unmrq.html">f77_unmrq</a>.
 See also: <a href="../interface/mfi_unmrq.html">mfi_unmrq</a>, <a href="../interface/f77_unmrq.html">f77_unmrq</a>.
-Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -588,7 +592,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~460"></span>
+              <span class="anchor" id="variable-a~840"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -603,7 +607,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-tau~132"></span>
+              <span class="anchor" id="variable-tau~236"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(in)</td>
@@ -618,7 +622,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-c~98"></span>
+              <span class="anchor" id="variable-c~154"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -633,7 +637,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-side~56"></span>
+              <span class="anchor" id="variable-side~110"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -648,7 +652,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-trans~116"></span>
+              <span class="anchor" id="variable-trans~214"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -663,7 +667,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~559"></span>
+              <span class="anchor" id="variable-info~954"></span>
               integer,
             </td>
 <td>intent(out),</td>

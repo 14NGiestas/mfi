@@ -153,7 +153,8 @@
 
     <p>Modern interface for <a href="../interface/f77_ormqr.html">f77_ormqr</a>.
 See also: <a href="../interface/mfi_ormqr.html">mfi_ormqr</a>, <a href="../interface/f77_ormqr.html">f77_ormqr</a>.
-Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p>
 
 
     <h3>Arguments</h3>
@@ -169,7 +170,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~533"></span>
+              <span class="anchor" id="variable-a~513"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -184,7 +185,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-tau~149"></span>
+              <span class="anchor" id="variable-tau~143"></span>
               real(kind=REAL32),
             </td>
 <td>intent(in)</td>
@@ -199,7 +200,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-c~103"></span>
+              <span class="anchor" id="variable-c~89"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -214,7 +215,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-side~65"></span>
+              <span class="anchor" id="variable-side~59"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -244,7 +245,7 @@ Multiplies a matrix by the orthogonal matrix Q from geqrf</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~632"></span>
+              <span class="anchor" id="variable-info~589"></span>
               integer,
             </td>
 <td>intent(out),</td>

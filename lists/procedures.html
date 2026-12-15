@@ -1109,6 +1109,14 @@ Supports s, d.
 See also: <a href="../interface/mfi_ormhr.html">mfi_ormhr</a>, <a href="../interface/f77_ormhr.html#proc-sormhr">sormhr</a>, <a href="../interface/f77_ormhr.html#proc-dormhr">dormhr</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_ormlq.html'>f77_ormlq</a></td>
+                 <td><a href='../module/f77_lapack_ormlq.html'>f77_lapack_ormlq</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for ORMLQ.
+Supports s, d.
+See also: <a href="../interface/mfi_ormlq.html">mfi_ormlq</a>, <a href="../interface/f77_ormlq.html#proc-sormlq">sormlq</a>, <a href="../interface/f77_ormlq.html#proc-dormlq">dormlq</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_ormqr.html'>f77_ormqr</a></td>
                  <td><a href='../module/f77_lapack_ormqr.html'>f77_lapack_ormqr</a></td>
                  <td>Interface</td>
@@ -1883,6 +1891,14 @@ See also: <a href="../interface/mfi_unm2r.html">mfi_unm2r</a>, <a href="../inter
                  <td><p>Generic old style interface for UNMHR.
 Supports c, z.
 See also: <a href="../interface/mfi_unmhr.html">mfi_unmhr</a>, <a href="../interface/f77_unmhr.html#proc-cunmhr">cunmhr</a>, <a href="../interface/f77_unmhr.html#proc-zunmhr">zunmhr</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_unmlq.html'>f77_unmlq</a></td>
+                 <td><a href='../module/f77_lapack_unmlq.html'>f77_lapack_unmlq</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for UNMLQ.
+Supports c, z.
+See also: <a href="../interface/mfi_unmlq.html">mfi_unmlq</a>, <a href="../interface/f77_unmlq.html#proc-cunmlq">cunmlq</a>, <a href="../interface/f77_unmlq.html#proc-zunmlq">zunmlq</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_unmqr.html'>f77_unmqr</a></td>
@@ -3507,12 +3523,22 @@ and <code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>nq
 <code>n</code> for <code>'R'</code>) must match the reduction.</p><a href="../proc/mfi_cunmhr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cunmlq.html'>mfi_cunmlq</a></td>
+                 <td><a href='../module/mfi_lapack_unmlq.html'>mfi_lapack_unmlq</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_unmlq.html">f77_unmlq</a>.
+See also: <a href="../interface/mfi_unmlq.html">mfi_unmlq</a>, <a href="../interface/f77_unmlq.html">f77_unmlq</a>.
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cunmqr.html'>mfi_cunmqr</a></td>
                  <td><a href='../module/mfi_lapack_unmqr.html'>mfi_lapack_unmqr</a></td>
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_unmqr.html">f77_unmqr</a>.
 See also: <a href="../interface/mfi_unmqr.html">mfi_unmqr</a>, <a href="../interface/f77_unmqr.html">f77_unmqr</a>.
-Multiplies a matrix by the orthogonal matrix Q from geqrf</p></td>
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_cunmr2.html'>mfi_cunmr2</a></td>
@@ -3528,7 +3554,8 @@ Multiplies a real matrix by the orthogonal matrix Q formed by gerq2</p></td>
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_unmrq.html">f77_unmrq</a>.
 See also: <a href="../interface/mfi_unmrq.html">mfi_unmrq</a>, <a href="../interface/f77_unmrq.html">f77_unmrq</a>.
-Multiplies a matrix by the orthogonal matrix Q from geqrf</p></td>
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_cunmtr.html'>mfi_cunmtr</a></td>
@@ -4247,12 +4274,22 @@ and <code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>nq
 <code>n</code> for <code>'R'</code>) must match the reduction.</p><a href="../proc/mfi_dormhr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dormlq.html'>mfi_dormlq</a></td>
+                 <td><a href='../module/mfi_lapack_ormlq.html'>mfi_lapack_ormlq</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ormlq.html">f77_ormlq</a>.
+See also: <a href="../interface/mfi_ormlq.html">mfi_ormlq</a>, <a href="../interface/f77_ormlq.html">f77_ormlq</a>.
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dormqr.html'>mfi_dormqr</a></td>
                  <td><a href='../module/mfi_lapack_ormqr.html'>mfi_lapack_ormqr</a></td>
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_ormqr.html">f77_ormqr</a>.
 See also: <a href="../interface/mfi_ormqr.html">mfi_ormqr</a>, <a href="../interface/f77_ormqr.html">f77_ormqr</a>.
-Multiplies a matrix by the orthogonal matrix Q from geqrf</p></td>
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dormr2.html'>mfi_dormr2</a></td>
@@ -4268,7 +4305,8 @@ Multiplies a real matrix by the orthogonal matrix Q formed by gerq2</p></td>
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_ormrq.html">f77_ormrq</a>.
 See also: <a href="../interface/mfi_ormrq.html">mfi_ormrq</a>, <a href="../interface/f77_ormrq.html">f77_ormrq</a>.
-Multiplies a matrix by the orthogonal matrix Q from geqrf</p></td>
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dormtr.html'>mfi_dormtr</a></td>
@@ -6053,6 +6091,15 @@ See also:
 <a href="../interface/f77_ormhr.html#proc-sormhr">sormhr</a>, <a href="../interface/f77_ormhr.html#proc-dormhr">dormhr</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_ormlq.html'>mfi_ormlq</a></td>
+                 <td><a href='../module/mfi_lapack_ormlq.html'>mfi_lapack_ormlq</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for ORMLQ.
+Supports s, d.
+See also:
+<a href="../interface/f77_ormlq.html#proc-sormlq">sormlq</a>, <a href="../interface/f77_ormlq.html#proc-dormlq">dormlq</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_ormqr.html'>mfi_ormqr</a></td>
                  <td><a href='../module/mfi_lapack_ormqr.html'>mfi_lapack_ormqr</a></td>
                  <td>Interface</td>
@@ -7059,12 +7106,22 @@ and <code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>nq
 <code>n</code> for <code>'R'</code>) must match the reduction.</p><a href="../proc/mfi_sormhr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_sormlq.html'>mfi_sormlq</a></td>
+                 <td><a href='../module/mfi_lapack_ormlq.html'>mfi_lapack_ormlq</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ormlq.html">f77_ormlq</a>.
+See also: <a href="../interface/mfi_ormlq.html">mfi_ormlq</a>, <a href="../interface/f77_ormlq.html">f77_ormlq</a>.
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_sormqr.html'>mfi_sormqr</a></td>
                  <td><a href='../module/mfi_lapack_ormqr.html'>mfi_lapack_ormqr</a></td>
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_ormqr.html">f77_ormqr</a>.
 See also: <a href="../interface/mfi_ormqr.html">mfi_ormqr</a>, <a href="../interface/f77_ormqr.html">f77_ormqr</a>.
-Multiplies a matrix by the orthogonal matrix Q from geqrf</p></td>
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sormr2.html'>mfi_sormr2</a></td>
@@ -7080,7 +7137,8 @@ Multiplies a real matrix by the orthogonal matrix Q formed by gerq2</p></td>
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_ormrq.html">f77_ormrq</a>.
 See also: <a href="../interface/mfi_ormrq.html">mfi_ormrq</a>, <a href="../interface/f77_ormrq.html">f77_ormrq</a>.
-Multiplies a matrix by the orthogonal matrix Q from geqrf</p></td>
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sormtr.html'>mfi_sormtr</a></td>
@@ -8376,6 +8434,15 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_unmhr.html#proc-cunmhr">cunmhr</a>, <a href="../interface/f77_unmhr.html#proc-zunmhr">zunmhr</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_unmlq.html'>mfi_unmlq</a></td>
+                 <td><a href='../module/mfi_lapack_unmlq.html'>mfi_lapack_unmlq</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for UNMLQ.
+Supports c, z.
+See also:
+<a href="../interface/f77_unmlq.html#proc-cunmlq">cunmlq</a>, <a href="../interface/f77_unmlq.html#proc-zunmlq">zunmlq</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_unmqr.html'>mfi_unmqr</a></td>
@@ -9803,12 +9870,22 @@ and <code>ilo</code>/<code>ihi</code> (optional, default <code>1</code>/<code>nq
 <code>n</code> for <code>'R'</code>) must match the reduction.</p><a href="../proc/mfi_zunmhr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_zunmlq.html'>mfi_zunmlq</a></td>
+                 <td><a href='../module/mfi_lapack_unmlq.html'>mfi_lapack_unmlq</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_unmlq.html">f77_unmlq</a>.
+See also: <a href="../interface/mfi_unmlq.html">mfi_unmlq</a>, <a href="../interface/f77_unmlq.html">f77_unmlq</a>.
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_zunmqr.html'>mfi_zunmqr</a></td>
                  <td><a href='../module/mfi_lapack_unmqr.html'>mfi_lapack_unmqr</a></td>
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_unmqr.html">f77_unmqr</a>.
 See also: <a href="../interface/mfi_unmqr.html">mfi_unmqr</a>, <a href="../interface/f77_unmqr.html">f77_unmqr</a>.
-Multiplies a matrix by the orthogonal matrix Q from geqrf</p></td>
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zunmr2.html'>mfi_zunmr2</a></td>
@@ -9824,7 +9901,8 @@ Multiplies a real matrix by the orthogonal matrix Q formed by gerq2</p></td>
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_unmrq.html">f77_unmrq</a>.
 See also: <a href="../interface/mfi_unmrq.html">mfi_unmrq</a>, <a href="../interface/f77_unmrq.html">f77_unmrq</a>.
-Multiplies a matrix by the orthogonal matrix Q from geqrf</p></td>
+Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+LQ or QL factorization</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zunmtr.html'>mfi_zunmtr</a></td>
