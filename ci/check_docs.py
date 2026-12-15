@@ -28,6 +28,8 @@ ROADMAP = ROOT / "docs/ROADMAP.md"
 LAPACK_LIST = ROOT / "ci/lapack_src.txt"
 
 entry_re = re.compile(r"\('\?([a-z0-9_]+)'")
+# Provided by the BLAS extensions module rather than a COLLECT list.
+EXTENSIONS = {"dsdot", "sdsdot", "iamax", "iamin"}
 name_re = re.compile(r"[a-z0-9_]+")
 summary_re = re.compile(
     r"\*\*Summary:\*\* 697 LAPACK base routines · (\d+) covered by MFI · "
@@ -149,7 +151,14 @@ def main():
         for name in missing:
             print(f"  ?{name}", file=sys.stderr)
     else:
-        print(f"docs coverage check OK ({len(registered())} registered routines)")
+        overclaimed = sorted(documented() - registered() - EXTENSIONS)
+        if overclaimed:
+            failed = True
+            print("routines documented in docs/COVERAGE.md but not registered:", file=sys.stderr)
+            for name in overclaimed:
+                print(f"  ?{name}", file=sys.stderr)
+        else:
+            print(f"docs coverage check OK ({len(registered())} registered routines)")
 
     if ROADMAP.exists() and LAPACK_LIST.exists():
         errors = check_roadmap(fix)
