@@ -6,15 +6,16 @@
 !> and updated.
 !>
 !> `info` follows the LAPACK convention (`> 0`: D(i,i) is exactly zero,
-!> the matrix is singular); MFI's error is `-1001` (invalid `uplo` or short
-!> `ipiv`).
+!> the matrix is singular); MFI's errors are `-1000` (allocation failure)
+!> and `-1001` (invalid `uplo`, short `ipiv` or `a` with fewer than `n`
+!> rows).
 pure subroutine ${MFI_NAME}$(a, ipiv, uplo, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:args(${type(wp)}$, inout, a(:,:))
 @:args(integer, in, ipiv(:))
 @:optional(character, in, uplo)
 @:optional(integer, out, info)
-    integer :: n, lda
+    integer :: n, lda, allocation_status
     ${type(wp)}$, allocatable :: work(:)
     n = size(a,2)
     lda = max(1,size(a,1))
@@ -24,9 +25,13 @@ pure subroutine ${MFI_NAME}$(a, ipiv, uplo, info)
     else if (n == 0) then
         local_info = 0
     else
-        allocate(work(max(1,n)))
-        call ${F77_NAME}$(local_uplo, n, a, lda, ipiv, work, local_info)
-        deallocate(work)
+        allocate(work(2*max(1,n)), stat=allocation_status)
+        if (allocation_status == 0) then
+            call ${F77_NAME}$(local_uplo, n, a, lda, ipiv, work, local_info)
+            deallocate(work)
+        else
+            local_info = -1000
+        end if
     end if
     if (present(info)) then
         info = local_info

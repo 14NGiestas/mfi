@@ -16,14 +16,15 @@ subroutine test_${f77 + suffix}$
     call mfi_force_gpu()
 #:endif
 
-    ! Indefinite symmetric/Hermitian matrix
+    ! Indefinite symmetric/Hermitian matrix (factors differ from the inverse)
     A = 0.0_wp
-    A(1,2) = cmplx(1.0_wp, 1.0_wp, wp); A(2,1) = cmplx(1.0_wp, -1.0_wp, wp)
-    A(3,3) = 1.0_wp
+    A(1,1) = 1.0_wp; A(2,2) = 1.0_wp; A(3,3) = 3.0_wp
+    A(1,2) = cmplx(2.0_wp, 1.0_wp, wp); A(2,1) = cmplx(2.0_wp, -1.0_wp, wp)
+    A(2,3) = cmplx(1.0_wp, 0.5_wp, wp); A(3,2) = cmplx(1.0_wp, -0.5_wp, wp)
 
     ! Factorize with the reference (Bunch-Kaufman)
     A_f = A
-    allocate_workspace: block
+    block
         ${type(wp)}$, allocatable :: work_q(:)
         allocate(work_q(1))
         lwork = -1
@@ -36,7 +37,7 @@ subroutine test_${f77 + suffix}$
         call ${f77_trf}$('U', N, A_f, N, IPIV, work_q, lwork, info)
         call assert(info == 0, "f77 ${f77_trf}$ failed")
         deallocate(work_q)
-    end block allocate_workspace
+    end block
 
     ! Test f77 interface
     A_rf = A_f
@@ -62,6 +63,24 @@ subroutine test_${f77 + suffix}$
     call assert(info_mfi == -1001, "short ipiv not rejected by mfi_${f77}$")
     call mfi_${f77}$(A_mfi, IPIV, uplo='X', info=info_mfi)
     call assert(info_mfi == -1001, "invalid uplo not rejected by mfi_${f77}$")
+
+    ! Lower triangle
+    A_rf = A_f
+    call ${f77}$('L', N, A_rf, N, IPIV, work, info_rf)
+    A_mfi = A_f
+    call mfi_${f77}$(A_mfi, IPIV, uplo='L', info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(A_mfi - A_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(A_rf)))), &
+                "uplo='L' results differ for mfi_${f77}$")
+
+    ! Short a (fewer rows than columns)
+    block
+        ${type(wp)}$ :: A_bad(N-1,N)
+        integer :: info0
+        A_bad = 1.0_wp
+        call mfi_${f77}$(A_bad, IPIV, info=info0)
+        call assert(info0 == -1001, "short a not rejected by mfi_${f77}$")
+    end block
 
 #:if suffix
     call mfi_force_cpu()
