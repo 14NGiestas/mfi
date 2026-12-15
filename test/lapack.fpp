@@ -109,6 +109,7 @@
 #:include "test/lapack/macros/sytrd_hetrd.fypp"
 #:include "test/lapack/macros/sycon_hecon.fypp"
 #:include "test/lapack/macros/trtrs.fypp"
+#:include "test/lapack/macros/tptrs.fypp"
 #:include "test/lapack/macros/trcon.fypp"
 #:include "test/lapack/macros/trtri.fypp"
 
@@ -255,6 +256,7 @@
      ('?hetrd', COMPLEX_TYPES,       sytrd_hetrd),                          &
      ('?sycon', REAL_TYPES,       sycon_hecon),                             &
      ('?trtrs', DEFAULT_TYPES,    trtrs),                                   &
+     ('?tptrs', DEFAULT_TYPES,    tptrs),                                   &
      ('?trcon', DEFAULT_TYPES,    trcon),                                   &
      ('?trtri', DEFAULT_TYPES,    trtri),                                   &
      ('?trti2', DEFAULT_TYPES,    trtri),                                   &
