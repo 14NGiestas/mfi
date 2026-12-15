@@ -77,6 +77,25 @@ subroutine test_${f77 + suffix}$
 #:endif
 
     ! Invalid uplo is rejected
+    ! Short output is rejected
+#:if 'trttp' in f77
+    block
+        ${type(wp)}$ :: AP_short(1)
+        integer :: info0
+        AP_short = 0.0_wp
+        call mfi_${f77}$(A, AP_short, info=info0)
+        call assert(info0 == -1001, "short ap not rejected by mfi_${f77}$")
+    end block
+#:else
+    block
+        ${type(wp)}$ :: A_short(N-1,N)
+        integer :: info0
+        A_short = 0.0_wp
+        call mfi_${f77}$(AP, A_short, info=info0)
+        call assert(info0 == -1001, "short a not rejected by mfi_${f77}$")
+    end block
+#:endif
+
 #:if 'trttp' in f77
     call mfi_${f77}$(A, AP_mfi, uplo='X', info=info_mfi)
 #:else
