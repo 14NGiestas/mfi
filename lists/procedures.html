@@ -1693,6 +1693,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_tpsv.html">mfi_tpsv</a>, <a href="../interface/f77_tpsv.html#proc-stpsv">stpsv</a>, <a href="../interface/f77_tpsv.html#proc-dtpsv">dtpsv</a>, <a href="../interface/f77_tpsv.html#proc-ctpsv">ctpsv</a>, <a href="../interface/f77_tpsv.html#proc-ztpsv">ztpsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_tptrs.html'>f77_tptrs</a></td>
+                 <td><a href='../module/f77_lapack_tptrs.html'>f77_lapack_tptrs</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for TPTRS.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_tptrs.html">mfi_tptrs</a>, <a href="../interface/f77_tptrs.html#proc-stptrs">stptrs</a>, <a href="../interface/f77_tptrs.html#proc-dtptrs">dtptrs</a>, <a href="../interface/f77_tptrs.html#proc-ctptrs">ctptrs</a>, <a href="../interface/f77_tptrs.html#proc-ztptrs">ztptrs</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_tpttf.html'>f77_tpttf</a></td>
                  <td><a href='../module/f77_lapack_tpttf.html'>f77_lapack_tpttf</a></td>
                  <td>Interface</td>
@@ -3149,6 +3157,18 @@ See also: <a href="../interface/mfi_tpmv.html">mfi_tpmv</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_tpsv.html">f77_tpsv</a>.
 See also: <a href="../interface/mfi_tpsv.html">mfi_tpsv</a>, <a href="../interface/f77_tpsv.html">f77_tpsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_ctptrs.html'>mfi_ctptrs</a></td>
+                 <td><a href='../module/mfi_lapack_tptrs.html'>mfi_lapack_tptrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tptrs.html">f77_tptrs</a>.
+See also: <a href="../interface/mfi_tptrs.html">mfi_tptrs</a>, <a href="../interface/f77_tptrs.html">f77_tptrs</a>.
+Solves the triangular system <script type="math/tex"> A X = B </script> (<code>trans='N'</code>), <script type="math/tex"> A^T X = B </script>
+(<code>'T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for complex), with
+<script type="math/tex"> A </script> in packed storage: <code>n</code> is the largest value with
+<code>n(n+1)/2 &lt;= size(ap)</code> (extra elements are ignored) and <code>b</code> may have more
+than <code>n</code> rows.</p><a href="../proc/mfi_ctptrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_ctpttf.html'>mfi_ctpttf</a></td>
@@ -4846,6 +4866,18 @@ See also: <a href="../interface/mfi_tpmv.html">mfi_tpmv</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_tpsv.html">f77_tpsv</a>.
 See also: <a href="../interface/mfi_tpsv.html">mfi_tpsv</a>, <a href="../interface/f77_tpsv.html">f77_tpsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dtptrs.html'>mfi_dtptrs</a></td>
+                 <td><a href='../module/mfi_lapack_tptrs.html'>mfi_lapack_tptrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tptrs.html">f77_tptrs</a>.
+See also: <a href="../interface/mfi_tptrs.html">mfi_tptrs</a>, <a href="../interface/f77_tptrs.html">f77_tptrs</a>.
+Solves the triangular system <script type="math/tex"> A X = B </script> (<code>trans='N'</code>), <script type="math/tex"> A^T X = B </script>
+(<code>'T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for complex), with
+<script type="math/tex"> A </script> in packed storage: <code>n</code> is the largest value with
+<code>n(n+1)/2 &lt;= size(ap)</code> (extra elements are ignored) and <code>b</code> may have more
+than <code>n</code> rows.</p><a href="../proc/mfi_dtptrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dtpttf.html'>mfi_dtpttf</a></td>
@@ -7729,6 +7761,18 @@ See also: <a href="../interface/mfi_tpmv.html">mfi_tpmv</a>, <a href="../interfa
 See also: <a href="../interface/mfi_tpsv.html">mfi_tpsv</a>, <a href="../interface/f77_tpsv.html">f77_tpsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_stptrs.html'>mfi_stptrs</a></td>
+                 <td><a href='../module/mfi_lapack_tptrs.html'>mfi_lapack_tptrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tptrs.html">f77_tptrs</a>.
+See also: <a href="../interface/mfi_tptrs.html">mfi_tptrs</a>, <a href="../interface/f77_tptrs.html">f77_tptrs</a>.
+Solves the triangular system <script type="math/tex"> A X = B </script> (<code>trans='N'</code>), <script type="math/tex"> A^T X = B </script>
+(<code>'T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for complex), with
+<script type="math/tex"> A </script> in packed storage: <code>n</code> is the largest value with
+<code>n(n+1)/2 &lt;= size(ap)</code> (extra elements are ignored) and <code>b</code> may have more
+than <code>n</code> rows.</p><a href="../proc/mfi_stptrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_stpttf.html'>mfi_stpttf</a></td>
                  <td><a href='../module/mfi_lapack_tpttf.html'>mfi_lapack_tpttf</a></td>
                  <td>Subroutine</td>
@@ -8046,6 +8090,15 @@ See also:
 Supports s, d, c, z.
 See also:
 <a href="../interface/f77_tpsv.html#proc-stpsv">stpsv</a>, <a href="../interface/f77_tpsv.html#proc-dtpsv">dtpsv</a>, <a href="../interface/f77_tpsv.html#proc-ctpsv">ctpsv</a>, <a href="../interface/f77_tpsv.html#proc-ztpsv">ztpsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_tptrs.html'>mfi_tptrs</a></td>
+                 <td><a href='../module/mfi_lapack_tptrs.html'>mfi_lapack_tptrs</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for TPTRS.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_tptrs.html#proc-stptrs">stptrs</a>, <a href="../interface/f77_tptrs.html#proc-dtptrs">dtptrs</a>, <a href="../interface/f77_tptrs.html#proc-ctptrs">ctptrs</a>, <a href="../interface/f77_tptrs.html#proc-ztptrs">ztptrs</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_tpttf.html'>mfi_tpttf</a></td>
@@ -9448,6 +9501,18 @@ See also: <a href="../interface/mfi_tpmv.html">mfi_tpmv</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_tpsv.html">f77_tpsv</a>.
 See also: <a href="../interface/mfi_tpsv.html">mfi_tpsv</a>, <a href="../interface/f77_tpsv.html">f77_tpsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_ztptrs.html'>mfi_ztptrs</a></td>
+                 <td><a href='../module/mfi_lapack_tptrs.html'>mfi_lapack_tptrs</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_tptrs.html">f77_tptrs</a>.
+See also: <a href="../interface/mfi_tptrs.html">mfi_tptrs</a>, <a href="../interface/f77_tptrs.html">f77_tptrs</a>.
+Solves the triangular system <script type="math/tex"> A X = B </script> (<code>trans='N'</code>), <script type="math/tex"> A^T X = B </script>
+(<code>'T'</code>, or <code>'C'</code> for real types) or <script type="math/tex"> A^H X = B </script> (<code>'C'</code> for complex), with
+<script type="math/tex"> A </script> in packed storage: <code>n</code> is the largest value with
+<code>n(n+1)/2 &lt;= size(ap)</code> (extra elements are ignored) and <code>b</code> may have more
+than <code>n</code> rows.</p><a href="../proc/mfi_ztptrs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_ztpttf.html'>mfi_ztpttf</a></td>
