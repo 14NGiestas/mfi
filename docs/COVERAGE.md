@@ -172,6 +172,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | hetrd | Tridiagonal reduction (Hermitian) |
 | :+1: | sytrd | Tridiagonal reduction (symmetric) |
 | :+1: | sytrf | Bunch-Kaufman factorization (symmetric) |
+| :+1: | sytri | Inverse from Bunch-Kaufman factors (symmetric) |
+| :+1: | hetri | Inverse from Bunch-Kaufman factors (Hermitian) |
 | :+1: | sycon | Condition number estimate (symmetric) |
 | :+1: | sysv  | Solve linear system (symmetric indefinite) |
 | :+1: | trsyl | Sylvester equation (triangular) |
