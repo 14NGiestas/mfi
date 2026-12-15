@@ -103,6 +103,7 @@ module mfi_lapack
     use mfi_lapack_potrs
     use mfi_lapack_pocon
     use mfi_lapack_trtrs
+    use mfi_lapack_tptrs
     use mfi_lapack_trcon
     use mfi_lapack_trtri
     use mfi_lapack_trti2
