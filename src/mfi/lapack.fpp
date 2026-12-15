@@ -51,6 +51,7 @@
 #:include "src/mfi/lapack/pocon.fypp"
 #:include "src/mfi/lapack/trtrs.fypp"
 #:include "src/mfi/lapack/tptrs.fypp"
+#:include "src/mfi/lapack/trttp_tpttr.fypp"
 #:include "src/mfi/lapack/trcon.fypp"
 #:include "src/mfi/lapack/trtri.fypp"
 #:include "src/mfi/lapack/sytrf.fypp"
@@ -209,6 +210,8 @@
     ('?pocon',  DEFAULT_TYPES, pocon),       &
     ('?trtrs',  DEFAULT_TYPES, trtrs),       &
     ('?tptrs',  DEFAULT_TYPES, tptrs),       &
+    ('?trttp',  DEFAULT_TYPES, trttp_tpttr), &
+    ('?tpttr',  DEFAULT_TYPES, trttp_tpttr), &
     ('?trcon',  DEFAULT_TYPES, trcon),       &
     ('?trtri',  DEFAULT_TYPES, trtri),       &
     ('?trti2',  DEFAULT_TYPES, trtri),       &

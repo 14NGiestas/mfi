@@ -60,6 +60,7 @@
 #:include "src/f77/lapack/ormqr_ormrq_unmqr_unmrq.fypp"
 #:include "src/f77/lapack/trtrs.fypp"
 #:include "src/f77/lapack/tptrs.fypp"
+#:include "src/f77/lapack/trttp_tpttr.fypp"
 #:include "src/f77/lapack/trcon.fypp"
 #:include "src/f77/lapack/trtri.fypp"
 #:include "src/f77/lapack/sytrf.fypp"
@@ -209,6 +210,8 @@
     ('?lascl',  DEFAULT_TYPES, lascl),             &
     ('?trtrs',  DEFAULT_TYPES, trtrs),             &
     ('?tptrs',  DEFAULT_TYPES, tptrs),             &
+    ('?trttp',  DEFAULT_TYPES, trttp_tpttr),       &
+    ('?tpttr',  DEFAULT_TYPES, trttp_tpttr),       &
     ('?trcon',  DEFAULT_TYPES, trcon),             &
     ('?trtri',  DEFAULT_TYPES, trtri),             &
     ('?trti2',  DEFAULT_TYPES, trtri),             &

@@ -1,0 +1,23 @@
+#:def trttp_tpttr(NAME,pfxs)
+#:set wp=pfxs[0]
+#:if 'trttp' in NAME
+!> ${NAME.upper()}$ copies a triangular matrix from full to packed storage.
+pure subroutine ${NAME}$(uplo, n, a, lda, ap, info)
+#:else
+!> ${NAME.upper()}$ copies a triangular matrix from packed to full storage.
+pure subroutine ${NAME}$(uplo, n, ap, a, lda, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo)
+#:if 'trttp' in NAME
+@:args(${type(wp)}$, in, a(lda,*))
+@:args(${type(wp)}$, out, ap(*))
+#:else
+@:args(${type(wp)}$, in, ap(*))
+@:args(${type(wp)}$, out, a(lda,*))
+#:endif
+@:args(integer, out, info)
+@:args(integer, in, n, lda)
+end subroutine
+#:enddef
