@@ -30,6 +30,10 @@ subroutine {c,z}unm{qr,rq} (
 #:if NAME.endswith('qr')
 !> \( Q = H(1) H(2) \cdots H(k) \)
 !> as returned by [[f77_geqrf:${wp}$geqrf]].
+#:elif NAME.endswith('lq')
+!> It is defined as the product of \( K \) elementary reflectors of order
+!> \( M \), as returned by [[f77_gelqf:${wp}$gelqf]]:
+!> \( Q  =  H(k) . . . H(2) H(1) \)
 #:elif NAME.endswith('rq')
 !> \( Q = H(1)^\dagger H(2)^\dagger \cdots H(k)^\dagger \)
 !> as returned by [[f77_gerqf:${wp}$gerqf]].

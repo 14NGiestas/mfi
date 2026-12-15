@@ -1,6 +1,7 @@
 #:def ormqr(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
-!> Multiplies a matrix by the orthogonal matrix Q from geqrf
+!> Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+!> LQ or QL factorization
 pure subroutine ${MFI_NAME}$(a, tau, c, side, trans, info)
 @:parameter(integer, wp=${kind(wp)}$)
 @:optional(character, in, side, trans)
