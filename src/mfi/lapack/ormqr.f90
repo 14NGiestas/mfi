@@ -17,7 +17,8 @@ contains
 
 !> Modern interface for [[f77_ormqr:f77_ormqr]].
 !> See also: [[mfi_ormqr]], [[f77_ormqr]].
-!> Multiplies a matrix by the orthogonal matrix Q from geqrf
+!> Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+!> LQ or QL factorization
 pure subroutine mfi_sormqr(a, tau, c, side, trans, info)
     integer, parameter :: wp = REAL32
     character, intent(in), optional :: side
@@ -73,7 +74,8 @@ pure subroutine mfi_sormqr(a, tau, c, side, trans, info)
 end subroutine
 !> Modern interface for [[f77_ormqr:f77_ormqr]].
 !> See also: [[mfi_ormqr]], [[f77_ormqr]].
-!> Multiplies a matrix by the orthogonal matrix Q from geqrf
+!> Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+!> LQ or QL factorization
 pure subroutine mfi_dormqr(a, tau, c, side, trans, info)
     integer, parameter :: wp = REAL64
     character, intent(in), optional :: side

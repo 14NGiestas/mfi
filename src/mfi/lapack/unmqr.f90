@@ -17,7 +17,8 @@ contains
 
 !> Modern interface for [[f77_unmqr:f77_unmqr]].
 !> See also: [[mfi_unmqr]], [[f77_unmqr]].
-!> Multiplies a matrix by the orthogonal matrix Q from geqrf
+!> Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+!> LQ or QL factorization
 pure subroutine mfi_cunmqr(a, tau, c, side, trans, info)
     integer, parameter :: wp = REAL32
     character, intent(in), optional :: side
@@ -73,7 +74,8 @@ pure subroutine mfi_cunmqr(a, tau, c, side, trans, info)
 end subroutine
 !> Modern interface for [[f77_unmqr:f77_unmqr]].
 !> See also: [[mfi_unmqr]], [[f77_unmqr]].
-!> Multiplies a matrix by the orthogonal matrix Q from geqrf
+!> Multiplies a matrix by the orthogonal/unitary matrix Q from a QR, RQ,
+!> LQ or QL factorization
 pure subroutine mfi_zunmqr(a, tau, c, side, trans, info)
     integer, parameter :: wp = REAL64
     character, intent(in), optional :: side
