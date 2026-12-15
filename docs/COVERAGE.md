@@ -117,6 +117,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | geqlf | QL factorization |
 | :+1: | geqp3 | QR factorization with column pivoting |
 | :+1: | geqr2 | QR factorization (unblocked) |
+| :+1: | gelq2 | LQ factorization (unblocked) |
+| :+1: | geql2 | QL factorization (unblocked) |
 | :+1: | gerq2 | RQ factorization (unblocked) |
 | :+1: | geqrf | QR factorization |
 | :+1: | geqrfp | QR factorization (non-negative diagonal) |

@@ -1,6 +1,6 @@
 #:def geqr2_gerq2(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
-#:set work_dim = 'm' if 'gerq2' in F77_NAME else 'n'
+#:set work_dim = 'm' if ('gerq2' in F77_NAME or 'gelq2' in F77_NAME) else 'n'
 pure subroutine ${MFI_NAME}$(a, tau, info)
 @:args(${type(wp)}$,      inout, a(:,:))
     ${type(wp)}$, intent(out), optional, target :: tau(:)

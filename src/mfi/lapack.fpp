@@ -107,6 +107,8 @@
 #:set COLLECT = [                            &
     ('?geqp3',  DEFAULT_TYPES, geqp3),       &
     ('?geqr2',  DEFAULT_TYPES, geqr2_gerq2), &
+    ('?gelq2',  DEFAULT_TYPES, geqr2_gerq2), &
+    ('?geql2',  DEFAULT_TYPES, geqr2_gerq2), &
     ('?lartg',  DEFAULT_TYPES, lartg),       &
     ('?latrs',  DEFAULT_TYPES, latrs),       &
     ('?latbs',  DEFAULT_TYPES, latbs),       &
