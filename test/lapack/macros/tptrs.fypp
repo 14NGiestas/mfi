@@ -46,15 +46,10 @@ subroutine test_${f77 + suffix}$
 
     ! Conjugate-transpose for complex (plain transpose for real)
     B_rf = B
-#:if wp in ['c','z']
+    ! 'C' is the conjugate transpose for complex types and a transpose for real
     call ${f77}$('U', 'C', 'N', N, NRHS, AP, B_rf, N, info_rf)
     B_mfi = B
     call mfi_${f77}$(AP, B_mfi, trans='C', info=info_mfi)
-#:else
-    call ${f77}$('U', 'C', 'N', N, NRHS, AP, B_rf, N, info_rf)
-    B_mfi = B
-    call mfi_${f77}$(AP, B_mfi, trans='C', info=info_mfi)
-#:endif
     call assert(info_mfi == info_rf .and. all(abs(B_mfi - B_rf) < sqrt(epsilon(1.0_wp))), &
                 "trans='C' results differ for mfi_${f77}$")
 
@@ -63,22 +58,17 @@ subroutine test_${f77 + suffix}$
         integer, parameter :: NX = N + 1
         ${type(wp)}$ :: APX(NP+1), BX(NX,NRHS), BX_rf(NX,NRHS)
         integer :: info_x, info_x_rf
-        APX = 0.0_wp
-        do j = 1, N
-            do i = 1, j
-                APX(i + (j-1)*j/2) = real(i+j, wp)
-            end do
-            APX(i + (j-1)*j/2 - 1 + N) = 0.0_wp
-        end do
         APX(1:NP) = AP
-        BX = 0.0_wp
+        APX(NP+1) = -99.0_wp
+        BX = -999.0_wp
         BX(1:N,:) = B
         BX_rf = BX
         call ${f77}$('U', 'N', 'N', N, NRHS, AP, BX_rf, NX, info_x_rf)
-        BX = 0.0_wp
+        BX = -999.0_wp
         BX(1:N,:) = B
         call mfi_${f77}$(APX, BX, info=info_x)
-        call assert(info_x == info_x_rf .and. all(abs(BX - BX_rf) < sqrt(epsilon(1.0_wp))), &
+        call assert(info_x == info_x_rf .and. all(abs(BX - BX_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                    abs(APX(NP+1) - (-99.0_wp)) < sqrt(epsilon(1.0_wp)), &
                     "ldb > n results differ for mfi_${f77}$")
     end block
 
