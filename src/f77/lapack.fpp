@@ -182,6 +182,7 @@
     ('?ormr2',  REAL_TYPES,    orm2r_ormr2_unm2r_unmr2), &
     ('?ormqr',  REAL_TYPES,    ormqr_ormrq_unmqr_unmrq), &
     ('?ormrq',  REAL_TYPES,    ormqr_ormrq_unmqr_unmrq), &
+    ('?ormlq',  REAL_TYPES,    ormqr_ormrq_unmqr_unmrq), &
     ('?orgqr',  REAL_TYPES,    orgqr_orgrq_ungqr_ungrq), &
     ('?orgtr',  REAL_TYPES,    orgtr_ungtr), &
     ('?ormtr',  REAL_TYPES,    ormtr_unmtr), &
@@ -194,6 +195,7 @@
     ('?unmr2',  COMPLEX_TYPES, orm2r_ormr2_unm2r_unmr2), &
     ('?unmqr',  COMPLEX_TYPES, ormqr_ormrq_unmqr_unmrq), &
     ('?unmrq',  COMPLEX_TYPES, ormqr_ormrq_unmqr_unmrq), &
+    ('?unmlq',  COMPLEX_TYPES, ormqr_ormrq_unmqr_unmrq), &
     ('?ungqr',  COMPLEX_TYPES, orgqr_orgrq_ungqr_ungrq), &
     ('?ungtr',  COMPLEX_TYPES, orgtr_ungtr), &
     ('?unmtr',  COMPLEX_TYPES, ormtr_unmtr), &

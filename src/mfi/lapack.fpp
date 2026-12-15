@@ -182,8 +182,10 @@
     ('?ungrq',  COMPLEX_TYPES, orgqr),       &
     ('?ormqr',  REAL_TYPES,    ormqr),       &
     ('?ormrq',  REAL_TYPES,    ormqr),       &
+    ('?ormlq',  REAL_TYPES,    ormqr),       &
     ('?unmqr',  COMPLEX_TYPES, ormqr),       &
     ('?unmrq',  COMPLEX_TYPES, ormqr),       &
+    ('?unmlq',  COMPLEX_TYPES, ormqr),       &
     ('?org2r',  REAL_TYPES,    org2r),       &
     ('?ung2r',  COMPLEX_TYPES, org2r),       &
     ('?orm2r',  REAL_TYPES,    orm2r),       &
