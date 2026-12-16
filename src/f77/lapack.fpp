@@ -59,6 +59,7 @@
 #:include "src/f77/lapack/orm2r_ormr2_unm2r_unmr2.fypp"
 #:include "src/f77/lapack/ormqr_ormrq_unmqr_unmrq.fypp"
 #:include "src/f77/lapack/trtrs.fypp"
+#:include "src/f77/lapack/trrfs.fypp"
 #:include "src/f77/lapack/tptrs.fypp"
 #:include "src/f77/lapack/trttp_tpttr.fypp"
 #:include "src/f77/lapack/trcon.fypp"
@@ -177,6 +178,7 @@
     ('?gglse',  DEFAULT_TYPES, gglse),             &
     ('?ggglm',  DEFAULT_TYPES, gglsm),             &
     ('?org2r',  REAL_TYPES,    org2r_orgr2_ung2r_ungr2), &
+    ('?orgl2',  REAL_TYPES,    org2r_orgr2_ung2r_ungr2), &
     ('?orgr2',  REAL_TYPES,    org2r_orgr2_ung2r_ungr2), &
     ('?orm2r',  REAL_TYPES,    orm2r_ormr2_unm2r_unmr2), &
     ('?ormr2',  REAL_TYPES,    orm2r_ormr2_unm2r_unmr2), &
@@ -191,6 +193,7 @@
     ('?orgql',  REAL_TYPES,    orgqr_orgrq_ungqr_ungrq), &
     ('?orgrq',  REAL_TYPES,    orgqr_orgrq_ungqr_ungrq), &
     ('?ung2r',  COMPLEX_TYPES, org2r_orgr2_ung2r_ungr2), &
+    ('?ungl2',  COMPLEX_TYPES, org2r_orgr2_ung2r_ungr2), &
     ('?ungr2',  COMPLEX_TYPES, org2r_orgr2_ung2r_ungr2), &
     ('?unm2r',  COMPLEX_TYPES, orm2r_ormr2_unm2r_unmr2), &
     ('?unmr2',  COMPLEX_TYPES, orm2r_ormr2_unm2r_unmr2), &
@@ -213,6 +216,7 @@
     ('?laset',  DEFAULT_TYPES, laset),             &
     ('?lascl',  DEFAULT_TYPES, lascl),             &
     ('?trtrs',  DEFAULT_TYPES, trtrs),             &
+    ('?trrfs',  DEFAULT_TYPES, trrfs),             &
     ('?tptrs',  DEFAULT_TYPES, tptrs),             &
     ('?trttp',  DEFAULT_TYPES, trttp_tpttr),       &
     ('?tpttr',  DEFAULT_TYPES, trttp_tpttr),       &

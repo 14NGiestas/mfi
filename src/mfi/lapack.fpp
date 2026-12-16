@@ -50,6 +50,7 @@
 #:include "src/mfi/lapack/potrs.fypp"
 #:include "src/mfi/lapack/pocon.fypp"
 #:include "src/mfi/lapack/trtrs.fypp"
+#:include "src/mfi/lapack/trrfs.fypp"
 #:include "src/mfi/lapack/tptrs.fypp"
 #:include "src/mfi/lapack/trttp_tpttr.fypp"
 #:include "src/mfi/lapack/trcon.fypp"
@@ -189,7 +190,9 @@
     ('?unmlq',  COMPLEX_TYPES, ormqr),       &
     ('?unmql',  COMPLEX_TYPES, ormqr),       &
     ('?org2r',  REAL_TYPES,    org2r),       &
+    ('?orgl2',  REAL_TYPES,    org2r),       &
     ('?ung2r',  COMPLEX_TYPES, org2r),       &
+    ('?ungl2',  COMPLEX_TYPES, org2r),       &
     ('?orm2r',  REAL_TYPES,    orm2r),       &
     ('?unm2r',  COMPLEX_TYPES, orm2r),       &
     ('?orgr2',  REAL_TYPES,    orgr2),       &
@@ -213,6 +216,7 @@
     ('?potrs',  DEFAULT_TYPES, potrs),       &
     ('?pocon',  DEFAULT_TYPES, pocon),       &
     ('?trtrs',  DEFAULT_TYPES, trtrs),       &
+    ('?trrfs',  DEFAULT_TYPES, trrfs),       &
     ('?tptrs',  DEFAULT_TYPES, tptrs),       &
     ('?trttp',  DEFAULT_TYPES, trttp_tpttr), &
     ('?tpttr',  DEFAULT_TYPES, trttp_tpttr), &

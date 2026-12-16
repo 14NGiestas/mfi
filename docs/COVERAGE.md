@@ -183,6 +183,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | tptrs | Solve with packed triangular matrix |
 | :+1: | tpttr | Packed to full triangular conversion |
 | :+1: | trttp | Full to packed triangular conversion |
+| :+1: | trrfs | Error bounds for triangular solve |
 | :+1: | trtrs | Solve with triangular matrix |
 | :+1: | trti2 | Inverse of a triangular matrix (unblocked) |
 | :+1: | trtri | Inverse of a triangular matrix |
@@ -196,6 +197,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 
 | Status | Name  | Description |
 |--------|-------|-------------|
+| :+1: | orgl2 | Generate Q from LQ2 (real) |
 | :+1: | orglq | Generate Q from LQ (real) |
 | :+1: | orgql | Generate Q from QL (real) |
 | :+1: | orgqr | Generate Q from QR (real) |
@@ -210,6 +212,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | orm2r | Multiply by Q from QR2 (real) |
 | :+1: | orgr2 | Generate Q from RQ2 (real) |
 | :+1: | ormr2 | Multiply by Q from RQ2 (real) |
+| :+1: | ungl2 | Generate Q from LQ2 (complex) |
 | :+1: | unglq | Generate Q from LQ (complex) |
 | :+1: | ungql | Generate Q from QL (complex) |
 | :+1: | ungqr | Generate Q from QR (complex) |
