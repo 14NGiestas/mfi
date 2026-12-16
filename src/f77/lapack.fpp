@@ -59,7 +59,6 @@
 #:include "src/f77/lapack/orm2r_ormr2_unm2r_unmr2.fypp"
 #:include "src/f77/lapack/ormqr_ormrq_unmqr_unmrq.fypp"
 #:include "src/f77/lapack/trtrs.fypp"
-#:include "src/f77/lapack/trrfs.fypp"
 #:include "src/f77/lapack/tptrs.fypp"
 #:include "src/f77/lapack/trttp_tpttr.fypp"
 #:include "src/f77/lapack/trcon.fypp"
@@ -216,7 +215,6 @@
     ('?laset',  DEFAULT_TYPES, laset),             &
     ('?lascl',  DEFAULT_TYPES, lascl),             &
     ('?trtrs',  DEFAULT_TYPES, trtrs),             &
-    ('?trrfs',  DEFAULT_TYPES, trrfs),             &
     ('?tptrs',  DEFAULT_TYPES, tptrs),             &
     ('?trttp',  DEFAULT_TYPES, trttp_tpttr),       &
     ('?tpttr',  DEFAULT_TYPES, trttp_tpttr),       &

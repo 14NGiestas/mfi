@@ -1,13 +1,14 @@
 #:def org2r(f77,f90,mfi,pfxs,suffix='')
 #:set wp = pfxs[0]
 #:set f77_fac = prefix(wp, '?gelq2' if 'l2' in f77 else '?geqr2')
+#:set ncols = 3 if 'l2' in f77 else 2
 subroutine test_${f77 + suffix}$
     use f77_lapack, only: ${f77}$, ${f90}$, ${f77_fac}$
     use mfi_blas
     use mfi_lapack, only: ${mfi}$, mfi_${f77}$
 
     integer, parameter :: wp = ${kind(wp)}$
-    integer, parameter :: M = 3, N = 2
+    integer, parameter :: M = 3, N = ${ncols}$
     ${type(wp)}$ :: A(M,N), A_rf(M,N), A_mfi(M,N), tau(min(M,N))
     ${type(wp)}$, allocatable :: work(:)
     integer :: info, info_rf, info_mfi

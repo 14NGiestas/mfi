@@ -50,7 +50,6 @@
 #:include "src/mfi/lapack/potrs.fypp"
 #:include "src/mfi/lapack/pocon.fypp"
 #:include "src/mfi/lapack/trtrs.fypp"
-#:include "src/mfi/lapack/trrfs.fypp"
 #:include "src/mfi/lapack/tptrs.fypp"
 #:include "src/mfi/lapack/trttp_tpttr.fypp"
 #:include "src/mfi/lapack/trcon.fypp"
@@ -216,7 +215,6 @@
     ('?potrs',  DEFAULT_TYPES, potrs),       &
     ('?pocon',  DEFAULT_TYPES, pocon),       &
     ('?trtrs',  DEFAULT_TYPES, trtrs),       &
-    ('?trrfs',  DEFAULT_TYPES, trrfs),       &
     ('?tptrs',  DEFAULT_TYPES, tptrs),       &
     ('?trttp',  DEFAULT_TYPES, trttp_tpttr), &
     ('?tpttr',  DEFAULT_TYPES, trttp_tpttr), &
