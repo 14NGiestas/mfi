@@ -99,6 +99,7 @@
 #:include "src/f77/lapack/ptcon_gtcon.fypp"
 #:include "src/f77/lapack/pttrs.fypp"
 #:include "src/f77/lapack/sysv.fypp"
+#:include "src/f77/lapack/sysvx.fypp"
 #:include "src/f77/lapack/sytrs_hetrs.fypp"
 #:include "src/f77/lapack/trsyl.fypp"
 #:include "src/f77/lapack/stev.fypp"
@@ -270,6 +271,7 @@
     ('?gtcon',  DEFAULT_TYPES, ptcon_gtcon),        &
     ('?pttrs',  DEFAULT_TYPES, pttrs),              &
     ('?sysv',   DEFAULT_TYPES, sysv),              &
+    ('?sysvx',  DEFAULT_TYPES, sysvx),             &
     ('?sytrs',   REAL_TYPES, sytrs_hetrs),      &
     ('?trsyl',   DEFAULT_TYPES, trsyl),            &
     ('?hetrs',   COMPLEX_TYPES, sytrs_hetrs),      &
