@@ -24,6 +24,7 @@
 #:include "src/mfi/lapack/gehd2.fypp"
 #:include "src/mfi/lapack/gebal.fypp"
 #:include "src/mfi/lapack/gebrd.fypp"
+#:include "src/mfi/lapack/orgbr_ungbr.fypp"
 #:include "src/mfi/lapack/gebak.fypp"
 #:include "src/mfi/lapack/ggbak.fypp"
 #:include "src/mfi/lapack/orghr_unghr.fypp"
@@ -159,6 +160,8 @@
     ('?gehd2',   DEFAULT_TYPES, gehd2),      &
     ('?gebal',   DEFAULT_TYPES, gebal),      &
     ('?gebrd',   DEFAULT_TYPES, gebrd),      &
+    ('?orgbr',   REAL_TYPES, orgbr_ungbr),&
+    ('?ungbr',   COMPLEX_TYPES, orgbr_ungbr),&
     ('?gebak',   DEFAULT_TYPES, gebak),      &
     ('?ggbak',   DEFAULT_TYPES, ggbak),      &
     ('?orghr',   REAL_TYPES, orghr_unghr),      &

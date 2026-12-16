@@ -17,6 +17,7 @@
 #:include "src/f77/lapack/gehd2.fypp"
 #:include "src/f77/lapack/gebal.fypp"
 #:include "src/f77/lapack/gebrd.fypp"
+#:include "src/f77/lapack/orgbr_ungbr.fypp"
 #:include "src/f77/lapack/gebak.fypp"
 #:include "src/f77/lapack/ggbak.fypp"
 #:include "src/f77/lapack/orghr_unghr.fypp"
@@ -140,6 +141,8 @@
     ('?gehd2',   DEFAULT_TYPES, gehd2),            &
     ('?gebal',   DEFAULT_TYPES, gebal),            &
     ('?gebrd',   DEFAULT_TYPES, gebrd),            &
+    ('?orgbr',   REAL_TYPES, orgbr_ungbr),      &
+    ('?ungbr',   COMPLEX_TYPES, orgbr_ungbr),      &
     ('?gebak',   DEFAULT_TYPES, gebak),            &
     ('?ggbak',   DEFAULT_TYPES, ggbak),            &
     ('?orghr',   REAL_TYPES, orghr_unghr),            &
