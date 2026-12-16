@@ -1,0 +1,12 @@
+#:def gebrd(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ reduces a general matrix to bidiagonal form.
+pure subroutine ${NAME}$(m, n, a, lda, d, e, tauq, taup, work, lwork, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(lda,*), tauq(*), taup(*), work(*))
+@:args(${real(wp)}$, out, d(*), e(*))
+@:args(integer, out, info)
+@:args(integer, in, m, n, lda, lwork)
+end subroutine
+#:enddef
