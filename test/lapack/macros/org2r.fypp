@@ -31,6 +31,7 @@ subroutine test_${f77 + suffix}$
 
     ! Test f77 interface - generate Q from factorized data
     call ${f77}$(M, N, min(M,N), A_rf, M, tau, work, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
 
     ! Test mfi interface (short form) - factorize again, then generate
     A_mfi = A
