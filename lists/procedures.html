@@ -593,6 +593,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_gesvd.html">mfi_gesvd</a>, <a href="../interface/f77_gesvd.html#proc-sgesvd">sgesvd</a>, <a href="../interface/f77_gesvd.html#proc-dgesvd">dgesvd</a>, <a href="../interface/f77_gesvd.html#proc-cgesvd">cgesvd</a>, <a href="../interface/f77_gesvd.html#proc-zgesvd">zgesvd</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_gesvx.html'>f77_gesvx</a></td>
+                 <td><a href='../module/f77_lapack_gesvx.html'>f77_lapack_gesvx</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GESVX.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_gesvx.html">mfi_gesvx</a>, <a href="../interface/f77_gesvx.html#proc-sgesvx">sgesvx</a>, <a href="../interface/f77_gesvx.html#proc-dgesvx">dgesvx</a>, <a href="../interface/f77_gesvx.html#proc-cgesvx">cgesvx</a>, <a href="../interface/f77_gesvx.html#proc-zgesvx">zgesvx</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_getf2.html'>f77_getf2</a></td>
                  <td><a href='../module/f77_lapack_getf2.html'>f77_lapack_getf2</a></td>
                  <td>Interface</td>
@@ -2468,6 +2476,16 @@ See also: <a href="../interface/mfi_gesv.html">mfi_gesv</a>, <a href="../interfa
 See also: <a href="../interface/mfi_gesvd.html">mfi_gesvd</a>, <a href="../interface/f77_gesvd.html">f77_gesvd</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cgesvx.html'>mfi_cgesvx</a></td>
+                 <td><a href='../module/mfi_lapack_gesvx.html'>mfi_lapack_gesvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gesvx.html">f77_gesvx</a>.
+See also: <a href="../interface/mfi_gesvx.html">mfi_gesvx</a>, <a href="../interface/f77_gesvx.html">f77_gesvx</a>.
+Solves the linear system <script type="math/tex"> A X = B </script> for a general matrix and
+estimates the reciprocal condition number and the forward/backward
+error bounds of the solution.</p><a href="../proc/mfi_cgesvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cgetf2.html'>mfi_cgetf2</a></td>
                  <td><a href='../module/mfi_lapack_getf2.html'>mfi_lapack_getf2</a></td>
                  <td>Subroutine</td>
@@ -4085,6 +4103,16 @@ See also: <a href="../interface/mfi_gesv.html">mfi_gesv</a>, <a href="../interfa
 See also: <a href="../interface/mfi_gesvd.html">mfi_gesvd</a>, <a href="../interface/f77_gesvd.html">f77_gesvd</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dgesvx.html'>mfi_dgesvx</a></td>
+                 <td><a href='../module/mfi_lapack_gesvx.html'>mfi_lapack_gesvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gesvx.html">f77_gesvx</a>.
+See also: <a href="../interface/mfi_gesvx.html">mfi_gesvx</a>, <a href="../interface/f77_gesvx.html">f77_gesvx</a>.
+Solves the linear system <script type="math/tex"> A X = B </script> for a general matrix and
+estimates the reciprocal condition number and the forward/backward
+error bounds of the solution.</p><a href="../proc/mfi_dgesvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dgetf2.html'>mfi_dgetf2</a></td>
                  <td><a href='../module/mfi_lapack_getf2.html'>mfi_lapack_getf2</a></td>
                  <td>Subroutine</td>
@@ -5657,6 +5685,15 @@ See also:
 <a href="../interface/f77_gesvd.html#proc-sgesvd">sgesvd</a>, <a href="../interface/f77_gesvd.html#proc-dgesvd">dgesvd</a>, <a href="../interface/f77_gesvd.html#proc-cgesvd">cgesvd</a>, <a href="../interface/f77_gesvd.html#proc-zgesvd">zgesvd</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_gesvx.html'>mfi_gesvx</a></td>
+                 <td><a href='../module/mfi_lapack_gesvx.html'>mfi_lapack_gesvx</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GESVX.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_gesvx.html#proc-sgesvx">sgesvx</a>, <a href="../interface/f77_gesvx.html#proc-dgesvx">dgesvx</a>, <a href="../interface/f77_gesvx.html#proc-cgesvx">cgesvx</a>, <a href="../interface/f77_gesvx.html#proc-zgesvx">zgesvx</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_getf2.html'>mfi_getf2</a></td>
                  <td><a href='../module/mfi_lapack_getf2.html'>mfi_lapack_getf2</a></td>
                  <td>Interface</td>
@@ -7028,6 +7065,16 @@ See also: <a href="../interface/mfi_gesv.html">mfi_gesv</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_gesvd.html">f77_gesvd</a>.
 See also: <a href="../interface/mfi_gesvd.html">mfi_gesvd</a>, <a href="../interface/f77_gesvd.html">f77_gesvd</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sgesvx.html'>mfi_sgesvx</a></td>
+                 <td><a href='../module/mfi_lapack_gesvx.html'>mfi_lapack_gesvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gesvx.html">f77_gesvx</a>.
+See also: <a href="../interface/mfi_gesvx.html">mfi_gesvx</a>, <a href="../interface/f77_gesvx.html">f77_gesvx</a>.
+Solves the linear system <script type="math/tex"> A X = B </script> for a general matrix and
+estimates the reciprocal condition number and the forward/backward
+error bounds of the solution.</p><a href="../proc/mfi_sgesvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sgetf2.html'>mfi_sgetf2</a></td>
@@ -9226,6 +9273,16 @@ See also: <a href="../interface/mfi_gesv.html">mfi_gesv</a>, <a href="../interfa
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_gesvd.html">f77_gesvd</a>.
 See also: <a href="../interface/mfi_gesvd.html">mfi_gesvd</a>, <a href="../interface/f77_gesvd.html">f77_gesvd</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zgesvx.html'>mfi_zgesvx</a></td>
+                 <td><a href='../module/mfi_lapack_gesvx.html'>mfi_lapack_gesvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gesvx.html">f77_gesvx</a>.
+See also: <a href="../interface/mfi_gesvx.html">mfi_gesvx</a>, <a href="../interface/f77_gesvx.html">f77_gesvx</a>.
+Solves the linear system <script type="math/tex"> A X = B </script> for a general matrix and
+estimates the reciprocal condition number and the forward/backward
+error bounds of the solution.</p><a href="../proc/mfi_zgesvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zgetf2.html'>mfi_zgetf2</a></td>

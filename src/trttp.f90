@@ -1,157 +1,63 @@
-module mfi_lapack_trttp
+module f77_lapack_trttp
     use iso_fortran_env
-    use f77_lapack
-    use mfi_lapack_util
     implicit none
 
-!> Generic modern interface for TRTTP.
+!> Generic old style interface for TRTTP.
 !> Supports s, d, c, z.
-!> See also:
-!> [[f77_trttp:strttp]], [[f77_trttp:dtrttp]], [[f77_trttp:ctrttp]], [[f77_trttp:ztrttp]].
-interface mfi_trttp
-    module procedure :: mfi_strttp
-    module procedure :: mfi_dtrttp
-    module procedure :: mfi_ctrttp
-    module procedure :: mfi_ztrttp
+!> See also: [[mfi_trttp]], [[strttp]], [[dtrttp]], [[ctrttp]], [[ztrttp]].
+interface f77_trttp
+!> Original interface for STRTTP
+!> See also: [[mfi_trttp]], [[trttp]].
+!> STRTTP copies a triangular matrix from full to packed storage.
+pure subroutine strttp(uplo, n, a, lda, ap, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: uplo
+    real(REAL32), intent(in) :: a(lda,*)
+    real(REAL32), intent(out) :: ap(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+end subroutine
+!> Original interface for DTRTTP
+!> See also: [[mfi_trttp]], [[trttp]].
+!> DTRTTP copies a triangular matrix from full to packed storage.
+pure subroutine dtrttp(uplo, n, a, lda, ap, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: uplo
+    real(REAL64), intent(in) :: a(lda,*)
+    real(REAL64), intent(out) :: ap(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+end subroutine
+!> Original interface for CTRTTP
+!> See also: [[mfi_trttp]], [[trttp]].
+!> CTRTTP copies a triangular matrix from full to packed storage.
+pure subroutine ctrttp(uplo, n, a, lda, ap, info)
+    import :: REAL32
+    integer, parameter :: wp = REAL32
+    character, intent(in) :: uplo
+    complex(REAL32), intent(in) :: a(lda,*)
+    complex(REAL32), intent(out) :: ap(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+end subroutine
+!> Original interface for ZTRTTP
+!> See also: [[mfi_trttp]], [[trttp]].
+!> ZTRTTP copies a triangular matrix from full to packed storage.
+pure subroutine ztrttp(uplo, n, a, lda, ap, info)
+    import :: REAL64
+    integer, parameter :: wp = REAL64
+    character, intent(in) :: uplo
+    complex(REAL64), intent(in) :: a(lda,*)
+    complex(REAL64), intent(out) :: ap(*)
+    integer, intent(out) :: info
+    integer, intent(in) :: n
+    integer, intent(in) :: lda
+end subroutine
 end interface
-
-contains
-
-!> Modern interface for [[f77_trttp:f77_trttp]].
-!> See also: [[mfi_trttp]], [[f77_trttp]].
-!> Converts a triangular matrix from full storage (`a`, `n x n`) to packed
-!> storage (`ap`, `n(n+1)/2` elements).
-pure subroutine mfi_strttp(a, ap, uplo, info)
-    integer, parameter :: wp = REAL32
-    real(REAL32), intent(inout) :: a(:,:)
-    real(REAL32), intent(inout) :: ap(:)
-    character, intent(in), optional :: uplo
-    character :: local_uplo
-    integer, intent(out), optional :: info
-    integer :: local_info
-    integer n
-    if (present(uplo)) then
-        local_uplo = uplo
-    else
-        local_uplo = 'U'
-    end if
-    n = size(a,2)
-    if (index('UuLl', local_uplo) == 0 .or. size(a,1) < n) then
-        local_info = -1001
-    else if (int(n,int64)*(int(n,int64)+1)/2 > int(size(ap),int64)) then
-        local_info = -1001
-    else if (n == 0) then
-        local_info = 0
-    else
-        call f77_trttp(local_uplo, n, a, max(1,size(a,1)), ap, local_info)
-    end if
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_trttp', local_info)
-    end if
-end subroutine
-!> Modern interface for [[f77_trttp:f77_trttp]].
-!> See also: [[mfi_trttp]], [[f77_trttp]].
-!> Converts a triangular matrix from full storage (`a`, `n x n`) to packed
-!> storage (`ap`, `n(n+1)/2` elements).
-pure subroutine mfi_dtrttp(a, ap, uplo, info)
-    integer, parameter :: wp = REAL64
-    real(REAL64), intent(inout) :: a(:,:)
-    real(REAL64), intent(inout) :: ap(:)
-    character, intent(in), optional :: uplo
-    character :: local_uplo
-    integer, intent(out), optional :: info
-    integer :: local_info
-    integer n
-    if (present(uplo)) then
-        local_uplo = uplo
-    else
-        local_uplo = 'U'
-    end if
-    n = size(a,2)
-    if (index('UuLl', local_uplo) == 0 .or. size(a,1) < n) then
-        local_info = -1001
-    else if (int(n,int64)*(int(n,int64)+1)/2 > int(size(ap),int64)) then
-        local_info = -1001
-    else if (n == 0) then
-        local_info = 0
-    else
-        call f77_trttp(local_uplo, n, a, max(1,size(a,1)), ap, local_info)
-    end if
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_trttp', local_info)
-    end if
-end subroutine
-!> Modern interface for [[f77_trttp:f77_trttp]].
-!> See also: [[mfi_trttp]], [[f77_trttp]].
-!> Converts a triangular matrix from full storage (`a`, `n x n`) to packed
-!> storage (`ap`, `n(n+1)/2` elements).
-pure subroutine mfi_ctrttp(a, ap, uplo, info)
-    integer, parameter :: wp = REAL32
-    complex(REAL32), intent(inout) :: a(:,:)
-    complex(REAL32), intent(inout) :: ap(:)
-    character, intent(in), optional :: uplo
-    character :: local_uplo
-    integer, intent(out), optional :: info
-    integer :: local_info
-    integer n
-    if (present(uplo)) then
-        local_uplo = uplo
-    else
-        local_uplo = 'U'
-    end if
-    n = size(a,2)
-    if (index('UuLl', local_uplo) == 0 .or. size(a,1) < n) then
-        local_info = -1001
-    else if (int(n,int64)*(int(n,int64)+1)/2 > int(size(ap),int64)) then
-        local_info = -1001
-    else if (n == 0) then
-        local_info = 0
-    else
-        call f77_trttp(local_uplo, n, a, max(1,size(a,1)), ap, local_info)
-    end if
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_trttp', local_info)
-    end if
-end subroutine
-!> Modern interface for [[f77_trttp:f77_trttp]].
-!> See also: [[mfi_trttp]], [[f77_trttp]].
-!> Converts a triangular matrix from full storage (`a`, `n x n`) to packed
-!> storage (`ap`, `n(n+1)/2` elements).
-pure subroutine mfi_ztrttp(a, ap, uplo, info)
-    integer, parameter :: wp = REAL64
-    complex(REAL64), intent(inout) :: a(:,:)
-    complex(REAL64), intent(inout) :: ap(:)
-    character, intent(in), optional :: uplo
-    character :: local_uplo
-    integer, intent(out), optional :: info
-    integer :: local_info
-    integer n
-    if (present(uplo)) then
-        local_uplo = uplo
-    else
-        local_uplo = 'U'
-    end if
-    n = size(a,2)
-    if (index('UuLl', local_uplo) == 0 .or. size(a,1) < n) then
-        local_info = -1001
-    else if (int(n,int64)*(int(n,int64)+1)/2 > int(size(ap),int64)) then
-        local_info = -1001
-    else if (n == 0) then
-        local_info = 0
-    else
-        call f77_trttp(local_uplo, n, a, max(1,size(a,1)), ap, local_info)
-    end if
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_trttp', local_info)
-    end if
-end subroutine
 end module
 
