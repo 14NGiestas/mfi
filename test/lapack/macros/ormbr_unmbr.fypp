@@ -84,7 +84,7 @@ subroutine test_${f77 + suffix}$
         C2_rf = C2
         call ${f77}$('Q', 'L', 'N', NRHS, NRHS, K, A, M, TAUQ, C2_rf, NRHS, work, lwork, info2_rf)
         C2_mfi = C2
-        call ${f77}$('Q', 'L', 'N', NRHS, NRHS, K, A, M, TAUQ, C2_mfi, NRHS, work, lwork, info2)
+        call mfi_${f77}$(A, TAUQ, C2_mfi, k=K, info=info2)
         call assert(info2 == info2_rf .and. &
                     all(abs(C2_mfi - C2_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(C2_rf)))), &
                     "explicit-k results differ for mfi_${f77}$")
