@@ -7,6 +7,12 @@
 !> `m` defaults to `size(r)`, `kl` to `(ldab-1)/2` and then `ku` to
 !> `ldab-kl-1` (so a square symmetric band needs nothing extra).
 !> `rowcnd`, `colcnd` and `amax` are optional diagnostics.
+#:if 'gbequb' in F77_NAME
+!> For this routine `r`/`c` are exact powers of the radix (no rounding
+!> error is introduced), so scaled magnitudes lie in
+!> [1/sqrt(radix), sqrt(radix)]; `amax` is the largest row scale (a radix
+!> power), not the largest element magnitude.
+#:endif
 !>
 !> `info` follows the LAPACK convention (`> 0`: zero row/column); MFI's
 !> errors are `-1001` (invalid band parameters or short `r`/`c`).
