@@ -38,6 +38,8 @@ module f77_lapack
     use f77_lapack_ggbak
     use f77_lapack_orghr
     use f77_lapack_ormhr
+    use f77_lapack_ormbr
+    use f77_lapack_unmbr
     use f77_lapack_unghr
     use f77_lapack_unmhr
     use f77_lapack_ggev
