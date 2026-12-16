@@ -1,0 +1,109 @@
+#:def ormbr_unmbr(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${wp}$gebrd
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 4, N = 3, K = min(M,N), NRHS = 2
+    ${type(wp)}$ :: A(M,N)
+    ${real(wp)}$ :: D(K), E(K-1)
+    ${type(wp)}$ :: TAUQ(K), TAUP(K)
+    ${type(wp)}$ :: C(M,NRHS), C_rf(M,NRHS), C_mfi(M,NRHS)
+    ${type(wp)}$ :: P(M,N), P_rf(M,N), P_mfi(M,N)
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: info, info_rf, info_mfi, lwork, i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    do j = 1, N
+        do i = 1, M
+#:if wp in ['c','z']
+            A(i,j) = cmplx(1.0_wp/(real(i+j, wp)), -real(i-j, wp), wp)
+#:else
+            A(i,j) = 1.0_wp/(real(i+j, wp))
+#:endif
+        end do
+    end do
+    do j = 1, NRHS
+        do i = 1, M
+#:if wp in ['c','z']
+            C(i,j) = cmplx(real(i - j, wp), real(i + j, wp), wp)
+#:else
+            C(i,j) = real(i - j, wp)
+#:endif
+        end do
+    end do
+
+    ! Bidiagonal reduction (reference) giving the reflectors and taus
+    allocate(work(1))
+    lwork = -1
+    call ${wp}$gebrd(M, N, A, M, D, E, TAUQ, TAUP, work, lwork, info)
+    call assert(info == 0, "workspace query failed for ${wp}$gebrd")
+    lwork = max(1, int(real(work(1), wp)))
+    deallocate(work)
+    allocate(work(lwork))
+    call ${wp}$gebrd(M, N, A, M, D, E, TAUQ, TAUP, work, lwork, info)
+    call assert(info == 0, "f77 ${wp}$gebrd failed")
+
+    ! Q from the left: C <- Q*C (query ormbr's own workspace first)
+    lwork = -1
+    call ${f77}$('Q', 'L', 'N', M, NRHS, K, A, M, TAUQ, C, M, work, lwork, info)
+    call assert(info == 0, "workspace query failed for ${f77}$ (Q)")
+    lwork = max(1, int(real(work(1), wp)))
+    deallocate(work)
+    allocate(work(lwork))
+    C_rf = C
+    call ${f77}$('Q', 'L', 'N', M, NRHS, K, A, M, TAUQ, C_rf, M, work, lwork, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed (Q, L)")
+    C_mfi = C
+    call mfi_${f77}$(A, TAUQ, C_mfi, vect='Q', side='L', info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(C_mfi - C_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(C_rf)))), &
+                "Q from the left differs for mfi_${f77}$")
+
+    ! P from the right: P <- P*P^T (or P^H) - C is M x N here
+    P = 0.0_wp
+    P(1:M,1:NRHS) = C
+    P_rf = P
+    call ${f77}$('P', 'R', 'N', M, N, K, A, M, TAUP, P_rf, M, work, lwork, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed (P, R)")
+    P_mfi = P
+    call ${mfi}$(A, TAUP, P_mfi, vect='P', side='R', info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(P_mfi - P_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(P_rf)))), &
+                "P from the right differs for ${mfi}$")
+    ! Explicit k with nq < K (only min(nq,k) reflectors are applied)
+    block
+        ${type(wp)}$ :: C2(NRHS,NRHS), C2_rf(NRHS,NRHS), C2_mfi(NRHS,NRHS)
+        integer :: info2, info2_rf
+        C2 = 1.0_wp
+        C2_rf = C2
+        call ${f77}$('Q', 'L', 'N', NRHS, NRHS, K, A, M, TAUQ, C2_rf, NRHS, work, lwork, info2_rf)
+        C2_mfi = C2
+        call mfi_${f77}$(A, TAUQ, C2_mfi, k=K, info=info2)
+        call assert(info2 == info2_rf .and. &
+                    all(abs(C2_mfi - C2_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(C2_rf)))), &
+                    "explicit-k results differ for mfi_${f77}$")
+    end block
+
+    ! Rejection paths
+    call mfi_${f77}$(A, TAUQ, C_rf, vect='X', info=info_rf)
+    call assert(info_rf == -1001, "invalid vect not rejected by mfi_${f77}$")
+    block
+        ${type(wp)}$ :: TAU_short(1)
+        TAU_short = 0.0_wp
+        call mfi_${f77}$(A, TAU_short, C_rf, k=K, info=info_rf)
+        call assert(info_rf == -1001, "short tau for k not rejected by mfi_${f77}$")
+    end block
+
+    deallocate(work)
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

@@ -29,6 +29,7 @@
 #:include "src/mfi/lapack/ggbak.fypp"
 #:include "src/mfi/lapack/orghr_unghr.fypp"
 #:include "src/mfi/lapack/ormhr_unmhr.fypp"
+#:include "src/mfi/lapack/ormbr_unmbr.fypp"
 #:include "src/mfi/lapack/ggev.fypp"
 #:include "src/mfi/lapack/ggqrf_ggrqf.fypp"
 #:include "src/mfi/lapack/gesdd.fypp"
@@ -166,6 +167,8 @@
     ('?ggbak',   DEFAULT_TYPES, ggbak),      &
     ('?orghr',   REAL_TYPES, orghr_unghr),      &
     ('?ormhr',   REAL_TYPES, ormhr_unmhr),      &
+    ('?ormbr',   REAL_TYPES, ormbr_unmbr),      &
+    ('?unmbr',   COMPLEX_TYPES, ormbr_unmbr),   &
     ('?unghr',   COMPLEX_TYPES, orghr_unghr),      &
     ('?unmhr',   COMPLEX_TYPES, ormhr_unmhr),      &
     ('?ggev',   DEFAULT_TYPES, ggev),        &
