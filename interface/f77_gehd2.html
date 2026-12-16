@@ -190,7 +190,301 @@ SGEHD2 reduces a general matrix to upper Hessenberg form
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~822"></span>
+              <span class="anchor" id="variable-n~1170"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ilo~51"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ilo</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ihi~51"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ihi</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~769"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>a</strong>(lda,*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lda~729"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>lda</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tau~231"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>tau</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-work~517"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>work</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~881"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+            <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-dgehd2"></span> <h3>public pure subroutine dgehd2(n, ilo, ihi, a, lda, tau, work, info)  
+</h3></div>
+    <div class="card-body">
+        <p>Original interface for DGEHD2
+See also: <a href="../interface/mfi_gehd2.html">mfi_gehd2</a>, <a>gehd2</a>.
+DGEHD2 reduces a general matrix to upper Hessenberg form
+(unblocked).</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~1171"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ilo~52"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ilo</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ihi~52"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ihi</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~770"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>a</strong>(lda,*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lda~730"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>lda</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tau~232"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>tau</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-work~518"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>work</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~882"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+            <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-cgehd2"></span> <h3>public pure subroutine cgehd2(n, ilo, ihi, a, lda, tau, work, info)  
+</h3></div>
+    <div class="card-body">
+        <p>Original interface for CGEHD2
+See also: <a href="../interface/mfi_gehd2.html">mfi_gehd2</a>, <a>gehd2</a>.
+CGEHD2 reduces a general matrix to upper Hessenberg form
+(unblocked).</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~1172"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -235,8 +529,8 @@ SGEHD2 reduces a general matrix to upper Hessenberg form
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~549"></span>
-              real(kind=REAL32),
+              <span class="anchor" id="variable-a~771"></span>
+              complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
@@ -250,7 +544,7 @@ SGEHD2 reduces a general matrix to upper Hessenberg form
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-lda~513"></span>
+              <span class="anchor" id="variable-lda~731"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -265,8 +559,8 @@ SGEHD2 reduces a general matrix to upper Hessenberg form
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-tau~151"></span>
-              real(kind=REAL32),
+              <span class="anchor" id="variable-tau~233"></span>
+              complex(kind=REAL32),
             </td>
 <td>intent(out)</td>
               <td></td>            <td>
@@ -280,8 +574,8 @@ SGEHD2 reduces a general matrix to upper Hessenberg form
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-work~325"></span>
-              real(kind=REAL32),
+              <span class="anchor" id="variable-work~519"></span>
+              complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
@@ -295,7 +589,7 @@ SGEHD2 reduces a general matrix to upper Hessenberg form
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~608"></span>
+              <span class="anchor" id="variable-info~883"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -316,12 +610,12 @@ SGEHD2 reduces a general matrix to upper Hessenberg form
   </div>
 
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-dgehd2"></span> <h3>public pure subroutine dgehd2(n, ilo, ihi, a, lda, tau, work, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-zgehd2"></span> <h3>public pure subroutine zgehd2(n, ilo, ihi, a, lda, tau, work, info)  
 </h3></div>
     <div class="card-body">
-        <p>Original interface for DGEHD2
+        <p>Original interface for ZGEHD2
 See also: <a href="../interface/mfi_gehd2.html">mfi_gehd2</a>, <a>gehd2</a>.
-DGEHD2 reduces a general matrix to upper Hessenberg form
+ZGEHD2 reduces a general matrix to upper Hessenberg form
 (unblocked).</p>
 
   <h4>Arguments</h4>
@@ -337,7 +631,7 @@ DGEHD2 reduces a general matrix to upper Hessenberg form
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~823"></span>
+              <span class="anchor" id="variable-n~1173"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -382,301 +676,7 @@ DGEHD2 reduces a general matrix to upper Hessenberg form
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~550"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>a</strong>(lda,*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-lda~514"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>lda</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-tau~152"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>tau</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-work~326"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>work</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-info~609"></span>
-              integer,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-cgehd2"></span> <h3>public pure subroutine cgehd2(n, ilo, ihi, a, lda, tau, work, info)  
-</h3></div>
-    <div class="card-body">
-        <p>Original interface for CGEHD2
-See also: <a href="../interface/mfi_gehd2.html">mfi_gehd2</a>, <a>gehd2</a>.
-CGEHD2 reduces a general matrix to upper Hessenberg form
-(unblocked).</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-n~824"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>n</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ilo~55"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ilo</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ihi~55"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ihi</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-a~551"></span>
-              complex(kind=REAL32),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>a</strong>(lda,*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-lda~515"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>lda</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-tau~153"></span>
-              complex(kind=REAL32),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>tau</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-work~327"></span>
-              complex(kind=REAL32),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>work</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-info~610"></span>
-              integer,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-zgehd2"></span> <h3>public pure subroutine zgehd2(n, ilo, ihi, a, lda, tau, work, info)  
-</h3></div>
-    <div class="card-body">
-        <p>Original interface for ZGEHD2
-See also: <a href="../interface/mfi_gehd2.html">mfi_gehd2</a>, <a>gehd2</a>.
-ZGEHD2 reduces a general matrix to upper Hessenberg form
-(unblocked).</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-n~825"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>n</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ilo~56"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ilo</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ihi~56"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ihi</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-a~552"></span>
+              <span class="anchor" id="variable-a~772"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -691,7 +691,7 @@ ZGEHD2 reduces a general matrix to upper Hessenberg form
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-lda~516"></span>
+              <span class="anchor" id="variable-lda~732"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -706,7 +706,7 @@ ZGEHD2 reduces a general matrix to upper Hessenberg form
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-tau~154"></span>
+              <span class="anchor" id="variable-tau~234"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(out)</td>
@@ -721,7 +721,7 @@ ZGEHD2 reduces a general matrix to upper Hessenberg form
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-work~328"></span>
+              <span class="anchor" id="variable-work~520"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -736,7 +736,7 @@ ZGEHD2 reduces a general matrix to upper Hessenberg form
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~611"></span>
+              <span class="anchor" id="variable-info~884"></span>
               integer,
             </td>
 <td>intent(out)</td>
