@@ -79,7 +79,7 @@ subroutine test_${f77 + suffix}$
 
     ! Mixed presence of the taus
     A_in = A
-    call mfi_${f77}$(A_in, D_mfi, E_mfi, TAUP_mfi, info=info_mfi)
+    call mfi_${f77}$(A_in, D_mfi, E_mfi, taup=TAUP_mfi, info=info_mfi)
     call assert(info_mfi == info_rf, "taup-only call failed for mfi_${f77}$")
     A_in = A
     call mfi_${f77}$(A_in, D_mfi, E_mfi, tauq=TAUQ_mfi, info=info_mfi)
