@@ -65,6 +65,12 @@ subroutine test_${f77 + suffix}$
                 "P differs for mfi_${f77}$")
     deallocate(work)
 
+    ! Invalid vect and a tau shorter than k are rejected
+    call mfi_${f77}$(AQ_mfi, TAUQ, vect='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid vect not rejected by mfi_${f77}$")
+    call mfi_${f77}$(AQ_mfi, TAUQ, vect='Q', k=K+2, info=info_mfi)
+    call assert(info_mfi == -1001, "short tau for k not rejected by mfi_${f77}$")
+
 #:if suffix
     call mfi_force_cpu()
 #:endif

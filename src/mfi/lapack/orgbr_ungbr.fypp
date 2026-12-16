@@ -33,6 +33,17 @@ pure subroutine ${MFI_NAME}$(a, tau, vect, k, info)
         local_info = -1001
         goto 404
     end if
+    if (local_vect == 'Q' .or. local_vect == 'q') then
+        if (l_k < 0 .or. size(tau) < min(m, l_k)) then
+            local_info = -1001
+            goto 404
+        end if
+    else
+        if (l_k < 0 .or. size(tau) < min(n, l_k)) then
+            local_info = -1001
+            goto 404
+        end if
+    end if
 
     ! Retrieve work array size
     lwork = -1
