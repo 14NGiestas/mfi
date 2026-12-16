@@ -1,0 +1,72 @@
+#:def orgbr_ungbr(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+#:set f77_trf = prefix(wp, '?gebrd')
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f77_trf}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 3, N = 3, K = min(M,N)
+    ${type(wp)}$ :: A(M,N)
+    ${real(wp)}$ :: D(K), E(K-1)
+    ${type(wp)}$ :: TAUQ(K), TAUP(K)
+    ${type(wp)}$ :: AQ_rf(M,M), AQ_mfi(M,M), AP_rf(M,N), AP_mfi(M,N)
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: info, info_rf, info_mfi, lwork, i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    do j = 1, N
+        do i = 1, M
+            A(i,j) = 1.0_wp/(real(i+j, wp))
+        end do
+    end do
+
+    ! Bidiagonal reduction (reference) giving the reflectors and taus
+    allocate(work(1))
+    lwork = -1
+    call ${f77_trf}$(M, N, A, M, D, E, TAUQ, TAUP, work, lwork, info)
+    call assert(info == 0, "workspace query failed for ${f77_trf}$")
+    lwork = max(1, int(real(work(1), wp)))
+    deallocate(work)
+    allocate(work(lwork))
+    call ${f77_trf}$(M, N, A, M, D, E, TAUQ, TAUP, work, lwork, info)
+    call assert(info == 0, "f77 ${f77_trf}$ failed")
+
+    ! Q (M x M)
+    AQ_rf = 0.0_wp
+    AQ_rf(:,1:N) = A
+    call ${f77}$('Q', M, M, K, AQ_rf, M, TAUQ, work, lwork, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed (Q)")
+    AQ_mfi = 0.0_wp
+    AQ_mfi(:,1:N) = A
+    call mfi_${f77}$(AQ_mfi, TAUQ, vect='Q', info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(AQ_mfi - AQ_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(AQ_rf)))), &
+                "Q differs for mfi_${f77}$")
+
+    ! P (N x N) - re-query the workspace for this branch
+    lwork = -1
+    call ${f77}$('P', M, N, K, A, M, TAUP, work, lwork, info)
+    call assert(info == 0, "workspace query failed for ${f77}$ (P)")
+    lwork = max(1, int(real(work(1), wp)))
+    deallocate(work)
+    allocate(work(lwork))
+    AP_rf = A
+    call ${f77}$('P', M, N, K, AP_rf, M, TAUP, work, lwork, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed (P)")
+    AP_mfi = A
+    call mfi_${f77}$(AP_mfi, TAUP, vect='P', info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(AP_mfi(1:N,1:N) - AP_rf(1:N,1:N)) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(AP_rf)))), &
+                "P differs for mfi_${f77}$")
+    deallocate(work)
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
