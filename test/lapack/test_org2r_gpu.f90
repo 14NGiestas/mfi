@@ -117,6 +117,7 @@ subroutine test_sorg2r_gpu
 
     ! Test f77 interface - generate Q from factorized data
     call sorg2r(M, N, min(M,N), A_rf, M, tau, work, info_rf)
+    call assert(info_rf == 0, "f77 sorg2r failed")
 
     ! Test mfi interface (short form) - factorize again, then generate
     A_mfi = A
@@ -166,6 +167,7 @@ subroutine test_dorg2r_gpu
 
     ! Test f77 interface - generate Q from factorized data
     call dorg2r(M, N, min(M,N), A_rf, M, tau, work, info_rf)
+    call assert(info_rf == 0, "f77 dorg2r failed")
 
     ! Test mfi interface (short form) - factorize again, then generate
     A_mfi = A

@@ -104,6 +104,7 @@ subroutine test_cung2r_gpu
     call mfi_force_gpu()
 
     ! Create a test matrix
+    A = 0.0_wp
     A(1,1) = cmplx(2.0_wp, 0.5_wp); A(1,2) = cmplx(1.0_wp, -0.3_wp)
     A(2,1) = cmplx(1.0_wp, -0.2_wp); A(2,2) = cmplx(2.0_wp, 0.1_wp)
     A(3,1) = cmplx(1.0_wp, 0.4_wp); A(3,2) = cmplx(1.0_wp, -0.1_wp)
@@ -116,6 +117,7 @@ subroutine test_cung2r_gpu
 
     ! Test f77 interface - generate Q from factorized data
     call cung2r(M, N, min(M,N), A_rf, M, tau, work, info_rf)
+    call assert(info_rf == 0, "f77 cung2r failed")
 
     ! Test mfi interface (short form)
     A_mfi = A
@@ -152,6 +154,7 @@ subroutine test_zung2r_gpu
     call mfi_force_gpu()
 
     ! Create a test matrix
+    A = 0.0_wp
     A(1,1) = cmplx(2.0_wp, 0.5_wp); A(1,2) = cmplx(1.0_wp, -0.3_wp)
     A(2,1) = cmplx(1.0_wp, -0.2_wp); A(2,2) = cmplx(2.0_wp, 0.1_wp)
     A(3,1) = cmplx(1.0_wp, 0.4_wp); A(3,2) = cmplx(1.0_wp, -0.1_wp)
@@ -164,6 +167,7 @@ subroutine test_zung2r_gpu
 
     ! Test f77 interface - generate Q from factorized data
     call zung2r(M, N, min(M,N), A_rf, M, tau, work, info_rf)
+    call assert(info_rf == 0, "f77 zung2r failed")
 
     ! Test mfi interface (short form)
     A_mfi = A

@@ -70,6 +70,7 @@ module f77_lapack
     use f77_lapack_gglse
     use f77_lapack_ggglm
     use f77_lapack_org2r
+    use f77_lapack_orgl2
     use f77_lapack_orgr2
     use f77_lapack_orm2r
     use f77_lapack_ormr2
@@ -84,6 +85,7 @@ module f77_lapack
     use f77_lapack_orgql
     use f77_lapack_orgrq
     use f77_lapack_ung2r
+    use f77_lapack_ungl2
     use f77_lapack_ungr2
     use f77_lapack_unm2r
     use f77_lapack_unmr2

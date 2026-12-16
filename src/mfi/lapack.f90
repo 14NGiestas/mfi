@@ -83,7 +83,9 @@ module mfi_lapack
     use mfi_lapack_unmlq
     use mfi_lapack_unmql
     use mfi_lapack_org2r
+    use mfi_lapack_orgl2
     use mfi_lapack_ung2r
+    use mfi_lapack_ungl2
     use mfi_lapack_orm2r
     use mfi_lapack_unm2r
     use mfi_lapack_orgr2
