@@ -247,8 +247,10 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gehrd | Hessenberg reduction |
 | :+1: | hseqr | Schur factorization of Hessenberg matrix |
 | :+1: | orghr | Generate Q from Hessenberg reduction (real) |
+| :+1: | ormbr | Multiply by Q\/P from bidiagonal reduction (real) |
 | :+1: | ormhr | Multiply by Q from Hessenberg reduction (real) |
 | :+1: | unghr | Generate Q from Hessenberg reduction (complex) |
+| :+1: | unmbr | Multiply by Q\/P from bidiagonal reduction (complex) |
 | :+1: | unmhr | Multiply by Q from Hessenberg reduction (complex) |
 | :+1: | gesdd | Singular value decomposition (divide & conquer) |
 | :+1: | gesvd | Singular value decomposition |
