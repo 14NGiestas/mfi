@@ -68,7 +68,7 @@ subroutine test_${f77 + suffix}$
             "zero row not reported by mfi_${f77}$")
     end block
 
-    ! Non-symmetric band (kl != ku) and rectangular m != n
+    ! Non-symmetric band (kl != ku)
     block
         integer, parameter :: KL2 = 2, KU2 = 1, LD2 = KL2+KU2+1
         ${type(wp)}$ :: AB2(LD2,N)
