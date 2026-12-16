@@ -195,7 +195,7 @@ describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/m
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~39"></span>
+              <span class="anchor" id="variable-a~73"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -210,7 +210,7 @@ describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/m
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-job"></span>
+              <span class="anchor" id="variable-job~5"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -225,247 +225,7 @@ describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/m
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-scale~5"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>scale</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ilo~5"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ilo</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ihi~5"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ihi</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-info~37"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dgebal"></span> <h3>public pure subroutine <a href='../proc/mfi_dgebal.html'>mfi_dgebal</a>(a, job, scale, ilo, ihi, info)  
-</h3></div>
-    <div class="card-body">
-          
-  <p>Modern interface for <a href="../interface/f77_gebal.html">f77_gebal</a>.
-See also: <a href="../interface/mfi_gebal.html">mfi_gebal</a>, <a href="../interface/f77_gebal.html">f77_gebal</a>.
-Balances a general matrix by permuting (isolating eigenvalues) and scaling
-rows/columns. <code>job</code> (default <code>'B'</code>) selects permutation (<code>'P'</code>), scaling
-(<code>'S'</code>), both (<code>'B'</code>) or none (<code>'N'</code>). <code>ilo</code>/<code>ihi</code> and <code>scale</code> (optional)
-describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/mfi_dgebal.html" class="pull-right"><emph>Read more&hellip;</emph></a>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-a~40"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>a</strong>(:,:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-job~2"></span>
-              character(len=1),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>job</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-scale~6"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>scale</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ilo~6"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ilo</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ihi~6"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ihi</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-info~38"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_cgebal"></span> <h3>public pure subroutine <a href='../proc/mfi_cgebal.html'>mfi_cgebal</a>(a, job, scale, ilo, ihi, info)  
-</h3></div>
-    <div class="card-body">
-          
-  <p>Modern interface for <a href="../interface/f77_gebal.html">f77_gebal</a>.
-See also: <a href="../interface/mfi_gebal.html">mfi_gebal</a>, <a href="../interface/f77_gebal.html">f77_gebal</a>.
-Balances a general matrix by permuting (isolating eigenvalues) and scaling
-rows/columns. <code>job</code> (default <code>'B'</code>) selects permutation (<code>'P'</code>), scaling
-(<code>'S'</code>), both (<code>'B'</code>) or none (<code>'N'</code>). <code>ilo</code>/<code>ihi</code> and <code>scale</code> (optional)
-describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/mfi_cgebal.html" class="pull-right"><emph>Read more&hellip;</emph></a>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-a~41"></span>
-              complex(kind=REAL32),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>a</strong>(:,:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-job~3"></span>
-              character(len=1),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>job</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-scale~7"></span>
+              <span class="anchor" id="variable-scale"></span>
               real(kind=REAL32),
             </td>
 <td>intent(out),</td>
@@ -510,7 +270,7 @@ describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/m
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~39"></span>
+              <span class="anchor" id="variable-info~69"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -531,7 +291,7 @@ describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/m
   </div>
 
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zgebal"></span> <h3>public pure subroutine <a href='../proc/mfi_zgebal.html'>mfi_zgebal</a>(a, job, scale, ilo, ihi, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dgebal"></span> <h3>public pure subroutine <a href='../proc/mfi_dgebal.html'>mfi_dgebal</a>(a, job, scale, ilo, ihi, info)  
 </h3></div>
     <div class="card-body">
           
@@ -540,7 +300,7 @@ See also: <a href="../interface/mfi_gebal.html">mfi_gebal</a>, <a href="../inter
 Balances a general matrix by permuting (isolating eigenvalues) and scaling
 rows/columns. <code>job</code> (default <code>'B'</code>) selects permutation (<code>'P'</code>), scaling
 (<code>'S'</code>), both (<code>'B'</code>) or none (<code>'N'</code>). <code>ilo</code>/<code>ihi</code> and <code>scale</code> (optional)
-describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/mfi_zgebal.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/mfi_dgebal.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -555,8 +315,8 @@ describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/m
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~42"></span>
-              complex(kind=REAL64),
+              <span class="anchor" id="variable-a~74"></span>
+              real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
@@ -570,7 +330,7 @@ describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/m
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-job~4"></span>
+              <span class="anchor" id="variable-job~6"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -585,7 +345,7 @@ describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/m
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-scale~8"></span>
+              <span class="anchor" id="variable-scale~2"></span>
               real(kind=REAL64),
             </td>
 <td>intent(out),</td>
@@ -630,7 +390,247 @@ describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/m
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~40"></span>
+              <span class="anchor" id="variable-info~70"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+            <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_cgebal"></span> <h3>public pure subroutine <a href='../proc/mfi_cgebal.html'>mfi_cgebal</a>(a, job, scale, ilo, ihi, info)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Modern interface for <a href="../interface/f77_gebal.html">f77_gebal</a>.
+See also: <a href="../interface/mfi_gebal.html">mfi_gebal</a>, <a href="../interface/f77_gebal.html">f77_gebal</a>.
+Balances a general matrix by permuting (isolating eigenvalues) and scaling
+rows/columns. <code>job</code> (default <code>'B'</code>) selects permutation (<code>'P'</code>), scaling
+(<code>'S'</code>), both (<code>'B'</code>) or none (<code>'N'</code>). <code>ilo</code>/<code>ihi</code> and <code>scale</code> (optional)
+describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/mfi_cgebal.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~75"></span>
+              complex(kind=REAL32),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>a</strong>(:,:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-job~7"></span>
+              character(len=1),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>job</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-scale~3"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>scale</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ilo~9"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ilo</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ihi~9"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ihi</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~71"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+            <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zgebal"></span> <h3>public pure subroutine <a href='../proc/mfi_zgebal.html'>mfi_zgebal</a>(a, job, scale, ilo, ihi, info)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Modern interface for <a href="../interface/f77_gebal.html">f77_gebal</a>.
+See also: <a href="../interface/mfi_gebal.html">mfi_gebal</a>, <a href="../interface/f77_gebal.html">f77_gebal</a>.
+Balances a general matrix by permuting (isolating eigenvalues) and scaling
+rows/columns. <code>job</code> (default <code>'B'</code>) selects permutation (<code>'P'</code>), scaling
+(<code>'S'</code>), both (<code>'B'</code>) or none (<code>'N'</code>). <code>ilo</code>/<code>ihi</code> and <code>scale</code> (optional)
+describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/mfi_zgebal.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~76"></span>
+              complex(kind=REAL64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>a</strong>(:,:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-job~8"></span>
+              character(len=1),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>job</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-scale~4"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>scale</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ilo~10"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ilo</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ihi~10"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ihi</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~72"></span>
               integer,
             </td>
 <td>intent(out),</td>

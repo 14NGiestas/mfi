@@ -98,7 +98,7 @@
       <div class="col">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb justify-content-end mb-0">
-                <li class="breadcrumb-item"><a href='../sourcefile/gbcon.f90.html'>gbcon.f90</a></li>
+                <li class="breadcrumb-item"><a href='../sourcefile/gbcon.f90~2.html'>gbcon.f90</a></li>
                 <li class="breadcrumb-item"><a href='../module/f77_lapack_gbcon.html'>f77_lapack_gbcon</a></li>
             <li class="breadcrumb-item active" aria-current="page">f77_gbcon</li>
           </ol>
@@ -190,7 +190,7 @@ band matrix using the LU factorization from ?gbtrf.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-norm~21"></span>
+              <span class="anchor" id="variable-norm~17"></span>
               character(len=1),
             </td>
 <td>intent(in)</td>
@@ -205,7 +205,7 @@ band matrix using the LU factorization from ?gbtrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~826"></span>
+              <span class="anchor" id="variable-n~846"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -220,7 +220,7 @@ band matrix using the LU factorization from ?gbtrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~33"></span>
+              <span class="anchor" id="variable-kl~45"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -235,7 +235,7 @@ band matrix using the LU factorization from ?gbtrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~33"></span>
+              <span class="anchor" id="variable-ku~45"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -250,7 +250,7 @@ band matrix using the LU factorization from ?gbtrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~43"></span>
+              <span class="anchor" id="variable-ab~61"></span>
               real(kind=REAL32),
             </td>
 <td>intent(in)</td>
@@ -265,7 +265,7 @@ band matrix using the LU factorization from ?gbtrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ldab~43"></span>
+              <span class="anchor" id="variable-ldab~61"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -280,7 +280,421 @@ band matrix using the LU factorization from ?gbtrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~115"></span>
+              <span class="anchor" id="variable-ipiv~111"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-anorm~31"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>anorm</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rcond~51"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rcond</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-work~333"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>work</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iwork~49"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iwork</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~632"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+            <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-dgbcon"></span> <h3>public pure subroutine dgbcon(norm, n, kl, ku, ab, ldab, ipiv, anorm, rcond, work, iwork, info)  
+</h3></div>
+    <div class="card-body">
+        <p>Original interface for DGBCON
+See also: <a href="../interface/mfi_gbcon.html">mfi_gbcon</a>, <a>gbcon</a>.
+DGBCON estimates the reciprocal condition number of a general
+band matrix using the LU factorization from ?gbtrf.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-norm~18"></span>
+              character(len=1),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>norm</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~847"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kl~46"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kl</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ku~46"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ku</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ab~62"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ab</strong>(ldab,*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ldab~62"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ldab</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ipiv~112"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ipiv</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-anorm~32"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>anorm</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rcond~52"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rcond</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-work~334"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>work</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iwork~50"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iwork</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~633"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+            <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-cgbcon"></span> <h3>public pure subroutine cgbcon(norm, n, kl, ku, ab, ldab, ipiv, anorm, rcond, work, rwork, info)  
+</h3></div>
+    <div class="card-body">
+        <p>Original interface for CGBCON
+See also: <a href="../interface/mfi_gbcon.html">mfi_gbcon</a>, <a>gbcon</a>.
+CGBCON estimates the reciprocal condition number of a general
+band matrix using the LU factorization from ?gbtrf.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-norm~19"></span>
+              character(len=1),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>norm</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~848"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kl~47"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kl</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ku~47"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ku</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ab~63"></span>
+              complex(kind=REAL32),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ab</strong>(ldab,*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ldab~63"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ldab</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ipiv~113"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -325,8 +739,8 @@ band matrix using the LU factorization from ?gbtrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-work~379"></span>
-              real(kind=REAL32),
+              <span class="anchor" id="variable-work~335"></span>
+              complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
@@ -340,22 +754,22 @@ band matrix using the LU factorization from ?gbtrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-iwork~61"></span>
-              integer,
+              <span class="anchor" id="variable-rwork~59"></span>
+              real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>iwork</strong>(*)</td>
+            <td><strong>rwork</strong>(*)</td>
             <td>
                 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~616"></span>
+              <span class="anchor" id="variable-info~634"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -376,12 +790,12 @@ band matrix using the LU factorization from ?gbtrf.</p>
   </div>
 
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-dgbcon"></span> <h3>public pure subroutine dgbcon(norm, n, kl, ku, ab, ldab, ipiv, anorm, rcond, work, iwork, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-zgbcon"></span> <h3>public pure subroutine zgbcon(norm, n, kl, ku, ab, ldab, ipiv, anorm, rcond, work, rwork, info)  
 </h3></div>
     <div class="card-body">
-        <p>Original interface for DGBCON
+        <p>Original interface for ZGBCON
 See also: <a href="../interface/mfi_gbcon.html">mfi_gbcon</a>, <a>gbcon</a>.
-DGBCON estimates the reciprocal condition number of a general
+ZGBCON estimates the reciprocal condition number of a general
 band matrix using the LU factorization from ?gbtrf.</p>
 
   <h4>Arguments</h4>
@@ -397,7 +811,7 @@ band matrix using the LU factorization from ?gbtrf.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-norm~22"></span>
+              <span class="anchor" id="variable-norm~20"></span>
               character(len=1),
             </td>
 <td>intent(in)</td>
@@ -412,7 +826,7 @@ band matrix using the LU factorization from ?gbtrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~827"></span>
+              <span class="anchor" id="variable-n~849"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -427,7 +841,7 @@ band matrix using the LU factorization from ?gbtrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kl~34"></span>
+              <span class="anchor" id="variable-kl~48"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -442,7 +856,7 @@ band matrix using the LU factorization from ?gbtrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ku~34"></span>
+              <span class="anchor" id="variable-ku~48"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -457,8 +871,8 @@ band matrix using the LU factorization from ?gbtrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ab~44"></span>
-              real(kind=REAL64),
+              <span class="anchor" id="variable-ab~64"></span>
+              complex(kind=REAL64),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -472,7 +886,7 @@ band matrix using the LU factorization from ?gbtrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ldab~44"></span>
+              <span class="anchor" id="variable-ldab~64"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -487,7 +901,7 @@ band matrix using the LU factorization from ?gbtrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ipiv~116"></span>
+              <span class="anchor" id="variable-ipiv~114"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -532,421 +946,7 @@ band matrix using the LU factorization from ?gbtrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-work~380"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>work</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-iwork~62"></span>
-              integer,
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>iwork</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-info~617"></span>
-              integer,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-cgbcon"></span> <h3>public pure subroutine cgbcon(norm, n, kl, ku, ab, ldab, ipiv, anorm, rcond, work, rwork, info)  
-</h3></div>
-    <div class="card-body">
-        <p>Original interface for CGBCON
-See also: <a href="../interface/mfi_gbcon.html">mfi_gbcon</a>, <a>gbcon</a>.
-CGBCON estimates the reciprocal condition number of a general
-band matrix using the LU factorization from ?gbtrf.</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-norm~23"></span>
-              character(len=1),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>norm</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-n~828"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>n</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-kl~35"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>kl</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ku~35"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ku</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ab~45"></span>
-              complex(kind=REAL32),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ab</strong>(ldab,*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ldab~45"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ldab</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ipiv~117"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-anorm~35"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>anorm</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rcond~55"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>rcond</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-work~381"></span>
-              complex(kind=REAL32),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>work</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rwork~65"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>rwork</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-info~618"></span>
-              integer,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-zgbcon"></span> <h3>public pure subroutine zgbcon(norm, n, kl, ku, ab, ldab, ipiv, anorm, rcond, work, rwork, info)  
-</h3></div>
-    <div class="card-body">
-        <p>Original interface for ZGBCON
-See also: <a href="../interface/mfi_gbcon.html">mfi_gbcon</a>, <a>gbcon</a>.
-ZGBCON estimates the reciprocal condition number of a general
-band matrix using the LU factorization from ?gbtrf.</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-norm~24"></span>
-              character(len=1),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>norm</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-n~829"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>n</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-kl~36"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>kl</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ku~36"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ku</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ab~46"></span>
-              complex(kind=REAL64),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ab</strong>(ldab,*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ldab~46"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ldab</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ipiv~118"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ipiv</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-anorm~36"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>anorm</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rcond~56"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>rcond</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-work~382"></span>
+              <span class="anchor" id="variable-work~336"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -961,7 +961,7 @@ band matrix using the LU factorization from ?gbtrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rwork~66"></span>
+              <span class="anchor" id="variable-rwork~60"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -976,7 +976,7 @@ band matrix using the LU factorization from ?gbtrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~619"></span>
+              <span class="anchor" id="variable-info~635"></span>
               integer,
             </td>
 <td>intent(out)</td>

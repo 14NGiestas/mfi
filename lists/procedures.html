@@ -1125,6 +1125,14 @@ Supports s, d.
 See also: <a href="../interface/mfi_orm2r.html">mfi_orm2r</a>, <a href="../interface/f77_orm2r.html#proc-sorm2r">sorm2r</a>, <a href="../interface/f77_orm2r.html#proc-dorm2r">dorm2r</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_ormbr.html'>f77_ormbr</a></td>
+                 <td><a href='../module/f77_lapack_ormbr.html'>f77_lapack_ormbr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for ORMBR.
+Supports s, d.
+See also: <a href="../interface/mfi_ormbr.html">mfi_ormbr</a>, <a href="../interface/f77_ormbr.html#proc-sormbr">sormbr</a>, <a href="../interface/f77_ormbr.html#proc-dormbr">dormbr</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_ormhr.html'>f77_ormhr</a></td>
                  <td><a href='../module/f77_lapack_ormhr.html'>f77_lapack_ormhr</a></td>
                  <td>Interface</td>
@@ -1931,6 +1939,14 @@ See also: <a href="../interface/mfi_ungtr.html">mfi_ungtr</a>, <a href="../inter
                  <td><p>Generic old style interface for UNM2R.
 Supports c, z.
 See also: <a href="../interface/mfi_unm2r.html">mfi_unm2r</a>, <a href="../interface/f77_unm2r.html#proc-cunm2r">cunm2r</a>, <a href="../interface/f77_unm2r.html#proc-zunm2r">zunm2r</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_unmbr.html'>f77_unmbr</a></td>
+                 <td><a href='../module/f77_lapack_unmbr.html'>f77_lapack_unmbr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for UNMBR.
+Supports c, z.
+See also: <a href="../interface/mfi_unmbr.html">mfi_unmbr</a>, <a href="../interface/f77_unmbr.html#proc-cunmbr">cunmbr</a>, <a href="../interface/f77_unmbr.html#proc-zunmbr">zunmbr</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_unmhr.html'>f77_unmhr</a></td>
@@ -3594,6 +3610,18 @@ See also: <a href="../interface/mfi_unm2r.html">mfi_unm2r</a>, <a href="../inter
 Multiplies a real matrix by the orthogonal matrix Q formed by geqr2</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cunmbr.html'>mfi_cunmbr</a></td>
+                 <td><a href='../module/mfi_lapack_unmbr.html'>mfi_lapack_unmbr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_unmbr.html">f77_unmbr</a>.
+See also: <a href="../interface/mfi_unmbr.html">mfi_unmbr</a>, <a href="../interface/f77_unmbr.html">f77_unmbr</a>.
+Multiplies <code>c</code> by Q or P (or their transpose) from the bidiagonal reduction
+<a href="../interface/mfi_gebrd.html">mfi_gebrd</a>: <code>vect</code> (<code>'Q'</code> default) selects Q or P, <code>side</code> (<code>'L'</code>
+default) left or right multiplication, and <code>trans</code> (<code>'N'</code> default)
+whether the matrix or its transpose (conjugate transpose for complex
+<code>'C'</code>) is applied.</p><a href="../proc/mfi_cunmbr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cunmhr.html'>mfi_cunmhr</a></td>
                  <td><a href='../module/mfi_lapack_unmhr.html'>mfi_lapack_unmhr</a></td>
                  <td>Subroutine</td>
@@ -4380,6 +4408,18 @@ reflectors returned by <a href="../interface/mfi_sytrd.html">mfi_sytrd</a>/<a hr
                  <td><p>Modern interface for <a href="../interface/f77_orm2r.html">f77_orm2r</a>.
 See also: <a href="../interface/mfi_orm2r.html">mfi_orm2r</a>, <a href="../interface/f77_orm2r.html">f77_orm2r</a>.
 Multiplies a real matrix by the orthogonal matrix Q formed by geqr2</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dormbr.html'>mfi_dormbr</a></td>
+                 <td><a href='../module/mfi_lapack_ormbr.html'>mfi_lapack_ormbr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ormbr.html">f77_ormbr</a>.
+See also: <a href="../interface/mfi_ormbr.html">mfi_ormbr</a>, <a href="../interface/f77_ormbr.html">f77_ormbr</a>.
+Multiplies <code>c</code> by Q or P (or their transpose) from the bidiagonal reduction
+<a href="../interface/mfi_gebrd.html">mfi_gebrd</a>: <code>vect</code> (<code>'Q'</code> default) selects Q or P, <code>side</code> (<code>'L'</code>
+default) left or right multiplication, and <code>trans</code> (<code>'N'</code> default)
+whether the matrix or its transpose (conjugate transpose for complex
+<code>'C'</code>) is applied.</p><a href="../proc/mfi_dormbr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dormhr.html'>mfi_dormhr</a></td>
@@ -6239,6 +6279,15 @@ See also:
 <a href="../interface/f77_orm2r.html#proc-sorm2r">sorm2r</a>, <a href="../interface/f77_orm2r.html#proc-dorm2r">dorm2r</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_ormbr.html'>mfi_ormbr</a></td>
+                 <td><a href='../module/mfi_lapack_ormbr.html'>mfi_lapack_ormbr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for ORMBR.
+Supports s, d.
+See also:
+<a href="../interface/f77_ormbr.html#proc-sormbr">sormbr</a>, <a href="../interface/f77_ormbr.html#proc-dormbr">dormbr</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_ormhr.html'>mfi_ormhr</a></td>
                  <td><a href='../module/mfi_lapack_ormhr.html'>mfi_lapack_ormhr</a></td>
                  <td>Interface</td>
@@ -7285,6 +7334,18 @@ reflectors returned by <a href="../interface/mfi_sytrd.html">mfi_sytrd</a>/<a hr
                  <td><p>Modern interface for <a href="../interface/f77_orm2r.html">f77_orm2r</a>.
 See also: <a href="../interface/mfi_orm2r.html">mfi_orm2r</a>, <a href="../interface/f77_orm2r.html">f77_orm2r</a>.
 Multiplies a real matrix by the orthogonal matrix Q formed by geqr2</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sormbr.html'>mfi_sormbr</a></td>
+                 <td><a href='../module/mfi_lapack_ormbr.html'>mfi_lapack_ormbr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ormbr.html">f77_ormbr</a>.
+See also: <a href="../interface/mfi_ormbr.html">mfi_ormbr</a>, <a href="../interface/f77_ormbr.html">f77_ormbr</a>.
+Multiplies <code>c</code> by Q or P (or their transpose) from the bidiagonal reduction
+<a href="../interface/mfi_gebrd.html">mfi_gebrd</a>: <code>vect</code> (<code>'Q'</code> default) selects Q or P, <code>side</code> (<code>'L'</code>
+default) left or right multiplication, and <code>trans</code> (<code>'N'</code> default)
+whether the matrix or its transpose (conjugate transpose for complex
+<code>'C'</code>) is applied.</p><a href="../proc/mfi_sormbr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sormhr.html'>mfi_sormhr</a></td>
@@ -8646,6 +8707,15 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_unm2r.html#proc-cunm2r">cunm2r</a>, <a href="../interface/f77_unm2r.html#proc-zunm2r">zunm2r</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_unmbr.html'>mfi_unmbr</a></td>
+                 <td><a href='../module/mfi_lapack_unmbr.html'>mfi_lapack_unmbr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for UNMBR.
+Supports c, z.
+See also:
+<a href="../interface/f77_unmbr.html#proc-cunmbr">cunmbr</a>, <a href="../interface/f77_unmbr.html#proc-zunmbr">zunmbr</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_unmhr.html'>mfi_unmhr</a></td>
@@ -10113,6 +10183,18 @@ reflectors returned by <a href="../interface/mfi_sytrd.html">mfi_sytrd</a>/<a hr
                  <td><p>Modern interface for <a href="../interface/f77_unm2r.html">f77_unm2r</a>.
 See also: <a href="../interface/mfi_unm2r.html">mfi_unm2r</a>, <a href="../interface/f77_unm2r.html">f77_unm2r</a>.
 Multiplies a real matrix by the orthogonal matrix Q formed by geqr2</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zunmbr.html'>mfi_zunmbr</a></td>
+                 <td><a href='../module/mfi_lapack_unmbr.html'>mfi_lapack_unmbr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_unmbr.html">f77_unmbr</a>.
+See also: <a href="../interface/mfi_unmbr.html">mfi_unmbr</a>, <a href="../interface/f77_unmbr.html">f77_unmbr</a>.
+Multiplies <code>c</code> by Q or P (or their transpose) from the bidiagonal reduction
+<a href="../interface/mfi_gebrd.html">mfi_gebrd</a>: <code>vect</code> (<code>'Q'</code> default) selects Q or P, <code>side</code> (<code>'L'</code>
+default) left or right multiplication, and <code>trans</code> (<code>'N'</code> default)
+whether the matrix or its transpose (conjugate transpose for complex
+<code>'C'</code>) is applied.</p><a href="../proc/mfi_zunmbr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zunmhr.html'>mfi_zunmhr</a></td>

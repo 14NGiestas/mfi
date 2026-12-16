@@ -58,6 +58,8 @@ module mfi_lapack
     use mfi_lapack_ggbak
     use mfi_lapack_orghr
     use mfi_lapack_ormhr
+    use mfi_lapack_ormbr
+    use mfi_lapack_unmbr
     use mfi_lapack_unghr
     use mfi_lapack_unmhr
     use mfi_lapack_ggev
