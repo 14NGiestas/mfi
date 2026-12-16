@@ -21,12 +21,20 @@ subroutine test_${f77 + suffix}$
 
     do j = 1, N
         do i = 1, M
+#:if wp in ['c','z']
+            A(i,j) = cmplx(1.0_wp/(real(i+j, wp)), -real(i-j, wp), wp)
+#:else
             A(i,j) = 1.0_wp/(real(i+j, wp))
+#:endif
         end do
     end do
     do j = 1, NRHS
         do i = 1, M
+#:if wp in ['c','z']
+            C(i,j) = cmplx(real(i - j, wp), real(i + j, wp), wp)
+#:else
             C(i,j) = real(i - j, wp)
+#:endif
         end do
     end do
 
@@ -41,7 +49,13 @@ subroutine test_${f77 + suffix}$
     call ${wp}$gebrd(M, N, A, M, D, E, TAUQ, TAUP, work, lwork, info)
     call assert(info == 0, "f77 ${wp}$gebrd failed")
 
-    ! Q from the left: C <- Q*C
+    ! Q from the left: C <- Q*C (query ormbr's own workspace first)
+    lwork = -1
+    call ${f77}$('Q', 'L', 'N', M, NRHS, K, A, M, TAUQ, C, M, work, lwork, info)
+    call assert(info == 0, "workspace query failed for ${f77}$ (Q)")
+    lwork = max(1, int(real(work(1), wp)))
+    deallocate(work)
+    allocate(work(lwork))
     C_rf = C
     call ${f77}$('Q', 'L', 'N', M, NRHS, K, A, M, TAUQ, C_rf, M, work, lwork, info_rf)
     call assert(info_rf == 0, "f77 ${f77}$ failed (Q, L)")
@@ -62,6 +76,30 @@ subroutine test_${f77 + suffix}$
     call assert(info_mfi == info_rf .and. &
                 all(abs(P_mfi - P_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(P_rf)))), &
                 "P from the right differs for ${mfi}$")
+    ! Explicit k with nq < K (only min(nq,k) reflectors are applied)
+    block
+        ${type(wp)}$ :: C2(NRHS,NRHS), C2_rf(NRHS,NRHS), C2_mfi(NRHS,NRHS)
+        integer :: info2, info2_rf
+        C2 = 1.0_wp
+        C2_rf = C2
+        call ${f77}$('Q', 'L', 'N', NRHS, NRHS, K, A, M, TAUQ, C2_rf, NRHS, work, lwork, info2_rf)
+        C2_mfi = C2
+        call ${f77}$('Q', 'L', 'N', NRHS, NRHS, K, A, M, TAUQ, C2_mfi, NRHS, work, lwork, info2)
+        call assert(info2 == info2_rf .and. &
+                    all(abs(C2_mfi - C2_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(C2_rf)))), &
+                    "explicit-k results differ for mfi_${f77}$")
+    end block
+
+    ! Rejection paths
+    call mfi_${f77}$(A, TAUQ, C_rf, vect='X', info=info_rf)
+    call assert(info_rf == -1001, "invalid vect not rejected by mfi_${f77}$")
+    block
+        ${type(wp)}$ :: TAU_short(1)
+        TAU_short = 0.0_wp
+        call mfi_${f77}$(A, TAU_short, C_rf, k=K, info=info_rf)
+        call assert(info_rf == -1001, "short tau for k not rejected by mfi_${f77}$")
+    end block
+
     deallocate(work)
 
 #:if suffix

@@ -1,6 +1,6 @@
 #:def ormbr_unmbr(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
-!> Multiplies `c` by Q or P**T from the bidiagonal reduction
+!> Multiplies `c` by Q or P (or their transpose) from the bidiagonal reduction
 !> [[mfi_gebrd]]: `vect` (`'Q'` default) selects Q or P, `side` (`'L'`
 !> default) left or right multiplication, and `trans` (`'N'` default)
 !> whether the matrix or its transpose (conjugate transpose for complex
