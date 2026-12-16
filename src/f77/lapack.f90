@@ -32,6 +32,8 @@ module f77_lapack
     use f77_lapack_gehd2
     use f77_lapack_gebal
     use f77_lapack_gebrd
+    use f77_lapack_orgbr
+    use f77_lapack_ungbr
     use f77_lapack_gebak
     use f77_lapack_ggbak
     use f77_lapack_orghr

@@ -52,6 +52,8 @@ module mfi_lapack
     use mfi_lapack_gehd2
     use mfi_lapack_gebal
     use mfi_lapack_gebrd
+    use mfi_lapack_orgbr
+    use mfi_lapack_ungbr
     use mfi_lapack_gebak
     use mfi_lapack_ggbak
     use mfi_lapack_orghr
