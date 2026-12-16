@@ -174,6 +174,7 @@
      ('?geequ', DEFAULT_TYPES,    geequ),                                   &
      ('?geequb', DEFAULT_TYPES,    geequ),                                  &
      ('?gbequ', DEFAULT_TYPES,    gbequ),                                   &
+     ('?gbequb', DEFAULT_TYPES,    gbequ),                                  &
      ('?gesv',  DEFAULT_TYPES,    gesv),                                    &
      ('?gtsv',  DEFAULT_TYPES,    gtsv),                                    &
      ('?gttrf',  DEFAULT_TYPES,    gttrf),                                  &

@@ -112,6 +112,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gecon | Condition number estimate (general) |
 | :+1: | geequ | Equilibration (general matrix) |
 | :+1: | gbequ | Equilibration (band matrix) |
+| :+1: | gbequb | Equilibration (band matrix, radix powers) |
 | :+1: | geequb | Equilibration by powers of the radix |
 | :+1: | gelqf | LQ factorization |
 | :+1: | geqlf | QL factorization |
