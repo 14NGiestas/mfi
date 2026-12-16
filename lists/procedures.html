@@ -1045,6 +1045,14 @@ Supports s, d.
 See also: <a href="../interface/mfi_org2r.html">mfi_org2r</a>, <a href="../interface/f77_org2r.html#proc-sorg2r">sorg2r</a>, <a href="../interface/f77_org2r.html#proc-dorg2r">dorg2r</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_orgbr.html'>f77_orgbr</a></td>
+                 <td><a href='../module/f77_lapack_orgbr.html'>f77_lapack_orgbr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for ORGBR.
+Supports s, d.
+See also: <a href="../interface/mfi_orgbr.html">mfi_orgbr</a>, <a href="../interface/f77_orgbr.html#proc-sorgbr">sorgbr</a>, <a href="../interface/f77_orgbr.html#proc-dorgbr">dorgbr</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_orghr.html'>f77_orghr</a></td>
                  <td><a href='../module/f77_lapack_orghr.html'>f77_lapack_orghr</a></td>
                  <td>Interface</td>
@@ -1843,6 +1851,14 @@ See also: <a href="../interface/mfi_tzrzf.html">mfi_tzrzf</a>, <a href="../inter
                  <td><p>Generic old style interface for UNG2R.
 Supports c, z.
 See also: <a href="../interface/mfi_ung2r.html">mfi_ung2r</a>, <a href="../interface/f77_ung2r.html#proc-cung2r">cung2r</a>, <a href="../interface/f77_ung2r.html#proc-zung2r">zung2r</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_ungbr.html'>f77_ungbr</a></td>
+                 <td><a href='../module/f77_lapack_ungbr.html'>f77_lapack_ungbr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for UNGBR.
+Supports c, z.
+See also: <a href="../interface/mfi_ungbr.html">mfi_ungbr</a>, <a href="../interface/f77_ungbr.html#proc-cungbr">cungbr</a>, <a href="../interface/f77_ungbr.html#proc-zungbr">zungbr</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_unghr.html'>f77_unghr</a></td>
@@ -3494,6 +3510,15 @@ See also: <a href="../interface/mfi_ung2r.html">mfi_ung2r</a>, <a href="../inter
 Generates the real orthogonal matrix Q of the QR factorization formed by geqr2</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cungbr.html'>mfi_cungbr</a></td>
+                 <td><a href='../module/mfi_lapack_ungbr.html'>mfi_lapack_ungbr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ungbr.html">f77_ungbr</a>.
+See also: <a href="../interface/mfi_ungbr.html">mfi_ungbr</a>, <a href="../interface/f77_ungbr.html">f77_ungbr</a>.
+Generates all or part of the orthogonal/unitary matrix Q or P**T from
+the elementary reflectors returned by <a href="../interface/mfi_gebrd.html">mfi_gebrd</a>.</p><a href="../proc/mfi_cungbr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cunghr.html'>mfi_cunghr</a></td>
                  <td><a href='../module/mfi_lapack_unghr.html'>mfi_lapack_unghr</a></td>
                  <td>Subroutine</td>
@@ -4271,6 +4296,15 @@ See also: <a href="../interface/mfi_nrm2.html">mfi_nrm2</a>, <a href="../interfa
                  <td><p>Modern interface for <a href="../interface/f77_org2r.html">f77_org2r</a>.
 See also: <a href="../interface/mfi_org2r.html">mfi_org2r</a>, <a href="../interface/f77_org2r.html">f77_org2r</a>.
 Generates the real orthogonal matrix Q of the QR factorization formed by geqr2</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dorgbr.html'>mfi_dorgbr</a></td>
+                 <td><a href='../module/mfi_lapack_orgbr.html'>mfi_lapack_orgbr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_orgbr.html">f77_orgbr</a>.
+See also: <a href="../interface/mfi_orgbr.html">mfi_orgbr</a>, <a href="../interface/f77_orgbr.html">f77_orgbr</a>.
+Generates all or part of the orthogonal/unitary matrix Q or P**T from
+the elementary reflectors returned by <a href="../interface/mfi_gebrd.html">mfi_gebrd</a>.</p><a href="../proc/mfi_dorgbr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dorghr.html'>mfi_dorghr</a></td>
@@ -6115,6 +6149,15 @@ See also:
 <a href="../interface/f77_org2r.html#proc-sorg2r">sorg2r</a>, <a href="../interface/f77_org2r.html#proc-dorg2r">dorg2r</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_orgbr.html'>mfi_orgbr</a></td>
+                 <td><a href='../module/mfi_lapack_orgbr.html'>mfi_lapack_orgbr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for ORGBR.
+Supports s, d.
+See also:
+<a href="../interface/f77_orgbr.html#proc-sorgbr">sorgbr</a>, <a href="../interface/f77_orgbr.html#proc-dorgbr">dorgbr</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_orghr.html'>mfi_orghr</a></td>
                  <td><a href='../module/mfi_lapack_orghr.html'>mfi_lapack_orghr</a></td>
                  <td>Interface</td>
@@ -7158,6 +7201,15 @@ See also: <a href="../interface/mfi_nrm2.html">mfi_nrm2</a>, <a href="../interfa
                  <td><p>Modern interface for <a href="../interface/f77_org2r.html">f77_org2r</a>.
 See also: <a href="../interface/mfi_org2r.html">mfi_org2r</a>, <a href="../interface/f77_org2r.html">f77_org2r</a>.
 Generates the real orthogonal matrix Q of the QR factorization formed by geqr2</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sorgbr.html'>mfi_sorgbr</a></td>
+                 <td><a href='../module/mfi_lapack_orgbr.html'>mfi_lapack_orgbr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_orgbr.html">f77_orgbr</a>.
+See also: <a href="../interface/mfi_orgbr.html">mfi_orgbr</a>, <a href="../interface/f77_orgbr.html">f77_orgbr</a>.
+Generates all or part of the orthogonal/unitary matrix Q or P**T from
+the elementary reflectors returned by <a href="../interface/mfi_gebrd.html">mfi_gebrd</a>.</p><a href="../proc/mfi_sorgbr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sorghr.html'>mfi_sorghr</a></td>
@@ -8504,6 +8556,15 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_ung2r.html#proc-cung2r">cung2r</a>, <a href="../interface/f77_ung2r.html#proc-zung2r">zung2r</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_ungbr.html'>mfi_ungbr</a></td>
+                 <td><a href='../module/mfi_lapack_ungbr.html'>mfi_lapack_ungbr</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for UNGBR.
+Supports c, z.
+See also:
+<a href="../interface/f77_ungbr.html#proc-cungbr">cungbr</a>, <a href="../interface/f77_ungbr.html#proc-zungbr">zungbr</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_unghr.html'>mfi_unghr</a></td>
@@ -9968,6 +10029,15 @@ See also: <a href="../interface/mfi_tzrzf.html">mfi_tzrzf</a>, <a href="../inter
                  <td><p>Modern interface for <a href="../interface/f77_ung2r.html">f77_ung2r</a>.
 See also: <a href="../interface/mfi_ung2r.html">mfi_ung2r</a>, <a href="../interface/f77_ung2r.html">f77_ung2r</a>.
 Generates the real orthogonal matrix Q of the QR factorization formed by geqr2</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zungbr.html'>mfi_zungbr</a></td>
+                 <td><a href='../module/mfi_lapack_ungbr.html'>mfi_lapack_ungbr</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_ungbr.html">f77_ungbr</a>.
+See also: <a href="../interface/mfi_ungbr.html">mfi_ungbr</a>, <a href="../interface/f77_ungbr.html">f77_ungbr</a>.
+Generates all or part of the orthogonal/unitary matrix Q or P**T from
+the elementary reflectors returned by <a href="../interface/mfi_gebrd.html">mfi_gebrd</a>.</p><a href="../proc/mfi_zungbr.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zunghr.html'>mfi_zunghr</a></td>
