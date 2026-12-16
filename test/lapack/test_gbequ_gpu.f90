@@ -230,7 +230,7 @@ subroutine test_sgbequ_gpu
             "zero row not reported by mfi_sgbequ")
     end block
 
-    ! Non-symmetric band (kl != ku) and rectangular m != n
+    ! Non-symmetric band (kl != ku)
     block
         integer, parameter :: KL2 = 2, KU2 = 1, LD2 = KL2+KU2+1
         real(REAL32) :: AB2(LD2,N)
@@ -349,7 +349,7 @@ subroutine test_dgbequ_gpu
             "zero row not reported by mfi_dgbequ")
     end block
 
-    ! Non-symmetric band (kl != ku) and rectangular m != n
+    ! Non-symmetric band (kl != ku)
     block
         integer, parameter :: KL2 = 2, KU2 = 1, LD2 = KL2+KU2+1
         real(REAL64) :: AB2(LD2,N)
@@ -468,7 +468,7 @@ subroutine test_cgbequ_gpu
             "zero row not reported by mfi_cgbequ")
     end block
 
-    ! Non-symmetric band (kl != ku) and rectangular m != n
+    ! Non-symmetric band (kl != ku)
     block
         integer, parameter :: KL2 = 2, KU2 = 1, LD2 = KL2+KU2+1
         complex(REAL32) :: AB2(LD2,N)
@@ -587,7 +587,7 @@ subroutine test_zgbequ_gpu
             "zero row not reported by mfi_zgbequ")
     end block
 
-    ! Non-symmetric band (kl != ku) and rectangular m != n
+    ! Non-symmetric band (kl != ku)
     block
         integer, parameter :: KL2 = 2, KU2 = 1, LD2 = KL2+KU2+1
         complex(REAL64) :: AB2(LD2,N)

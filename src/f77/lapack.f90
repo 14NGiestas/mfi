@@ -129,6 +129,7 @@ module f77_lapack
     use f77_lapack_geequ
     use f77_lapack_geequb
     use f77_lapack_gbequ
+    use f77_lapack_gbequb
     use f77_lapack_gesv
     use f77_lapack_gtsv
     use f77_lapack_gttrf

@@ -130,6 +130,7 @@ module mfi_lapack
     use mfi_lapack_geequ
     use mfi_lapack_geequb
     use mfi_lapack_gbequ
+    use mfi_lapack_gbequb
     use mfi_lapack_gesv
     use mfi_lapack_gtsv
     use mfi_lapack_gttrf

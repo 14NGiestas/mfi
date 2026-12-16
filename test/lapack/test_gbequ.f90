@@ -229,7 +229,7 @@ subroutine test_sgbequ
             "zero row not reported by mfi_sgbequ")
     end block
 
-    ! Non-symmetric band (kl != ku) and rectangular m != n
+    ! Non-symmetric band (kl != ku)
     block
         integer, parameter :: KL2 = 2, KU2 = 1, LD2 = KL2+KU2+1
         real(REAL32) :: AB2(LD2,N)
@@ -346,7 +346,7 @@ subroutine test_dgbequ
             "zero row not reported by mfi_dgbequ")
     end block
 
-    ! Non-symmetric band (kl != ku) and rectangular m != n
+    ! Non-symmetric band (kl != ku)
     block
         integer, parameter :: KL2 = 2, KU2 = 1, LD2 = KL2+KU2+1
         real(REAL64) :: AB2(LD2,N)
@@ -463,7 +463,7 @@ subroutine test_cgbequ
             "zero row not reported by mfi_cgbequ")
     end block
 
-    ! Non-symmetric band (kl != ku) and rectangular m != n
+    ! Non-symmetric band (kl != ku)
     block
         integer, parameter :: KL2 = 2, KU2 = 1, LD2 = KL2+KU2+1
         complex(REAL32) :: AB2(LD2,N)
@@ -580,7 +580,7 @@ subroutine test_zgbequ
             "zero row not reported by mfi_zgbequ")
     end block
 
-    ! Non-symmetric band (kl != ku) and rectangular m != n
+    ! Non-symmetric band (kl != ku)
     block
         integer, parameter :: KL2 = 2, KU2 = 1, LD2 = KL2+KU2+1
         complex(REAL64) :: AB2(LD2,N)
