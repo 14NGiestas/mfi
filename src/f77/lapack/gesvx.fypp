@@ -1,0 +1,30 @@
+#:def gesvx(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ solves a general linear system \( A X = B \) and also
+!> returns the equilibrated LU factorization, a reciprocal condition
+!> estimate and forward/backward error bounds for the solution.
+pure subroutine ${NAME}$(fact, trans, n, nrhs, a, lda, af, ldaf, ipiv, equed, &
+                         r, c, b, ldb, x, ldx, rcond, ferr, berr, work, &
+#:if wp in ['c','z']
+                         rwork, info)
+#:else
+                         iwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, fact, trans)
+@:args(character, inout, equed)
+@:args(integer, in, n, nrhs, lda, ldaf, ldb, ldx)
+@:args(${type(wp)}$, inout, a(lda,*), af(ldaf,*), b(ldb,*), work(*))
+@:args(${type(wp)}$, out, x(ldx,*))
+@:args(integer, inout, ipiv(*))
+@:args(${real(wp)}$, inout, r(*), c(*))
+@:args(${real(wp)}$, out, rcond, ferr(*), berr(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:else
+@:args(integer, out, iwork(*))
+#:endif
+@:args(integer, out, info)
+end subroutine
+#:enddef
