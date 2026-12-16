@@ -345,6 +345,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_gebal.html">mfi_gebal</a>, <a href="../interface/f77_gebal.html#proc-sgebal">sgebal</a>, <a href="../interface/f77_gebal.html#proc-dgebal">dgebal</a>, <a href="../interface/f77_gebal.html#proc-cgebal">cgebal</a>, <a href="../interface/f77_gebal.html#proc-zgebal">zgebal</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_gebrd.html'>f77_gebrd</a></td>
+                 <td><a href='../module/f77_lapack_gebrd.html'>f77_lapack_gebrd</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for GEBRD.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_gebrd.html">mfi_gebrd</a>, <a href="../interface/f77_gebrd.html#proc-sgebrd">sgebrd</a>, <a href="../interface/f77_gebrd.html#proc-dgebrd">dgebrd</a>, <a href="../interface/f77_gebrd.html#proc-cgebrd">cgebrd</a>, <a href="../interface/f77_gebrd.html#proc-zgebrd">zgebrd</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_gecon.html'>f77_gecon</a></td>
                  <td><a href='../module/f77_lapack_gecon.html'>f77_lapack_gecon</a></td>
                  <td>Interface</td>
@@ -2161,6 +2169,17 @@ rows/columns. <code>job</code> (default <code>'B'</code>) selects permutation (<
 describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/mfi_cgebal.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cgebrd.html'>mfi_cgebrd</a></td>
+                 <td><a href='../module/mfi_lapack_gebrd.html'>mfi_lapack_gebrd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gebrd.html">f77_gebrd</a>.
+See also: <a href="../interface/mfi_gebrd.html">mfi_gebrd</a>, <a href="../interface/f77_gebrd.html">f77_gebrd</a>.
+Reduces a general <code>m x n</code> matrix <code>a</code> to bidiagonal form:
+<code>d</code> receives the diagonal and <code>e</code> the off-diagonal (superdiagonal if
+m &gt;= n, subdiagonal otherwise; both real for all types), <code>tauq</code>/<code>taup</code> (optional) the Householder scalars, and <code>a</code> is
+overwritten with the reflectors.</p><a href="../proc/mfi_cgebrd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cgecon.html'>mfi_cgecon</a></td>
                  <td><a href='../module/mfi_lapack_gecon.html'>mfi_lapack_gecon</a></td>
                  <td>Subroutine</td>
@@ -3743,6 +3762,17 @@ rows/columns. <code>job</code> (default <code>'B'</code>) selects permutation (<
 describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/mfi_dgebal.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dgebrd.html'>mfi_dgebrd</a></td>
+                 <td><a href='../module/mfi_lapack_gebrd.html'>mfi_lapack_gebrd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gebrd.html">f77_gebrd</a>.
+See also: <a href="../interface/mfi_gebrd.html">mfi_gebrd</a>, <a href="../interface/f77_gebrd.html">f77_gebrd</a>.
+Reduces a general <code>m x n</code> matrix <code>a</code> to bidiagonal form:
+<code>d</code> receives the diagonal and <code>e</code> the off-diagonal (superdiagonal if
+m &gt;= n, subdiagonal otherwise; both real for all types), <code>tauq</code>/<code>taup</code> (optional) the Householder scalars, and <code>a</code> is
+overwritten with the reflectors.</p><a href="../proc/mfi_dgebrd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dgecon.html'>mfi_dgecon</a></td>
                  <td><a href='../module/mfi_lapack_gecon.html'>mfi_lapack_gecon</a></td>
                  <td>Subroutine</td>
@@ -5255,6 +5285,15 @@ See also:
 <a href="../interface/f77_gebal.html#proc-sgebal">sgebal</a>, <a href="../interface/f77_gebal.html#proc-dgebal">dgebal</a>, <a href="../interface/f77_gebal.html#proc-cgebal">cgebal</a>, <a href="../interface/f77_gebal.html#proc-zgebal">zgebal</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_gebrd.html'>mfi_gebrd</a></td>
+                 <td><a href='../module/mfi_lapack_gebrd.html'>mfi_lapack_gebrd</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for GEBRD.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_gebrd.html#proc-sgebrd">sgebrd</a>, <a href="../interface/f77_gebrd.html#proc-dgebrd">dgebrd</a>, <a href="../interface/f77_gebrd.html#proc-cgebrd">cgebrd</a>, <a href="../interface/f77_gebrd.html#proc-zgebrd">zgebrd</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_gecon.html'>mfi_gecon</a></td>
                  <td><a href='../module/mfi_lapack_gecon.html'>mfi_lapack_gecon</a></td>
                  <td>Interface</td>
@@ -6608,6 +6647,17 @@ Balances a general matrix by permuting (isolating eigenvalues) and scaling
 rows/columns. <code>job</code> (default <code>'B'</code>) selects permutation (<code>'P'</code>), scaling
 (<code>'S'</code>), both (<code>'B'</code>) or none (<code>'N'</code>). <code>ilo</code>/<code>ihi</code> and <code>scale</code> (optional)
 describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/mfi_sgebal.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sgebrd.html'>mfi_sgebrd</a></td>
+                 <td><a href='../module/mfi_lapack_gebrd.html'>mfi_lapack_gebrd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gebrd.html">f77_gebrd</a>.
+See also: <a href="../interface/mfi_gebrd.html">mfi_gebrd</a>, <a href="../interface/f77_gebrd.html">f77_gebrd</a>.
+Reduces a general <code>m x n</code> matrix <code>a</code> to bidiagonal form:
+<code>d</code> receives the diagonal and <code>e</code> the off-diagonal (superdiagonal if
+m &gt;= n, subdiagonal otherwise; both real for all types), <code>tauq</code>/<code>taup</code> (optional) the Householder scalars, and <code>a</code> is
+overwritten with the reflectors.</p><a href="../proc/mfi_sgebrd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_sgecon.html'>mfi_sgecon</a></td>
@@ -8739,6 +8789,17 @@ Balances a general matrix by permuting (isolating eigenvalues) and scaling
 rows/columns. <code>job</code> (default <code>'B'</code>) selects permutation (<code>'P'</code>), scaling
 (<code>'S'</code>), both (<code>'B'</code>) or none (<code>'N'</code>). <code>ilo</code>/<code>ihi</code> and <code>scale</code> (optional)
 describe the result and are needed by <code>?gebak</code>.</p><a href="../proc/mfi_zgebal.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zgebrd.html'>mfi_zgebrd</a></td>
+                 <td><a href='../module/mfi_lapack_gebrd.html'>mfi_lapack_gebrd</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_gebrd.html">f77_gebrd</a>.
+See also: <a href="../interface/mfi_gebrd.html">mfi_gebrd</a>, <a href="../interface/f77_gebrd.html">f77_gebrd</a>.
+Reduces a general <code>m x n</code> matrix <code>a</code> to bidiagonal form:
+<code>d</code> receives the diagonal and <code>e</code> the off-diagonal (superdiagonal if
+m &gt;= n, subdiagonal otherwise; both real for all types), <code>tauq</code>/<code>taup</code> (optional) the Householder scalars, and <code>a</code> is
+overwritten with the reflectors.</p><a href="../proc/mfi_zgebrd.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zgecon.html'>mfi_zgecon</a></td>
