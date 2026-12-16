@@ -76,6 +76,7 @@
 #:include "src/mfi/lapack/geequ.fypp"
 #:include "src/mfi/lapack/gbequ.fypp"
 #:include "src/mfi/lapack/gesv.fypp"
+#:include "src/mfi/lapack/gesvx.fypp"
 #:include "src/mfi/lapack/gtsv.fypp"
 #:include "src/mfi/lapack/gttrf.fypp"
 #:include "src/mfi/lapack/gttrs.fypp"
@@ -241,6 +242,7 @@
     ('?gbequ',  DEFAULT_TYPES, gbequ),       &
     ('?gbequb',  DEFAULT_TYPES, gbequ),      &
     ('?gesv',   DEFAULT_TYPES, gesv),        &
+    ('?gesvx',  DEFAULT_TYPES, gesvx),       &
     ('?gtsv',   DEFAULT_TYPES, gtsv),        &
     ('?gttrf',  DEFAULT_TYPES, gttrf),       &
     ('?gttrs',  DEFAULT_TYPES, gttrs),       &

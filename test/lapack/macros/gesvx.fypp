@@ -1,0 +1,179 @@
+#:def gesvx(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NRHS = 2
+    ${type(wp)}$ :: A(N,N), A_eq(N,N), A_in(N,N), A_rf(N,N)
+    ${type(wp)}$ :: AF(N,N), AF_rf(N,N), AF_mfi(N,N)
+    ${type(wp)}$ :: B(N,NRHS), B_in(N,NRHS), B_rf(N,NRHS)
+    ${type(wp)}$ :: X(N,NRHS), X_rf(N,NRHS)
+    ${real(wp)}$ :: R(N), C(N), FERR(NRHS), BERR(NRHS)
+    ${real(wp)}$ :: R_rf(N), C_rf(N), FERR_rf(NRHS), BERR_rf(NRHS)
+    ${real(wp)}$ :: RCOND_rf, RCOND_mfi, tol
+    character :: equed, equed_rf
+    integer :: ipiv_rf(N), ipiv_mfi(N), info_rf, info_mfi
+#:if wp in ['c','z']
+    ${type(wp)}$ :: work(2*N)
+    ${real(wp)}$ :: rwork(2*N)
+#:else
+    ${type(wp)}$ :: work(4*N)
+    integer :: iwork(N)
+#:endif
+    integer :: i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    R_rf = 0.0_wp
+    C_rf = 0.0_wp
+
+    ! Diagonally dominant general matrix and two right-hand sides
+    A = 0.0_wp
+    do i = 1, N
+        A(i,i) = 10.0_wp + i
+        A(i, mod(i,N) + 1) = 1.0_wp
+    end do
+    B = 0.0_wp
+    do j = 1, NRHS
+        do i = 1, N
+            B(i,j) = real(i + j, wp)
+        end do
+    end do
+
+    ! Reference: f77 driver, fact = 'N' (plain factorization)
+    A_in = A
+    B_in = B
+    equed_rf = 'N'
+#:if wp in ['c','z']
+    call ${f77}$('N', 'N', N, NRHS, A_in, N, AF, N, ipiv_rf, equed_rf, &
+                 R_rf, C_rf, B_in, N, X, N, RCOND_rf, FERR_rf, BERR_rf, work, &
+                 rwork, info_rf)
+#:else
+    call ${f77}$('N', 'N', N, NRHS, A_in, N, AF, N, ipiv_rf, equed_rf, &
+                 R_rf, C_rf, B_in, N, X, N, RCOND_rf, FERR_rf, BERR_rf, work, &
+                 iwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    X_rf = X
+    AF_rf = AF
+    B_rf = B_in
+
+    ! mfi short form
+    A_in = A
+    B_in = B
+    X = 0.0_wp
+    call mfi_${f77}$(A_in, B_in, X, RCOND_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(RCOND_mfi - RCOND_rf) <= tol .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))) .and. &
+        all(abs(B_in - B_rf) <= tol), "different results for mfi_${f77}$")
+
+    ! mfi full form, fact = 'N'
+    A_in = A
+    B_in = B
+    X = 0.0_wp
+    equed = 'N'
+    ipiv_mfi = 0
+    AF_mfi = 0.0_wp
+    R = 0.0_wp
+    C = 0.0_wp
+    FERR = 0.0_wp
+    BERR = 0.0_wp
+    call ${mfi}$(A_in, B_in, X, RCOND_mfi, fact='N', trans='N', equed=equed, &
+                 r=R, c=C, af=AF_mfi, ipiv=ipiv_mfi, ferr=FERR, berr=BERR, &
+                 info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(RCOND_mfi - RCOND_rf) <= tol .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))) .and. &
+        all(abs(B_in - B_rf) <= tol) .and. all(ipiv_mfi == ipiv_rf) .and. &
+        all(abs(AF_mfi - AF_rf) <= tol * max(1.0_wp, maxval(abs(AF_rf)))) .and. &
+        all(abs(FERR - FERR_rf) <= tol * max(1.0_wp, maxval(abs(FERR_rf)))) .and. &
+        all(abs(BERR - BERR_rf) <= tol * max(1.0_wp, maxval(abs(BERR_rf)))) .and. &
+        equed == equed_rf, "different results for ${mfi}$")
+
+    ! Badly scaled matrix to exercise the equilibration path, fact = 'E'
+    A_eq = A
+    A_eq(1,:) = A_eq(1,:) * 1.0e6_wp
+    A_in = A_eq
+    B_in = B
+    equed_rf = 'N'
+#:if wp in ['c','z']
+    call ${f77}$('E', 'N', N, NRHS, A_in, N, AF, N, ipiv_rf, equed_rf, &
+                 R_rf, C_rf, B_in, N, X, N, RCOND_rf, FERR_rf, BERR_rf, work, &
+                 rwork, info_rf)
+#:else
+    call ${f77}$('E', 'N', N, NRHS, A_in, N, AF, N, ipiv_rf, equed_rf, &
+                 R_rf, C_rf, B_in, N, X, N, RCOND_rf, FERR_rf, BERR_rf, work, &
+                 iwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed (fact = 'E')")
+    X_rf = X
+    AF_rf = AF
+    B_rf = B_in
+    A_rf = A_in
+
+    A_in = A_eq
+    B_in = B
+    X = 0.0_wp
+    equed = 'N'
+    ipiv_mfi = 0
+    AF_mfi = 0.0_wp
+    R = 0.0_wp
+    C = 0.0_wp
+    FERR = 0.0_wp
+    BERR = 0.0_wp
+    call ${mfi}$(A_in, B_in, X, RCOND_mfi, fact='E', equed=equed, &
+                 r=R, c=C, af=AF_mfi, ipiv=ipiv_mfi, ferr=FERR, berr=BERR, &
+                 info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(RCOND_mfi - RCOND_rf) <= tol .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))) .and. &
+        all(abs(B_in - B_rf) <= tol * max(1.0_wp, maxval(abs(B_rf)))) .and. &
+        all(abs(A_in - A_rf) <= tol * max(1.0_wp, maxval(abs(A_rf)))) .and. &
+        all(ipiv_mfi == ipiv_rf) .and. equed == equed_rf .and. &
+        all(abs(R - R_rf) <= tol) .and. all(abs(C - C_rf) <= tol) .and. &
+        all(abs(AF_mfi - AF_rf) <= tol * max(1.0_wp, maxval(abs(AF_rf)))) .and. &
+        all(abs(FERR - FERR_rf) <= tol * max(1.0_wp, maxval(abs(FERR_rf)))) .and. &
+        all(abs(BERR - BERR_rf) <= tol * max(1.0_wp, maxval(abs(BERR_rf)))), &
+        "different results for ${mfi}$ (fact = 'E')")
+
+    ! Reuse the factorization, fact = 'F'
+    A_in = A_rf
+    B_in = B
+#:if wp in ['c','z']
+    call ${f77}$('F', 'C', N, NRHS, A_in, N, AF_rf, N, ipiv_rf, equed_rf, &
+                 R_rf, C_rf, B_in, N, X, N, RCOND_rf, FERR_rf, BERR_rf, work, &
+                 rwork, info_rf)
+#:else
+    call ${f77}$('F', 'T', N, NRHS, A_in, N, AF_rf, N, ipiv_rf, equed_rf, &
+                 R_rf, C_rf, B_in, N, X, N, RCOND_rf, FERR_rf, BERR_rf, work, &
+                 iwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed (fact = 'F')")
+    X_rf = X
+    B_rf = B_in
+
+    A_in = A_rf
+    B_in = B
+    X = 0.0_wp
+    equed = equed_rf
+#:if wp in ['c','z']
+    call ${mfi}$(A_in, B_in, X, RCOND_mfi, fact='F', trans='C', equed=equed, &
+                 r=R_rf, c=C_rf, af=AF_rf, ipiv=ipiv_rf, info=info_mfi)
+#:else
+    call ${mfi}$(A_in, B_in, X, RCOND_mfi, fact='F', trans='T', equed=equed, &
+                 r=R_rf, c=C_rf, af=AF_rf, ipiv=ipiv_rf, info=info_mfi)
+#:endif
+    call assert(info_mfi == info_rf .and. abs(RCOND_mfi - RCOND_rf) <= tol .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))) .and. &
+        all(abs(B_in - B_rf) <= tol * max(1.0_wp, maxval(abs(B_rf)))) .and. &
+        equed == equed_rf, "different results for ${mfi}$ (fact = 'F')")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
