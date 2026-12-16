@@ -1,0 +1,159 @@
+#:def gebrd(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 4, N = 3, K = min(M,N)
+    ${type(wp)}$ :: A(M,N), A_in(M,N), A_rf(M,N)
+    ${real(wp)}$ :: D(K), E(K-1), D_rf(K), E_rf(K-1), D_mfi(K), E_mfi(K-1)
+    ${type(wp)}$ :: TAUQ(K), TAUP(K), TAUQ_rf(K), TAUP_rf(K), TAUQ_mfi(K), TAUP_mfi(K)
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: info, info_rf, info_mfi, lwork, i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    do j = 1, N
+        do i = 1, M
+#:if wp in ['c','z']
+            A(i,j) = cmplx(1.0_wp/(real(i+j, wp)), -real(i-j, wp), wp)
+#:else
+            A(i,j) = 1.0_wp/(real(i+j, wp))
+#:endif
+        end do
+    end do
+
+    ! Test f77 interface - workspace query and actual call
+    A_in = A
+    allocate(work(1))
+    lwork = -1
+    call ${f77}$(M, N, A_in, M, D, E, TAUQ, TAUP, work, lwork, info)
+    call assert(info == 0, "workspace query failed for ${f77}$")
+    lwork = max(1, int(real(work(1), wp)))
+    deallocate(work)
+    allocate(work(lwork))
+    A_in = A
+    call ${f77}$(M, N, A_in, M, D_rf, E_rf, TAUQ_rf, TAUP_rf, work, lwork, info_rf)
+    A_rf = A_in
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    deallocate(work)
+
+    ! Test mfi interface (taus present)
+    A_in = A
+    call mfi_${f77}$(A_in, D_mfi, E_mfi, TAUQ_mfi, TAUP_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(D_mfi - D_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(D_rf)))) .and. &
+                all(abs(E_mfi(1:K-1) - E_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(E_rf)))) .and. &
+                all(abs(TAUQ_mfi - TAUQ_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(TAUP_mfi - TAUP_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(A_rf)))), &
+                "different results for mfi_${f77}$")
+
+    ! Generic entry, taus omitted
+    A_in = A
+    call ${mfi}$(A_in, D_mfi, E_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(D_mfi - D_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(D_rf)))) .and. &
+                all(abs(E_mfi(1:K-1) - E_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(E_rf)))) .and. &
+                all(abs(A_in - A_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(A_rf)))), &
+                "different results for ${mfi}$ without taus")
+
+    ! Short d and short tau are rejected
+    block
+        ${real(wp)}$ :: D_bad(1)
+        ${type(wp)}$ :: TQ_bad(1)
+        integer :: info0
+        D_bad = 0.0_wp
+        TQ_bad = 0.0_wp
+        A_in = A
+        call mfi_${f77}$(A_in, D_bad, E_mfi, info=info0)
+        call assert(info0 == -1001, "short d not rejected by mfi_${f77}$")
+        A_in = A
+        call mfi_${f77}$(A_in, D_mfi, E_mfi, tauq=TQ_bad, info=info0)
+        call assert(info0 == -1001, "short tauq not rejected by mfi_${f77}$")
+    end block
+
+    ! Mixed presence of the taus
+    A_in = A
+    call mfi_${f77}$(A_in, D_mfi, E_mfi, taup=TAUP_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf, "taup-only call failed for mfi_${f77}$")
+    A_in = A
+    call mfi_${f77}$(A_in, D_mfi, E_mfi, tauq=TAUQ_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf, "tauq-only call failed for mfi_${f77}$")
+
+    ! Wide matrix (M < N): TAUQ(K) is a zero sentinel and E is the subdiagonal
+    block
+        integer, parameter :: M2 = 3, N2 = 5, K2 = min(M2,N2)
+        ${type(wp)}$ :: A2(M2,N2), A2_in(M2,N2), A2_rf(M2,N2)
+        ${real(wp)}$ :: D2(K2), E2(K2-1), D2_rf(K2), E2_rf(K2-1)
+        ${type(wp)}$ :: TQ2(K2), TP2(K2), TQ2_rf(K2), TP2_rf(K2)
+        ${type(wp)}$, allocatable :: w2(:)
+        integer :: i2, inf2, inf2_rf, lw2
+        do j = 1, N2
+            do i2 = 1, M2
+                A2(i2,j) = 1.0_wp/(real(i2+j, wp))
+            end do
+        end do
+        allocate(w2(1))
+        lw2 = -1
+        call ${f77}$(M2, N2, A2_in, M2, D2, E2, TQ2, TP2, w2, lw2, inf2)
+        lw2 = max(1, int(real(w2(1), wp)))
+        deallocate(w2)
+        allocate(w2(lw2))
+        A2_in = A2
+        call ${f77}$(M2, N2, A2_in, M2, D2_rf, E2_rf, TQ2_rf, TP2_rf, w2, lw2, inf2_rf)
+        A2_rf = A2_in
+        deallocate(w2)
+        call assert(inf2_rf == 0 .and. TQ2_rf(K2) == 0.0_wp, "wide reference sanity failed")
+        A2_in = A2
+        call mfi_${f77}$(A2_in, D2, E2, TQ2, TP2, info=inf2)
+        call assert(inf2 == inf2_rf .and. &
+                    all(abs(D2 - D2_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(D2_rf)))) .and. &
+                    all(abs(E2(1:K2-1) - E2_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(E2_rf)))) .and. &
+                    all(abs(TQ2 - TQ2_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                    all(abs(TP2 - TP2_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                    all(abs(A2_in - A2_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(A2_rf)))), &
+                    "wide-matrix results differ for mfi_${f77}$")
+    end block
+
+    ! n=0
+    block
+        ${type(wp)}$ :: A0(0,0), TQ0(0), TP0(0)
+        ${real(wp)}$ :: D0(0), E0(0)
+        integer :: info0
+        call mfi_${f77}$(A0, D0, E0, TQ0, TP0, info=info0)
+        call assert(info0 == 0, "n=0 should succeed for mfi_${f77}$")
+    end block
+
+    ! Boundary-length buffers are rejected
+    block
+        ${real(wp)}$ :: D_bad(K-1), E_bad(K-2)
+        ${type(wp)}$ :: TQ_bad(K-1), TP_bad(K-1)
+        integer :: info0
+        D_bad = 0.0_wp
+        E_bad = 0.0_wp
+        TQ_bad = 0.0_wp
+        TP_bad = 0.0_wp
+        A_in = A
+        call mfi_${f77}$(A_in, D_bad, E_mfi, info=info0)
+        call assert(info0 == -1001 .and. all(A_in == A), "short d not rejected by mfi_${f77}$")
+        A_in = A
+        call mfi_${f77}$(A_in, D_mfi, E_bad, info=info0)
+        call assert(info0 == -1001, "short e not rejected by mfi_${f77}$")
+        A_in = A
+        call mfi_${f77}$(A_in, D_mfi, E_mfi, tauq=TQ_bad, info=info0)
+        call assert(info0 == -1001, "short tauq not rejected by mfi_${f77}$")
+        A_in = A
+        call mfi_${f77}$(A_in, D_mfi, E_mfi, taup=TP_bad, info=info0)
+        call assert(info0 == -1001, "short taup not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

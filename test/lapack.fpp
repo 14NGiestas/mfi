@@ -60,6 +60,7 @@
 #:include "test/lapack/macros/hseqr.fypp"
 #:include "test/lapack/macros/gehd2.fypp"
 #:include "test/lapack/macros/gebal.fypp"
+#:include "test/lapack/macros/gebrd.fypp"
 #:include "test/lapack/macros/gebak.fypp"
 #:include "test/lapack/macros/ggbak.fypp"
 #:include "test/lapack/macros/orghr_unghr.fypp"
@@ -150,6 +151,7 @@
      ('?hseqr',  DEFAULT_TYPES,    hseqr),                                  &
      ('?gehd2',  DEFAULT_TYPES,    gehd2),                                  &
      ('?gebal',  DEFAULT_TYPES,    gebal),                                  &
+     ('?gebrd',  DEFAULT_TYPES,    gebrd),                                  &
      ('?gebak',  DEFAULT_TYPES,    gebak),                                  &
      ('?ggbak',  DEFAULT_TYPES,    ggbak),                                  &
      ('?orghr',  REAL_TYPES,    orghr_unghr),                                  &
