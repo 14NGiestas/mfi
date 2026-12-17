@@ -1,0 +1,16 @@
+#:def stevx(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes selected eigenvalues and, optionally,
+!> eigenvectors of a real symmetric tridiagonal matrix.
+pure subroutine ${NAME}$(jobz, range, n, d, e, vl, vu, il, iu, abstol, m, w, z, &
+                         ldz, work, iwork, ifail, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, jobz, range)
+@:args(integer, in, n, il, iu, ldz)
+@:args(${real(wp)}$, in, vl, vu, abstol)
+@:args(${real(wp)}$, inout, d(*), e(*))
+@:args(${real(wp)}$, out, w(*), z(ldz,*), work(*))
+@:args(integer, out, m, iwork(*), ifail(*), info)
+end subroutine
+#:enddef
