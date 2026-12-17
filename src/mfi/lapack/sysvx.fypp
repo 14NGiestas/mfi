@@ -1,7 +1,7 @@
 #:def sysvx(MFI_NAME,F77_NAME,pfxs)
 #:set wp = pfxs[0]
-!> Solves the linear system \( A X = B \) for a symmetric (or complex
-!> symmetric) matrix and estimates the reciprocal condition number and the
+!> Solves the linear system \( A X = B \) for a symmetric or Hermitian
+!> matrix and estimates the reciprocal condition number and the
 !> forward/backward error bounds of the solution.
 !>
 !> `a` is not modified; `b` is not modified either, the solution is returned
