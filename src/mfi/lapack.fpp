@@ -84,6 +84,7 @@
 #:include "src/mfi/lapack/posv.fypp"
 #:include "src/mfi/lapack/posvx.fypp"
 #:include "src/mfi/lapack/ppsv.fypp"
+#:include "src/mfi/lapack/ppsvx.fypp"
 #:include "src/mfi/lapack/pptri.fypp"
 #:include "src/mfi/lapack/pptrf.fypp"
 #:include "src/mfi/lapack/pftrf.fypp"
@@ -252,6 +253,7 @@
     ('?posv',   DEFAULT_TYPES, posv),        &
     ('?posvx',  DEFAULT_TYPES, posvx),       &
     ('?ppsv',   DEFAULT_TYPES, ppsv),        &
+    ('?ppsvx',  DEFAULT_TYPES, ppsvx),       &
     ('?pptri',   DEFAULT_TYPES, pptri),      &
     ('?pptrf',   DEFAULT_TYPES, pptrf),      &
     ('?pftrf',   DEFAULT_TYPES, pftrf),      &

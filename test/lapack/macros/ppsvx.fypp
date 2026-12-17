@@ -1,0 +1,255 @@
+#:def ppsvx(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NRHS = 2, NP = N*(N+1)/2
+    ${type(wp)}$ :: A(N,N), AP(NP), AP_in(NP), AP_rf(NP)
+    ${type(wp)}$ :: AFP(NP), AFP_rf(NP), AFP_mfi(NP)
+    ${type(wp)}$ :: B(N,NRHS), B_in(N,NRHS), B_rf(N,NRHS)
+    ${type(wp)}$ :: X(N,NRHS), X_rf(N,NRHS)
+    ${type(wp)}$ :: Bn(6,NRHS), Xn(6,NRHS)
+    ${real(wp)}$ :: S(N), S_rf(N), FERR(NRHS), BERR(NRHS)
+    ${real(wp)}$ :: FERR_rf(NRHS), BERR_rf(NRHS), RCOND_rf, RCOND_mfi, tol
+    character :: equed, equed_rf
+#:if wp in ['c','z']
+    ${type(wp)}$ :: work(2*N)
+    ${real(wp)}$ :: rwork(N)
+#:else
+    ${type(wp)}$ :: work(3*N)
+    integer :: iwork(N)
+#:endif
+    integer :: i, j, k, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    S = 0.0_wp
+    S_rf = 0.0_wp
+
+    ! Symmetric positive definite matrix and two right-hand sides
+    A = 0.0_wp
+    do i = 1, N
+        A(i,i) = 10.0_wp + i
+        if (i < N) A(i,i+1) = 1.0_wp
+        if (i < N) A(i+1,i) = 1.0_wp
+    end do
+    B = 0.0_wp
+    do j = 1, NRHS
+        do i = 1, N
+            B(i,j) = real(i + j, wp)
+        end do
+    end do
+    ! Pack the upper triangle
+    k = 0
+    do j = 1, N
+        do i = 1, j
+            k = k + 1
+            AP(k) = A(i,j)
+        end do
+    end do
+
+    ! Reference: f77 driver, fact = 'N', uplo = 'U'
+    AP_in = AP
+    B_in = B
+    equed_rf = 'N'
+#:if wp in ['c','z']
+    call ${f77}$('N', 'U', N, NRHS, AP_in, AFP, equed_rf, S_rf, B_in, N, &
+                 X, N, RCOND_rf, FERR_rf, BERR_rf, work, rwork, info_rf)
+#:else
+    call ${f77}$('N', 'U', N, NRHS, AP_in, AFP, equed_rf, S_rf, B_in, N, &
+                 X, N, RCOND_rf, FERR_rf, BERR_rf, work, iwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    X_rf = X
+    AFP_rf = AFP
+
+    ! mfi short form
+    AP_in = AP
+    B_in = B
+    X = 0.0_wp
+    call mfi_${f77}$(AP_in, B_in, X, RCOND_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(RCOND_mfi - RCOND_rf) <= tol .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))), &
+        "different results for mfi_${f77}$")
+
+    ! mfi full form, fact = 'N'
+    AP_in = AP
+    B_in = B
+    X = 0.0_wp
+    AFP_mfi = 0.0_wp
+    FERR = 0.0_wp
+    BERR = 0.0_wp
+    call ${mfi}$(AP_in, B_in, X, RCOND_mfi, uplo='U', fact='N', afp=AFP_mfi, &
+                 ferr=FERR, berr=BERR, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(RCOND_mfi - RCOND_rf) <= tol .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))) .and. &
+        all(abs(AFP_mfi - AFP_rf) <= tol * max(1.0_wp, maxval(abs(AFP_rf)))) .and. &
+        all(abs(FERR - FERR_rf) <= tol * max(1.0_wp, maxval(abs(FERR_rf)))) .and. &
+        all(abs(BERR - BERR_rf) <= tol * max(1.0_wp, maxval(abs(BERR_rf)))), &
+        "different results for ${mfi}$")
+
+    ! Badly scaled matrix to exercise the equilibration path, fact = 'E'
+    A(1,:) = A(1,:) * 1.0e4_wp
+    A(:,1) = A(:,1) * 1.0e4_wp
+    k = 0
+    do j = 1, N
+        do i = 1, j
+            k = k + 1
+            AP(k) = A(i,j)
+        end do
+    end do
+    AP_in = AP
+    B_in = B
+    equed_rf = 'N'
+    S_rf = 0.0_wp
+#:if wp in ['c','z']
+    call ${f77}$('E', 'U', N, NRHS, AP_in, AFP, equed_rf, S_rf, B_in, N, &
+                 X, N, RCOND_rf, FERR_rf, BERR_rf, work, rwork, info_rf)
+#:else
+    call ${f77}$('E', 'U', N, NRHS, AP_in, AFP, equed_rf, S_rf, B_in, N, &
+                 X, N, RCOND_rf, FERR_rf, BERR_rf, work, iwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed (fact = 'E')")
+    call assert(equed_rf == 'Y', "equilibration did not trigger for ${f77}$")
+    X_rf = X
+    AFP_rf = AFP
+    B_rf = B_in
+    AP_rf = AP_in
+
+    AP_in = AP
+    B_in = B
+    X = 0.0_wp
+    AFP_mfi = 0.0_wp
+    FERR = 0.0_wp
+    BERR = 0.0_wp
+    S = 0.0_wp
+    equed = 'N'
+    call ${mfi}$(AP_in, B_in, X, RCOND_mfi, uplo='U', fact='E', equed=equed, &
+                 s=S, afp=AFP_mfi, ferr=FERR, berr=BERR, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(RCOND_mfi - RCOND_rf) <= tol .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))) .and. &
+        all(abs(B_in - B_rf) <= tol * max(1.0_wp, maxval(abs(B_rf)))) .and. &
+        all(abs(AP_in - AP_rf) <= tol * max(1.0_wp, maxval(abs(AP_rf)))) .and. &
+        equed == equed_rf .and. &
+        all(abs(S - S_rf) <= tol * max(1.0_wp, maxval(abs(S_rf)))) .and. &
+        all(abs(AFP_mfi - AFP_rf) <= tol * max(1.0_wp, maxval(abs(AFP_rf)))) .and. &
+        all(abs(FERR - FERR_rf) <= tol * max(1.0_wp, maxval(abs(FERR_rf)))) .and. &
+        all(abs(BERR - BERR_rf) <= tol * max(1.0_wp, maxval(abs(BERR_rf)))), &
+        "different results for ${mfi}$ (fact = 'E')")
+
+    ! Reuse the factorization, fact = 'F'
+    AP_in = AP_rf
+    B_in = B
+#:if wp in ['c','z']
+    call ${f77}$('F', 'U', N, NRHS, AP_in, AFP_rf, equed_rf, S_rf, B_in, N, &
+                 X, N, RCOND_rf, FERR_rf, BERR_rf, work, rwork, info_rf)
+#:else
+    call ${f77}$('F', 'U', N, NRHS, AP_in, AFP_rf, equed_rf, S_rf, B_in, N, &
+                 X, N, RCOND_rf, FERR_rf, BERR_rf, work, iwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed (fact = 'F')")
+    X_rf = X
+    B_rf = B_in
+
+    AP_in = AP_rf
+    B_in = B
+    X = 0.0_wp
+    equed = equed_rf
+    call ${mfi}$(AP_in, B_in, X, RCOND_mfi, uplo='U', fact='F', equed=equed, &
+                 s=S_rf, afp=AFP_rf, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(RCOND_mfi - RCOND_rf) <= tol .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))) .and. &
+        all(abs(B_in - B_rf) <= tol * max(1.0_wp, maxval(abs(B_rf)))) .and. &
+        equed == equed_rf, "different results for ${mfi}$ (fact = 'F')")
+
+    ! Lower triangle
+    A = 0.0_wp
+    do i = 1, N
+        A(i,i) = 10.0_wp + i
+        if (i < N) A(i,i+1) = 1.0_wp
+        if (i < N) A(i+1,i) = 1.0_wp
+    end do
+    k = 0
+    do j = 1, N
+        do i = j, N
+            k = k + 1
+            AP(k) = A(i,j)
+        end do
+    end do
+    AP_in = AP
+    B_in = B
+#:if wp in ['c','z']
+    call ${f77}$('N', 'L', N, NRHS, AP_in, AFP, equed_rf, S_rf, B_in, N, &
+                 X, N, RCOND_rf, FERR_rf, BERR_rf, work, rwork, info_rf)
+#:else
+    call ${f77}$('N', 'L', N, NRHS, AP_in, AFP, equed_rf, S_rf, B_in, N, &
+                 X, N, RCOND_rf, FERR_rf, BERR_rf, work, iwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed (uplo = 'L')")
+    X_rf = X
+
+    AP_in = AP
+    B_in = B
+    X = 0.0_wp
+    call mfi_${f77}$(AP_in, B_in, X, RCOND_mfi, uplo='L', info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(RCOND_mfi - RCOND_rf) <= tol .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))), &
+        "different results for mfi_${f77}$ (uplo = 'L')")
+
+    ! b may have more rows than n (n is derived from ap)
+    Bn = 0.0_wp
+    Bn(1:N,:) = B
+    Xn = 0.0_wp
+    AP_in = AP
+    call mfi_${f77}$(AP_in, Bn, Xn, RCOND_mfi, uplo='L', info=info_mfi)
+    call assert(info_mfi == 0 .and. &
+        all(abs(Xn(1:N,:) - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))), &
+        "different results for mfi_${f77}$ with extra b rows")
+
+    ! fact='F' with equed='N' does not require s
+    AP_in = AP_rf
+    B_in = B
+    X = 0.0_wp
+    equed = 'N'
+    call ${mfi}$(AP_in, B_in, X, RCOND_mfi, fact='F', equed=equed, afp=AFP_rf, &
+                 info=info_mfi)
+    call assert(info_mfi == 0, "${mfi}$ failed for fact='F', equed='N'")
+
+    ! Short arrays are rejected by the wrapper
+    AP_in = AP
+    B_in = B
+    call ${mfi}$(AP_in, B_in, X(1:1,1:1), RCOND_mfi, info=info_mfi)
+    call assert(info_mfi == -1001, "short x not rejected by ${mfi}$")
+
+    ! Error paths
+    AP_in = 0.0_wp
+    B_in = B
+    X = 0.0_wp
+    call mfi_${f77}$(AP_in, B_in, X, RCOND_mfi, info=info_mfi)
+    call assert(info_mfi > 0 .and. RCOND_mfi == 0.0_wp, &
+        "non positive definite matrix not reported by mfi_${f77}$")
+
+    AP_in = AP
+    B_in = B
+    call ${mfi}$(AP_in, B_in, X, RCOND_mfi, fact='F', info=info_mfi)
+    call assert(info_mfi == -1001, "missing afp not rejected by ${mfi}$")
+
+    equed = 'Y'
+    call ${mfi}$(AP_in, B_in, X, RCOND_mfi, fact='F', equed=equed, afp=AFP_rf, &
+                 info=info_mfi)
+    call assert(info_mfi == -1001, "missing s with equed='Y' not rejected by ${mfi}$")
+
+    call ${mfi}$(AP_in, B_in, X, RCOND_mfi, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid uplo not rejected by ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
