@@ -1,0 +1,14 @@
+#:def hegst(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ reduces a symmetric/Hermitian positive-definite
+!> generalized eigenproblem to standard form.
+pure subroutine ${NAME}$(itype, uplo, n, a, lda, b, ldb, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(integer, in, itype, n, lda, ldb)
+@:args(character, in, uplo)
+@:args(${type(wp)}$, inout, a(lda,*))
+@:args(${type(wp)}$, in, b(ldb,*))
+@:args(integer, out, info)
+end subroutine
+#:enddef
