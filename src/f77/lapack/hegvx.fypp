@@ -1,0 +1,26 @@
+#:def hegvx(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes selected eigenvalues and, optionally,
+!> eigenvectors of a symmetric/Hermitian generalized eigenproblem.
+pure subroutine ${NAME}$(itype, jobz, range, uplo, n, a, lda, b, ldb, vl, vu, &
+                         il, iu, abstol, m, w, z, ldz, work, lwork, &
+#:if wp in ['c','z']
+                         rwork, iwork, ifail, info)
+#:else
+                         iwork, ifail, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, jobz, range, uplo)
+@:args(integer, in, itype, n, lda, ldb, il, iu, ldz, lwork)
+@:args(${real(wp)}$, in, vl, vu, abstol)
+@:args(${type(wp)}$, inout, a(lda,*), b(ldb,*))
+@:args(${real(wp)}$, out, w(*))
+@:args(${type(wp)}$, out, z(ldz,*))
+@:args(${type(wp)}$, inout, work(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:endif
+@:args(integer, out, m, iwork(*), ifail(*), info)
+end subroutine
+#:enddef

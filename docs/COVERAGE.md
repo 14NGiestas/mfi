@@ -281,6 +281,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | spevd | All eigenvalues/vectors (symmetric packed, divide and conquer) |
 | :+1: | syevd | Symmetric eigenvalues (divide & conquer) |
 | :+1: | hegv  | Generalized Hermitian eigenproblem |
+| :+1: | hegvx | Selected eigenvalues/vectors (Hermitian generalized, expert) |
+| :+1: | sygvx | Selected eigenvalues/vectors (symmetric generalized, expert) |
 | :+1: | hegst | Reduce generalized eigenproblem to standard form |
 | :+1: | sygst | Reduce generalized eigenproblem to standard form |
 | :+1: | hegvd | Generalized Hermitian eigenproblem (D\&C) |
