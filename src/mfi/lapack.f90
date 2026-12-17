@@ -151,6 +151,8 @@ module mfi_lapack
     use mfi_lapack_tftri
     use mfi_lapack_pptrs
     use mfi_lapack_spsv
+    use mfi_lapack_spsvx
+    use mfi_lapack_hpsvx
     use mfi_lapack_sptrf
     use mfi_lapack_hptrf
     use mfi_lapack_spcon

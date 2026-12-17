@@ -150,6 +150,8 @@ module f77_lapack
     use f77_lapack_tftri
     use f77_lapack_pptrs
     use f77_lapack_spsv
+    use f77_lapack_spsvx
+    use f77_lapack_hpsvx
     use f77_lapack_sptrf
     use f77_lapack_hptrf
     use f77_lapack_spcon
