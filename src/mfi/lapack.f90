@@ -194,6 +194,8 @@ module mfi_lapack
     use mfi_lapack_heev
     use mfi_lapack_sbev
     use mfi_lapack_hbev
+    use mfi_lapack_sbevx
+    use mfi_lapack_hbevx
     use mfi_lapack_sbevd
     use mfi_lapack_hbevd
     use mfi_lapack_spev
