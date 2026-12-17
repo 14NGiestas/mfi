@@ -1,0 +1,174 @@
+#:def hbevx(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes selected eigenvalues and, optionally, eigenvectors of a
+!> symmetric (or Hermitian) band matrix stored in the band storage
+!> `(kd+1, n)`, with `kd = size(ab,1)-1`.
+!>
+!> The selection follows LAPACK's `range`: all eigenvalues by default,
+!> the half-open interval `(vl, vu]` when `vl`/`vu` are given, or the
+!> `il`-th through `iu`-th eigenvalues when `il`/`iu` are given (giving
+!> both kinds of bounds is an error). `z` (at least `n x n`) returns the
+!> eigenvectors when present, `q` (at least `n x n`, only together with
+!> `z`) the orthogonal reduction matrix, `m` the number found and `ifail`
+!> the indices that failed to converge. `uplo` selects the stored
+!> triangle (`'U'` by default). `ab` is overwritten.
+!>
+!> `info` follows the LAPACK convention; MFI's own errors are `-1000`
+!> (allocation failure) and `-1001` (invalid wrapper argument).
+pure subroutine ${MFI_NAME}$(ab, w, uplo, vl, vu, il, iu, abstol, q, z, m, ifail, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, ab(:,:))
+@:args(${real(wp)}$, out, w(:))
+@:optional(character, in, uplo)
+    ${real(wp)}$, intent(in),  optional :: vl, vu, abstol
+    integer,     intent(in),  optional :: il, iu
+    ${type(wp)}$, intent(out), optional, target :: q(:,:), z(:,:)
+    integer,     intent(out), optional :: m
+    integer,     intent(out), optional, target :: ifail(:)
+@:optional(integer, out, info)
+    character :: jobz, range
+    integer :: n, kd, ldab, ldq, ldz, local_il, local_iu, allocation_status, deallocation_status
+    ${real(wp)}$ :: local_vl, local_vu, local_abstol
+    integer :: local_m
+    ${type(wp)}$, pointer :: work(:)
+    integer,     pointer :: iwork(:), local_ifail(:)
+#:if wp in ['c','z']
+    ${real(wp)}$, pointer :: rwork(:)
+#:endif
+    ${type(wp)}$, target :: q_dummy(1,1), z_dummy(1,1)
+    ${type(wp)}$, pointer :: pq(:,:), pz(:,:), local_q(:,:)
+    logical :: owned_ifail
+    work => null()
+    local_ifail => null()
+    iwork => null()
+    pq => null()
+    pz => null()
+    local_q => null()
+    owned_ifail = .false.
+#:if wp in ['c','z']
+    rwork => null()
+#:else
+    iwork => null()
+#:endif
+    local_m = 0
+    n = size(ab,2)
+    kd = size(ab,1) - 1
+    ldab = max(1,size(ab,1))
+    allocation_status = 0
+@:defaults(uplo='U')
+    if (index('UuLl', local_uplo) == 0 .or. kd < 0 .or. size(w) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(q) .and. .not. present(z)) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(z)) then
+        if (n > 0 .and. (size(z,1) < n .or. size(z,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+        jobz = 'V'
+        ldz = max(1, size(z,1))
+    else
+        jobz = 'N'
+        ldz = 1
+    end if
+    if (present(q)) then
+        if (n > 0 .and. (size(q,1) < n .or. size(q,2) < n)) then
+            local_info = -1001
+            goto 404
+        end if
+        pq => q
+        ldq = max(1, size(q,1))
+    else if (present(z)) then
+        ! LAPACK requires LDQ >= n when eigenvectors are requested, and Q
+        ! is used after Z has been written, so it needs its own storage
+        allocate(local_q(max(1,n), max(1,n)), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+        pq => local_q
+        ldq = max(1, n)
+    else
+        pq => q_dummy
+        ldq = 1
+    end if
+    if ((present(vl) .or. present(vu)) .and. (present(il) .or. present(iu))) then
+        local_info = -1001
+        goto 404
+    else if (present(vl) .or. present(vu)) then
+        range = 'V'
+    else if (present(il) .or. present(iu)) then
+        range = 'I'
+    else
+        range = 'A'
+    end if
+    if (present(il)) then; local_il = il; else; local_il = 1; end if
+    if (present(iu)) then; local_iu = iu; else; local_iu = n; end if
+    if (present(vl)) then; local_vl = vl; else; local_vl = -huge(0.0_wp); end if
+    if (present(vu)) then; local_vu = vu; else; local_vu = huge(0.0_wp); end if
+    if (present(abstol)) then; local_abstol = abstol; else; local_abstol = 0.0_wp; end if
+    if (present(ifail)) then
+        if (size(ifail) < n) then
+            local_info = -1001
+            goto 404
+        end if
+        local_ifail => ifail
+    else
+        allocate(local_ifail(max(1,n)), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+        owned_ifail = .true.
+    end if
+    allocate(work(max(1,7*n)), stat=allocation_status)
+    if (allocation_status == 0) then
+        allocate(iwork(max(1,5*n)), stat=allocation_status)
+    end if
+#:if wp in ['c','z']
+    if (allocation_status == 0) then
+        allocate(rwork(max(1,7*n)), stat=allocation_status)
+    end if
+#:endif
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    if (present(z)) then
+        pz => z
+    else
+        pz => z_dummy
+    end if
+
+#:if wp in ['c','z']
+    call ${F77_NAME}$(jobz, range, local_uplo, n, kd, ab, ldab, pq, ldq, &
+                      local_vl, local_vu, local_il, local_iu, local_abstol, local_m, &
+                      w, pz, ldz, work, rwork, iwork, local_ifail, local_info)
+#:else
+    call ${F77_NAME}$(jobz, range, local_uplo, n, kd, ab, ldab, pq, ldq, &
+                      local_vl, local_vu, local_il, local_iu, local_abstol, local_m, &
+                      w, pz, ldz, work, iwork, local_ifail, local_info)
+#:endif
+
+    ! Error handling
+ 404 continue
+    if (present(m)) m = local_m
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+#:if wp in ['c','z']
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+#:endif
+    if (associated(iwork)) deallocate(iwork, stat=deallocation_status)
+    if (owned_ifail .and. associated(local_ifail)) &
+        deallocate(local_ifail, stat=deallocation_status)
+    if (associated(local_q)) deallocate(local_q, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef

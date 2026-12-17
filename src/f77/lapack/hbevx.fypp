@@ -1,0 +1,25 @@
+#:def hbevx(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes selected eigenvalues and, optionally,
+!> eigenvectors of a symmetric/Hermitian band matrix.
+pure subroutine ${NAME}$(jobz, range, uplo, n, kd, ab, ldab, q, ldq, vl, vu, &
+                         il, iu, abstol, m, w, z, ldz, work, &
+#:if wp in ['c','z']
+                         rwork, iwork, ifail, info)
+#:else
+                         iwork, ifail, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, jobz, range, uplo)
+@:args(integer, in, n, kd, ldab, ldq, il, iu, ldz)
+@:args(${real(wp)}$, in, vl, vu, abstol)
+@:args(${type(wp)}$, inout, ab(ldab,*))
+@:args(${real(wp)}$, out, w(*))
+@:args(${type(wp)}$, out, z(ldz,*), q(ldq,*), work(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:endif
+@:args(integer, out, m, iwork(*), ifail(*), info)
+end subroutine
+#:enddef
