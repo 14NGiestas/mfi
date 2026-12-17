@@ -1669,6 +1669,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_sysv.html">mfi_sysv</a>, <a href="../interface/f77_sysv.html#proc-ssysv">ssysv</a>, <a href="../interface/f77_sysv.html#proc-dsysv">dsysv</a>, <a href="../interface/f77_sysv.html#proc-csysv">csysv</a>, <a href="../interface/f77_sysv.html#proc-zsysv">zsysv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_sysvx.html'>f77_sysvx</a></td>
+                 <td><a href='../module/f77_lapack_sysvx.html'>f77_lapack_sysvx</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for SYSVX.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_sysvx.html">mfi_sysvx</a>, <a href="../interface/f77_sysvx.html#proc-ssysvx">ssysvx</a>, <a href="../interface/f77_sysvx.html#proc-dsysvx">dsysvx</a>, <a href="../interface/f77_sysvx.html#proc-csysvx">csysvx</a>, <a href="../interface/f77_sysvx.html#proc-zsysvx">zsysvx</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_sytrd.html'>f77_sytrd</a></td>
                  <td><a href='../module/f77_lapack_sytrd.html'>f77_lapack_sytrd</a></td>
                  <td>Interface</td>
@@ -3252,6 +3260,16 @@ See also: <a href="../interface/mfi_swap.html">mfi_swap</a>, <a href="../interfa
                  <td><p>Modern interface for <a href="../interface/f77_sysv.html">f77_sysv</a>.
 See also: <a href="../interface/mfi_sysv.html">mfi_sysv</a>, <a href="../interface/f77_sysv.html">f77_sysv</a>.
 Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric indefinite matrix A.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_csysvx.html'>mfi_csysvx</a></td>
+                 <td><a href='../module/mfi_lapack_sysvx.html'>mfi_lapack_sysvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sysvx.html">f77_sysvx</a>.
+See also: <a href="../interface/mfi_sysvx.html">mfi_sysvx</a>, <a href="../interface/f77_sysvx.html">f77_sysvx</a>.
+Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric (or complex
+symmetric) matrix and estimates the reciprocal condition number and the
+forward/backward error bounds of the solution.</p><a href="../proc/mfi_csysvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_ctbmv.html'>mfi_ctbmv</a></td>
@@ -5068,6 +5086,16 @@ See also: <a href="../interface/mfi_syrk.html">mfi_syrk</a>, <a href="../interfa
                  <td><p>Modern interface for <a href="../interface/f77_sysv.html">f77_sysv</a>.
 See also: <a href="../interface/mfi_sysv.html">mfi_sysv</a>, <a href="../interface/f77_sysv.html">f77_sysv</a>.
 Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric indefinite matrix A.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dsysvx.html'>mfi_dsysvx</a></td>
+                 <td><a href='../module/mfi_lapack_sysvx.html'>mfi_lapack_sysvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sysvx.html">f77_sysvx</a>.
+See also: <a href="../interface/mfi_sysvx.html">mfi_sysvx</a>, <a href="../interface/f77_sysvx.html">f77_sysvx</a>.
+Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric (or complex
+symmetric) matrix and estimates the reciprocal condition number and the
+forward/backward error bounds of the solution.</p><a href="../proc/mfi_dsysvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dsytrd.html'>mfi_dsytrd</a></td>
@@ -8088,6 +8116,16 @@ See also: <a href="../interface/mfi_sysv.html">mfi_sysv</a>, <a href="../interfa
 Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric indefinite matrix A.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_ssysvx.html'>mfi_ssysvx</a></td>
+                 <td><a href='../module/mfi_lapack_sysvx.html'>mfi_lapack_sysvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sysvx.html">f77_sysvx</a>.
+See also: <a href="../interface/mfi_sysvx.html">mfi_sysvx</a>, <a href="../interface/f77_sysvx.html">f77_sysvx</a>.
+Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric (or complex
+symmetric) matrix and estimates the reciprocal condition number and the
+forward/backward error bounds of the solution.</p><a href="../proc/mfi_ssysvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_ssytrd.html'>mfi_ssytrd</a></td>
                  <td><a href='../module/mfi_lapack_sytrd.html'>mfi_lapack_sytrd</a></td>
                  <td>Subroutine</td>
@@ -8477,6 +8515,15 @@ See also:
 Supports s, d, c, z.
 See also:
 <a href="../interface/f77_sysv.html#proc-ssysv">ssysv</a>, <a href="../interface/f77_sysv.html#proc-dsysv">dsysv</a>, <a href="../interface/f77_sysv.html#proc-csysv">csysv</a>, <a href="../interface/f77_sysv.html#proc-zsysv">zsysv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_sysvx.html'>mfi_sysvx</a></td>
+                 <td><a href='../module/mfi_lapack_sysvx.html'>mfi_lapack_sysvx</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for SYSVX.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_sysvx.html#proc-ssysvx">ssysvx</a>, <a href="../interface/f77_sysvx.html#proc-dsysvx">dsysvx</a>, <a href="../interface/f77_sysvx.html#proc-csysvx">csysvx</a>, <a href="../interface/f77_sysvx.html#proc-zsysvx">zsysvx</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_sytrd.html'>mfi_sytrd</a></td>
@@ -10025,6 +10072,16 @@ See also: <a href="../interface/mfi_swap.html">mfi_swap</a>, <a href="../interfa
                  <td><p>Modern interface for <a href="../interface/f77_sysv.html">f77_sysv</a>.
 See also: <a href="../interface/mfi_sysv.html">mfi_sysv</a>, <a href="../interface/f77_sysv.html">f77_sysv</a>.
 Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric indefinite matrix A.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zsysvx.html'>mfi_zsysvx</a></td>
+                 <td><a href='../module/mfi_lapack_sysvx.html'>mfi_lapack_sysvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_sysvx.html">f77_sysvx</a>.
+See also: <a href="../interface/mfi_sysvx.html">mfi_sysvx</a>, <a href="../interface/f77_sysvx.html">f77_sysvx</a>.
+Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric (or complex
+symmetric) matrix and estimates the reciprocal condition number and the
+forward/backward error bounds of the solution.</p><a href="../proc/mfi_zsysvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_ztbmv.html'>mfi_ztbmv</a></td>
