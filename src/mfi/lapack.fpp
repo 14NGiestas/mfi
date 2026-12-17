@@ -48,6 +48,8 @@
 #:include "src/mfi/lapack/pbcon.fypp"
 #:include "src/mfi/lapack/pbtrs.fypp"
 #:include "src/mfi/lapack/pbsv.fypp"
+#:include "src/mfi/lapack/pbstf.fypp"
+#:include "src/mfi/lapack/bgst.fypp"
 #:include "src/mfi/lapack/pbsvx.fypp"
 #:include "src/mfi/lapack/gbtrf.fypp"
 #:include "src/mfi/lapack/gbcon.fypp"
@@ -233,6 +235,9 @@
     ('?pbcon',  DEFAULT_TYPES, pbcon),       &
     ('?pbtrs',  DEFAULT_TYPES, pbtrs),       &
     ('?pbsv',  DEFAULT_TYPES, pbsv),         &
+    ('?pbstf', DEFAULT_TYPES, pbstf),        &
+    ('?sbgst', REAL_TYPES, bgst),            &
+    ('?hbgst', COMPLEX_TYPES, bgst),         &
     ('?pbsvx', DEFAULT_TYPES, pbsvx),        &
     ('?gbtrf',  DEFAULT_TYPES, gbtrf),       &
     ('?gbtf2',  DEFAULT_TYPES, gbtrf),       &

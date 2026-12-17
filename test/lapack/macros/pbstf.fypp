@@ -1,0 +1,83 @@
+#:def pbstf(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, KD = 1, LDAB = KD + 1
+    ${type(wp)}$ :: B(N,N), AB(LDAB,N), AB_in(LDAB,N), AB_rf(LDAB,N)
+    ${real(wp)}$ :: tol
+    integer :: i, j, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    B = 0.0_wp
+    do i = 1, N
+        B(i,i) = 2.0_wp + i
+        if (i < N) B(i,i+1) = 0.5_wp
+        if (i < N) B(i+1,i) = 0.5_wp
+    end do
+#:if wp in ['c','z']
+    B(1,2) = cmplx(0.5_wp, 0.25_wp, wp)
+    B(2,1) = conjg(B(1,2))
+#:endif
+    ! Pack the upper triangle
+    AB = 0.0_wp
+    do j = 1, N
+        do i = max(1, j-KD), j
+            AB(KD+1+i-j, j) = B(i,j)
+        end do
+    end do
+
+    ! Reference
+    AB_rf = AB
+    call ${f77}$('U', N, KD, AB_rf, LDAB, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! mfi wrapper
+    AB_in = AB
+    call mfi_${f77}$(AB_in, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(AB_in - AB_rf) <= tol * max(1.0_wp, maxval(abs(AB_rf)))), &
+        "different results for mfi_${f77}$")
+
+    ! Lower triangle
+    B = 0.0_wp
+    do i = 1, N
+        B(i,i) = 2.0_wp + i
+        if (i < N) B(i,i+1) = 0.5_wp
+        if (i < N) B(i+1,i) = 0.5_wp
+    end do
+    k_loop: do j = 1, N
+        do i = j, min(N, j+KD)
+            AB(1+i-j, j) = B(i,j)
+        end do
+    end do k_loop
+    AB_rf = AB
+    call ${f77}$('L', N, KD, AB_rf, LDAB, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed (uplo = 'L')")
+    AB_in = AB
+    call mfi_${f77}$(AB_in, uplo='L', info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(AB_in - AB_rf) <= tol * max(1.0_wp, maxval(abs(AB_rf)))), &
+        "different results for mfi_${f77}$ (uplo = 'L')")
+
+    ! Error paths
+    AB_in = -AB
+    call mfi_${f77}$(AB_in, info=info_mfi)
+    call assert(info_mfi > 0, "non positive definite matrix not reported by mfi_${f77}$")
+
+    AB_in = AB
+    call mfi_${f77}$(AB_in, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid uplo not rejected by mfi_${f77}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

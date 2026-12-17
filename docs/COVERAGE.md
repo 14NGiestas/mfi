@@ -145,6 +145,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | hecon | Condition number estimate (Hermitian) |
 | :+1: | hesv  | Solve linear system (Hermitian indefinite) |
 | :+1: | pbsv  | Solve banded system (Cholesky) |
+| :+1: | pbstf | Split Cholesky factorization (banded) |
 | :+1: | pbsvx | Expert solve linear system (banded Cholesky, equilibration, condition + error bounds) |
 | :+1: | pbcon | Condition number estimate (banded Cholesky) |
 | :+1: | pbtrf | Cholesky factorization (banded) |
@@ -284,6 +285,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | hpgv  | Generalized Hermitian eigenproblem (packed) |
 | :+1: | spgst | Reduce generalized eigenproblem to standard form (packed) |
 | :+1: | hpgst | Reduce generalized eigenproblem to standard form (packed Hermitian) |
+| :+1: | sbgst | Reduce generalized eigenproblem to standard form (banded) |
+| :+1: | hbgst | Reduce generalized eigenproblem to standard form (banded Hermitian) |
 | :+1: | sygv  | Generalized symmetric eigenproblem |
 | :+1: | heevr | Hermitian eigenvalues (relatively robust) |
 | :+1: | syevr | Symmetric eigenvalues (relatively robust) |

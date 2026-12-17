@@ -1,0 +1,100 @@
+#:def bgst(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Reduces the symmetric/Hermitian positive-definite banded generalized
+!> eigenproblem \( A x = \lambda B x \) to standard form \( C y =
+!> \lambda y \), where `C` has the same bandwidth as `A`.
+!>
+!> `ab` is the band storage of `A` with `ka+1` rows (`ka` defaults to
+!> `size(ab,1)-1`) and is overwritten by `C`. `bb` holds the split
+!> Cholesky factor of `B` with `kb+1` rows (`kb` defaults to
+!> `size(bb,1)-1`), as computed by [[mfi_pbstf]]. `x`, when present,
+!> receives the `n x n` transformation matrix; `uplo` selects the stored
+!> triangle (`'U'` by default).
+!>
+!> `info` follows the LAPACK convention; MFI's own error is `-1001`
+!> (invalid `uplo`/`ka`/`kb` or short arrays).
+pure subroutine ${MFI_NAME}$(ab, bb, ka, kb, uplo, x, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, ab(:,:))
+@:args(${type(wp)}$, in, bb(:,:))
+    ${type(wp)}$, intent(out), optional, target :: x(:,:)
+@:optional(integer, in, ka)
+@:optional(integer, in, kb)
+@:optional(character, in, uplo)
+@:optional(integer, out, info)
+    character :: vect
+    integer :: n, lka, lkb, ldab, ldbb, ldx, allocation_status, deallocation_status
+    ${type(wp)}$, pointer :: local_x(:,:)
+    ${type(wp)}$, pointer :: work(:)
+#:if wp in ['c','z']
+    ${real(wp)}$, pointer :: rwork(:)
+#:endif
+    ${type(wp)}$, target :: x_dummy(1,1)
+    local_x => null()
+    work => null()
+#:if wp in ['c','z']
+    rwork => null()
+#:endif
+    n = size(ab,2)
+    ldab = max(1,size(ab,1))
+    ldbb = max(1,size(bb,1))
+    lka = size(ab,1) - 1
+    if (present(ka)) lka = ka
+    lkb = size(bb,1) - 1
+    if (present(kb)) lkb = kb
+@:defaults(uplo='U')
+    if (index('UuLl', local_uplo) == 0 .or. lka < 0 .or. lkb < 0 .or. lkb > lka) then
+        local_info = -1001
+        goto 404
+    end if
+    if (size(ab,1) < lka+1 .or. size(bb,1) < lkb+1 .or. size(bb,2) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(x)) then
+        if (size(x,1) < max(1,n) .or. size(x,2) < max(1,n)) then
+            local_info = -1001
+            goto 404
+        end if
+        vect = 'V'
+        ldx = max(1,size(x,1))
+        local_x => x
+    else
+        vect = 'N'
+        ldx = 1
+        local_x => x_dummy
+    end if
+#:if wp in ['c','z']
+    allocate(work(max(1,n)), stat=allocation_status)
+    if (allocation_status == 0) then
+        allocate(rwork(max(1,n)), stat=allocation_status)
+    end if
+#:else
+    allocate(work(max(1,2*n)), stat=allocation_status)
+#:endif
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+
+#:if wp in ['c','z']
+    call ${F77_NAME}$(vect, local_uplo, n, lka, lkb, ab, ldab, bb, ldbb, local_x, &
+                      ldx, work, rwork, local_info)
+#:else
+    call ${F77_NAME}$(vect, local_uplo, n, lka, lkb, ab, ldab, bb, ldbb, local_x, &
+                      ldx, work, local_info)
+#:endif
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+#:if wp in ['c','z']
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+#:endif
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef
