@@ -148,6 +148,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | pbtrs | Solve with banded Cholesky factors |
 | :+1: | pocon | Condition number estimate (Cholesky) |
 | :+1: | posv  | Solve linear system (Cholesky) |
+| :+1: | posvx | Expert solve linear system (Cholesky, equilibration, condition + error bounds) |
 | :+1: | ppsv  | Solve linear system (packed Cholesky) |
 | :+1: | pptri | Inverse (packed Cholesky) |
 | :+1: | pptrf | Cholesky factorization (packed) |

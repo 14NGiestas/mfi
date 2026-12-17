@@ -97,7 +97,8 @@ subroutine test_${f77 + suffix}$
 
     ! Badly scaled matrix to exercise the equilibration path, fact = 'E'
     A_eq = A
-    A_eq(1,:) = A_eq(1,:) * 1.0e6_wp
+    A_eq(1,:) = A_eq(1,:) * 1.0e4_wp
+    A_eq(:,1) = A_eq(:,1) * 1.0e4_wp
     A_in = A_eq
     B_in = B
     equed_rf = 'N'
@@ -111,6 +112,7 @@ subroutine test_${f77 + suffix}$
                  iwork, info_rf)
 #:endif
     call assert(info_rf == 0, "f77 ${f77}$ failed (fact = 'E')")
+    call assert(equed_rf /= 'N', "equilibration did not trigger for ${f77}$")
     X_rf = X
     AF_rf = AF
     B_rf = B_in
