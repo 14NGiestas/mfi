@@ -92,6 +92,7 @@
 #:include "src/f77/lapack/tftri.fypp"
 #:include "src/f77/lapack/pptrs.fypp"
 #:include "src/f77/lapack/spsv.fypp"
+#:include "src/f77/lapack/spsvx.fypp"
 #:include "src/f77/lapack/sptrf.fypp"
 #:include "src/f77/lapack/hptrf.fypp"
 #:include "src/f77/lapack/spcon_hpcon.fypp"
@@ -264,6 +265,8 @@
     ('?tftri',   DEFAULT_TYPES, tftri),            &
     ('?pptrs',   DEFAULT_TYPES, pptrs),            &
     ('?spsv',   DEFAULT_TYPES, spsv),              &
+    ('?spsvx',  DEFAULT_TYPES, spsvx),             &
+    ('?hpsvx',  COMPLEX_TYPES, spsvx),             &
     ('?sptrf',   DEFAULT_TYPES, sptrf),              &
     ('?hptrf',   COMPLEX_TYPES, hptrf),              &
     ('?spcon',   REAL_TYPES, spcon_hpcon),        &

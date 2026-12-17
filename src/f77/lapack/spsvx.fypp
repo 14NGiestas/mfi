@@ -1,0 +1,33 @@
+#:def spsvx(NAME,pfxs)
+#:set wp=pfxs[0]
+#:if 'hp' in NAME
+!> ${NAME.upper()}$ solves a Hermitian linear system in packed storage
+#:else
+!> ${NAME.upper()}$ solves a symmetric linear system in packed storage
+#:endif
+!> \( A X = B \) and also returns the diagonal pivoting factorization, a
+!> reciprocal condition estimate and forward/backward error bounds.
+pure subroutine ${NAME}$(fact, uplo, n, nrhs, ap, afp, ipiv, b, ldb, x, ldx, &
+                         rcond, ferr, berr, work, &
+#:if wp in ['c','z']
+                         rwork, info)
+#:else
+                         iwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, fact, uplo)
+@:args(integer, in, n, nrhs, ldb, ldx)
+@:args(${type(wp)}$, in, ap(*), b(ldb,*))
+@:args(${type(wp)}$, inout, afp(*), work(*))
+@:args(${type(wp)}$, out, x(ldx,*))
+@:args(integer, inout, ipiv(*))
+@:args(${real(wp)}$, out, rcond, ferr(*), berr(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:else
+@:args(integer, out, iwork(*))
+#:endif
+@:args(integer, out, info)
+end subroutine
+#:enddef
