@@ -135,6 +135,7 @@ module mfi_lapack
     use mfi_lapack_gesv
     use mfi_lapack_gesvx
     use mfi_lapack_gtsv
+    use mfi_lapack_gtsvx
     use mfi_lapack_gttrf
     use mfi_lapack_gttrs
     use mfi_lapack_hesv

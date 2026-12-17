@@ -134,6 +134,7 @@ module f77_lapack
     use f77_lapack_gesv
     use f77_lapack_gesvx
     use f77_lapack_gtsv
+    use f77_lapack_gtsvx
     use f77_lapack_gttrf
     use f77_lapack_gttrs
     use f77_lapack_hesv
