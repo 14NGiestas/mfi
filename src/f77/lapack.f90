@@ -193,6 +193,8 @@ module f77_lapack
     use f77_lapack_heev
     use f77_lapack_sbev
     use f77_lapack_hbev
+    use f77_lapack_sbevd
+    use f77_lapack_hbevd
     use f77_lapack_spev
     use f77_lapack_hpev
     use f77_lapack_hpevx
