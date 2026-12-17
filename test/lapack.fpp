@@ -110,6 +110,7 @@
 #:include "test/lapack/macros/pbcon.fypp"
 #:include "test/lapack/macros/pbtrs.fypp"
 #:include "test/lapack/macros/pbsv.fypp"
+#:include "test/lapack/macros/pbsvx.fypp"
 #:include "test/lapack/macros/gbtrf.fypp"
 #:include "test/lapack/macros/gbcon.fypp"
 #:include "test/lapack/macros/gbtrs.fypp"
@@ -270,6 +271,7 @@
      ('?pbcon', DEFAULT_TYPES,    pbcon),                                   &
      ('?pbtrs', DEFAULT_TYPES,    pbtrs),                                   &
      ('?pbsv', DEFAULT_TYPES,    pbsv),                                     &
+     ('?pbsvx', DEFAULT_TYPES,   pbsvx),                                    &
      ('?gbtrf', DEFAULT_TYPES,    gbtrf),                                   &
      ('?gbtf2', DEFAULT_TYPES,    gbtrf),                                   &
      ('?gbcon', DEFAULT_TYPES,    gbcon),                                   &

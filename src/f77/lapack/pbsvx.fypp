@@ -1,0 +1,29 @@
+#:def pbsvx(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ solves a symmetric/Hermitian positive definite banded
+!> system and also returns the equilibrated Cholesky factorization, a
+!> reciprocal condition estimate and forward/backward error bounds.
+pure subroutine ${NAME}$(fact, uplo, n, kd, nrhs, ab, ldab, afb, ldafb, equed, &
+                         s, b, ldb, x, ldx, rcond, ferr, berr, work, &
+#:if wp in ['c','z']
+                         rwork, info)
+#:else
+                         iwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, fact, uplo)
+@:args(character, inout, equed)
+@:args(integer, in, n, kd, nrhs, ldab, ldafb, ldb, ldx)
+@:args(${type(wp)}$, inout, ab(ldab,*), afb(ldafb,*), b(ldb,*), work(*))
+@:args(${type(wp)}$, out, x(ldx,*))
+@:args(${real(wp)}$, inout, s(*))
+@:args(${real(wp)}$, out, rcond, ferr(*), berr(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:else
+@:args(integer, out, iwork(*))
+#:endif
+@:args(integer, out, info)
+end subroutine
+#:enddef
