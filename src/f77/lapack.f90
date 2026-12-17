@@ -25,6 +25,8 @@ module f77_lapack
     use f77_lapack_hegvd
     use f77_lapack_spgv
     use f77_lapack_hpgv
+    use f77_lapack_spgst
+    use f77_lapack_hpgst
     use f77_lapack_sygv
     use f77_lapack_heevd
     use f77_lapack_hpevd
