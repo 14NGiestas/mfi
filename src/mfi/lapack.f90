@@ -138,6 +138,7 @@ module mfi_lapack
     use mfi_lapack_gttrs
     use mfi_lapack_hesv
     use mfi_lapack_posv
+    use mfi_lapack_posvx
     use mfi_lapack_ppsv
     use mfi_lapack_pptri
     use mfi_lapack_pptrf

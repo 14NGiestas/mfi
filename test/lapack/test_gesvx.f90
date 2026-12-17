@@ -247,7 +247,8 @@ subroutine test_sgesvx
 
     ! Badly scaled matrix to exercise the equilibration path, fact = 'E'
     A_eq = A
-    A_eq(1,:) = A_eq(1,:) * 1.0e6_wp
+    A_eq(1,:) = A_eq(1,:) * 1.0e4_wp
+    A_eq(:,1) = A_eq(:,1) * 1.0e4_wp
     A_in = A_eq
     B_in = B
     equed_rf = 'N'
@@ -255,6 +256,7 @@ subroutine test_sgesvx
                  R_rf, C_rf, B_in, N, X, N, RCOND_rf, FERR_rf, BERR_rf, work, &
                  iwork, info_rf)
     call assert(info_rf == 0, "f77 sgesvx failed (fact = 'E')")
+    call assert(equed_rf /= 'N', "equilibration did not trigger for sgesvx")
     X_rf = X
     AF_rf = AF
     B_rf = B_in
@@ -389,7 +391,8 @@ subroutine test_dgesvx
 
     ! Badly scaled matrix to exercise the equilibration path, fact = 'E'
     A_eq = A
-    A_eq(1,:) = A_eq(1,:) * 1.0e6_wp
+    A_eq(1,:) = A_eq(1,:) * 1.0e4_wp
+    A_eq(:,1) = A_eq(:,1) * 1.0e4_wp
     A_in = A_eq
     B_in = B
     equed_rf = 'N'
@@ -397,6 +400,7 @@ subroutine test_dgesvx
                  R_rf, C_rf, B_in, N, X, N, RCOND_rf, FERR_rf, BERR_rf, work, &
                  iwork, info_rf)
     call assert(info_rf == 0, "f77 dgesvx failed (fact = 'E')")
+    call assert(equed_rf /= 'N', "equilibration did not trigger for dgesvx")
     X_rf = X
     AF_rf = AF
     B_rf = B_in
@@ -531,7 +535,8 @@ subroutine test_cgesvx
 
     ! Badly scaled matrix to exercise the equilibration path, fact = 'E'
     A_eq = A
-    A_eq(1,:) = A_eq(1,:) * 1.0e6_wp
+    A_eq(1,:) = A_eq(1,:) * 1.0e4_wp
+    A_eq(:,1) = A_eq(:,1) * 1.0e4_wp
     A_in = A_eq
     B_in = B
     equed_rf = 'N'
@@ -539,6 +544,7 @@ subroutine test_cgesvx
                  R_rf, C_rf, B_in, N, X, N, RCOND_rf, FERR_rf, BERR_rf, work, &
                  rwork, info_rf)
     call assert(info_rf == 0, "f77 cgesvx failed (fact = 'E')")
+    call assert(equed_rf /= 'N', "equilibration did not trigger for cgesvx")
     X_rf = X
     AF_rf = AF
     B_rf = B_in
@@ -673,7 +679,8 @@ subroutine test_zgesvx
 
     ! Badly scaled matrix to exercise the equilibration path, fact = 'E'
     A_eq = A
-    A_eq(1,:) = A_eq(1,:) * 1.0e6_wp
+    A_eq(1,:) = A_eq(1,:) * 1.0e4_wp
+    A_eq(:,1) = A_eq(:,1) * 1.0e4_wp
     A_in = A_eq
     B_in = B
     equed_rf = 'N'
@@ -681,6 +688,7 @@ subroutine test_zgesvx
                  R_rf, C_rf, B_in, N, X, N, RCOND_rf, FERR_rf, BERR_rf, work, &
                  rwork, info_rf)
     call assert(info_rf == 0, "f77 zgesvx failed (fact = 'E')")
+    call assert(equed_rf /= 'N', "equilibration did not trigger for zgesvx")
     X_rf = X
     AF_rf = AF
     B_rf = B_in
