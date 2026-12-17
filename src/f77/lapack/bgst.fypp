@@ -1,0 +1,25 @@
+#:def bgst(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ reduces a symmetric/Hermitian positive-definite banded
+!> generalized eigenproblem to standard form.
+pure subroutine ${NAME}$(vect, uplo, n, ka, kb, ab, ldab, bb, ldbb, x, ldx, &
+                         work, &
+#:if wp in ['c','z']
+                         rwork, info)
+#:else
+                         info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, vect, uplo)
+@:args(integer, in, n, ka, kb, ldab, ldbb, ldx)
+@:args(${type(wp)}$, inout, ab(ldab,*))
+@:args(${type(wp)}$, in, bb(ldbb,*))
+@:args(${type(wp)}$, out, x(ldx,*))
+@:args(${type(wp)}$, out, work(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:endif
+@:args(integer, out, info)
+end subroutine
+#:enddef

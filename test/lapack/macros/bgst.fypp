@@ -1,0 +1,138 @@
+#:def bgst(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$, ${pfxs[0] + 'pbstf'}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, KA = 1, KB = 1, LDAB = KA + 1, LDBB = KB + 1
+    ${type(wp)}$ :: AB(LDAB,N), AB_in(LDAB,N), AB_rf(LDAB,N)
+    ${type(wp)}$ :: BB(LDBB,N), BB_chol(LDBB,N)
+    ${type(wp)}$ :: X(N,N), X_rf(N,N)
+    ${real(wp)}$ :: tol
+#:if wp in ['c','z']
+    ${real(wp)}$ :: rwork(N)
+    ${type(wp)}$ :: cwork(N)
+#:else
+    ${type(wp)}$ :: work(2*N)
+#:endif
+    integer :: i, j, info, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+
+    ! Banded SPD A (ka = 1) and B (kb = 1), stored upper
+    AB = 0.0_wp
+    BB = 0.0_wp
+    do j = 1, N
+        AB(KA+1, j) = 10.0_wp + j
+        BB(KB+1, j) = 2.0_wp + j
+        if (j < N) then
+            AB(KA, j+1) = 1.0_wp
+            BB(KB, j+1) = 0.5_wp
+        end if
+    end do
+
+    ! Split Cholesky factor of B
+    BB_chol = BB
+    call ${pfxs[0] + 'pbstf'}$('U', N, KB, BB_chol, LDBB, info)
+    call assert(info == 0, "f77 ${pfxs[0] + 'pbstf'}$ failed")
+
+    ! Reference without the transformation matrix
+    AB_rf = AB
+#:if wp in ['c','z']
+    call ${f77}$('N', 'U', N, KA, KB, AB_rf, LDAB, BB_chol, LDBB, X, N, cwork, rwork, info_rf)
+#:else
+    call ${f77}$('N', 'U', N, KA, KB, AB_rf, LDAB, BB_chol, LDBB, X, N, work, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! mfi short form
+    AB_in = AB
+    call mfi_${f77}$(AB_in, BB_chol, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(AB_in - AB_rf) <= tol * max(1.0_wp, maxval(abs(AB_rf)))), &
+        "different results for mfi_${f77}$")
+
+    ! Reference with the transformation matrix
+    AB_rf = AB
+    X_rf = 0.0_wp
+#:if wp in ['c','z']
+    call ${f77}$('V', 'U', N, KA, KB, AB_rf, LDAB, BB_chol, LDBB, X_rf, N, cwork, rwork, info_rf)
+#:else
+    call ${f77}$('V', 'U', N, KA, KB, AB_rf, LDAB, BB_chol, LDBB, X_rf, N, work, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed (vect = 'V')")
+
+    ! mfi full form
+    AB_in = AB
+    X = 0.0_wp
+    call ${mfi}$(AB_in, BB_chol, x=X, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(AB_in - AB_rf) <= tol * max(1.0_wp, maxval(abs(AB_rf)))) .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))), &
+        "different results for ${mfi}$ (vect = 'V')")
+
+    ! Lower triangle
+    AB = 0.0_wp
+    BB = 0.0_wp
+    do j = 1, N
+        AB(1, j) = 10.0_wp + j
+        BB(1, j) = 2.0_wp + j
+        if (j < N) then
+            AB(2, j) = 1.0_wp
+            BB(2, j) = 0.5_wp
+        end if
+    end do
+    BB_chol = BB
+    call ${pfxs[0] + 'pbstf'}$('L', N, KB, BB_chol, LDBB, info)
+    call assert(info == 0, "f77 ${pfxs[0] + 'pbstf'}$ failed (uplo = 'L')")
+    AB_rf = AB
+#:if wp in ['c','z']
+    call ${f77}$('N', 'L', N, KA, KB, AB_rf, LDAB, BB_chol, LDBB, X, N, cwork, rwork, info_rf)
+#:else
+    call ${f77}$('N', 'L', N, KA, KB, AB_rf, LDAB, BB_chol, LDBB, X, N, work, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed (uplo = 'L')")
+    AB_in = AB
+    call mfi_${f77}$(AB_in, BB_chol, uplo='L', info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(AB_in - AB_rf) <= tol * max(1.0_wp, maxval(abs(AB_rf)))), &
+        "different results for mfi_${f77}$ (uplo = 'L')")
+
+    AB_rf = AB
+    X_rf = 0.0_wp
+#:if wp in ['c','z']
+    call ${f77}$('V', 'L', N, KA, KB, AB_rf, LDAB, BB_chol, LDBB, X_rf, N, cwork, rwork, info_rf)
+#:else
+    call ${f77}$('V', 'L', N, KA, KB, AB_rf, LDAB, BB_chol, LDBB, X_rf, N, work, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed (uplo = 'L', vect = 'V')")
+    AB_in = AB
+    X = 0.0_wp
+    call ${mfi}$(AB_in, BB_chol, uplo='L', x=X, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(AB_in - AB_rf) <= tol * max(1.0_wp, maxval(abs(AB_rf)))) .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))), &
+        "different results for ${mfi}$ (uplo = 'L', vect = 'V')")
+
+    ! Error paths
+    AB_in = AB
+    call ${mfi}$(AB_in, BB_chol, ka=1, kb=2, info=info_mfi)
+    call assert(info_mfi == -1001, "kb > ka not rejected by ${mfi}$")
+
+    call ${mfi}$(AB_in, BB_chol, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid uplo not rejected by ${mfi}$")
+
+    call ${mfi}$(AB_in, BB_chol(:,1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short bb not rejected by ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

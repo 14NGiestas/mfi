@@ -1,0 +1,13 @@
+#:def pbstf(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes a split Cholesky factorization of a symmetric
+!> (or Hermitian) positive definite band matrix.
+pure subroutine ${NAME}$(uplo, n, kd, ab, ldab, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo)
+@:args(integer, in, n, kd, ldab)
+@:args(${type(wp)}$, inout, ab(ldab,*))
+@:args(integer, out, info)
+end subroutine
+#:enddef
