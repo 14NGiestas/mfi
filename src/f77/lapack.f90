@@ -159,6 +159,7 @@ module f77_lapack
     use f77_lapack_sptrs
     use f77_lapack_hpsv
     use f77_lapack_ptsv
+    use f77_lapack_ptsvx
     use f77_lapack_pttrf
     use f77_lapack_ptcon
     use f77_lapack_gtcon
