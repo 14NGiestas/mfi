@@ -125,6 +125,7 @@
 #:include "src/mfi/lapack/syev_heev.fypp"
 #:include "src/mfi/lapack/syevx.fypp"
 #:include "src/mfi/lapack/sbev_hbev.fypp"
+#:include "src/mfi/lapack/hbevd.fypp"
 #:include "src/mfi/lapack/spev_hpev.fypp"
 #:include "src/mfi/lapack/pevx.fypp"
 #:set COLLECT = [                            &
@@ -320,6 +321,8 @@
     ('?heev',   COMPLEX_TYPES, syev_heev),    &
     ('?sbev',   REAL_TYPES,    sbev_hbev),    &
     ('?hbev',   COMPLEX_TYPES, sbev_hbev),    &
+    ('?sbevd',  REAL_TYPES,    hbevd),        &
+    ('?hbevd',  COMPLEX_TYPES, hbevd),        &
     ('?spev',   REAL_TYPES,    spev_hpev),    &
     ('?hpev',   COMPLEX_TYPES, spev_hpev),    &
     ('?hpevx',  COMPLEX_TYPES, pevx),         &

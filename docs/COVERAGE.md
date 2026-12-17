@@ -271,6 +271,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | ggqrf | Generalized QR factorization |
 | :+1: | ggrqf | Generalized RQ factorization |
 | :+1: | hbev  | Hermitian band eigenvalues |
+| :+1: | sbevd | All eigenvalues/vectors (symmetric banded, divide and conquer) |
+| :+1: | hbevd | All eigenvalues/vectors (Hermitian banded, divide and conquer) |
 | :+1: | heev  | Hermitian eigenvalues |
 | :+1: | heevd | Hermitian eigenvalues (divide & conquer) |
 | :+1: | hpevd | All eigenvalues/vectors (Hermitian packed, divide and conquer) |
