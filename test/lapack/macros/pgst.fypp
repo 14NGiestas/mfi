@@ -1,0 +1,108 @@
+#:def pgst(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$, ${pfxs[0] + 'pptrf'}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NP = N*(N+1)/2
+    ${type(wp)}$ :: A(N,N), B(N,N), AP(NP), AP_in(NP), AP_rf(NP), BP(NP), BP_chol(NP)
+    ${real(wp)}$ :: tol
+    integer :: info_rf, info_mfi, info, itype, i, j, k
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+
+    ! Symmetric/Hermitian A and positive definite B
+    A = 0.0_wp
+    B = 0.0_wp
+    do i = 1, N
+        A(i,i) = 10.0_wp + i
+        B(i,i) = 2.0_wp + i
+        if (i < N) then
+            A(i,i+1) = 1.0_wp
+            A(i+1,i) = 1.0_wp
+            B(i,i+1) = 0.5_wp
+            B(i+1,i) = 0.5_wp
+        end if
+    end do
+#:if wp in ['c','z']
+    A(1,2) = cmplx(1.0_wp, 0.5_wp, wp)
+    A(2,1) = conjg(A(1,2))
+#:endif
+    ! Pack the upper triangles
+    k = 0
+    do j = 1, N
+        do i = 1, j
+            k = k + 1
+            AP(k) = A(i,j)
+            BP(k) = B(i,j)
+        end do
+    end do
+
+    ! Upper Cholesky factor of B (packed)
+    BP_chol = BP
+    call ${pfxs[0] + 'pptrf'}$('U', N, BP_chol, info)
+    call assert(info == 0, "f77 ${pfxs[0] + 'pptrf'}$ failed")
+
+    do itype = 1, 3
+        AP_rf = AP
+        call ${f77}$(itype, 'U', N, AP_rf, BP_chol, info_rf)
+        call assert(info_rf == 0, "f77 ${f77}$ failed")
+        AP_in = AP
+        call ${mfi}$(AP_in, BP_chol, itype=itype, uplo='U', info=info_mfi)
+        call assert(info_mfi == info_rf .and. &
+            all(abs(AP_in - AP_rf) <= tol * max(1.0_wp, maxval(abs(AP_rf)))), &
+            "different results for ${mfi}$")
+    end do
+
+    ! mfi short form (defaults: itype = 1, uplo = 'U')
+    AP_rf = AP
+    call ${f77}$(1, 'U', N, AP_rf, BP_chol, info_rf)
+    AP_in = AP
+    call mfi_${f77}$(AP_in, BP_chol, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(AP_in - AP_rf) <= tol * max(1.0_wp, maxval(abs(AP_rf)))), &
+        "different results for mfi_${f77}$")
+
+    ! Lower triangle
+    k = 0
+    do j = 1, N
+        do i = j, N
+            k = k + 1
+            AP(k) = A(i,j)
+            BP(k) = B(i,j)
+        end do
+    end do
+    BP_chol = BP
+    call ${pfxs[0] + 'pptrf'}$('L', N, BP_chol, info)
+    call assert(info == 0, "f77 ${pfxs[0] + 'pptrf'}$ failed (uplo = 'L')")
+    AP_rf = AP
+    call ${f77}$(1, 'L', N, AP_rf, BP_chol, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed (uplo = 'L')")
+    AP_in = AP
+    call ${mfi}$(AP_in, BP_chol, itype=1, uplo='L', info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(AP_in - AP_rf) <= tol * max(1.0_wp, maxval(abs(AP_rf)))), &
+        "different results for ${mfi}$ (uplo = 'L')")
+
+    ! Error paths
+    AP_in = AP
+    call ${mfi}$(AP_in, BP_chol, itype=0, info=info_mfi)
+    call assert(info_mfi == -1001, "invalid itype not rejected by ${mfi}$")
+
+    call ${mfi}$(AP_in, BP_chol, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid uplo not rejected by ${mfi}$")
+
+    call ${mfi}$(AP_in, BP_chol(1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short bp not rejected by ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
