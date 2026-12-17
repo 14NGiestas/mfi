@@ -1,0 +1,166 @@
+#:def hpevd(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NP = N*(N+1)/2
+    ${type(wp)}$ :: A(N,N), AP(NP), AP_in(NP)
+    ${real(wp)}$ :: W(N), W_rf(N), tol
+    ${type(wp)}$ :: Z(N,N), Z_rf(N,N)
+    ${type(wp)}$, allocatable :: work(:)
+#:if wp in ['c','z']
+    ${real(wp)}$, allocatable :: rwork(:)
+    integer :: lrwork
+#:endif
+    integer, allocatable :: iwork(:)
+    integer :: info_rf, info_mfi, lwork, liwork, i, j, k
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    A = 0.0_wp
+    do i = 1, N
+        A(i,i) = 10.0_wp + i
+        if (i < N) A(i,i+1) = 1.0_wp
+        if (i < N) A(i+1,i) = 1.0_wp
+    end do
+#:if wp in ['c','z']
+    ! Hermitian off-diagonals with nonzero imaginary parts
+    A(1,2) = cmplx(1.0_wp, 0.5_wp, wp)
+    A(2,1) = conjg(A(1,2))
+    A(2,3) = cmplx(1.0_wp, -0.5_wp, wp)
+    A(3,2) = conjg(A(2,3))
+#:endif
+    ! Pack the upper triangle
+    k = 0
+    do j = 1, N
+        do i = 1, j
+            k = k + 1
+            AP(k) = A(i,j)
+        end do
+    end do
+
+    ! Workspace queries through the f77 interface
+    allocate(work(1))
+    allocate(iwork(1))
+#:if wp in ['c','z']
+    allocate(rwork(1))
+    lwork = -1
+    lrwork = -1
+    liwork = -1
+    call ${f77}$('V', 'U', N, AP, W_rf, Z_rf, N, work, lwork, rwork, lrwork, &
+                 iwork, liwork, info_rf)
+#:else
+    lwork = -1
+    liwork = -1
+    call ${f77}$('V', 'U', N, AP, W_rf, Z_rf, N, work, lwork, iwork, liwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "workspace query failed for ${f77}$")
+    lwork = int(real(work(1), wp))
+    liwork = iwork(1)
+    ! n = 0 quick return
+    block
+        ${type(wp)}$ :: AP0(1), Z0(1,1)
+        ${real(wp)}$ :: W0(1)
+        integer :: inf0
+        AP0 = 0.0_wp
+        Z0 = 0.0_wp
+        W0 = 0.0_wp
+        call ${mfi}$(AP0(1:0), W0, z=Z0, info=inf0)
+        call assert(inf0 == 0, "n = 0 failed for ${mfi}$")
+    end block
+
+    deallocate(work)
+    deallocate(iwork)
+    allocate(work(max(1, lwork)))
+    allocate(iwork(max(1, liwork)))
+#:if wp in ['c','z']
+    lrwork = int(rwork(1))
+    deallocate(rwork)
+    allocate(rwork(max(1, lrwork)))
+#:endif
+
+    ! Reference: all eigenvalues and eigenvectors, uplo = 'U'
+    AP_in = AP
+    Z_rf = 0.0_wp
+#:if wp in ['c','z']
+    call ${f77}$('V', 'U', N, AP_in, W_rf, Z_rf, N, work, lwork, rwork, lrwork, &
+                 iwork, liwork, info_rf)
+#:else
+    call ${f77}$('V', 'U', N, AP_in, W_rf, Z_rf, N, work, lwork, iwork, liwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! mfi short form (eigenvalues only)
+    AP_in = AP
+    W = 0.0_wp
+    call mfi_${f77}$(AP_in, W, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(W - W_rf) <= tol * max(1.0_wp, maxval(abs(W_rf)))), &
+        "different results for mfi_${f77}$")
+
+    ! mfi full form: all eigenvalues and eigenvectors
+    AP_in = AP
+    W = 0.0_wp
+    Z = 0.0_wp
+    call ${mfi}$(AP_in, W, z=Z, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(W - W_rf) <= tol * max(1.0_wp, maxval(abs(W_rf)))) .and. &
+        all(abs(abs(Z) - abs(Z_rf)) <= tol * max(1.0_wp, maxval(abs(Z_rf)))), &
+        "different results for ${mfi}$ (z)")
+    call assert(maxval(abs(matmul(A, Z) - Z * spread(W, 1, N))) <= &
+        tol * max(1.0_wp, maxval(abs(A))), &
+        "eigenvector residual too large for ${mfi}$")
+
+    ! Lower triangle
+    k = 0
+    do j = 1, N
+        do i = j, N
+            k = k + 1
+            AP(k) = A(i,j)
+        end do
+    end do
+    AP_in = AP
+    Z_rf = 0.0_wp
+#:if wp in ['c','z']
+    call ${f77}$('V', 'L', N, AP_in, W_rf, Z_rf, N, work, lwork, rwork, lrwork, &
+                 iwork, liwork, info_rf)
+#:else
+    call ${f77}$('V', 'L', N, AP_in, W_rf, Z_rf, N, work, lwork, iwork, liwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed (uplo = 'L')")
+    AP_in = AP
+    W = 0.0_wp
+    Z = 0.0_wp
+    call ${mfi}$(AP_in, W, uplo='L', z=Z, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(W - W_rf) <= tol * max(1.0_wp, maxval(abs(W_rf)))) .and. &
+        all(abs(abs(Z) - abs(Z_rf)) <= tol * max(1.0_wp, maxval(abs(Z_rf)))), &
+        "different results for ${mfi}$ (uplo = 'L')")
+
+    ! Error paths
+    call ${mfi}$(AP_in, W(1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short w not rejected by ${mfi}$")
+
+    call ${mfi}$(AP_in, W, z=Z(1:1,1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short z not rejected by ${mfi}$")
+
+    call ${mfi}$(AP_in, W, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid uplo not rejected by ${mfi}$")
+
+    deallocate(work)
+    deallocate(iwork)
+#:if wp in ['c','z']
+    deallocate(rwork)
+#:endif
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

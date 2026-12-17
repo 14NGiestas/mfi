@@ -38,6 +38,7 @@
 #:include "src/mfi/lapack/hegvd.fypp"
 #:include "src/mfi/lapack/spgv_hpgv.fypp"
 #:include "src/mfi/lapack/heevd.fypp"
+#:include "src/mfi/lapack/hpevd.fypp"
 #:include "src/mfi/lapack/heevr.fypp"
 #:include "src/mfi/lapack/heevx.fypp"
 #:include "src/mfi/lapack/potrf_potri.fypp"
@@ -155,6 +156,8 @@
     ('?hpgv',   COMPLEX_TYPES, spgv_hpgv),   &
     ('?sygv',   REAL_TYPES, hegv),        &
     ('?heevd',  COMPLEX_TYPES, heevd),       &
+    ('?hpevd',  COMPLEX_TYPES, hpevd),       &
+    ('?spevd',  REAL_TYPES, hpevd),          &
     ('?syevd',  REAL_TYPES, heevd),          &
     ('?heevr',  COMPLEX_TYPES, heevr),       &
     ('?syevr',  REAL_TYPES, heevr),          &
