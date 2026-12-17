@@ -1,0 +1,134 @@
+#:def ptsvx(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NRHS = 2
+    ${real(wp)}$ :: D(N), DF(N), DF_rf(N), DF_mfi(N)
+    ${type(wp)}$ :: E(N-1), EF(N-1), EF_rf(N-1), EF_mfi(N-1)
+    ${type(wp)}$ :: B(N,NRHS), X(N,NRHS), X_rf(N,NRHS)
+    ${real(wp)}$ :: FERR(NRHS), BERR(NRHS), FERR_rf(NRHS), BERR_rf(NRHS)
+    ${real(wp)}$ :: RCOND_rf, RCOND_mfi, tol
+#:if wp in ['c','z']
+    ${type(wp)}$ :: work(N)
+    ${real(wp)}$ :: rwork(N)
+#:else
+    ${type(wp)}$ :: work(2*N)
+#:endif
+    integer :: i, j, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+
+    ! Positive definite tridiagonal matrix and two right-hand sides
+    D = 4.0_wp
+    E = -1.0_wp
+#:if wp in ['c','z']
+    E = cmplx(-1.0_wp, 0.5_wp, wp)
+#:endif
+    B = 0.0_wp
+    do j = 1, NRHS
+        do i = 1, N
+#:if wp in ['c','z']
+            B(i,j) = cmplx(real(i + j, wp), real(i - j, wp), wp)
+#:else
+            B(i,j) = real(i + j, wp)
+#:endif
+        end do
+    end do
+
+    ! Reference: f77 driver, fact = 'N'
+#:if wp in ['c','z']
+    call ${f77}$('N', N, NRHS, D, E, DF, EF, B, N, X, N, RCOND_rf, &
+                 FERR_rf, BERR_rf, work, rwork, info_rf)
+#:else
+    call ${f77}$('N', N, NRHS, D, E, DF, EF, B, N, X, N, RCOND_rf, &
+                 FERR_rf, BERR_rf, work, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    X_rf = X
+    DF_rf = DF
+    EF_rf = EF
+
+    ! mfi short form
+    X = 0.0_wp
+    call mfi_${f77}$(D, E, B, X, RCOND_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(RCOND_mfi - RCOND_rf) <= tol .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))), &
+        "different results for mfi_${f77}$")
+
+    ! mfi full form, fact = 'N'
+    X = 0.0_wp
+    DF_mfi = 0.0_wp
+    EF_mfi = 0.0_wp
+    FERR = 0.0_wp
+    BERR = 0.0_wp
+    call ${mfi}$(D, E, B, X, RCOND_mfi, fact='N', df=DF_mfi, ef=EF_mfi, &
+                 ferr=FERR, berr=BERR, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(RCOND_mfi - RCOND_rf) <= tol .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))) .and. &
+        all(abs(DF_mfi - DF_rf) <= tol * max(1.0_wp, maxval(abs(DF_rf)))) .and. &
+        all(abs(EF_mfi - EF_rf) <= tol * max(1.0_wp, maxval(abs(EF_rf)))) .and. &
+        all(abs(FERR - FERR_rf) <= tol * max(1.0_wp, maxval(abs(FERR_rf)))) .and. &
+        all(abs(BERR - BERR_rf) <= tol * max(1.0_wp, maxval(abs(BERR_rf)))), &
+        "different results for ${mfi}$")
+
+    ! Reuse the factorization, fact = 'F'
+#:if wp in ['c','z']
+    call ${f77}$('F', N, NRHS, D, E, DF_rf, EF_rf, B, N, X, N, RCOND_rf, &
+                 FERR_rf, BERR_rf, work, rwork, info_rf)
+#:else
+    call ${f77}$('F', N, NRHS, D, E, DF_rf, EF_rf, B, N, X, N, RCOND_rf, &
+                 FERR_rf, BERR_rf, work, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed (fact = 'F')")
+    X_rf = X
+
+    X = 0.0_wp
+    call ${mfi}$(D, E, B, X, RCOND_mfi, fact='F', df=DF_rf, ef=EF_rf, &
+                 info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(RCOND_mfi - RCOND_rf) <= tol .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))), &
+        "different results for ${mfi}$ (fact = 'F')")
+
+    ! Error paths
+    X = 0.0_wp
+    call mfi_${f77}$(-D, E, B, X, RCOND_mfi, info=info_mfi)
+    call assert(info_mfi > 0 .and. RCOND_mfi == 0.0_wp, &
+        "non positive definite matrix not reported by mfi_${f77}$")
+
+    call ${mfi}$(D, E, B, X, RCOND_mfi, fact='F', info=info_mfi)
+    call assert(info_mfi == -1001, "missing df/ef not rejected by ${mfi}$")
+
+    call ${mfi}$(D, E, B, X(1:1,1:1), RCOND_mfi, info=info_mfi)
+    call assert(info_mfi == -1001, "short x not rejected by ${mfi}$")
+
+    call ${mfi}$(D, E(1:1), B, X, RCOND_mfi, info=info_mfi)
+    call assert(info_mfi == -1001, "short e not rejected by ${mfi}$")
+
+    call ${mfi}$(D, E, B, X, RCOND_mfi, fact='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid fact not rejected by ${mfi}$")
+
+    call ${mfi}$(D, E, B(1:N-1,:), X, RCOND_mfi, info=info_mfi)
+    call assert(info_mfi == -1001, "short b not rejected by ${mfi}$")
+
+    call ${mfi}$(D, E, B, X, RCOND_mfi, df=DF_mfi(1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short df not rejected by ${mfi}$")
+
+    call ${mfi}$(D, E, B, X, RCOND_mfi, ef=EF_mfi(1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short ef not rejected by ${mfi}$")
+
+    call ${mfi}$(D, E, B, X, RCOND_mfi, ferr=FERR(1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short ferr not rejected by ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

@@ -1,0 +1,28 @@
+#:def ptsvx(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ solves a positive definite tridiagonal system and also
+!> returns the \( L D L^T \) factorization, a reciprocal condition estimate
+!> and forward/backward error bounds.
+pure subroutine ${NAME}$(fact, n, nrhs, d, e, df, ef, b, ldb, x, ldx, rcond, &
+                         ferr, berr, work, &
+#:if wp in ['c','z']
+                         rwork, info)
+#:else
+                         info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, fact)
+@:args(integer, in, n, nrhs, ldb, ldx)
+@:args(${real(wp)}$, in, d(*))
+@:args(${type(wp)}$, in, e(*), b(ldb,*))
+@:args(${real(wp)}$, inout, df(*))
+@:args(${type(wp)}$, inout, ef(*))
+@:args(${type(wp)}$, out, x(ldx,*), work(*))
+@:args(${real(wp)}$, out, rcond, ferr(*), berr(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:endif
+@:args(integer, out, info)
+end subroutine
+#:enddef

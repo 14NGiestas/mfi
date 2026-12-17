@@ -170,6 +170,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | potrs | Solve with Cholesky-factored matrix |
 | :+1: | pstrf | Cholesky factorization with pivoting |
 | :+1: | ptsv  | Solve tridiagonal system (positive definite) |
+| :+1: | ptsvx | Expert solve tridiagonal positive definite system (condition + error bounds) |
 | :+1: | pttrf | Cholesky factorization (tridiagonal) |
 | :+1: | ptcon | Condition number estimate (tridiagonal SPD) |
 | :+1: | gtcon | Condition number estimate (tridiagonal) |
