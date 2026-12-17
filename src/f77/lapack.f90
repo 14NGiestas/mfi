@@ -59,6 +59,9 @@ module f77_lapack
     use f77_lapack_pbcon
     use f77_lapack_pbtrs
     use f77_lapack_pbsv
+    use f77_lapack_pbstf
+    use f77_lapack_sbgst
+    use f77_lapack_hbgst
     use f77_lapack_pbsvx
     use f77_lapack_gbtrf
     use f77_lapack_gbtf2
