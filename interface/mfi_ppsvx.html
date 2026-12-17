@@ -194,7 +194,7 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ap~51"></span>
+              <span class="anchor" id="variable-ap~131"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -209,7 +209,7 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~107"></span>
+              <span class="anchor" id="variable-b~297"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
@@ -224,7 +224,7 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~89"></span>
+              <span class="anchor" id="variable-x~225"></span>
               real(kind=REAL32),
             </td>
 <td>intent(out)</td>
@@ -239,7 +239,7 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rcond~49"></span>
+              <span class="anchor" id="variable-rcond~97"></span>
               real(kind=REAL32),
             </td>
 <td>intent(out)</td>
@@ -254,425 +254,7 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~179"></span>
-              character(len=1),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>uplo</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-fact~27"></span>
-              character(len=1),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>fact</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-equed~13"></span>
-              character(len=1),
-            </td>
-<td>intent(inout),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>equed</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-s~21"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(inout),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>s</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-afp~9"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(inout),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>afp</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ferr~27"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ferr</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-berr~27"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>berr</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-info~291"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dppsvx"></span> <h3>public pure subroutine <a href='../proc/mfi_dppsvx.html'>mfi_dppsvx</a>(ap, b, x, rcond, uplo, fact, equed, s, afp, ferr, berr, info)  
-</h3></div>
-    <div class="card-body">
-          
-  <p>Modern interface for <a href="../interface/f77_ppsvx.html">f77_ppsvx</a>.
-See also: <a href="../interface/mfi_ppsvx.html">mfi_ppsvx</a>, <a href="../interface/f77_ppsvx.html">f77_ppsvx</a>.
-Solves the positive definite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
-storage (<code>ap</code>, <code>n(n+1)/2</code> elements) and estimates the reciprocal
-condition number and the forward/backward error bounds.</p><a href="../proc/mfi_dppsvx.html" class="pull-right"><emph>Read more&hellip;</emph></a>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ap~52"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ap</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-b~108"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>b</strong>(:,:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-x~90"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>x</strong>(:,:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rcond~50"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>rcond</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~180"></span>
-              character(len=1),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>uplo</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-fact~28"></span>
-              character(len=1),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>fact</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-equed~14"></span>
-              character(len=1),
-            </td>
-<td>intent(inout),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>equed</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-s~22"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(inout),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>s</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-afp~10"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(inout),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>afp</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ferr~28"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>ferr</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-berr~28"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(out),</td>
-              <td>optional,</td>            <td>
-              target
-            </td>
-            <td>::</td>
-            <td><strong>berr</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-info~292"></span>
-              integer,
-            </td>
-<td>intent(out),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_cppsvx"></span> <h3>public pure subroutine <a href='../proc/mfi_cppsvx.html'>mfi_cppsvx</a>(ap, b, x, rcond, uplo, fact, equed, s, afp, ferr, berr, info)  
-</h3></div>
-    <div class="card-body">
-          
-  <p>Modern interface for <a href="../interface/f77_ppsvx.html">f77_ppsvx</a>.
-See also: <a href="../interface/mfi_ppsvx.html">mfi_ppsvx</a>, <a href="../interface/f77_ppsvx.html">f77_ppsvx</a>.
-Solves the positive definite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
-storage (<code>ap</code>, <code>n(n+1)/2</code> elements) and estimates the reciprocal
-condition number and the forward/backward error bounds.</p><a href="../proc/mfi_cppsvx.html" class="pull-right"><emph>Read more&hellip;</emph></a>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ap~53"></span>
-              complex(kind=REAL32),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ap</strong>(:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-b~109"></span>
-              complex(kind=REAL32),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>b</strong>(:,:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-x~91"></span>
-              complex(kind=REAL32),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>x</strong>(:,:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rcond~51"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>rcond</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-uplo~181"></span>
+              <span class="anchor" id="variable-uplo~471"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -702,7 +284,7 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-equed~15"></span>
+              <span class="anchor" id="variable-equed~21"></span>
               character(len=1),
             </td>
 <td>intent(inout),</td>
@@ -717,7 +299,7 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-s~23"></span>
+              <span class="anchor" id="variable-s~47"></span>
               real(kind=REAL32),
             </td>
 <td>intent(inout),</td>
@@ -732,8 +314,8 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-afp~11"></span>
-              complex(kind=REAL32),
+              <span class="anchor" id="variable-afp~5"></span>
+              real(kind=REAL32),
             </td>
 <td>intent(inout),</td>
               <td>optional,</td>            <td>
@@ -777,7 +359,7 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~293"></span>
+              <span class="anchor" id="variable-info~809"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -798,7 +380,7 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
   </div>
 
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zppsvx"></span> <h3>public pure subroutine <a href='../proc/mfi_zppsvx.html'>mfi_zppsvx</a>(ap, b, x, rcond, uplo, fact, equed, s, afp, ferr, berr, info)  
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_dppsvx"></span> <h3>public pure subroutine <a href='../proc/mfi_dppsvx.html'>mfi_dppsvx</a>(ap, b, x, rcond, uplo, fact, equed, s, afp, ferr, berr, info)  
 </h3></div>
     <div class="card-body">
           
@@ -806,7 +388,7 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
 See also: <a href="../interface/mfi_ppsvx.html">mfi_ppsvx</a>, <a href="../interface/f77_ppsvx.html">f77_ppsvx</a>.
 Solves the positive definite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
 storage (<code>ap</code>, <code>n(n+1)/2</code> elements) and estimates the reciprocal
-condition number and the forward/backward error bounds.</p><a href="../proc/mfi_zppsvx.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+condition number and the forward/backward error bounds.</p><a href="../proc/mfi_dppsvx.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -821,8 +403,8 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-ap~54"></span>
-              complex(kind=REAL64),
+              <span class="anchor" id="variable-ap~132"></span>
+              real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
@@ -836,8 +418,8 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~110"></span>
-              complex(kind=REAL64),
+              <span class="anchor" id="variable-b~298"></span>
+              real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
@@ -851,8 +433,8 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~92"></span>
-              complex(kind=REAL64),
+              <span class="anchor" id="variable-x~226"></span>
+              real(kind=REAL64),
             </td>
 <td>intent(out)</td>
               <td></td>            <td>
@@ -866,7 +448,7 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rcond~52"></span>
+              <span class="anchor" id="variable-rcond~98"></span>
               real(kind=REAL64),
             </td>
 <td>intent(out)</td>
@@ -881,7 +463,7 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-uplo~182"></span>
+              <span class="anchor" id="variable-uplo~472"></span>
               character(len=1),
             </td>
 <td>intent(in),</td>
@@ -911,7 +493,7 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-equed~16"></span>
+              <span class="anchor" id="variable-equed~22"></span>
               character(len=1),
             </td>
 <td>intent(inout),</td>
@@ -926,7 +508,7 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-s~24"></span>
+              <span class="anchor" id="variable-s~48"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout),</td>
@@ -941,8 +523,8 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-afp~12"></span>
-              complex(kind=REAL64),
+              <span class="anchor" id="variable-afp~6"></span>
+              real(kind=REAL64),
             </td>
 <td>intent(inout),</td>
               <td>optional,</td>            <td>
@@ -986,7 +568,425 @@ condition number and the forward/backward error bounds.</p><a href="../proc/mfi_
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~294"></span>
+              <span class="anchor" id="variable-info~810"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+            <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_cppsvx"></span> <h3>public pure subroutine <a href='../proc/mfi_cppsvx.html'>mfi_cppsvx</a>(ap, b, x, rcond, uplo, fact, equed, s, afp, ferr, berr, info)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Modern interface for <a href="../interface/f77_ppsvx.html">f77_ppsvx</a>.
+See also: <a href="../interface/mfi_ppsvx.html">mfi_ppsvx</a>, <a href="../interface/f77_ppsvx.html">f77_ppsvx</a>.
+Solves the positive definite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
+storage (<code>ap</code>, <code>n(n+1)/2</code> elements) and estimates the reciprocal
+condition number and the forward/backward error bounds.</p><a href="../proc/mfi_cppsvx.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ap~133"></span>
+              complex(kind=REAL32),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ap</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-b~299"></span>
+              complex(kind=REAL32),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>b</strong>(:,:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~227"></span>
+              complex(kind=REAL32),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong>(:,:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rcond~99"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rcond</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-uplo~473"></span>
+              character(len=1),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>uplo</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fact~31"></span>
+              character(len=1),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>fact</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-equed~23"></span>
+              character(len=1),
+            </td>
+<td>intent(inout),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>equed</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s~49"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(inout),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>s</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-afp~7"></span>
+              complex(kind=REAL32),
+            </td>
+<td>intent(inout),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>afp</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ferr~31"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ferr</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-berr~31"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>berr</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~811"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+            <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-mfi_zppsvx"></span> <h3>public pure subroutine <a href='../proc/mfi_zppsvx.html'>mfi_zppsvx</a>(ap, b, x, rcond, uplo, fact, equed, s, afp, ferr, berr, info)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Modern interface for <a href="../interface/f77_ppsvx.html">f77_ppsvx</a>.
+See also: <a href="../interface/mfi_ppsvx.html">mfi_ppsvx</a>, <a href="../interface/f77_ppsvx.html">f77_ppsvx</a>.
+Solves the positive definite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
+storage (<code>ap</code>, <code>n(n+1)/2</code> elements) and estimates the reciprocal
+condition number and the forward/backward error bounds.</p><a href="../proc/mfi_zppsvx.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ap~134"></span>
+              complex(kind=REAL64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ap</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-b~300"></span>
+              complex(kind=REAL64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>b</strong>(:,:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~228"></span>
+              complex(kind=REAL64),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong>(:,:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rcond~100"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rcond</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-uplo~474"></span>
+              character(len=1),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>uplo</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fact~32"></span>
+              character(len=1),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>fact</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-equed~24"></span>
+              character(len=1),
+            </td>
+<td>intent(inout),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>equed</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s~50"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(inout),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>s</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-afp~8"></span>
+              complex(kind=REAL64),
+            </td>
+<td>intent(inout),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>afp</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ferr~32"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>ferr</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-berr~32"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(out),</td>
+              <td>optional,</td>            <td>
+              target
+            </td>
+            <td>::</td>
+            <td><strong>berr</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~812"></span>
               integer,
             </td>
 <td>intent(out),</td>

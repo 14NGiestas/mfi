@@ -1237,6 +1237,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_pbsv.html">mfi_pbsv</a>, <a href="../interface/f77_pbsv.html#proc-spbsv">spbsv</a>, <a href="../interface/f77_pbsv.html#proc-dpbsv">dpbsv</a>, <a href="../interface/f77_pbsv.html#proc-cpbsv">cpbsv</a>, <a href="../interface/f77_pbsv.html#proc-zpbsv">zpbsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_pbsvx.html'>f77_pbsvx</a></td>
+                 <td><a href='../module/f77_lapack_pbsvx.html'>f77_lapack_pbsvx</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for PBSVX.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_pbsvx.html">mfi_pbsvx</a>, <a href="../interface/f77_pbsvx.html#proc-spbsvx">spbsvx</a>, <a href="../interface/f77_pbsvx.html#proc-dpbsvx">dpbsvx</a>, <a href="../interface/f77_pbsvx.html#proc-cpbsvx">cpbsvx</a>, <a href="../interface/f77_pbsvx.html#proc-zpbsvx">zpbsvx</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_pbtrf.html'>f77_pbtrf</a></td>
                  <td><a href='../module/f77_lapack_pbtrf.html'>f77_lapack_pbtrf</a></td>
                  <td>Interface</td>
@@ -3063,6 +3071,16 @@ band storage <code>(kd+1, n)</code> with <code>kd = size(ab,1)-1</code> and is o
 with the Cholesky factor.</p><a href="../proc/mfi_cpbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cpbsvx.html'>mfi_cpbsvx</a></td>
+                 <td><a href='../module/mfi_lapack_pbsvx.html'>mfi_lapack_pbsvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbsvx.html">f77_pbsvx</a>.
+See also: <a href="../interface/mfi_pbsvx.html">mfi_pbsvx</a>, <a href="../interface/f77_pbsvx.html">f77_pbsvx</a>.
+Solves the positive definite banded system <script type="math/tex"> A X = B </script> and estimates
+the reciprocal condition number and the forward/backward error bounds.
+<code>ab</code> is the band storage <code>(kd+1, n)</code> with <code>kd = size(ab,1)-1</code>.</p><a href="../proc/mfi_cpbsvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cpbtrf.html'>mfi_cpbtrf</a></td>
                  <td><a href='../module/mfi_lapack_pbtrf.html'>mfi_lapack_pbtrf</a></td>
                  <td>Subroutine</td>
@@ -4701,6 +4719,16 @@ See also: <a href="../interface/mfi_pbsv.html">mfi_pbsv</a>, <a href="../interfa
 Solves the positive definite banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the
 band storage <code>(kd+1, n)</code> with <code>kd = size(ab,1)-1</code> and is overwritten
 with the Cholesky factor.</p><a href="../proc/mfi_dpbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dpbsvx.html'>mfi_dpbsvx</a></td>
+                 <td><a href='../module/mfi_lapack_pbsvx.html'>mfi_lapack_pbsvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbsvx.html">f77_pbsvx</a>.
+See also: <a href="../interface/mfi_pbsvx.html">mfi_pbsvx</a>, <a href="../interface/f77_pbsvx.html">f77_pbsvx</a>.
+Solves the positive definite banded system <script type="math/tex"> A X = B </script> and estimates
+the reciprocal condition number and the forward/backward error bounds.
+<code>ab</code> is the band storage <code>(kd+1, n)</code> with <code>kd = size(ab,1)-1</code>.</p><a href="../proc/mfi_dpbsvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dpbtrf.html'>mfi_dpbtrf</a></td>
@@ -6609,6 +6637,15 @@ See also:
 <a href="../interface/f77_pbsv.html#proc-spbsv">spbsv</a>, <a href="../interface/f77_pbsv.html#proc-dpbsv">dpbsv</a>, <a href="../interface/f77_pbsv.html#proc-cpbsv">cpbsv</a>, <a href="../interface/f77_pbsv.html#proc-zpbsv">zpbsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_pbsvx.html'>mfi_pbsvx</a></td>
+                 <td><a href='../module/mfi_lapack_pbsvx.html'>mfi_lapack_pbsvx</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for PBSVX.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_pbsvx.html#proc-spbsvx">spbsvx</a>, <a href="../interface/f77_pbsvx.html#proc-dpbsvx">dpbsvx</a>, <a href="../interface/f77_pbsvx.html#proc-cpbsvx">cpbsvx</a>, <a href="../interface/f77_pbsvx.html#proc-zpbsvx">zpbsvx</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_pbtrf.html'>mfi_pbtrf</a></td>
                  <td><a href='../module/mfi_lapack_pbtrf.html'>mfi_lapack_pbtrf</a></td>
                  <td>Interface</td>
@@ -7714,6 +7751,16 @@ See also: <a href="../interface/mfi_pbsv.html">mfi_pbsv</a>, <a href="../interfa
 Solves the positive definite banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the
 band storage <code>(kd+1, n)</code> with <code>kd = size(ab,1)-1</code> and is overwritten
 with the Cholesky factor.</p><a href="../proc/mfi_spbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_spbsvx.html'>mfi_spbsvx</a></td>
+                 <td><a href='../module/mfi_lapack_pbsvx.html'>mfi_lapack_pbsvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbsvx.html">f77_pbsvx</a>.
+See also: <a href="../interface/mfi_pbsvx.html">mfi_pbsvx</a>, <a href="../interface/f77_pbsvx.html">f77_pbsvx</a>.
+Solves the positive definite banded system <script type="math/tex"> A X = B </script> and estimates
+the reciprocal condition number and the forward/backward error bounds.
+<code>ab</code> is the band storage <code>(kd+1, n)</code> with <code>kd = size(ab,1)-1</code>.</p><a href="../proc/mfi_spbsvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_spbtrf.html'>mfi_spbtrf</a></td>
@@ -10045,6 +10092,16 @@ See also: <a href="../interface/mfi_pbsv.html">mfi_pbsv</a>, <a href="../interfa
 Solves the positive definite banded system <script type="math/tex"> A X = B </script>. <code>ab</code> is the
 band storage <code>(kd+1, n)</code> with <code>kd = size(ab,1)-1</code> and is overwritten
 with the Cholesky factor.</p><a href="../proc/mfi_zpbsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zpbsvx.html'>mfi_zpbsvx</a></td>
+                 <td><a href='../module/mfi_lapack_pbsvx.html'>mfi_lapack_pbsvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_pbsvx.html">f77_pbsvx</a>.
+See also: <a href="../interface/mfi_pbsvx.html">mfi_pbsvx</a>, <a href="../interface/f77_pbsvx.html">f77_pbsvx</a>.
+Solves the positive definite banded system <script type="math/tex"> A X = B </script> and estimates
+the reciprocal condition number and the forward/backward error bounds.
+<code>ab</code> is the band storage <code>(kd+1, n)</code> with <code>kd = size(ab,1)-1</code>.</p><a href="../proc/mfi_zpbsvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zpbtrf.html'>mfi_zpbtrf</a></td>

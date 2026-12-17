@@ -103,6 +103,7 @@ module mfi_lapack
     use mfi_lapack_pbcon
     use mfi_lapack_pbtrs
     use mfi_lapack_pbsv
+    use mfi_lapack_pbsvx
     use mfi_lapack_gbtrf
     use mfi_lapack_gbtf2
     use mfi_lapack_gbcon
