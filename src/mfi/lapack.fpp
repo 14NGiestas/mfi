@@ -122,6 +122,7 @@
 #:include "src/mfi/lapack/syevx.fypp"
 #:include "src/mfi/lapack/sbev_hbev.fypp"
 #:include "src/mfi/lapack/spev_hpev.fypp"
+#:include "src/mfi/lapack/pevx.fypp"
 #:set COLLECT = [                            &
     ('?geqp3',  DEFAULT_TYPES, geqp3),       &
     ('?geqr2',  DEFAULT_TYPES, geqr2_gerq2), &
@@ -310,6 +311,8 @@
     ('?hbev',   COMPLEX_TYPES, sbev_hbev),    &
     ('?spev',   REAL_TYPES,    spev_hpev),    &
     ('?hpev',   COMPLEX_TYPES, spev_hpev),    &
+    ('?hpevx',  COMPLEX_TYPES, pevx),         &
+    ('?spevx',  REAL_TYPES,    pevx),         &
 ]
 #:endmute
 #:set _modname = lambda name: name.replace('?','')
