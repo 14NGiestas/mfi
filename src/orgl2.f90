@@ -1,87 +1,41 @@
-module mfi_lapack_orgl2
+module f77_lapack_orgl2
     use iso_fortran_env
-    use f77_lapack
-    use mfi_lapack_util
     implicit none
 
-!> Generic modern interface for ORGL2.
+!> Generic old style interface for ORGL2.
 !> Supports s, d.
-!> See also:
-!> [[f77_orgl2:sorgl2]], [[f77_orgl2:dorgl2]].
-interface mfi_orgl2
-    module procedure :: mfi_sorgl2
-    module procedure :: mfi_dorgl2
+!> See also: [[mfi_orgl2]], [[sorgl2]], [[dorgl2]].
+interface f77_orgl2
+!> Original interface for SORGL2
+!> See also: [[mfi_orgl2]], [[orgl2]].
+!> It is defined as the first \( M \) rows of a product of \( K \) elementary
+!> reflectors of order \( N \), as returned by gelqf.
+pure subroutine sorgl2(m, n, k, a, lda, tau, work, info)
+    import :: REAL32
+    real(REAL32), intent(inout) :: a(lda,*)
+    real(REAL32), intent(out) :: work(*)
+    real(REAL32), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(out) :: info
+end subroutine
+!> Original interface for DORGL2
+!> See also: [[mfi_orgl2]], [[orgl2]].
+!> It is defined as the first \( M \) rows of a product of \( K \) elementary
+!> reflectors of order \( N \), as returned by gelqf.
+pure subroutine dorgl2(m, n, k, a, lda, tau, work, info)
+    import :: REAL64
+    real(REAL64), intent(inout) :: a(lda,*)
+    real(REAL64), intent(out) :: work(*)
+    real(REAL64), intent(in) :: tau(*)
+    integer, intent(in) :: m
+    integer, intent(in) :: n
+    integer, intent(in) :: k
+    integer, intent(in) :: lda
+    integer, intent(out) :: info
+end subroutine
 end interface
-
-contains
-
-!> Modern interface for [[f77_orgl2:f77_orgl2]].
-!> See also: [[mfi_orgl2]], [[f77_orgl2]].
-!> Generates the real orthogonal matrix Q of the QR factorization formed by geqr2
-pure subroutine mfi_sorgl2(a, tau, k, info)
-    integer, parameter :: wp = REAL32
-    real(REAL32), intent(inout) :: a(:,:)
-    real(REAL32), intent(in) :: tau(:)
-    integer, intent(in), optional :: k
-    integer :: local_k
-    integer, intent(out), optional :: info
-    integer :: local_info
-    integer :: m, n, lda
-    real(REAL32), allocatable :: work(:)
-    if (present(k)) then
-        local_k = k
-    else
-        local_k = size(tau,1)
-    end if
-    lda = max(1, size(a,1))
-    m = size(a, 1)
-    n = size(a, 2)
-    local_k = min(local_k, min(m, n))
-
-    allocate(work(m)) ! Allocate workspace for generation
-    call f77_orgl2(m, n, local_k, a, lda, tau, work, local_info)
-    deallocate(work)
-
-    ! Error handling
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_orgl2', local_info)
-    end if
-end subroutine
-!> Modern interface for [[f77_orgl2:f77_orgl2]].
-!> See also: [[mfi_orgl2]], [[f77_orgl2]].
-!> Generates the real orthogonal matrix Q of the QR factorization formed by geqr2
-pure subroutine mfi_dorgl2(a, tau, k, info)
-    integer, parameter :: wp = REAL64
-    real(REAL64), intent(inout) :: a(:,:)
-    real(REAL64), intent(in) :: tau(:)
-    integer, intent(in), optional :: k
-    integer :: local_k
-    integer, intent(out), optional :: info
-    integer :: local_info
-    integer :: m, n, lda
-    real(REAL64), allocatable :: work(:)
-    if (present(k)) then
-        local_k = k
-    else
-        local_k = size(tau,1)
-    end if
-    lda = max(1, size(a,1))
-    m = size(a, 1)
-    n = size(a, 2)
-    local_k = min(local_k, min(m, n))
-
-    allocate(work(m)) ! Allocate workspace for generation
-    call f77_orgl2(m, n, local_k, a, lda, tau, work, local_info)
-    deallocate(work)
-
-    ! Error handling
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_orgl2', local_info)
-    end if
-end subroutine
 end module
 

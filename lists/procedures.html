@@ -1269,6 +1269,14 @@ Supports s, d, c, z.
 See also: <a href="../interface/mfi_posv.html">mfi_posv</a>, <a href="../interface/f77_posv.html#proc-sposv">sposv</a>, <a href="../interface/f77_posv.html#proc-dposv">dposv</a>, <a href="../interface/f77_posv.html#proc-cposv">cposv</a>, <a href="../interface/f77_posv.html#proc-zposv">zposv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_posvx.html'>f77_posvx</a></td>
+                 <td><a href='../module/f77_lapack_posvx.html'>f77_lapack_posvx</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for POSVX.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_posvx.html">mfi_posvx</a>, <a href="../interface/f77_posvx.html#proc-sposvx">sposvx</a>, <a href="../interface/f77_posvx.html#proc-dposvx">dposvx</a>, <a href="../interface/f77_posvx.html#proc-cposvx">cposvx</a>, <a href="../interface/f77_posvx.html#proc-zposvx">zposvx</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_potf2.html'>f77_potf2</a></td>
                  <td><a href='../module/f77_lapack_potf2.html'>f77_lapack_potf2</a></td>
                  <td>Interface</td>
@@ -3058,6 +3066,16 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
 positive definite matrix A.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_cposvx.html'>mfi_cposvx</a></td>
+                 <td><a href='../module/mfi_lapack_posvx.html'>mfi_lapack_posvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_posvx.html">f77_posvx</a>.
+See also: <a href="../interface/mfi_posvx.html">mfi_posvx</a>, <a href="../interface/f77_posvx.html">f77_posvx</a>.
+Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric/Hermitian positive
+definite matrix and estimates the reciprocal condition number and the
+forward/backward error bounds of the solution.</p><a href="../proc/mfi_cposvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_cpotf2.html'>mfi_cpotf2</a></td>
                  <td><a href='../module/mfi_lapack_potf2.html'>mfi_lapack_potf2</a></td>
                  <td>Subroutine</td>
@@ -4666,6 +4684,16 @@ Estimates the reciprocal of the condition number of a real symmetric / complex H
 See also: <a href="../interface/mfi_posv.html">mfi_posv</a>, <a href="../interface/f77_posv.html">f77_posv</a>.
 Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric/Hermitian
 positive definite matrix A.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_dposvx.html'>mfi_dposvx</a></td>
+                 <td><a href='../module/mfi_lapack_posvx.html'>mfi_lapack_posvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_posvx.html">f77_posvx</a>.
+See also: <a href="../interface/mfi_posvx.html">mfi_posvx</a>, <a href="../interface/f77_posvx.html">f77_posvx</a>.
+Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric/Hermitian positive
+definite matrix and estimates the reciprocal condition number and the
+forward/backward error bounds of the solution.</p><a href="../proc/mfi_dposvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_dpotf2.html'>mfi_dpotf2</a></td>
@@ -6525,6 +6553,15 @@ See also:
 <a href="../interface/f77_posv.html#proc-sposv">sposv</a>, <a href="../interface/f77_posv.html#proc-dposv">dposv</a>, <a href="../interface/f77_posv.html#proc-cposv">cposv</a>, <a href="../interface/f77_posv.html#proc-zposv">zposv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_posvx.html'>mfi_posvx</a></td>
+                 <td><a href='../module/mfi_lapack_posvx.html'>mfi_lapack_posvx</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for POSVX.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_posvx.html#proc-sposvx">sposvx</a>, <a href="../interface/f77_posvx.html#proc-dposvx">dposvx</a>, <a href="../interface/f77_posvx.html#proc-cposvx">cposvx</a>, <a href="../interface/f77_posvx.html#proc-zposvx">zposvx</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/mfi_potf2.html'>mfi_potf2</a></td>
                  <td><a href='../module/mfi_lapack_potf2.html'>mfi_lapack_potf2</a></td>
                  <td>Interface</td>
@@ -7649,6 +7686,16 @@ Estimates the reciprocal of the condition number of a real symmetric / complex H
 See also: <a href="../interface/mfi_posv.html">mfi_posv</a>, <a href="../interface/f77_posv.html">f77_posv</a>.
 Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric/Hermitian
 positive definite matrix A.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sposvx.html'>mfi_sposvx</a></td>
+                 <td><a href='../module/mfi_lapack_posvx.html'>mfi_lapack_posvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_posvx.html">f77_posvx</a>.
+See also: <a href="../interface/mfi_posvx.html">mfi_posvx</a>, <a href="../interface/f77_posvx.html">f77_posvx</a>.
+Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric/Hermitian positive
+definite matrix and estimates the reciprocal condition number and the
+forward/backward error bounds of the solution.</p><a href="../proc/mfi_sposvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_spotf2.html'>mfi_spotf2</a></td>
@@ -9885,6 +9932,16 @@ Estimates the reciprocal of the condition number of a real symmetric / complex H
 See also: <a href="../interface/mfi_posv.html">mfi_posv</a>, <a href="../interface/f77_posv.html">f77_posv</a>.
 Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric/Hermitian
 positive definite matrix A.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zposvx.html'>mfi_zposvx</a></td>
+                 <td><a href='../module/mfi_lapack_posvx.html'>mfi_lapack_posvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_posvx.html">f77_posvx</a>.
+See also: <a href="../interface/mfi_posvx.html">mfi_posvx</a>, <a href="../interface/f77_posvx.html">f77_posvx</a>.
+Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric/Hermitian positive
+definite matrix and estimates the reciprocal condition number and the
+forward/backward error bounds of the solution.</p><a href="../proc/mfi_zposvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zpotf2.html'>mfi_zpotf2</a></td>
