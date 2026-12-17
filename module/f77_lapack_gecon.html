@@ -214,7 +214,7 @@ general matrix, using the LU factorization computed by ?getrf.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-norm~29"></span>
+              <span class="anchor" id="variable-norm~25"></span>
               character(len=1),
             </td>
 <td>intent(in)</td>
@@ -229,7 +229,7 @@ general matrix, using the LU factorization computed by ?getrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~1310"></span>
+              <span class="anchor" id="variable-n~1324"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -244,8 +244,330 @@ general matrix, using the LU factorization computed by ?getrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~875"></span>
+              <span class="anchor" id="variable-a~879"></span>
               real(kind=REAL32),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>a</strong>(lda,*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lda~827"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>lda</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-anorm~49"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>anorm</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rcond~113"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rcond</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-work~597"></span>
+              real(kind=REAL32),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>work</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iwork~91"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iwork</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~1011"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    public pure subroutine dgecon(norm, n, a, lda, anorm, rcond, work, iwork, info)  
+
+    </h3>
+  <p>Original interface for DGECON
+See also: <a href="../interface/mfi_gecon.html">mfi_gecon</a>, <a>gecon</a>.
+DGECON estimates the reciprocal of the condition number of a
+general matrix, using the LU factorization computed by ?getrf.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-norm~26"></span>
+              character(len=1),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>norm</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~1325"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~880"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>a</strong>(lda,*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lda~828"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>lda</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-anorm~50"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>anorm</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rcond~114"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rcond</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-work~598"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>work</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iwork~92"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iwork</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-info~1012"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>info</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    public pure subroutine cgecon(norm, n, a, lda, anorm, rcond, work, rwork, info)  
+
+    </h3>
+  <p>Original interface for CGECON
+See also: <a href="../interface/mfi_gecon.html">mfi_gecon</a>, <a>gecon</a>.
+CGECON estimates the reciprocal of the condition number of a
+general matrix, using the LU factorization computed by ?getrf.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-norm~27"></span>
+              character(len=1),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>norm</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~1326"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~881"></span>
+              complex(kind=REAL32),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -289,7 +611,7 @@ general matrix, using the LU factorization computed by ?getrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rcond~105"></span>
+              <span class="anchor" id="variable-rcond~115"></span>
               real(kind=REAL32),
             </td>
 <td>intent(out)</td>
@@ -304,8 +626,8 @@ general matrix, using the LU factorization computed by ?getrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-work~583"></span>
-              real(kind=REAL32),
+              <span class="anchor" id="variable-work~599"></span>
+              complex(kind=REAL32),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
@@ -319,22 +641,22 @@ general matrix, using the LU factorization computed by ?getrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-iwork~83"></span>
-              integer,
+              <span class="anchor" id="variable-rwork~111"></span>
+              real(kind=REAL32),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>iwork</strong>(*)</td>
+            <td><strong>rwork</strong>(*)</td>
             <td>
                 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~997"></span>
+              <span class="anchor" id="variable-info~1013"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -354,12 +676,12 @@ general matrix, using the LU factorization computed by ?getrf.</p>
           </li>
           <li class="list-group-item">
                 <h3>
-    public pure subroutine dgecon(norm, n, a, lda, anorm, rcond, work, iwork, info)  
+    public pure subroutine zgecon(norm, n, a, lda, anorm, rcond, work, rwork, info)  
 
     </h3>
-  <p>Original interface for DGECON
+  <p>Original interface for ZGECON
 See also: <a href="../interface/mfi_gecon.html">mfi_gecon</a>, <a>gecon</a>.
-DGECON estimates the reciprocal of the condition number of a
+ZGECON estimates the reciprocal of the condition number of a
 general matrix, using the LU factorization computed by ?getrf.</p>
 
   <h4>Arguments</h4>
@@ -375,7 +697,7 @@ general matrix, using the LU factorization computed by ?getrf.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-norm~30"></span>
+              <span class="anchor" id="variable-norm~28"></span>
               character(len=1),
             </td>
 <td>intent(in)</td>
@@ -390,7 +712,7 @@ general matrix, using the LU factorization computed by ?getrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~1311"></span>
+              <span class="anchor" id="variable-n~1327"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -405,8 +727,8 @@ general matrix, using the LU factorization computed by ?getrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~876"></span>
-              real(kind=REAL64),
+              <span class="anchor" id="variable-a~882"></span>
+              complex(kind=REAL64),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -450,7 +772,7 @@ general matrix, using the LU factorization computed by ?getrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rcond~106"></span>
+              <span class="anchor" id="variable-rcond~116"></span>
               real(kind=REAL64),
             </td>
 <td>intent(out)</td>
@@ -465,329 +787,7 @@ general matrix, using the LU factorization computed by ?getrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-work~584"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>work</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-iwork~84"></span>
-              integer,
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>iwork</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-info~998"></span>
-              integer,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-          </li>
-          <li class="list-group-item">
-                <h3>
-    public pure subroutine cgecon(norm, n, a, lda, anorm, rcond, work, rwork, info)  
-
-    </h3>
-  <p>Original interface for CGECON
-See also: <a href="../interface/mfi_gecon.html">mfi_gecon</a>, <a>gecon</a>.
-CGECON estimates the reciprocal of the condition number of a
-general matrix, using the LU factorization computed by ?getrf.</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-norm~31"></span>
-              character(len=1),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>norm</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-n~1312"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>n</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-a~877"></span>
-              complex(kind=REAL32),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>a</strong>(lda,*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-lda~831"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>lda</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-anorm~53"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>anorm</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rcond~107"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>rcond</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-work~585"></span>
-              complex(kind=REAL32),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>work</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rwork~99"></span>
-              real(kind=REAL32),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>rwork</strong>(*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-info~999"></span>
-              integer,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>info</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-          </li>
-          <li class="list-group-item">
-                <h3>
-    public pure subroutine zgecon(norm, n, a, lda, anorm, rcond, work, rwork, info)  
-
-    </h3>
-  <p>Original interface for ZGECON
-See also: <a href="../interface/mfi_gecon.html">mfi_gecon</a>, <a>gecon</a>.
-ZGECON estimates the reciprocal of the condition number of a
-general matrix, using the LU factorization computed by ?getrf.</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-norm~32"></span>
-              character(len=1),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>norm</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-n~1313"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>n</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-a~878"></span>
-              complex(kind=REAL64),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>a</strong>(lda,*)</td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-lda~832"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>lda</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-anorm~54"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>anorm</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rcond~108"></span>
-              real(kind=REAL64),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>rcond</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-work~586"></span>
+              <span class="anchor" id="variable-work~600"></span>
               complex(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -802,7 +802,7 @@ general matrix, using the LU factorization computed by ?getrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rwork~100"></span>
+              <span class="anchor" id="variable-rwork~112"></span>
               real(kind=REAL64),
             </td>
 <td>intent(inout)</td>
@@ -817,7 +817,7 @@ general matrix, using the LU factorization computed by ?getrf.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-info~1000"></span>
+              <span class="anchor" id="variable-info~1014"></span>
               integer,
             </td>
 <td>intent(out)</td>
