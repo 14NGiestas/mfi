@@ -61,6 +61,7 @@
 #:include "test/lapack/macros/pteqr.fypp"
 #:include "test/lapack/macros/sterf.fypp"
 #:include "test/lapack/macros/syev_heev.fypp"
+#:include "test/lapack/macros/syevx.fypp"
 #:include "test/lapack/macros/sbev_hbev.fypp"
 #:include "test/lapack/macros/spev_hpev.fypp"
 #:include "test/lapack/macros/geev.fypp"
@@ -233,6 +234,7 @@
 ('?pteqr',  REAL_TYPES,       pteqr),                                  &
      ('?sterf',  REAL_TYPES,       sterf),                                  &
      ('?syev',  REAL_TYPES,       syev_heev),                               &
+     ('?syevx', REAL_TYPES,       syevx),                                   &
      ('?heev',  COMPLEX_TYPES,    syev_heev),                               &
      ('?sbev',  REAL_TYPES,       sbev_hbev),                               &
      ('?hbev',  COMPLEX_TYPES,    sbev_hbev),                               &
