@@ -178,6 +178,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | hetri | Inverse from Bunch-Kaufman factors (Hermitian) |
 | :+1: | sycon | Condition number estimate (symmetric) |
 | :+1: | sysv  | Solve linear system (symmetric indefinite) |
+| :+1: | sysvx | Expert solve linear system (symmetric indefinite, condition + error bounds) |
 | :+1: | trsyl | Sylvester equation (triangular) |
 | :+1: | sytrs | Solve with symmetric factors |
 | :+1: | hetrs | Solve with Hermitian factors |
