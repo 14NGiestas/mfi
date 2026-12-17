@@ -1,0 +1,153 @@
+#:def syevx(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 5
+    ${real(wp)}$ :: A(N,N), A_in(N,N)
+    ${real(wp)}$ :: W(N), W_rf(N), Z(N,N), Z_rf(N,N)
+    ${real(wp)}$ :: tol
+    ${real(wp)}$, allocatable :: work(:)
+    integer :: iwork(5*N), IFAIL(N), IFAIL_rf(N)
+    integer :: M_rf, M_mfi, info_rf, info_mfi, lwork, i
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    A = 0.0_wp
+    do i = 1, N
+        A(i,i) = 2.0_wp + i
+        if (i < N) A(i,i+1) = 1.0_wp
+        if (i < N) A(i+1,i) = 1.0_wp
+    end do
+    A(1,N) = 0.5_wp
+    A(N,1) = 0.5_wp
+
+    ! Workspace query through the f77 interface
+    allocate(work(1))
+    lwork = -1
+    call ${f77}$('V', 'A', 'U', N, A, N, 0.0_wp, 0.0_wp, 0, 0, 0.0_wp, &
+                 M_rf, W_rf, Z, N, work, lwork, iwork, IFAIL_rf, info_rf)
+    call assert(info_rf == 0, "workspace query failed for ${f77}$")
+    lwork = int(real(work(1), wp))
+    deallocate(work)
+    allocate(work(max(1, lwork)))
+
+    ! Reference: all eigenvalues and eigenvectors
+    A_in = A
+    Z_rf = 0.0_wp
+    call ${f77}$('V', 'A', 'U', N, A_in, N, 0.0_wp, 0.0_wp, 0, 0, 0.0_wp, &
+                 M_rf, W_rf, Z_rf, N, work, lwork, iwork, IFAIL_rf, info_rf)
+    call assert(info_rf == 0 .and. M_rf == N, "f77 ${f77}$ failed")
+
+    ! mfi short form (eigenvalues only)
+    A_in = A
+    W = 0.0_wp
+    call mfi_${f77}$(A_in, W, m=M_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. M_mfi == M_rf .and. &
+        all(abs(W - W_rf) <= tol * max(1.0_wp, maxval(abs(W_rf)))), &
+        "different results for mfi_${f77}$")
+
+    ! mfi full form: all eigenvalues and eigenvectors
+    A_in = A
+    W = 0.0_wp
+    Z = 0.0_wp
+    IFAIL = -1
+    call ${mfi}$(A_in, W, z=Z, m=M_mfi, ifail=IFAIL, info=info_mfi)
+    call assert(info_mfi == info_rf .and. M_mfi == M_rf .and. &
+        all(abs(W - W_rf) <= tol * max(1.0_wp, maxval(abs(W_rf)))) .and. &
+        all(abs(Z - Z_rf) <= tol * max(1.0_wp, maxval(abs(Z_rf)))) .and. &
+        all(IFAIL == 0), "different results for ${mfi}$ (z)")
+
+    ! range = 'I': eigenvalues 2 through 4
+    A_in = A
+    Z_rf = 0.0_wp
+    call ${f77}$('V', 'I', 'U', N, A_in, N, 0.0_wp, 0.0_wp, 2, 4, 0.0_wp, &
+                 M_rf, W_rf, Z_rf, N, work, lwork, iwork, IFAIL_rf, info_rf)
+    call assert(info_rf == 0 .and. M_rf == 3, "f77 ${f77}$ failed (range = 'I')")
+    A_in = A
+    W = 0.0_wp
+    Z = 0.0_wp
+    call ${mfi}$(A_in, W, il=2, iu=4, z=Z, m=M_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. M_mfi == M_rf .and. &
+        all(abs(W(1:M_rf) - W_rf(1:M_rf)) <= tol * max(1.0_wp, maxval(abs(W_rf(1:M_rf))))) .and. &
+        all(abs(Z(:,1:M_rf) - Z_rf(:,1:M_rf)) <= tol * max(1.0_wp, maxval(abs(Z_rf)))), &
+        "different results for ${mfi}$ (range = 'I')")
+
+    ! range = 'V': interval (1.0, 6.0]
+    A_in = A
+    Z_rf = 0.0_wp
+    call ${f77}$('V', 'V', 'U', N, A_in, N, 1.0_wp, 6.0_wp, 0, 0, 0.0_wp, &
+                 M_rf, W_rf, Z_rf, N, work, lwork, iwork, IFAIL_rf, info_rf)
+    call assert(info_rf == 0 .and. M_rf >= 1, "f77 ${f77}$ failed (range = 'V')")
+    A_in = A
+    W = 0.0_wp
+    Z = 0.0_wp
+    call ${mfi}$(A_in, W, vl=1.0_wp, vu=6.0_wp, z=Z, m=M_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. M_mfi == M_rf .and. &
+        all(abs(W(1:M_rf) - W_rf(1:M_rf)) <= tol * max(1.0_wp, maxval(abs(W_rf(1:M_rf))))) .and. &
+        all(abs(Z(:,1:M_rf) - Z_rf(:,1:M_rf)) <= tol * max(1.0_wp, maxval(abs(Z_rf)))), &
+        "different results for ${mfi}$ (range = 'V')")
+
+    ! Lower triangle
+    A_in = A
+    Z_rf = 0.0_wp
+    call ${f77}$('V', 'A', 'L', N, A_in, N, 0.0_wp, 0.0_wp, 0, 0, 0.0_wp, &
+                 M_rf, W_rf, Z_rf, N, work, lwork, iwork, IFAIL_rf, info_rf)
+    call assert(info_rf == 0 .and. M_rf == N, "f77 ${f77}$ failed (uplo = 'L')")
+    A_in = A
+    W = 0.0_wp
+    Z = 0.0_wp
+    M_mfi = -1
+    call mfi_${f77}$(A_in, W, uplo='L', z=Z, m=M_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. M_mfi == M_rf .and. &
+        all(abs(W - W_rf) <= tol * max(1.0_wp, maxval(abs(W_rf)))) .and. &
+        all(abs(Z - Z_rf) <= tol * max(1.0_wp, maxval(abs(Z_rf)))), &
+        "different results for mfi_${f77}$ (uplo = 'L')")
+
+    ! Error paths
+    A_in = A
+    call ${mfi}$(A_in, W, vl=0.5_wp, il=1, info=info_mfi)
+    call assert(info_mfi == -1001, "mixed range bounds not rejected by ${mfi}$")
+
+    A_in = A
+    M_mfi = -1
+    call ${mfi}$(A_in, W, z=Z(1:1,1:1), m=M_mfi, info=info_mfi)
+    call assert(info_mfi == -1001 .and. M_mfi == 0, "short z not rejected by ${mfi}$")
+
+    A_in = A
+    M_mfi = -1
+    call ${mfi}$(A_in, W(1:1), m=M_mfi, info=info_mfi)
+    call assert(info_mfi == -1001 .and. M_mfi == 0, "short w not rejected by ${mfi}$")
+
+    A_in = A
+    call ${mfi}$(A_in, W, ifail=IFAIL(1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short ifail not rejected by ${mfi}$")
+
+    ! LAPACK's own argument check: m must not be garbage when info < 0
+    A_in = A
+    M_mfi = -1
+    call ${mfi}$(A_in, W, il=0, iu=N, m=M_mfi, info=info_mfi)
+    call assert(info_mfi < 0 .and. M_mfi == 0, &
+        "m not reset for LAPACK argument error in ${mfi}$")
+
+    ! n = 0 quick return
+    block
+        ${real(wp)}$ :: A0(0,0), W0(0)
+        integer :: inf0
+        call mfi_${f77}$(A0, W0, info=inf0)
+        call assert(inf0 == 0, "n = 0 failed for mfi_${f77}$")
+    end block
+
+    deallocate(work)
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

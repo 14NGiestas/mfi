@@ -118,6 +118,7 @@
 #:include "src/mfi/lapack/pteqr.fypp"
 #:include "src/mfi/lapack/sterf.fypp"
 #:include "src/mfi/lapack/syev_heev.fypp"
+#:include "src/mfi/lapack/syevx.fypp"
 #:include "src/mfi/lapack/sbev_hbev.fypp"
 #:include "src/mfi/lapack/spev_hpev.fypp"
 #:set COLLECT = [                            &
@@ -300,6 +301,7 @@
 ('?pteqr',   REAL_TYPES,    pteqr),      &
     ('?sterf',   REAL_TYPES,    sterf),      &
     ('?syev',   REAL_TYPES,    syev_heev),    &
+    ('?syevx',  REAL_TYPES,    syevx),        &
     ('?heev',   COMPLEX_TYPES, syev_heev),    &
     ('?sbev',   REAL_TYPES,    sbev_hbev),    &
     ('?hbev',   COMPLEX_TYPES, sbev_hbev),    &

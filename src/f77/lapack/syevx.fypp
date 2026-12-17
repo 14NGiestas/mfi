@@ -1,0 +1,16 @@
+#:def syevx(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes selected eigenvalues and, optionally,
+!> eigenvectors of a real symmetric matrix.
+pure subroutine ${NAME}$(jobz, range, uplo, n, a, lda, vl, vu, il, iu, abstol, &
+                         m, w, z, ldz, work, lwork, iwork, ifail, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, jobz, range, uplo)
+@:args(integer, in, n, lda, il, iu, ldz, lwork)
+@:args(${real(wp)}$, in, vl, vu, abstol)
+@:args(${real(wp)}$, inout, a(lda,*), work(*))
+@:args(${real(wp)}$, out, w(*), z(ldz,*))
+@:args(integer, out, m, iwork(*), ifail(*), info)
+end subroutine
+#:enddef
