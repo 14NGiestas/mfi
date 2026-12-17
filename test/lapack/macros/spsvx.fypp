@@ -1,0 +1,203 @@
+#:def spsvx(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NRHS = 2, NP = N*(N+1)/2
+    ${type(wp)}$ :: A(N,N), AP(NP), AP_in(NP)
+    ${type(wp)}$ :: AFP(NP), AFP_rf(NP), AFP_mfi(NP)
+    ${type(wp)}$ :: B(N,NRHS), B_in(N,NRHS)
+    ${type(wp)}$ :: X(N,NRHS), X_rf(N,NRHS)
+    ${type(wp)}$ :: Bn(6,NRHS), Xn(6,NRHS)
+    ${real(wp)}$ :: FERR(NRHS), BERR(NRHS), FERR_rf(NRHS), BERR_rf(NRHS)
+    ${real(wp)}$ :: RCOND_rf, RCOND_mfi, tol
+    integer :: ipiv_rf(N), ipiv_mfi(N), i, j, k, info_rf, info_mfi
+#:if wp in ['c','z']
+    ${type(wp)}$ :: work(2*N)
+    ${real(wp)}$ :: rwork(N)
+#:else
+    ${type(wp)}$ :: work(3*N)
+    integer :: iwork(N)
+#:endif
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+
+    ! Indefinite symmetric matrix: the dominant off-diagonal entry forces a
+    ! 2x2 pivot block (verified against the reference LAPACK)
+    A = 0.0_wp
+    A(1,1) = 0.0_wp
+    A(2,2) = 0.0_wp
+    A(3,3) = 1.0_wp
+    A(4,4) = 1.0_wp
+#:if wp in ['c','z']
+    ! Nonzero imaginary parts: conjugation/Hermitian packing matters
+    A(1,2) = cmplx(10.0_wp, 5.0_wp, wp)
+#:else
+    A(1,2) = 10.0_wp
+#:endif
+#:if wp in ['c','z']
+    A(2,1) = conjg(A(1,2))
+#:else
+    A(2,1) = A(1,2)
+#:endif
+    B = 0.0_wp
+    do j = 1, NRHS
+        do i = 1, N
+#:if wp in ['c','z']
+            B(i,j) = cmplx(real(i + j, wp), real(i - j, wp), wp)
+#:else
+            B(i,j) = real(i + j, wp)
+#:endif
+        end do
+    end do
+    ! Pack the upper triangle
+    k = 0
+    do j = 1, N
+        do i = 1, j
+            k = k + 1
+            AP(k) = A(i,j)
+        end do
+    end do
+
+    ! Reference: f77 driver, fact = 'N', uplo = 'U'
+    AP_in = AP
+    B_in = B
+#:if wp in ['c','z']
+    call ${f77}$('N', 'U', N, NRHS, AP_in, AFP, ipiv_rf, B_in, N, X, N, &
+                 RCOND_rf, FERR_rf, BERR_rf, work, rwork, info_rf)
+#:else
+    call ${f77}$('N', 'U', N, NRHS, AP_in, AFP, ipiv_rf, B_in, N, X, N, &
+                 RCOND_rf, FERR_rf, BERR_rf, work, iwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    call assert(any(ipiv_rf < 0), "no 2x2 pivot exercised by ${f77}$")
+    X_rf = X
+    AFP_rf = AFP
+
+    ! mfi short form
+    AP_in = AP
+    B_in = B
+    X = 0.0_wp
+    call mfi_${f77}$(AP_in, B_in, X, RCOND_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(RCOND_mfi - RCOND_rf) <= tol .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))), &
+        "different results for mfi_${f77}$")
+
+    ! mfi full form, fact = 'N'
+    AP_in = AP
+    B_in = B
+    X = 0.0_wp
+    AFP_mfi = 0.0_wp
+    ipiv_mfi = 0
+    FERR = 0.0_wp
+    BERR = 0.0_wp
+    call ${mfi}$(AP_in, B_in, X, RCOND_mfi, uplo='U', fact='N', afp=AFP_mfi, &
+                 ipiv=ipiv_mfi, ferr=FERR, berr=BERR, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(RCOND_mfi - RCOND_rf) <= tol .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))) .and. &
+        all(ipiv_mfi == ipiv_rf) .and. &
+        all(abs(AFP_mfi - AFP_rf) <= tol * max(1.0_wp, maxval(abs(AFP_rf)))) .and. &
+        all(abs(FERR - FERR_rf) <= tol * max(1.0_wp, maxval(abs(FERR_rf)))) .and. &
+        all(abs(BERR - BERR_rf) <= tol * max(1.0_wp, maxval(abs(BERR_rf)))), &
+        "different results for ${mfi}$")
+    call assert(all(AP_in == AP) .and. all(B_in == B), &
+        "ap/b modified by ${mfi}$")
+
+    ! Reuse the factorization, fact = 'F'
+    AP_in = AP
+    B_in = B
+#:if wp in ['c','z']
+    call ${f77}$('F', 'U', N, NRHS, AP_in, AFP_rf, ipiv_rf, B_in, N, X, N, &
+                 RCOND_rf, FERR_rf, BERR_rf, work, rwork, info_rf)
+#:else
+    call ${f77}$('F', 'U', N, NRHS, AP_in, AFP_rf, ipiv_rf, B_in, N, X, N, &
+                 RCOND_rf, FERR_rf, BERR_rf, work, iwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed (fact = 'F')")
+    X_rf = X
+
+    AP_in = AP
+    B_in = B
+    X = 0.0_wp
+    call ${mfi}$(AP_in, B_in, X, RCOND_mfi, uplo='U', fact='F', afp=AFP_rf, &
+                 ipiv=ipiv_rf, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(RCOND_mfi - RCOND_rf) <= tol .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))), &
+        "different results for ${mfi}$ (fact = 'F')")
+
+    ! Lower triangle
+    k = 0
+    do j = 1, N
+        do i = j, N
+            k = k + 1
+            AP(k) = A(i,j)
+        end do
+    end do
+    AP_in = AP
+    B_in = B
+#:if wp in ['c','z']
+    call ${f77}$('N', 'L', N, NRHS, AP_in, AFP, ipiv_rf, B_in, N, X, N, &
+                 RCOND_rf, FERR_rf, BERR_rf, work, rwork, info_rf)
+#:else
+    call ${f77}$('N', 'L', N, NRHS, AP_in, AFP, ipiv_rf, B_in, N, X, N, &
+                 RCOND_rf, FERR_rf, BERR_rf, work, iwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed (uplo = 'L')")
+    X_rf = X
+
+    ! b may have more rows than n (n is derived from ap)
+    Bn = 0.0_wp
+    Bn(1:N,:) = B
+    Xn = 0.0_wp
+    AP_in = AP
+    call mfi_${f77}$(AP_in, Bn, Xn, RCOND_mfi, uplo='L', info=info_mfi)
+    call assert(info_mfi == 0 .and. &
+        all(abs(Xn(1:N,:) - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))), &
+        "different results for mfi_${f77}$ with extra b rows")
+
+    ! Error paths
+    AP_in = 0.0_wp
+    B_in = B
+    X = 0.0_wp
+    call mfi_${f77}$(AP_in, B_in, X, RCOND_mfi, info=info_mfi)
+    call assert(info_mfi > 0 .and. RCOND_mfi == 0.0_wp, &
+        "singular matrix not reported by mfi_${f77}$")
+
+    AP_in = AP
+    B_in = B
+    call ${mfi}$(AP_in, B_in, X, RCOND_mfi, fact='F', info=info_mfi)
+    call assert(info_mfi == -1001, "missing afp/ipiv not rejected by ${mfi}$")
+
+    call ${mfi}$(AP_in, B_in, X(1:1,1:1), RCOND_mfi, info=info_mfi)
+    call assert(info_mfi == -1001, "short x not rejected by ${mfi}$")
+
+    call ${mfi}$(AP_in, B_in, X, RCOND_mfi, afp=AFP_mfi(1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short afp not rejected by ${mfi}$")
+
+    call ${mfi}$(AP_in, B_in, X, RCOND_mfi, ipiv=ipiv_mfi(1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short ipiv not rejected by ${mfi}$")
+
+    call ${mfi}$(AP_in, B_in, X, RCOND_mfi, ferr=FERR(1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short ferr not rejected by ${mfi}$")
+
+    call ${mfi}$(AP_in, B_in, X, RCOND_mfi, fact='F', afp=AFP_mfi, info=info_mfi)
+    call assert(info_mfi == -1001, "missing ipiv not rejected by ${mfi}$")
+
+    call ${mfi}$(AP_in, B_in, X, RCOND_mfi, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid uplo not rejected by ${mfi}$")
+
+    call ${mfi}$(AP_in, B_in, X, RCOND_mfi, fact='E', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid fact not rejected by ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

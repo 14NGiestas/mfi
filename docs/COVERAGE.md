@@ -155,6 +155,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | pptrf | Cholesky factorization (packed) |
 | :+1: | pptrs | Solve with packed Cholesky factors |
 | :+1: | spsv  | Solve linear system (packed symmetric indefinite) |
+| :+1: | spsvx | Expert solve linear system (packed symmetric indefinite, condition + error bounds) |
+| :+1: | hpsvx | Expert solve linear system (packed Hermitian indefinite, condition + error bounds) |
 | :+1: | spcon | Condition number estimate (packed symmetric) |
 | :+1: | sptrf | Bunch-Kaufman factorization (packed symmetric) |
 | :+1: | sptrs | Solve with packed symmetric factors |
