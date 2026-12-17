@@ -35,6 +35,7 @@
 #:include "src/f77/lapack/hegst.fypp"
 #:include "src/f77/lapack/hegvd.fypp"
 #:include "src/f77/lapack/spgv_hpgv.fypp"
+#:include "src/f77/lapack/pgst.fypp"
 #:include "src/f77/lapack/heevx.fypp"
 #:include "src/f77/lapack/heevr.fypp"
 #:include "src/f77/lapack/heevd.fypp"
@@ -149,6 +150,8 @@
     ('?hegvd',   COMPLEX_TYPES, hegvd),           &
     ('?spgv',   REAL_TYPES, spgv_hpgv),         &
     ('?hpgv',   COMPLEX_TYPES, spgv_hpgv),         &
+    ('?spgst',  REAL_TYPES, pgst),                 &
+    ('?hpgst',  COMPLEX_TYPES, pgst),              &
     ('?sygv',   REAL_TYPES, hegv),              &
     ('?heevd',  COMPLEX_TYPES, heevd),             &
     ('?hpevd',  COMPLEX_TYPES, hpevd),             &

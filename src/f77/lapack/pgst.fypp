@@ -1,0 +1,14 @@
+#:def pgst(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ reduces a symmetric/Hermitian positive-definite
+!> generalized eigenproblem to standard form, using packed storage.
+pure subroutine ${NAME}$(itype, uplo, n, ap, bp, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(integer, in, itype, n)
+@:args(character, in, uplo)
+@:args(${type(wp)}$, inout, ap(*))
+@:args(${type(wp)}$, in, bp(*))
+@:args(integer, out, info)
+end subroutine
+#:enddef
