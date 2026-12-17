@@ -1,369 +1,73 @@
-module mfi_lapack_hesvx
+module f77_lapack_hesvx
     use iso_fortran_env
-    use f77_lapack
-    use mfi_lapack_util
     implicit none
 
-!> Generic modern interface for HESVX.
+!> Generic old style interface for HESVX.
 !> Supports c, z.
-!> See also:
-!> [[f77_hesvx:chesvx]], [[f77_hesvx:zhesvx]].
-interface mfi_hesvx
-    module procedure :: mfi_chesvx
-    module procedure :: mfi_zhesvx
-end interface
-
-contains
-
-!> Modern interface for [[f77_hesvx:f77_hesvx]].
-!> See also: [[mfi_hesvx]], [[f77_hesvx]].
-!> Solves the linear system \( A X = B \) for a symmetric or Hermitian
-!> matrix and estimates the reciprocal condition number and the
-!> forward/backward error bounds of the solution.
-!>
-!> `a` is not modified; `b` is not modified either, the solution is returned
-!> in `x` (which must not alias `a` or `b`).
-!>
-!> `uplo` selects the stored triangle (`'U'` by default). `fact` is `'N'`
-!> (default, factor `a`) or `'F'` (reuse `af`/`ipiv` from a previous call,
-!> which must then be supplied).
-!>
-!> `info` follows the LAPACK convention (negative: invalid argument,
-!> positive: `D(i,i)` is zero, `n+1`: singular to working precision);
-!> MFI's own errors are `-1000` (allocation failure) and `-1001`
-!> (invalid wrapper argument).
-pure subroutine mfi_chesvx(a, b, x, rcond, uplo, fact, af, ipiv, ferr, berr, info)
+!> See also: [[mfi_hesvx]], [[chesvx]], [[zhesvx]].
+interface f77_hesvx
+!> Original interface for CHESVX
+!> See also: [[mfi_hesvx]], [[hesvx]].
+!> CHESVX solves a symmetric or Hermitian linear system
+!> \( A X = B \) and also returns the diagonal pivoting factorization, a
+!> reciprocal condition estimate and forward/backward error bounds.
+pure subroutine chesvx(fact, uplo, n, nrhs, a, lda, af, ldaf, ipiv, b, ldb, &
+                         x, ldx, rcond, ferr, berr, work, lwork, &
+                         rwork, info)
+    import :: REAL32
     integer, parameter :: wp = REAL32
-    complex(REAL32), intent(in) :: a(:,:)
-    complex(REAL32), intent(in) :: b(:,:)
-    complex(REAL32), intent(out) :: x(:,:)
+    character, intent(in) :: fact
+    character, intent(in) :: uplo
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldaf
+    integer, intent(in) :: ldb
+    integer, intent(in) :: ldx
+    integer, intent(in) :: lwork
+    complex(REAL32), intent(in) :: a(lda,*)
+    complex(REAL32), intent(in) :: b(ldb,*)
+    complex(REAL32), intent(inout) :: af(ldaf,*)
+    complex(REAL32), intent(inout) :: work(*)
+    complex(REAL32), intent(out) :: x(ldx,*)
+    integer, intent(inout) :: ipiv(*)
     real(REAL32), intent(out) :: rcond
-    character, intent(in), optional :: uplo
-    character :: local_uplo
-    character, intent(in), optional :: fact
-    character :: local_fact
-    complex(REAL32), intent(inout), optional, target :: af(:,:)
-    integer,     intent(inout), optional, target :: ipiv(:)
-    real(REAL32), intent(out),   optional, target :: ferr(:), berr(:)
-    integer, intent(out), optional :: info
-    integer :: local_info
-    integer :: n, nrhs, lda, ldaf, ldb, ldx, lwork, allocation_status, deallocation_status
-    complex(REAL32), pointer :: work(:), local_af(:,:)
-    real(REAL32), pointer :: local_ferr(:), local_berr(:)
-    integer,     pointer :: local_ipiv(:)
-    complex(REAL32) :: s_work(1)
-    real(REAL32) :: s_rwork(1)
-    real(REAL32), pointer :: rwork(:)
-    local_af => null()
-    local_ipiv => null()
-    local_ferr => null()
-    local_berr => null()
-    work => null()
-    rwork => null()
-    allocation_status = 0
-    n = size(a,2)
-    nrhs = size(b,2)
-    lda = max(1,size(a,1))
-    ldb = max(1,size(b,1))
-    ldx = max(1,size(x,1))
-    if (present(uplo)) then
-        local_uplo = uplo
-    else
-        local_uplo = 'U'
-    end if
-    if (present(fact)) then
-        local_fact = fact
-    else
-        local_fact = 'N'
-    end if
-    if (size(a,1) < n .or. size(b,1) < n) then
-        local_info = -1001
-        goto 404
-    end if
-    if (size(x,1) < n .or. size(x,2) < nrhs) then
-        local_info = -1001
-        goto 404
-    end if
-    if (index('Ff', local_fact) > 0 .and. .not. present(af)) then
-        local_info = -1001
-        goto 404
-    end if
-    if (index('Ff', local_fact) > 0 .and. .not. present(ipiv)) then
-        local_info = -1001
-        goto 404
-    end if
-
-    if (present(af)) then
-        if (size(af,1) < n .or. size(af,2) < n) then
-            local_info = -1001
-            goto 404
-        end if
-        local_af => af
-    else
-        allocate(local_af(max(1,n), max(1,n)), stat=allocation_status)
-        if (allocation_status /= 0) then
-            local_info = -1000
-            goto 404
-        end if
-    end if
-    ldaf = max(1,size(local_af,1))
-
-    if (present(ipiv)) then
-        if (size(ipiv) < n) then
-            local_info = -1001
-            goto 404
-        end if
-        local_ipiv => ipiv
-    else
-        allocate(local_ipiv(max(1,n)), stat=allocation_status)
-        if (allocation_status /= 0) then
-            local_info = -1000
-            goto 404
-        end if
-    end if
-
-    if (present(ferr)) then
-        if (size(ferr) < nrhs) then
-            local_info = -1001
-            goto 404
-        end if
-        local_ferr => ferr
-    else
-        allocate(local_ferr(max(1,nrhs)), stat=allocation_status)
-        if (allocation_status /= 0) then
-            local_info = -1000
-            goto 404
-        end if
-    end if
-
-    if (present(berr)) then
-        if (size(berr) < nrhs) then
-            local_info = -1001
-            goto 404
-        end if
-        local_berr => berr
-    else
-        allocate(local_berr(max(1,nrhs)), stat=allocation_status)
-        if (allocation_status /= 0) then
-            local_info = -1000
-            goto 404
-        end if
-    end if
-    allocate(rwork(max(1,n)), stat=allocation_status)
-    if (allocation_status /= 0) then
-        local_info = -1000
-        goto 404
-    end if
-
-    ! Retrieve work array size
-    lwork = -1
-    call f77_hesvx(local_fact, local_uplo, n, nrhs, a, lda, local_af, ldaf, &
-                      local_ipiv, b, ldb, x, ldx, rcond, local_ferr, local_berr, &
-                      s_work, lwork, s_rwork, local_info)
-    if (local_info /= 0) goto 404
-
-    lwork = max(1, int(real(s_work(1), wp)))
-    allocate(work(lwork), stat=allocation_status)
-    if (allocation_status == 0) then
-        call f77_hesvx(local_fact, local_uplo, n, nrhs, a, lda, local_af, ldaf, &
-                          local_ipiv, b, ldb, x, ldx, rcond, local_ferr, local_berr, &
-                          work, lwork, rwork, local_info)
-    else
-        local_info = -1000
-    end if
-
-    ! Error handling
- 404 continue
-    if (associated(work)) deallocate(work, stat=deallocation_status)
-    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
-    if (.not. present(af) .and. associated(local_af)) &
-        deallocate(local_af, stat=deallocation_status)
-    if (.not. present(ipiv) .and. associated(local_ipiv)) &
-        deallocate(local_ipiv, stat=deallocation_status)
-    if (.not. present(ferr) .and. associated(local_ferr)) &
-        deallocate(local_ferr, stat=deallocation_status)
-    if (.not. present(berr) .and. associated(local_berr)) &
-        deallocate(local_berr, stat=deallocation_status)
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_hesvx', local_info)
-    end if
+    real(REAL32), intent(out) :: ferr(*)
+    real(REAL32), intent(out) :: berr(*)
+    real(REAL32), intent(out) :: rwork(*)
+    integer, intent(out) :: info
 end subroutine
-!> Modern interface for [[f77_hesvx:f77_hesvx]].
-!> See also: [[mfi_hesvx]], [[f77_hesvx]].
-!> Solves the linear system \( A X = B \) for a symmetric or Hermitian
-!> matrix and estimates the reciprocal condition number and the
-!> forward/backward error bounds of the solution.
-!>
-!> `a` is not modified; `b` is not modified either, the solution is returned
-!> in `x` (which must not alias `a` or `b`).
-!>
-!> `uplo` selects the stored triangle (`'U'` by default). `fact` is `'N'`
-!> (default, factor `a`) or `'F'` (reuse `af`/`ipiv` from a previous call,
-!> which must then be supplied).
-!>
-!> `info` follows the LAPACK convention (negative: invalid argument,
-!> positive: `D(i,i)` is zero, `n+1`: singular to working precision);
-!> MFI's own errors are `-1000` (allocation failure) and `-1001`
-!> (invalid wrapper argument).
-pure subroutine mfi_zhesvx(a, b, x, rcond, uplo, fact, af, ipiv, ferr, berr, info)
+!> Original interface for ZHESVX
+!> See also: [[mfi_hesvx]], [[hesvx]].
+!> ZHESVX solves a symmetric or Hermitian linear system
+!> \( A X = B \) and also returns the diagonal pivoting factorization, a
+!> reciprocal condition estimate and forward/backward error bounds.
+pure subroutine zhesvx(fact, uplo, n, nrhs, a, lda, af, ldaf, ipiv, b, ldb, &
+                         x, ldx, rcond, ferr, berr, work, lwork, &
+                         rwork, info)
+    import :: REAL64
     integer, parameter :: wp = REAL64
-    complex(REAL64), intent(in) :: a(:,:)
-    complex(REAL64), intent(in) :: b(:,:)
-    complex(REAL64), intent(out) :: x(:,:)
+    character, intent(in) :: fact
+    character, intent(in) :: uplo
+    integer, intent(in) :: n
+    integer, intent(in) :: nrhs
+    integer, intent(in) :: lda
+    integer, intent(in) :: ldaf
+    integer, intent(in) :: ldb
+    integer, intent(in) :: ldx
+    integer, intent(in) :: lwork
+    complex(REAL64), intent(in) :: a(lda,*)
+    complex(REAL64), intent(in) :: b(ldb,*)
+    complex(REAL64), intent(inout) :: af(ldaf,*)
+    complex(REAL64), intent(inout) :: work(*)
+    complex(REAL64), intent(out) :: x(ldx,*)
+    integer, intent(inout) :: ipiv(*)
     real(REAL64), intent(out) :: rcond
-    character, intent(in), optional :: uplo
-    character :: local_uplo
-    character, intent(in), optional :: fact
-    character :: local_fact
-    complex(REAL64), intent(inout), optional, target :: af(:,:)
-    integer,     intent(inout), optional, target :: ipiv(:)
-    real(REAL64), intent(out),   optional, target :: ferr(:), berr(:)
-    integer, intent(out), optional :: info
-    integer :: local_info
-    integer :: n, nrhs, lda, ldaf, ldb, ldx, lwork, allocation_status, deallocation_status
-    complex(REAL64), pointer :: work(:), local_af(:,:)
-    real(REAL64), pointer :: local_ferr(:), local_berr(:)
-    integer,     pointer :: local_ipiv(:)
-    complex(REAL64) :: s_work(1)
-    real(REAL64) :: s_rwork(1)
-    real(REAL64), pointer :: rwork(:)
-    local_af => null()
-    local_ipiv => null()
-    local_ferr => null()
-    local_berr => null()
-    work => null()
-    rwork => null()
-    allocation_status = 0
-    n = size(a,2)
-    nrhs = size(b,2)
-    lda = max(1,size(a,1))
-    ldb = max(1,size(b,1))
-    ldx = max(1,size(x,1))
-    if (present(uplo)) then
-        local_uplo = uplo
-    else
-        local_uplo = 'U'
-    end if
-    if (present(fact)) then
-        local_fact = fact
-    else
-        local_fact = 'N'
-    end if
-    if (size(a,1) < n .or. size(b,1) < n) then
-        local_info = -1001
-        goto 404
-    end if
-    if (size(x,1) < n .or. size(x,2) < nrhs) then
-        local_info = -1001
-        goto 404
-    end if
-    if (index('Ff', local_fact) > 0 .and. .not. present(af)) then
-        local_info = -1001
-        goto 404
-    end if
-    if (index('Ff', local_fact) > 0 .and. .not. present(ipiv)) then
-        local_info = -1001
-        goto 404
-    end if
-
-    if (present(af)) then
-        if (size(af,1) < n .or. size(af,2) < n) then
-            local_info = -1001
-            goto 404
-        end if
-        local_af => af
-    else
-        allocate(local_af(max(1,n), max(1,n)), stat=allocation_status)
-        if (allocation_status /= 0) then
-            local_info = -1000
-            goto 404
-        end if
-    end if
-    ldaf = max(1,size(local_af,1))
-
-    if (present(ipiv)) then
-        if (size(ipiv) < n) then
-            local_info = -1001
-            goto 404
-        end if
-        local_ipiv => ipiv
-    else
-        allocate(local_ipiv(max(1,n)), stat=allocation_status)
-        if (allocation_status /= 0) then
-            local_info = -1000
-            goto 404
-        end if
-    end if
-
-    if (present(ferr)) then
-        if (size(ferr) < nrhs) then
-            local_info = -1001
-            goto 404
-        end if
-        local_ferr => ferr
-    else
-        allocate(local_ferr(max(1,nrhs)), stat=allocation_status)
-        if (allocation_status /= 0) then
-            local_info = -1000
-            goto 404
-        end if
-    end if
-
-    if (present(berr)) then
-        if (size(berr) < nrhs) then
-            local_info = -1001
-            goto 404
-        end if
-        local_berr => berr
-    else
-        allocate(local_berr(max(1,nrhs)), stat=allocation_status)
-        if (allocation_status /= 0) then
-            local_info = -1000
-            goto 404
-        end if
-    end if
-    allocate(rwork(max(1,n)), stat=allocation_status)
-    if (allocation_status /= 0) then
-        local_info = -1000
-        goto 404
-    end if
-
-    ! Retrieve work array size
-    lwork = -1
-    call f77_hesvx(local_fact, local_uplo, n, nrhs, a, lda, local_af, ldaf, &
-                      local_ipiv, b, ldb, x, ldx, rcond, local_ferr, local_berr, &
-                      s_work, lwork, s_rwork, local_info)
-    if (local_info /= 0) goto 404
-
-    lwork = max(1, int(real(s_work(1), wp)))
-    allocate(work(lwork), stat=allocation_status)
-    if (allocation_status == 0) then
-        call f77_hesvx(local_fact, local_uplo, n, nrhs, a, lda, local_af, ldaf, &
-                          local_ipiv, b, ldb, x, ldx, rcond, local_ferr, local_berr, &
-                          work, lwork, rwork, local_info)
-    else
-        local_info = -1000
-    end if
-
-    ! Error handling
- 404 continue
-    if (associated(work)) deallocate(work, stat=deallocation_status)
-    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
-    if (.not. present(af) .and. associated(local_af)) &
-        deallocate(local_af, stat=deallocation_status)
-    if (.not. present(ipiv) .and. associated(local_ipiv)) &
-        deallocate(local_ipiv, stat=deallocation_status)
-    if (.not. present(ferr) .and. associated(local_ferr)) &
-        deallocate(local_ferr, stat=deallocation_status)
-    if (.not. present(berr) .and. associated(local_berr)) &
-        deallocate(local_berr, stat=deallocation_status)
-    if (present(info)) then
-        info = local_info
-    else if (local_info <= -1000) then
-        call mfi_error('f77_hesvx', local_info)
-    end if
+    real(REAL64), intent(out) :: ferr(*)
+    real(REAL64), intent(out) :: berr(*)
+    real(REAL64), intent(out) :: rwork(*)
+    integer, intent(out) :: info
 end subroutine
+end interface
 end module
 

@@ -937,6 +937,14 @@ Supports c, z.
 See also: <a href="../interface/mfi_hpsv.html">mfi_hpsv</a>, <a href="../interface/f77_hpsv.html#proc-chpsv">chpsv</a>, <a href="../interface/f77_hpsv.html#proc-zhpsv">zhpsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_hpsvx.html'>f77_hpsvx</a></td>
+                 <td><a href='../module/f77_lapack_hpsvx.html'>f77_lapack_hpsvx</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for HPSVX.
+Supports c, z.
+See also: <a href="../interface/mfi_hpsvx.html">mfi_hpsvx</a>, <a href="../interface/f77_hpsvx.html#proc-chpsvx">chpsvx</a>, <a href="../interface/f77_hpsvx.html#proc-zhpsvx">zhpsvx</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_hptrf.html'>f77_hptrf</a></td>
                  <td><a href='../module/f77_lapack_hptrf.html'>f77_lapack_hptrf</a></td>
                  <td>Interface</td>
@@ -1523,6 +1531,14 @@ See also: <a href="../interface/mfi_spr2.html">mfi_spr2</a>, <a href="../interfa
                  <td><p>Generic old style interface for SPSV.
 Supports s, d, c, z.
 See also: <a href="../interface/mfi_spsv.html">mfi_spsv</a>, <a href="../interface/f77_spsv.html#proc-sspsv">sspsv</a>, <a href="../interface/f77_spsv.html#proc-dspsv">dspsv</a>, <a href="../interface/f77_spsv.html#proc-cspsv">cspsv</a>, <a href="../interface/f77_spsv.html#proc-zspsv">zspsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/f77_spsvx.html'>f77_spsvx</a></td>
+                 <td><a href='../module/f77_lapack_spsvx.html'>f77_lapack_spsvx</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for SPSVX.
+Supports s, d, c, z.
+See also: <a href="../interface/mfi_spsvx.html">mfi_spsvx</a>, <a href="../interface/f77_spsvx.html#proc-sspsvx">sspsvx</a>, <a href="../interface/f77_spsvx.html#proc-dspsvx">dspsvx</a>, <a href="../interface/f77_spsvx.html#proc-cspsvx">cspsvx</a>, <a href="../interface/f77_spsvx.html#proc-zspsvx">zspsvx</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/f77_sptrf.html'>f77_sptrf</a></td>
@@ -2887,6 +2903,16 @@ storage (<code>ap</code>, <code>n(n+1)/2</code> elements and <code>n</code> deri
 LAPACK95).</p><a href="../proc/mfi_chpsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_chpsvx.html'>mfi_chpsvx</a></td>
+                 <td><a href='../module/mfi_lapack_hpsvx.html'>mfi_lapack_hpsvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hpsvx.html">f77_hpsvx</a>.
+See also: <a href="../interface/mfi_hpsvx.html">mfi_hpsvx</a>, <a href="../interface/f77_hpsvx.html">f77_hpsvx</a>.
+Solves the Hermitian system <script type="math/tex"> A X = B </script> with <code>A</code> in packed storage
+(<code>ap</code>, <code>n(n+1)/2</code> elements) and estimates the reciprocal condition
+number and the forward/backward error bounds.</p><a href="../proc/mfi_chpsvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_chptrf.html'>mfi_chptrf</a></td>
                  <td><a href='../module/mfi_lapack_hptrf.html'>mfi_lapack_hptrf</a></td>
                  <td>Subroutine</td>
@@ -3263,6 +3289,16 @@ See also: <a href="../interface/mfi_spsv.html">mfi_spsv</a>, <a href="../interfa
 Solves the symmetric indefinite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
 storage (<code>ap</code>, <code>n(n+1)/2</code> elements and <code>n</code> derived from it, as in
 LAPACK95).</p><a href="../proc/mfi_cspsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_cspsvx.html'>mfi_cspsvx</a></td>
+                 <td><a href='../module/mfi_lapack_spsvx.html'>mfi_lapack_spsvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_spsvx.html">f77_spsvx</a>.
+See also: <a href="../interface/mfi_spsvx.html">mfi_spsvx</a>, <a href="../interface/f77_spsvx.html">f77_spsvx</a>.
+Solves the symmetric system <script type="math/tex"> A X = B </script> with <code>A</code> in packed storage
+(<code>ap</code>, <code>n(n+1)/2</code> elements) and estimates the reciprocal condition
+number and the forward/backward error bounds.</p><a href="../proc/mfi_cspsvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_csptrf.html'>mfi_csptrf</a></td>
@@ -4981,6 +5017,16 @@ storage (<code>ap</code>, <code>n(n+1)/2</code> elements and <code>n</code> deri
 LAPACK95).</p><a href="../proc/mfi_dspsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_dspsvx.html'>mfi_dspsvx</a></td>
+                 <td><a href='../module/mfi_lapack_spsvx.html'>mfi_lapack_spsvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_spsvx.html">f77_spsvx</a>.
+See also: <a href="../interface/mfi_spsvx.html">mfi_spsvx</a>, <a href="../interface/f77_spsvx.html">f77_spsvx</a>.
+Solves the symmetric system <script type="math/tex"> A X = B </script> with <code>A</code> in packed storage
+(<code>ap</code>, <code>n(n+1)/2</code> elements) and estimates the reciprocal condition
+number and the forward/backward error bounds.</p><a href="../proc/mfi_dspsvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_dsptrf.html'>mfi_dsptrf</a></td>
                  <td><a href='../module/mfi_lapack_sptrf.html'>mfi_lapack_sptrf</a></td>
                  <td>Subroutine</td>
@@ -6172,6 +6218,15 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_hpsv.html#proc-chpsv">chpsv</a>, <a href="../interface/f77_hpsv.html#proc-zhpsv">zhpsv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_hpsvx.html'>mfi_hpsvx</a></td>
+                 <td><a href='../module/mfi_lapack_hpsvx.html'>mfi_lapack_hpsvx</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for HPSVX.
+Supports c, z.
+See also:
+<a href="../interface/f77_hpsvx.html#proc-chpsvx">chpsvx</a>, <a href="../interface/f77_hpsvx.html#proc-zhpsvx">zhpsvx</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_hptrf.html'>mfi_hptrf</a></td>
@@ -7885,6 +7940,15 @@ See also:
 <a href="../interface/f77_spsv.html#proc-sspsv">sspsv</a>, <a href="../interface/f77_spsv.html#proc-dspsv">dspsv</a>, <a href="../interface/f77_spsv.html#proc-cspsv">cspsv</a>, <a href="../interface/f77_spsv.html#proc-zspsv">zspsv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/mfi_spsvx.html'>mfi_spsvx</a></td>
+                 <td><a href='../module/mfi_lapack_spsvx.html'>mfi_lapack_spsvx</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for SPSVX.
+Supports s, d, c, z.
+See also:
+<a href="../interface/f77_spsvx.html#proc-sspsvx">sspsvx</a>, <a href="../interface/f77_spsvx.html#proc-dspsvx">dspsvx</a>, <a href="../interface/f77_spsvx.html#proc-cspsvx">cspsvx</a>, <a href="../interface/f77_spsvx.html#proc-zspsvx">zspsvx</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_sptcon.html'>mfi_sptcon</a></td>
                  <td><a href='../module/mfi_lapack_ptcon.html'>mfi_lapack_ptcon</a></td>
                  <td>Subroutine</td>
@@ -8054,6 +8118,16 @@ See also: <a href="../interface/mfi_spsv.html">mfi_spsv</a>, <a href="../interfa
 Solves the symmetric indefinite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
 storage (<code>ap</code>, <code>n(n+1)/2</code> elements and <code>n</code> derived from it, as in
 LAPACK95).</p><a href="../proc/mfi_sspsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_sspsvx.html'>mfi_sspsvx</a></td>
+                 <td><a href='../module/mfi_lapack_spsvx.html'>mfi_lapack_spsvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_spsvx.html">f77_spsvx</a>.
+See also: <a href="../interface/mfi_spsvx.html">mfi_spsvx</a>, <a href="../interface/f77_spsvx.html">f77_spsvx</a>.
+Solves the symmetric system <script type="math/tex"> A X = B </script> with <code>A</code> in packed storage
+(<code>ap</code>, <code>n(n+1)/2</code> elements) and estimates the reciprocal condition
+number and the forward/backward error bounds.</p><a href="../proc/mfi_sspsvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_ssptrf.html'>mfi_ssptrf</a></td>
@@ -9822,6 +9896,16 @@ storage (<code>ap</code>, <code>n(n+1)/2</code> elements and <code>n</code> deri
 LAPACK95).</p><a href="../proc/mfi_zhpsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_zhpsvx.html'>mfi_zhpsvx</a></td>
+                 <td><a href='../module/mfi_lapack_hpsvx.html'>mfi_lapack_hpsvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hpsvx.html">f77_hpsvx</a>.
+See also: <a href="../interface/mfi_hpsvx.html">mfi_hpsvx</a>, <a href="../interface/f77_hpsvx.html">f77_hpsvx</a>.
+Solves the Hermitian system <script type="math/tex"> A X = B </script> with <code>A</code> in packed storage
+(<code>ap</code>, <code>n(n+1)/2</code> elements) and estimates the reciprocal condition
+number and the forward/backward error bounds.</p><a href="../proc/mfi_zhpsvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_zhptrf.html'>mfi_zhptrf</a></td>
                  <td><a href='../module/mfi_lapack_hptrf.html'>mfi_lapack_hptrf</a></td>
                  <td>Subroutine</td>
@@ -10189,6 +10273,16 @@ See also: <a href="../interface/mfi_spsv.html">mfi_spsv</a>, <a href="../interfa
 Solves the symmetric indefinite system <script type="math/tex"> A X = B </script> with <code>A</code> in packed
 storage (<code>ap</code>, <code>n(n+1)/2</code> elements and <code>n</code> derived from it, as in
 LAPACK95).</p><a href="../proc/mfi_zspsv.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/mfi_zspsvx.html'>mfi_zspsvx</a></td>
+                 <td><a href='../module/mfi_lapack_spsvx.html'>mfi_lapack_spsvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_spsvx.html">f77_spsvx</a>.
+See also: <a href="../interface/mfi_spsvx.html">mfi_spsvx</a>, <a href="../interface/f77_spsvx.html">f77_spsvx</a>.
+Solves the symmetric system <script type="math/tex"> A X = B </script> with <code>A</code> in packed storage
+(<code>ap</code>, <code>n(n+1)/2</code> elements) and estimates the reciprocal condition
+number and the forward/backward error bounds.</p><a href="../proc/mfi_zspsvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/mfi_zsptrf.html'>mfi_zsptrf</a></td>
