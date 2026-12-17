@@ -143,6 +143,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | hecon | Condition number estimate (Hermitian) |
 | :+1: | hesv  | Solve linear system (Hermitian indefinite) |
 | :+1: | pbsv  | Solve banded system (Cholesky) |
+| :+1: | pbsvx | Expert solve linear system (banded Cholesky, equilibration, condition + error bounds) |
 | :+1: | pbcon | Condition number estimate (banded Cholesky) |
 | :+1: | pbtrf | Cholesky factorization (banded) |
 | :+1: | pbtrs | Solve with banded Cholesky factors |
