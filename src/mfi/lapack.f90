@@ -162,6 +162,7 @@ module mfi_lapack
     use mfi_lapack_pttrs
     use mfi_lapack_sysv
     use mfi_lapack_sysvx
+    use mfi_lapack_hesvx
     use mfi_lapack_sytrs
     use mfi_lapack_trsyl
     use mfi_lapack_hetrs

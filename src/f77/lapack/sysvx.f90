@@ -8,7 +8,7 @@ module f77_lapack_sysvx
 interface f77_sysvx
 !> Original interface for SSYSVX
 !> See also: [[mfi_sysvx]], [[sysvx]].
-!> SSYSVX solves a symmetric (or complex symmetric) linear system
+!> SSYSVX solves a symmetric or Hermitian linear system
 !> \( A X = B \) and also returns the diagonal pivoting factorization, a
 !> reciprocal condition estimate and forward/backward error bounds.
 pure subroutine ssysvx(fact, uplo, n, nrhs, a, lda, af, ldaf, ipiv, b, ldb, &
@@ -39,7 +39,7 @@ pure subroutine ssysvx(fact, uplo, n, nrhs, a, lda, af, ldaf, ipiv, b, ldb, &
 end subroutine
 !> Original interface for DSYSVX
 !> See also: [[mfi_sysvx]], [[sysvx]].
-!> DSYSVX solves a symmetric (or complex symmetric) linear system
+!> DSYSVX solves a symmetric or Hermitian linear system
 !> \( A X = B \) and also returns the diagonal pivoting factorization, a
 !> reciprocal condition estimate and forward/backward error bounds.
 pure subroutine dsysvx(fact, uplo, n, nrhs, a, lda, af, ldaf, ipiv, b, ldb, &
@@ -70,7 +70,7 @@ pure subroutine dsysvx(fact, uplo, n, nrhs, a, lda, af, ldaf, ipiv, b, ldb, &
 end subroutine
 !> Original interface for CSYSVX
 !> See also: [[mfi_sysvx]], [[sysvx]].
-!> CSYSVX solves a symmetric (or complex symmetric) linear system
+!> CSYSVX solves a symmetric or Hermitian linear system
 !> \( A X = B \) and also returns the diagonal pivoting factorization, a
 !> reciprocal condition estimate and forward/backward error bounds.
 pure subroutine csysvx(fact, uplo, n, nrhs, a, lda, af, ldaf, ipiv, b, ldb, &
@@ -101,7 +101,7 @@ pure subroutine csysvx(fact, uplo, n, nrhs, a, lda, af, ldaf, ipiv, b, ldb, &
 end subroutine
 !> Original interface for ZSYSVX
 !> See also: [[mfi_sysvx]], [[sysvx]].
-!> ZSYSVX solves a symmetric (or complex symmetric) linear system
+!> ZSYSVX solves a symmetric or Hermitian linear system
 !> \( A X = B \) and also returns the diagonal pivoting factorization, a
 !> reciprocal condition estimate and forward/backward error bounds.
 pure subroutine zsysvx(fact, uplo, n, nrhs, a, lda, af, ldaf, ipiv, b, ldb, &

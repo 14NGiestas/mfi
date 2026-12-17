@@ -19,8 +19,8 @@ contains
 
 !> Modern interface for [[f77_sysvx:f77_sysvx]].
 !> See also: [[mfi_sysvx]], [[f77_sysvx]].
-!> Solves the linear system \( A X = B \) for a symmetric (or complex
-!> symmetric) matrix and estimates the reciprocal condition number and the
+!> Solves the linear system \( A X = B \) for a symmetric or Hermitian
+!> matrix and estimates the reciprocal condition number and the
 !> forward/backward error bounds of the solution.
 !>
 !> `a` is not modified; `b` is not modified either, the solution is returned
@@ -194,8 +194,8 @@ pure subroutine mfi_ssysvx(a, b, x, rcond, uplo, fact, af, ipiv, ferr, berr, inf
 end subroutine
 !> Modern interface for [[f77_sysvx:f77_sysvx]].
 !> See also: [[mfi_sysvx]], [[f77_sysvx]].
-!> Solves the linear system \( A X = B \) for a symmetric (or complex
-!> symmetric) matrix and estimates the reciprocal condition number and the
+!> Solves the linear system \( A X = B \) for a symmetric or Hermitian
+!> matrix and estimates the reciprocal condition number and the
 !> forward/backward error bounds of the solution.
 !>
 !> `a` is not modified; `b` is not modified either, the solution is returned
@@ -369,8 +369,8 @@ pure subroutine mfi_dsysvx(a, b, x, rcond, uplo, fact, af, ipiv, ferr, berr, inf
 end subroutine
 !> Modern interface for [[f77_sysvx:f77_sysvx]].
 !> See also: [[mfi_sysvx]], [[f77_sysvx]].
-!> Solves the linear system \( A X = B \) for a symmetric (or complex
-!> symmetric) matrix and estimates the reciprocal condition number and the
+!> Solves the linear system \( A X = B \) for a symmetric or Hermitian
+!> matrix and estimates the reciprocal condition number and the
 !> forward/backward error bounds of the solution.
 !>
 !> `a` is not modified; `b` is not modified either, the solution is returned
@@ -544,8 +544,8 @@ pure subroutine mfi_csysvx(a, b, x, rcond, uplo, fact, af, ipiv, ferr, berr, inf
 end subroutine
 !> Modern interface for [[f77_sysvx:f77_sysvx]].
 !> See also: [[mfi_sysvx]], [[f77_sysvx]].
-!> Solves the linear system \( A X = B \) for a symmetric (or complex
-!> symmetric) matrix and estimates the reciprocal condition number and the
+!> Solves the linear system \( A X = B \) for a symmetric or Hermitian
+!> matrix and estimates the reciprocal condition number and the
 !> forward/backward error bounds of the solution.
 !>
 !> `a` is not modified; `b` is not modified either, the solution is returned

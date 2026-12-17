@@ -161,6 +161,7 @@ module f77_lapack
     use f77_lapack_pttrs
     use f77_lapack_sysv
     use f77_lapack_sysvx
+    use f77_lapack_hesvx
     use f77_lapack_sytrs
     use f77_lapack_trsyl
     use f77_lapack_hetrs
