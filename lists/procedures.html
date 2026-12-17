@@ -849,6 +849,14 @@ Supports c, z.
 See also: <a href="../interface/mfi_hesv.html">mfi_hesv</a>, <a href="../interface/f77_hesv.html#proc-chesv">chesv</a>, <a href="../interface/f77_hesv.html#proc-zhesv">zhesv</a>.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/f77_hesvx.html'>f77_hesvx</a></td>
+                 <td><a href='../module/f77_lapack_hesvx.html'>f77_lapack_hesvx</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic old style interface for HESVX.
+Supports c, z.
+See also: <a href="../interface/mfi_hesvx.html">mfi_hesvx</a>, <a href="../interface/f77_hesvx.html#proc-chesvx">chesvx</a>, <a href="../interface/f77_hesvx.html#proc-zhesvx">zhesvx</a>.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/f77_hetrd.html'>f77_hetrd</a></td>
                  <td><a href='../module/f77_lapack_hetrd.html'>f77_lapack_hetrd</a></td>
                  <td>Interface</td>
@@ -2769,6 +2777,16 @@ See also: <a href="../interface/mfi_hesv.html">mfi_hesv</a>, <a href="../interfa
 Solves the linear system <script type="math/tex"> A X = B </script> for a Hermitian indefinite matrix A.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_chesvx.html'>mfi_chesvx</a></td>
+                 <td><a href='../module/mfi_lapack_hesvx.html'>mfi_lapack_hesvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hesvx.html">f77_hesvx</a>.
+See also: <a href="../interface/mfi_hesvx.html">mfi_hesvx</a>, <a href="../interface/f77_hesvx.html">f77_hesvx</a>.
+Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric or Hermitian
+matrix and estimates the reciprocal condition number and the
+forward/backward error bounds of the solution.</p><a href="../proc/mfi_chesvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_chetrd.html'>mfi_chetrd</a></td>
                  <td><a href='../module/mfi_lapack_hetrd.html'>mfi_lapack_hetrd</a></td>
                  <td>Subroutine</td>
@@ -3285,8 +3303,8 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_sysvx.html">f77_sysvx</a>.
 See also: <a href="../interface/mfi_sysvx.html">mfi_sysvx</a>, <a href="../interface/f77_sysvx.html">f77_sysvx</a>.
-Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric (or complex
-symmetric) matrix and estimates the reciprocal condition number and the
+Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric or Hermitian
+matrix and estimates the reciprocal condition number and the
 forward/backward error bounds of the solution.</p><a href="../proc/mfi_csysvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
@@ -5121,8 +5139,8 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_sysvx.html">f77_sysvx</a>.
 See also: <a href="../interface/mfi_sysvx.html">mfi_sysvx</a>, <a href="../interface/f77_sysvx.html">f77_sysvx</a>.
-Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric (or complex
-symmetric) matrix and estimates the reciprocal condition number and the
+Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric or Hermitian
+matrix and estimates the reciprocal condition number and the
 forward/backward error bounds of the solution.</p><a href="../proc/mfi_dsysvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
@@ -6027,6 +6045,15 @@ See also:
 Supports c, z.
 See also:
 <a href="../interface/f77_hesv.html#proc-chesv">chesv</a>, <a href="../interface/f77_hesv.html#proc-zhesv">zhesv</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/mfi_hesvx.html'>mfi_hesvx</a></td>
+                 <td><a href='../module/mfi_lapack_hesvx.html'>mfi_lapack_hesvx</a></td>
+                 <td>Interface</td>
+                 <td><p>Generic modern interface for HESVX.
+Supports c, z.
+See also:
+<a href="../interface/f77_hesvx.html#proc-chesvx">chesvx</a>, <a href="../interface/f77_hesvx.html#proc-zhesvx">zhesvx</a>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/mfi_hetrd.html'>mfi_hetrd</a></td>
@@ -8168,8 +8195,8 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_sysvx.html">f77_sysvx</a>.
 See also: <a href="../interface/mfi_sysvx.html">mfi_sysvx</a>, <a href="../interface/f77_sysvx.html">f77_sysvx</a>.
-Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric (or complex
-symmetric) matrix and estimates the reciprocal condition number and the
+Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric or Hermitian
+matrix and estimates the reciprocal condition number and the
 forward/backward error bounds of the solution.</p><a href="../proc/mfi_ssysvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
@@ -9646,6 +9673,16 @@ See also: <a href="../interface/mfi_hesv.html">mfi_hesv</a>, <a href="../interfa
 Solves the linear system <script type="math/tex"> A X = B </script> for a Hermitian indefinite matrix A.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/mfi_zhesvx.html'>mfi_zhesvx</a></td>
+                 <td><a href='../module/mfi_lapack_hesvx.html'>mfi_lapack_hesvx</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modern interface for <a href="../interface/f77_hesvx.html">f77_hesvx</a>.
+See also: <a href="../interface/mfi_hesvx.html">mfi_hesvx</a>, <a href="../interface/f77_hesvx.html">f77_hesvx</a>.
+Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric or Hermitian
+matrix and estimates the reciprocal condition number and the
+forward/backward error bounds of the solution.</p><a href="../proc/mfi_zhesvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/mfi_zhetrd.html'>mfi_zhetrd</a></td>
                  <td><a href='../module/mfi_lapack_hetrd.html'>mfi_lapack_hetrd</a></td>
                  <td>Subroutine</td>
@@ -10136,8 +10173,8 @@ Solves the linear system <script type="math/tex"> A X = B </script> for a symmet
                  <td>Subroutine</td>
                  <td><p>Modern interface for <a href="../interface/f77_sysvx.html">f77_sysvx</a>.
 See also: <a href="../interface/mfi_sysvx.html">mfi_sysvx</a>, <a href="../interface/f77_sysvx.html">f77_sysvx</a>.
-Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric (or complex
-symmetric) matrix and estimates the reciprocal condition number and the
+Solves the linear system <script type="math/tex"> A X = B </script> for a symmetric or Hermitian
+matrix and estimates the reciprocal condition number and the
 forward/backward error bounds of the solution.</p><a href="../proc/mfi_zsysvx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
