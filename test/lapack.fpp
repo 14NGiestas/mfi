@@ -27,6 +27,7 @@
 #:include "test/lapack/macros/gttrs.fypp"
 #:include "test/lapack/macros/hesv.fypp"
 #:include "test/lapack/macros/posv.fypp"
+#:include "test/lapack/macros/posvx.fypp"
 #:include "test/lapack/macros/ppsv.fypp"
 #:include "test/lapack/macros/pptri.fypp"
 #:include "test/lapack/macros/pptrf.fypp"
@@ -184,6 +185,7 @@
      ('?gttrs',  DEFAULT_TYPES,    gttrs),                                  &
      ('?hesv',  COMPLEX_TYPES,    hesv),                                    &
      ('?posv',  DEFAULT_TYPES,    posv),                                    &
+     ('?posvx', DEFAULT_TYPES,    posvx),                                   &
      ('?ppsv',  DEFAULT_TYPES,    ppsv),                                    &
      ('?pptri',  DEFAULT_TYPES,    pptri),                                  &
      ('?pptrf',  DEFAULT_TYPES,    pptrf),                                  &

@@ -82,6 +82,7 @@
 #:include "src/mfi/lapack/gttrs.fypp"
 #:include "src/mfi/lapack/hesv.fypp"
 #:include "src/mfi/lapack/posv.fypp"
+#:include "src/mfi/lapack/posvx.fypp"
 #:include "src/mfi/lapack/ppsv.fypp"
 #:include "src/mfi/lapack/pptri.fypp"
 #:include "src/mfi/lapack/pptrf.fypp"
@@ -249,6 +250,7 @@
     ('?gttrs',  DEFAULT_TYPES, gttrs),       &
     ('?hesv',   COMPLEX_TYPES, hesv),        &
     ('?posv',   DEFAULT_TYPES, posv),        &
+    ('?posvx',  DEFAULT_TYPES, posvx),       &
     ('?ppsv',   DEFAULT_TYPES, ppsv),        &
     ('?pptri',   DEFAULT_TYPES, pptri),      &
     ('?pptrf',   DEFAULT_TYPES, pptrf),      &
