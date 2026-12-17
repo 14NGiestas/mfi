@@ -97,21 +97,21 @@ pure subroutine mfi_sgesvx(a, b, x, rcond, fact, trans, equed, r, c, af, ipiv, f
         local_info = -1001
         goto 404
     end if
-    if (local_fact == 'F' .and. .not. present(af)) then
+    if (index('Ff', local_fact) > 0 .and. .not. present(af)) then
         local_info = -1001
         goto 404
     end if
-    if (local_fact == 'F' .and. .not. present(ipiv)) then
+    if (index('Ff', local_fact) > 0 .and. .not. present(ipiv)) then
         local_info = -1001
         goto 404
     end if
-    if (local_fact == 'F' .and. .not. present(r) .and. &
-        (local_equed == 'R' .or. local_equed == 'B')) then
+    if (index('Ff', local_fact) > 0 .and. .not. present(r) .and. &
+        (index('Rr', local_equed) > 0 .or. index('Bb', local_equed) > 0)) then
         local_info = -1001
         goto 404
     end if
-    if (local_fact == 'F' .and. .not. present(c) .and. &
-        (local_equed == 'C' .or. local_equed == 'B')) then
+    if (index('Ff', local_fact) > 0 .and. .not. present(c) .and. &
+        (index('Cc', local_equed) > 0 .or. index('Bb', local_equed) > 0)) then
         local_info = -1001
         goto 404
     end if
@@ -316,21 +316,21 @@ pure subroutine mfi_dgesvx(a, b, x, rcond, fact, trans, equed, r, c, af, ipiv, f
         local_info = -1001
         goto 404
     end if
-    if (local_fact == 'F' .and. .not. present(af)) then
+    if (index('Ff', local_fact) > 0 .and. .not. present(af)) then
         local_info = -1001
         goto 404
     end if
-    if (local_fact == 'F' .and. .not. present(ipiv)) then
+    if (index('Ff', local_fact) > 0 .and. .not. present(ipiv)) then
         local_info = -1001
         goto 404
     end if
-    if (local_fact == 'F' .and. .not. present(r) .and. &
-        (local_equed == 'R' .or. local_equed == 'B')) then
+    if (index('Ff', local_fact) > 0 .and. .not. present(r) .and. &
+        (index('Rr', local_equed) > 0 .or. index('Bb', local_equed) > 0)) then
         local_info = -1001
         goto 404
     end if
-    if (local_fact == 'F' .and. .not. present(c) .and. &
-        (local_equed == 'C' .or. local_equed == 'B')) then
+    if (index('Ff', local_fact) > 0 .and. .not. present(c) .and. &
+        (index('Cc', local_equed) > 0 .or. index('Bb', local_equed) > 0)) then
         local_info = -1001
         goto 404
     end if
@@ -535,21 +535,21 @@ pure subroutine mfi_cgesvx(a, b, x, rcond, fact, trans, equed, r, c, af, ipiv, f
         local_info = -1001
         goto 404
     end if
-    if (local_fact == 'F' .and. .not. present(af)) then
+    if (index('Ff', local_fact) > 0 .and. .not. present(af)) then
         local_info = -1001
         goto 404
     end if
-    if (local_fact == 'F' .and. .not. present(ipiv)) then
+    if (index('Ff', local_fact) > 0 .and. .not. present(ipiv)) then
         local_info = -1001
         goto 404
     end if
-    if (local_fact == 'F' .and. .not. present(r) .and. &
-        (local_equed == 'R' .or. local_equed == 'B')) then
+    if (index('Ff', local_fact) > 0 .and. .not. present(r) .and. &
+        (index('Rr', local_equed) > 0 .or. index('Bb', local_equed) > 0)) then
         local_info = -1001
         goto 404
     end if
-    if (local_fact == 'F' .and. .not. present(c) .and. &
-        (local_equed == 'C' .or. local_equed == 'B')) then
+    if (index('Ff', local_fact) > 0 .and. .not. present(c) .and. &
+        (index('Cc', local_equed) > 0 .or. index('Bb', local_equed) > 0)) then
         local_info = -1001
         goto 404
     end if
@@ -754,21 +754,21 @@ pure subroutine mfi_zgesvx(a, b, x, rcond, fact, trans, equed, r, c, af, ipiv, f
         local_info = -1001
         goto 404
     end if
-    if (local_fact == 'F' .and. .not. present(af)) then
+    if (index('Ff', local_fact) > 0 .and. .not. present(af)) then
         local_info = -1001
         goto 404
     end if
-    if (local_fact == 'F' .and. .not. present(ipiv)) then
+    if (index('Ff', local_fact) > 0 .and. .not. present(ipiv)) then
         local_info = -1001
         goto 404
     end if
-    if (local_fact == 'F' .and. .not. present(r) .and. &
-        (local_equed == 'R' .or. local_equed == 'B')) then
+    if (index('Ff', local_fact) > 0 .and. .not. present(r) .and. &
+        (index('Rr', local_equed) > 0 .or. index('Bb', local_equed) > 0)) then
         local_info = -1001
         goto 404
     end if
-    if (local_fact == 'F' .and. .not. present(c) .and. &
-        (local_equed == 'C' .or. local_equed == 'B')) then
+    if (index('Ff', local_fact) > 0 .and. .not. present(c) .and. &
+        (index('Cc', local_equed) > 0 .or. index('Bb', local_equed) > 0)) then
         local_info = -1001
         goto 404
     end if
