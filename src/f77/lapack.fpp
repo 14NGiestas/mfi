@@ -274,6 +274,7 @@
     ('?pttrs',  DEFAULT_TYPES, pttrs),              &
     ('?sysv',   DEFAULT_TYPES, sysv),              &
     ('?sysvx',  DEFAULT_TYPES, sysvx),             &
+    ('?hesvx',  COMPLEX_TYPES, sysvx),             &
     ('?sytrs',   REAL_TYPES, sytrs_hetrs),      &
     ('?trsyl',   DEFAULT_TYPES, trsyl),            &
     ('?hetrs',   COMPLEX_TYPES, sytrs_hetrs),      &
