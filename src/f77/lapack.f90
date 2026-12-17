@@ -180,6 +180,7 @@ module f77_lapack
     use f77_lapack_pteqr
     use f77_lapack_sterf
     use f77_lapack_syev
+    use f77_lapack_syevx
     use f77_lapack_heev
     use f77_lapack_sbev
     use f77_lapack_hbev

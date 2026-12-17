@@ -181,6 +181,7 @@ module mfi_lapack
     use mfi_lapack_pteqr
     use mfi_lapack_sterf
     use mfi_lapack_syev
+    use mfi_lapack_syevx
     use mfi_lapack_heev
     use mfi_lapack_sbev
     use mfi_lapack_hbev
