@@ -19,6 +19,8 @@ module f77_lapack
     use f77_lapack_hetri
     use f77_lapack_hecon
     use f77_lapack_hegv
+    use f77_lapack_sygst
+    use f77_lapack_hegst
     use f77_lapack_sygvd
     use f77_lapack_hegvd
     use f77_lapack_spgv
