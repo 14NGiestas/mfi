@@ -84,6 +84,7 @@
 #:include "test/lapack/macros/getri.fypp"
 #:include "test/lapack/macros/getrs.fypp"
 #:include "test/lapack/macros/heevd.fypp"
+#:include "test/lapack/macros/hpevd.fypp"
 #:include "test/lapack/macros/heevr.fypp"
 #:include "test/lapack/macros/heevx.fypp"
 #:include "test/lapack/macros/hegv.fypp"
@@ -245,6 +246,8 @@
      ('?getri', DEFAULT_TYPES,    getri),                                   &
      ('?getrs', DEFAULT_TYPES,    getrs),                                   &
      ('?heevd', COMPLEX_TYPES,    heevd),                                   &
+     ('?hpevd', COMPLEX_TYPES,   hpevd),                                   &
+     ('?spevd', REAL_TYPES,      hpevd),                                   &
      ('?syevd', REAL_TYPES,    heevd),                                      &
      ('?heevr', COMPLEX_TYPES,    heevr),                                   &
      ('?syevr', REAL_TYPES,    heevr),                                      &
