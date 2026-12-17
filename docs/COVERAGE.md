@@ -137,6 +137,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gesv  | Solve linear system (LU + solve) |
 | :+1: | gesvx | Expert solve linear system (equilibration, condition + error bounds) |
 | :+1: | gtsv  | Solve tridiagonal system |
+| :+1: | gtsvx | Expert solve general tridiagonal system (condition + error bounds) |
 | :+1: | gttrf | LU factorization (tridiagonal) |
 | :+1: | gttrs | Solve with tridiagonal LU factors |
 | :+1: | hetrf | Bunch-Kaufman factorization (Hermitian) |

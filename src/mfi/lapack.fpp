@@ -79,6 +79,7 @@
 #:include "src/mfi/lapack/gesv.fypp"
 #:include "src/mfi/lapack/gesvx.fypp"
 #:include "src/mfi/lapack/gtsv.fypp"
+#:include "src/mfi/lapack/gtsvx.fypp"
 #:include "src/mfi/lapack/gttrf.fypp"
 #:include "src/mfi/lapack/gttrs.fypp"
 #:include "src/mfi/lapack/hesv.fypp"
@@ -251,6 +252,7 @@
     ('?gesv',   DEFAULT_TYPES, gesv),        &
     ('?gesvx',  DEFAULT_TYPES, gesvx),       &
     ('?gtsv',   DEFAULT_TYPES, gtsv),        &
+    ('?gtsvx',  DEFAULT_TYPES, gtsvx),       &
     ('?gttrf',  DEFAULT_TYPES, gttrf),       &
     ('?gttrs',  DEFAULT_TYPES, gttrs),       &
     ('?hesv',   COMPLEX_TYPES, hesv),        &

@@ -1,0 +1,29 @@
+#:def gtsvx(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ solves a general tridiagonal system and also returns the
+!> LU factorization, a reciprocal condition estimate and forward/backward
+!> error bounds.
+pure subroutine ${NAME}$(fact, trans, n, nrhs, dl, d, du, dlf, df, duf, du2, &
+                         ipiv, b, ldb, x, ldx, rcond, ferr, berr, work, &
+#:if wp in ['c','z']
+                         rwork, info)
+#:else
+                         iwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, fact, trans)
+@:args(integer, in, n, nrhs, ldb, ldx)
+@:args(${type(wp)}$, in, dl(*), d(*), du(*), b(ldb,*))
+@:args(${type(wp)}$, inout, dlf(*), df(*), duf(*), du2(*), work(*))
+@:args(${type(wp)}$, out, x(ldx,*))
+@:args(integer, inout, ipiv(*))
+@:args(${real(wp)}$, out, rcond, ferr(*), berr(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:else
+@:args(integer, out, iwork(*))
+#:endif
+@:args(integer, out, info)
+end subroutine
+#:enddef
