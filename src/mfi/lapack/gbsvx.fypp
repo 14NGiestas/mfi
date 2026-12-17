@@ -1,0 +1,257 @@
+#:def gbsvx(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Solves the general banded system \( A X = B \) and estimates the
+!> reciprocal condition number and the forward/backward error bounds.
+!>
+!> `ab` is the band storage with `n = size(ab,2)` columns, holding `A` in
+!> rows 1 to `kl+ku+1` as `ab(ku+1+i-j, j) = A(i,j)` (the LAPACK `?gbsvx`
+!> convention; note this differs from [[mfi_gbsv]], which uses the
+!> `2*kl+ku+1` workspace layout). `kl` defaults to `(ldab-1)/3` and `ku` to
+!> `ldab-2*kl-1`; pass them explicitly when `ab` does not have
+!> `2*kl+ku+1` rows.
+!>
+!> `b` is overwritten (and `ab` too, for `fact='N'`/`'E'`) when `equed` is
+!> not `'N'` on exit; `x` receives the solution and must not alias `ab`
+!> or `b`.
+!>
+!> `fact` is `'N'` (default, factor `ab`), `'E'` (equilibrate then factor)
+!> or `'F'` (reuse `afb`/`ipiv` - and `r`/`c` for the given `equed` - from a
+!> previous call). `trans` is `'N'` (default), `'T'` or `'C'`.
+!>
+!> `info` follows the LAPACK convention (negative: invalid argument,
+!> positive: `U(i,i)` is zero, `n+1`: singular to working precision);
+!> MFI's own errors are `-1000` (allocation failure) and `-1001`
+!> (invalid wrapper argument).
+pure subroutine ${MFI_NAME}$(ab, b, x, rcond, kl, ku, fact, trans, equed, r, c, afb, ipiv, ferr, berr, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, ab(:,:), b(:,:))
+@:args(${type(wp)}$, out, x(:,:))
+@:args(${real(wp)}$, out, rcond)
+@:optional(integer, in, kl)
+@:optional(integer, in, ku)
+@:optional(character, in, fact)
+@:optional(character, in, trans)
+    character,           intent(inout), optional :: equed
+    ${real(wp)}$,         intent(inout), optional, target :: r(:), c(:)
+    ${type(wp)}$,         intent(inout), optional, target :: afb(:,:)
+    integer,             intent(inout), optional, target :: ipiv(:)
+    ${real(wp)}$,         intent(out),   optional, target :: ferr(:), berr(:)
+@:optional(integer, out, info)
+    character :: local_equed
+    integer :: n, ldab, lkl, lku, nrhs, ldb, ldx, ldafb, allocation_status, deallocation_status
+    ${type(wp)}$, pointer :: work(:), local_afb(:,:)
+    ${real(wp)}$, pointer :: local_r(:), local_c(:), local_ferr(:), local_berr(:)
+    integer,     pointer :: local_ipiv(:)
+#:if wp in ['c','z']
+    ${real(wp)}$, pointer :: rwork(:)
+#:else
+    integer,     pointer :: iwork(:)
+#:endif
+    local_afb => null()
+    local_ipiv => null()
+    local_r => null()
+    local_c => null()
+    local_ferr => null()
+    local_berr => null()
+    work => null()
+#:if wp in ['c','z']
+    rwork => null()
+#:else
+    iwork => null()
+#:endif
+    allocation_status = 0
+    n = size(ab,2)
+    ldab = max(1,size(ab,1))
+    nrhs = size(b,2)
+    ldb = max(1,size(b,1))
+    ldx = max(1,size(x,1))
+    lkl = (ldab-1)/3
+    if (present(kl)) lkl = kl
+    lku = 0
+    if (lkl >= 0 .and. lkl <= ldab-1) lku = ldab-2*lkl-1
+    if (present(ku)) lku = ku
+@:defaults(fact='N', trans='N')
+    if (present(equed)) then
+        local_equed = equed
+    else
+        local_equed = 'N'
+    end if
+    if (lkl < 0 .or. lkl > ldab-1 .or. lku < 0 .or. lku > ldab-1) then
+        local_info = -1001
+        goto 404
+    end if
+    if (index('NnEeFf', local_fact) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (index('NnTtCc', local_trans) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (size(ab,1) < lkl+lku+1 .or. size(b,1) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    if (size(x,1) < n .or. size(x,2) < nrhs) then
+        local_info = -1001
+        goto 404
+    end if
+    if (index('Ff', local_fact) > 0 .and. .not. present(afb)) then
+        local_info = -1001
+        goto 404
+    end if
+    if (index('Ff', local_fact) > 0 .and. .not. present(ipiv)) then
+        local_info = -1001
+        goto 404
+    end if
+    if (index('Ff', local_fact) > 0 .and. .not. present(r) .and. &
+        (index('Rr', local_equed) > 0 .or. index('Bb', local_equed) > 0)) then
+        local_info = -1001
+        goto 404
+    end if
+    if (index('Ff', local_fact) > 0 .and. .not. present(c) .and. &
+        (index('Cc', local_equed) > 0 .or. index('Bb', local_equed) > 0)) then
+        local_info = -1001
+        goto 404
+    end if
+
+    if (present(afb)) then
+        if (size(afb,1) < 2*lkl+lku+1 .or. size(afb,2) < n) then
+            local_info = -1001
+            goto 404
+        end if
+        local_afb => afb
+    else
+        allocate(local_afb(max(1,2*lkl+lku+1), max(1,n)), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+    end if
+    ldafb = max(1,size(local_afb,1))
+
+    if (present(ipiv)) then
+        if (size(ipiv) < n) then
+            local_info = -1001
+            goto 404
+        end if
+        local_ipiv => ipiv
+    else
+        allocate(local_ipiv(max(1,n)), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+    end if
+
+    if (present(r)) then
+        if (size(r) < n) then
+            local_info = -1001
+            goto 404
+        end if
+        local_r => r
+    else
+        allocate(local_r(max(1,n)), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+    end if
+
+    if (present(c)) then
+        if (size(c) < n) then
+            local_info = -1001
+            goto 404
+        end if
+        local_c => c
+    else
+        allocate(local_c(max(1,n)), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+    end if
+
+    if (present(ferr)) then
+        if (size(ferr) < nrhs) then
+            local_info = -1001
+            goto 404
+        end if
+        local_ferr => ferr
+    else
+        allocate(local_ferr(max(1,nrhs)), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+    end if
+
+    if (present(berr)) then
+        if (size(berr) < nrhs) then
+            local_info = -1001
+            goto 404
+        end if
+        local_berr => berr
+    else
+        allocate(local_berr(max(1,nrhs)), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+    end if
+#:if wp in ['c','z']
+    allocate(work(max(1,2*n)), stat=allocation_status)
+    if (allocation_status == 0) then
+        allocate(rwork(max(1,n)), stat=allocation_status)
+    end if
+#:else
+    allocate(work(max(1,3*n)), stat=allocation_status)
+    if (allocation_status == 0) then
+        allocate(iwork(max(1,n)), stat=allocation_status)
+    end if
+#:endif
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+
+#:if wp in ['c','z']
+    call ${F77_NAME}$(local_fact, local_trans, n, lkl, lku, nrhs, ab, ldab, &
+                      local_afb, ldafb, local_ipiv, local_equed, local_r, local_c, &
+                      b, ldb, x, ldx, rcond, local_ferr, local_berr, work, rwork, &
+                      local_info)
+#:else
+    call ${F77_NAME}$(local_fact, local_trans, n, lkl, lku, nrhs, ab, ldab, &
+                      local_afb, ldafb, local_ipiv, local_equed, local_r, local_c, &
+                      b, ldb, x, ldx, rcond, local_ferr, local_berr, work, iwork, &
+                      local_info)
+#:endif
+
+    ! Error handling
+ 404 continue
+    if (present(equed)) equed = local_equed
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+#:if wp in ['c','z']
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+#:else
+    if (associated(iwork)) deallocate(iwork, stat=deallocation_status)
+#:endif
+    if (.not. present(afb) .and. associated(local_afb)) &
+        deallocate(local_afb, stat=deallocation_status)
+    if (.not. present(ipiv) .and. associated(local_ipiv)) &
+        deallocate(local_ipiv, stat=deallocation_status)
+    if (.not. present(r) .and. associated(local_r)) &
+        deallocate(local_r, stat=deallocation_status)
+    if (.not. present(c) .and. associated(local_c)) &
+        deallocate(local_c, stat=deallocation_status)
+    if (.not. present(ferr) .and. associated(local_ferr)) &
+        deallocate(local_ferr, stat=deallocation_status)
+    if (.not. present(berr) .and. associated(local_berr)) &
+        deallocate(local_berr, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef
