@@ -189,5 +189,7 @@ module mfi_lapack
     use mfi_lapack_hbev
     use mfi_lapack_spev
     use mfi_lapack_hpev
+    use mfi_lapack_hpevx
+    use mfi_lapack_spevx
     implicit none
 end module

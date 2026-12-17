@@ -163,5 +163,3 @@ pure subroutine mfi_zhpev(ap, w, jobz, uplo, z, info)
 end subroutine
 end module
 
-
-!> Umbrella module - re-exports all per-routine interfaces

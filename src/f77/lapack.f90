@@ -188,6 +188,8 @@ module f77_lapack
     use f77_lapack_hbev
     use f77_lapack_spev
     use f77_lapack_hpev
+    use f77_lapack_hpevx
+    use f77_lapack_spevx
     implicit none
 
     interface f77_xerbla
