@@ -77,6 +77,7 @@ module f77_lapack
     use f77_lapack_gbsvx
     use f77_lapack_potf2
     use f77_lapack_pstrf
+    use f77_lapack_pstf2
     use f77_lapack_potri
     use f77_lapack_potrs
     use f77_lapack_pocon

@@ -129,6 +129,7 @@ module mfi_lapack
     use mfi_lapack_gbsvx
     use mfi_lapack_potf2
     use mfi_lapack_pstrf
+    use mfi_lapack_pstf2
     use mfi_lapack_potri
     use mfi_lapack_potrs
     use mfi_lapack_pocon
