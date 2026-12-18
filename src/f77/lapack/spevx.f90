@@ -65,5 +65,3 @@ end subroutine
 end interface
 end module
 
-
-!> Umbrella module - re-exports all per-routine interfaces

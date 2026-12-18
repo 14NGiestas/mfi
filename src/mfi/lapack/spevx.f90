@@ -283,5 +283,3 @@ pure subroutine mfi_dspevx(ap, w, uplo, vl, vu, il, iu, abstol, z, m, ifail, inf
 end subroutine
 end module
 
-
-!> Umbrella module - re-exports all per-routine interfaces

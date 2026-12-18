@@ -211,5 +211,7 @@ module mfi_lapack
     use mfi_lapack_hpev
     use mfi_lapack_hpevx
     use mfi_lapack_spevx
+    use mfi_lapack_spgvx
+    use mfi_lapack_hpgvx
     implicit none
 end module
