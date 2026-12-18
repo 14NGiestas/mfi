@@ -304,6 +304,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | hpev  | Hermitian packed eigenvalues |
 | :+1: | hpevx | Selected eigenvalues/vectors (Hermitian packed, expert) |
 | :+1: | spevx | Selected eigenvalues/vectors (symmetric packed, expert) |
+| :+1: | spgvx | Selected eigenvalues/vectors (packed generalized symmetric, expert) |
+| :+1: | hpgvx | Selected eigenvalues/vectors (packed generalized Hermitian, expert) |
 | :+1: | sbev  | Symmetric band eigenvalues |
 | :+1: | spev  | Symmetric packed eigenvalues |
 | :+1: | steqr | Eigenvalues/vectors of tridiagonal (QL/QR) |
