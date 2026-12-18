@@ -32,6 +32,7 @@
 #:include "src/f77/lapack/getrs.fypp"
 #:include "src/f77/lapack/hetrf.fypp"
 #:include "src/f77/lapack/gesvd.fypp"
+#:include "src/f77/lapack/gesvdx.fypp"
 #:include "src/f77/lapack/hegv.fypp"
 #:include "src/f77/lapack/hegvx.fypp"
 #:include "src/f77/lapack/hegst.fypp"
@@ -198,6 +199,7 @@
     ('?ggrqf',   DEFAULT_TYPES, ggqrf_ggrqf),      &
     ('?gesdd',  DEFAULT_TYPES, gesdd),             &
     ('?gesvd',  DEFAULT_TYPES, gesvd),             &
+    ('?gesvdx', DEFAULT_TYPES, gesvdx),            &
     ('?potrf',  DEFAULT_TYPES, potrf_potri),       &
     ('?potrf2',  DEFAULT_TYPES, potrf_potri),      &
     ('?pbtrf',  DEFAULT_TYPES, pbtrf),             &

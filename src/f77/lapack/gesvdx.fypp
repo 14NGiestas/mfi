@@ -1,0 +1,26 @@
+#:def gesvdx(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes selected singular values and, optionally,
+!> singular vectors of a general matrix.
+pure subroutine ${NAME}$(jobu, jobvt, range, m, n, a, lda, vl, vu, il, iu, ns, &
+                         s, u, ldu, vt, ldvt, work, lwork, &
+#:if wp in ['c','z']
+                         rwork, iwork, info)
+#:else
+                         iwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, jobu, jobvt, range)
+@:args(integer, in, m, n, lda, il, iu, ldu, ldvt, lwork)
+@:args(${real(wp)}$, in, vl, vu)
+@:args(${type(wp)}$, inout, a(lda,*))
+@:args(${real(wp)}$, out, s(*))
+@:args(${type(wp)}$, out, u(ldu,*), vt(ldvt,*), work(*))
+@:args(integer, out, ns, iwork(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:endif
+@:args(integer, out, info)
+end subroutine
+#:enddef
