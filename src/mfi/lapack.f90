@@ -38,6 +38,8 @@ module mfi_lapack
     use mfi_lapack_spgst
     use mfi_lapack_hpgst
     use mfi_lapack_sygv
+    use mfi_lapack_sygvx
+    use mfi_lapack_hegvx
     use mfi_lapack_heevd
     use mfi_lapack_hpevd
     use mfi_lapack_spevd
