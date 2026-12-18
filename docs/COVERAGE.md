@@ -164,6 +164,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | spcon | Condition number estimate (packed symmetric) |
 | :+1: | sptrf | Bunch-Kaufman factorization (packed symmetric) |
 | :+1: | sptrs | Solve with packed symmetric factors |
+| :+1: | hptrs | Solve with packed Hermitian indefinite factors |
 | :+1: | hpsv  | Solve linear system (packed Hermitian indefinite) |
 | :+1: | hptrf | Bunch-Kaufman factorization (packed Hermitian) |
 | :+1: | potf2 | Cholesky factorization (unblocked) |

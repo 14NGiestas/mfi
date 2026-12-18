@@ -232,6 +232,7 @@
      ('?hptrf',  COMPLEX_TYPES,    hptrf),                                    &
      ('?spcon',  REAL_TYPES,    spcon_hpcon),                              &
      ('?sptrs',  DEFAULT_TYPES,    sptrs),                                    &
+     ('?hptrs',  COMPLEX_TYPES,    sptrs),                                    &
      ('?hpsv',  COMPLEX_TYPES,    spsv),                                    &
      ('?ptsv',  DEFAULT_TYPES,    ptsv),                                    &
      ('?ptsvx', DEFAULT_TYPES,    ptsvx),                                   &
