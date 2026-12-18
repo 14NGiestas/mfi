@@ -1,0 +1,17 @@
+#:def lanst(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes a norm of a symmetric/Hermitian tridiagonal
+!> matrix given by its diagonal and off-diagonal vectors.
+pure function ${NAME}$(norm, n, d, e)
+    import :: ${kind(wp)}$
+    real(${kind(wp)}$) :: ${NAME}$
+    character, intent(in) :: norm
+    integer, intent(in) :: n
+    real(${kind(wp)}$), intent(in) :: d(*)
+#:if 'ht' in NAME
+    complex(${kind(wp)}$), intent(in) :: e(*)
+#:else
+    real(${kind(wp)}$), intent(in) :: e(*)
+#:endif
+end function
+#:enddef

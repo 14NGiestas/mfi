@@ -1,0 +1,30 @@
+#:def lanst(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes a norm of a symmetric/Hermitian tridiagonal matrix given by
+!> its `n` diagonal elements `d` and `n-1` off-diagonal elements `e`
+!> (for complex types `d` is real and `e` complex).
+!>
+!> `norm` selects LAPACK's norm (upper case, as in LAPACK): `'1'` (default)
+!> or `'O'` for the one-norm, `'I'` for the infinity-norm, `'F'` or `'E'`
+!> for the Frobenius norm.
+!>
+!> An invalid `norm` or a short `e` is reported through an `error stop`
+!> with a message (the function cannot return an `info`).
+pure function ${MFI_NAME}$(d, e, norm) result(res)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(real(wp), in, d(:))
+@:args(${type(wp)}$, in, e(:))
+@:optional(character, in, norm)
+    real(${kind(wp)}$) :: res
+    integer :: n
+    n = size(d)
+@:defaults(norm='1')
+    if (index('1OoIiFfEeMm', local_norm) == 0) then
+        error stop "${MFI_NAME}$: invalid norm, expected one of '1', 'O', 'I', 'F', 'E', 'M'"
+    end if
+    if (size(e) < n-1) then
+        error stop "${MFI_NAME}$: e must have at least n-1 elements"
+    end if
+    res = ${F77_NAME}$(local_norm, n, d, e)
+end function
+#:enddef
