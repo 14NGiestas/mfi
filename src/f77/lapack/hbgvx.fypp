@@ -1,0 +1,27 @@
+#:def hbgvx(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes selected eigenvalues and, optionally,
+!> eigenvectors of a generalized symmetric/Hermitian definite eigenproblem
+!> with both matrices banded.
+pure subroutine ${NAME}$(jobz, range, uplo, n, ka, kb, ab, ldab, bb, ldbb, q, ldq, vl, vu, &
+                         il, iu, abstol, m, w, z, ldz, work, &
+#:if wp in ['c','z']
+                         rwork, iwork, ifail, info)
+#:else
+                         iwork, ifail, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, jobz, range, uplo)
+@:args(integer, in, n, ka, kb, ldab, ldbb, ldq, il, iu, ldz)
+@:args(${real(wp)}$, in, vl, vu, abstol)
+@:args(${type(wp)}$, inout, ab(ldab,*))
+@:args(${type(wp)}$, inout, bb(ldbb,*))
+@:args(${real(wp)}$, out, w(*))
+@:args(${type(wp)}$, out, z(ldz,*), q(ldq,*), work(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:endif
+@:args(integer, out, m, iwork(*), ifail(*), info)
+end subroutine
+#:enddef
