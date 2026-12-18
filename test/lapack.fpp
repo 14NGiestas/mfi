@@ -90,6 +90,7 @@
 #:include "test/lapack/macros/ggqrf_ggrqf.fypp"
 #:include "test/lapack/macros/gesdd.fypp"
 #:include "test/lapack/macros/gesvd.fypp"
+#:include "test/lapack/macros/bdsdc.fypp"
 #:include "test/lapack/macros/gesvdx.fypp"
 #:include "test/lapack/macros/getrf.fypp"
 #:include "test/lapack/macros/getri.fypp"
@@ -201,6 +202,7 @@
      ('?ggrqf',  DEFAULT_TYPES,    ggqrf_ggrqf),                            &
      ('?gesdd', DEFAULT_TYPES,    gesdd),                                   &
      ('?gesvd', DEFAULT_TYPES,    gesvd),                                   &
+     ('?bdsdc', REAL_TYPES,      bdsdc),                                   &
      ('?gesvdx', DEFAULT_TYPES,    gesvdx),                                  &
      ('?gecon', DEFAULT_TYPES,    gecon),                                   &
      ('?laswp', DEFAULT_TYPES,    laswp),                                   &
