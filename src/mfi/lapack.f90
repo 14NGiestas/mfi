@@ -178,6 +178,7 @@ module mfi_lapack
     use mfi_lapack_hptrf
     use mfi_lapack_spcon
     use mfi_lapack_sptrs
+    use mfi_lapack_hptrs
     use mfi_lapack_hpsv
     use mfi_lapack_ptsv
     use mfi_lapack_ptsvx
