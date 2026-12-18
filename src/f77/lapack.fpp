@@ -215,6 +215,7 @@
     ('?gbsvx', DEFAULT_TYPES, gbsvx),            &
     ('?potf2',  DEFAULT_TYPES, potrf_potri),       &
     ('?pstrf',  DEFAULT_TYPES, pstrf),             &
+    ('?pstf2',  DEFAULT_TYPES, pstrf),             &
     ('?potri',  DEFAULT_TYPES, potrf_potri),       &
     ('?potrs',  DEFAULT_TYPES, potrs),             &
     ('?pocon',  DEFAULT_TYPES, pocon),             &
