@@ -291,6 +291,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | sygvd | Generalized symmetric eigenproblem (D\&C) |
 | :+1: | spgv  | Generalized symmetric eigenproblem (packed) |
 | :+1: | hpgv  | Generalized Hermitian eigenproblem (packed) |
+| :+1: | spgvd | Generalized symmetric eigenproblem (packed, divide and conquer) |
+| :+1: | hpgvd | Generalized Hermitian eigenproblem (packed, divide and conquer) |
 | :+1: | spgst | Reduce generalized eigenproblem to standard form (packed) |
 | :+1: | hpgst | Reduce generalized eigenproblem to standard form (packed Hermitian) |
 | :+1: | sbgst | Reduce generalized eigenproblem to standard form (banded) |

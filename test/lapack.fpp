@@ -94,6 +94,7 @@
 #:include "test/lapack/macros/hegvx.fypp"
 #:include "test/lapack/macros/hegst.fypp"
 #:include "test/lapack/macros/hegvd.fypp"
+#:include "test/lapack/macros/pgvd.fypp"
 #:include "test/lapack/macros/bgv.fypp"
 #:include "test/lapack/macros/spgv_hpgv.fypp"
 #:include "test/lapack/macros/pgst.fypp"
@@ -274,6 +275,8 @@
      ('?hegst', COMPLEX_TYPES,   hegst),                                   &
      ('?sygvd',  REAL_TYPES,    hegvd),                                     &
      ('?hegvd',  COMPLEX_TYPES,    hegvd),                                 &
+     ('?spgvd',  REAL_TYPES,     pgvd),                                     &
+     ('?hpgvd',  COMPLEX_TYPES,  pgvd),                                     &
      ('?sbgv',  REAL_TYPES,      bgv),                                     &
      ('?hbgv',  COMPLEX_TYPES,   bgv),                                     &
      ('?spgv',  REAL_TYPES,    spgv_hpgv),                               &
