@@ -15,26 +15,23 @@ register contents instead.
 
 ## New f77 generic not visible to a fresh wrapper after incremental builds
 
-**Status:** Open, not fully diagnosed (gfortran 15.3.0 / fpm 0.13).
+**Status:** Resolved (root cause: stray `.mod` files in the repository root).
 
-**Symptom:** after registering a new routine in one of the `COLLECT` lists and running
-`make clean && make`, a newly written wrapper calling the new `f77_<name>` generic (or its
-specific) fails with `-Werror=implicit-interface`, "is not PURE", or
-"Type mismatch between actual argument at (1) and actual argument at (2)", while a
-standalone probe program compiled against the same `.mod` files resolves the same generic
-without any error.
+**Symptom:** after registering a new routine in one of the `COLLECT` lists and
+running `make clean && make`, a newly written wrapper calling the new
+`f77_<name>` generic (or its specific) failed with
+`-Werror=implicit-interface`, "is not PURE", or
+"Type mismatch between actual argument at (1) and actual argument at (2)",
+while a standalone probe program compiled against the same build `.mod`
+files resolved the same generic without any error.
 
-**Observed with (abandoned for now):** `?spgvx`/`?hpgvx`, `?stevr`, `?lanst`/`?lanht`.
+**Root cause:** manual `gfortran -c ...` invocations without `-J` (for example
+from debugging sessions or reviewer subagents) leave `.mod` files in the
+repository root. They are gitignored, so they accumulate silently, and
+gfortran searches the current directory before the `-I` directories - so
+builds from the repo root picked up stale interfaces instead of the freshly
+built ones.
 
-**Not the cause (all ruled out by probes):** wrong dummy types, missing `intent`, fypp
-delimiter slips, aliasing of `intent(out)` dummies, missing `@:defaults`, stale working
-directories, compile flags, `mfi_lapack_util`, two call sites per module.
-
-**Workarounds that have helped in other cases:** delete the build directory
-(`rm -rf build`) and rebuild; run the build twice; import the specific through an
-`only:` clause (works in probes); avoid grouping the real and complex variants of a
-routine behind one generic when only their *kinds* differ.
-
-**Lesson:** when a new wrapper hits this, first check the wrapper against the LAPACK
-reference ABI and run the targeted test once with `rm -rf build`; if it persists, park the
-routine and move on rather than bisecting the compiler.
+**Fix:** delete stray `*.mod` files from the repository root before
+rebuilding, and always pass `-J <dir>` to manual gfortran invocations.
+After cleaning them, `?lanst`/`?lanht` compile and pass all four precisions.
