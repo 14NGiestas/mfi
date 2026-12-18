@@ -1,0 +1,17 @@
+#:def bdsvdx(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes selected singular values and, optionally,
+!> singular vectors of a real bidiagonal matrix (the vectors are returned
+!> stacked as `[U; V]` in `z`, which needs `2*N` rows).
+pure subroutine ${NAME}$(uplo, jobz, range, n, d, e, vl, vu, il, iu, ns, s, z, &
+                         ldz, work, iwork, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo, jobz, range)
+@:args(integer, in, n, il, iu, ldz)
+@:args(${real(wp)}$, in, vl, vu)
+@:args(${real(wp)}$, inout, d(*), e(*))
+@:args(${real(wp)}$, out, s(*), z(ldz,*), work(*))
+@:args(integer, out, ns, iwork(*), info)
+end subroutine
+#:enddef

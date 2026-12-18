@@ -58,6 +58,7 @@
 #:include "test/lapack/macros/stevd.fypp"
 #:include "test/lapack/macros/stevx.fypp"
 #:include "test/lapack/macros/stevr.fypp"
+#:include "test/lapack/macros/bdsvdx.fypp"
 #:include "test/lapack/macros/steqr.fypp"
 #:include "test/lapack/macros/stedc.fypp"
 #:include "test/lapack/macros/pteqr.fypp"
@@ -248,6 +249,7 @@
      ('?stevd',  REAL_TYPES,       stevd),                                 &
      ('?stevx',  REAL_TYPES,       stevx),                                 &
      ('?stevr',  REAL_TYPES,       stevr),                                 &
+     ('?bdsvdx', REAL_TYPES,       bdsvdx),                                 &
      ('?steqr',  REAL_TYPES,       steqr),                                  &
      ('?stedc',  REAL_TYPES,       stedc),                                  &
 ('?pteqr',  REAL_TYPES,       pteqr),                                  &

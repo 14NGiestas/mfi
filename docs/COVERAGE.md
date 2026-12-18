@@ -319,6 +319,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | stev  | Symmetric tridiagonal eigenvalues |
 | :+1: | stevd | Eigenvalues/vectors of tridiagonal (D\&C driver) |
 | :+1: | stevr | Selected eigenvalues/vectors (symmetric tridiagonal, MRRR) |
+| :+1: | bdsvdx | Selected singular values/vectors (bidiagonal) |
 | :+1: | stevx | Selected eigenvalues/vectors (symmetric tridiagonal, expert) |
 | :+1: | syev  | Symmetric eigenvalues |
 | :+1: | syevx | Selected eigenvalues/vectors (symmetric, expert) |

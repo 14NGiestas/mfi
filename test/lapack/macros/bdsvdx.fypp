@@ -1,0 +1,124 @@
+#:def bdsvdx(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 5
+    ${real(wp)}$ :: D(N), E(N-1), D0(N), E0(N-1), S(N), S_rf(N), Z(2*N,N+1), Z_rf(2*N,N+1), tol
+    ${real(wp)}$ :: work(14*N)
+    integer :: iwork(12*N)
+    integer :: NS_rf, NS_mfi, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    D = 2.0_wp
+    E = 1.0_wp
+    D0 = D
+    E0 = E
+
+    ! Reference: all singular values and vectors
+    Z_rf = 0.0_wp
+    call ${f77}$('U', 'V', 'A', N, D, E, 0.0_wp, 0.0_wp, 0, 0, NS_rf, S_rf, &
+                 Z_rf, 2*N, work, iwork, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! mfi short form (singular values only)
+    S = 0.0_wp
+    D = D0
+    E = E0
+    call mfi_${f77}$(D, E, S, ns=NS_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. NS_mfi == NS_rf .and. &
+        all(abs(S - S_rf) <= tol * max(1.0_wp, maxval(abs(S_rf)))), &
+        "different results for mfi_${f77}$")
+
+    ! mfi full form: all singular values and vectors
+    S = 0.0_wp
+    Z = 0.0_wp
+    D = D0
+    E = E0
+    call ${mfi}$(D, E, S, z=Z, ns=NS_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. NS_mfi == NS_rf .and. &
+        all(abs(S - S_rf) <= tol * max(1.0_wp, maxval(abs(S_rf)))) .and. &
+        all(abs(abs(Z(:,1:NS_rf)) - abs(Z_rf(:,1:NS_rf))) <= tol * max(1.0_wp, maxval(abs(Z_rf)))), &
+        "different results for ${mfi}$ (z)")
+
+    ! range = 'I': singular values 2 through 4
+    Z_rf = 0.0_wp
+    call ${f77}$('U', 'V', 'I', N, D, E, 0.0_wp, 0.0_wp, 2, 4, NS_rf, S_rf, &
+                 Z_rf, 2*N, work, iwork, info_rf)
+    call assert(info_rf == 0 .and. NS_rf == 3, "f77 ${f77}$ failed (range = 'I')")
+    S = 0.0_wp
+    Z = 0.0_wp
+    D = D0
+    E = E0
+    call ${mfi}$(D, E, S, il=2, iu=4, z=Z, ns=NS_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. NS_mfi == NS_rf .and. &
+        all(abs(S(1:NS_rf) - S_rf(1:NS_rf)) <= tol * max(1.0_wp, maxval(abs(S_rf(1:NS_rf))))) .and. &
+        all(abs(abs(Z(:,1:NS_rf)) - abs(Z_rf(:,1:NS_rf))) <= tol * max(1.0_wp, maxval(abs(Z_rf)))), &
+        "different results for ${mfi}$ (range = 'I')")
+
+    ! range = 'V': interval (1.0, 3.0]
+    Z_rf = 0.0_wp
+    call ${f77}$('U', 'V', 'V', N, D, E, 1.0_wp, 3.0_wp, 0, 0, NS_rf, S_rf, &
+                 Z_rf, 2*N, work, iwork, info_rf)
+    call assert(info_rf == 0 .and. NS_rf > 0, "f77 ${f77}$ failed (range = 'V')")
+    S = 0.0_wp
+    Z = 0.0_wp
+    D = D0
+    E = E0
+    call ${mfi}$(D, E, S, vl=1.0_wp, vu=3.0_wp, z=Z, ns=NS_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. NS_mfi == NS_rf .and. &
+        all(abs(S(1:NS_rf) - S_rf(1:NS_rf)) <= tol * max(1.0_wp, maxval(abs(S_rf(1:NS_rf))))) .and. &
+        all(abs(abs(Z(:,1:NS_rf)) - abs(Z_rf(:,1:NS_rf))) <= tol * max(1.0_wp, maxval(abs(Z_rf)))), &
+        "different results for ${mfi}$ (range = 'V')")
+
+    ! Error paths
+    call ${mfi}$(D, E(1:1), S, info=info_mfi)
+    call assert(info_mfi == -1001, "short e not rejected by ${mfi}$")
+
+    D = D0
+    E = E0
+    call ${mfi}$(D, E, S(1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short s not rejected by ${mfi}$")
+
+    D = D0
+    E = E0
+    call ${mfi}$(D, E, S, z=Z(1:1,1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short z not rejected by ${mfi}$")
+
+    D = D0
+    E = E0
+    call ${mfi}$(D, E, S, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid uplo not rejected by ${mfi}$")
+
+    D = D0
+    E = E0
+    call ${mfi}$(D, E, S, vl=0.5_wp, il=1, info=info_mfi)
+    call assert(info_mfi == -1001, "mixed range bounds not rejected by ${mfi}$")
+
+    D = D0
+    E = E0
+    NS_mfi = -1
+    call ${mfi}$(D, E, S(1:1), ns=NS_mfi, info=info_mfi)
+    call assert(info_mfi == -1001 .and. NS_mfi == 0, &
+        "short s not rejected by ${mfi}$ (or ns not reset)")
+    call assert(info_mfi == -1001, "invalid uplo not rejected by ${mfi}$")
+
+    NS_mfi = -1
+    D = D0
+    E = E0
+    call ${mfi}$(D, E, S, il=0, iu=N, ns=NS_mfi, info=info_mfi)
+    call assert(info_mfi < 0 .and. NS_mfi == 0, &
+        "ns not reset for LAPACK argument error in ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
