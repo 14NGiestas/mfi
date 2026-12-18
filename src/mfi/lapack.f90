@@ -207,6 +207,8 @@ module mfi_lapack
     use mfi_lapack_hbevx
     use mfi_lapack_sbevd
     use mfi_lapack_hbevd
+    use mfi_lapack_sbgvd
+    use mfi_lapack_hbgvd
     use mfi_lapack_spev
     use mfi_lapack_hpev
     use mfi_lapack_hpevx
