@@ -1,0 +1,229 @@
+#:def hbgvx(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, KD = 1, KB = 1, LDAB = KD + 1, LDBB = KB + 1
+    ${type(wp)}$ :: A(N,N), B(N,N), AB(LDAB,N), AB0(LDAB,N), BB(LDBB,N), BB0(LDBB,N)
+    ${real(wp)}$ :: W(N), W_rf(N), tol
+    ${type(wp)}$ :: Z(N,N), Z_rf(N,N), Q(N,N), Q_rf(N,N)
+    ${type(wp)}$ :: work(7*N)
+    ${real(wp)}$ :: rwork(7*N)
+    integer :: iwork(5*N), IFAIL(N), IFAIL_rf(N)
+    integer :: M_rf, M_mfi, info_rf, info_mfi, i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    A = 0.0_wp
+    do i = 1, N
+        A(i,i) = 10.0_wp + i
+        if (i < N) A(i,i+1) = 1.0_wp
+        if (i < N) A(i+1,i) = 1.0_wp
+    end do
+#:if wp in ['c','z']
+    A(1,2) = cmplx(1.0_wp, 0.5_wp, wp)
+    A(2,1) = conjg(A(1,2))
+#:endif
+    ! Pack the upper band
+    AB = 0.0_wp
+    do j = 1, N
+        do i = max(1, j-KD), j
+            AB(KD+1+i-j, j) = A(i,j)
+        end do
+    end do
+
+    B = 0.0_wp
+    do i = 1, N
+        B(i,i) = 2.0_wp + i
+        if (i < N) B(i,i+1) = 0.5_wp
+        if (i < N) B(i+1,i) = 0.5_wp
+    end do
+    BB = 0.0_wp
+    do j = 1, N
+        do i = max(1, j-KB), j
+            BB(KB+1+i-j, j) = B(i,j)
+        end do
+    end do
+    BB0 = BB
+    AB0 = AB
+
+    ! Reference: all eigenvalues and eigenvectors plus the reduction matrix
+    AB = AB0
+    BB = BB0
+    Z_rf = 0.0_wp
+    Q_rf = 0.0_wp
+    IFAIL_rf = -1
+#:if wp in ['c','z']
+    call ${f77}$('V', 'A', 'U', N, KD, KB, AB, LDAB, BB, LDBB, Q_rf, N, 0.0_wp, 0.0_wp, 0, 0, &
+                 0.0_wp, M_rf, W_rf, Z_rf, N, work, rwork, iwork, IFAIL_rf, info_rf)
+#:else
+    call ${f77}$('V', 'A', 'U', N, KD, KB, AB, LDAB, BB, LDBB, Q_rf, N, 0.0_wp, 0.0_wp, 0, 0, &
+                 0.0_wp, M_rf, W_rf, Z_rf, N, work, iwork, IFAIL_rf, info_rf)
+#:endif
+    call assert(info_rf == 0 .and. M_rf == N, "f77 ${f77}$ failed")
+
+    ! mfi short form (eigenvalues only)
+    AB = AB0
+    BB = BB0
+    W = 0.0_wp
+    call mfi_${f77}$(AB, BB, W, m=M_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. M_mfi == M_rf .and. &
+        all(abs(W - W_rf) <= tol * max(1.0_wp, maxval(abs(W_rf)))), &
+        "different results for mfi_${f77}$")
+
+    ! mfi full form: all eigenvalues, eigenvectors, reduction matrix
+    AB = AB0
+    BB = BB0
+    W = 0.0_wp
+    Z = 0.0_wp
+    Q = 0.0_wp
+    IFAIL = -1
+    call ${mfi}$(AB, BB, W, z=Z, q=Q, m=M_mfi, ifail=IFAIL, info=info_mfi)
+    call assert(info_mfi == info_rf .and. M_mfi == M_rf .and. &
+        all(abs(W - W_rf) <= tol * max(1.0_wp, maxval(abs(W_rf)))) .and. &
+        all(abs(abs(Z) - abs(Z_rf)) <= tol * max(1.0_wp, maxval(abs(Z_rf)))) .and. &
+        all(abs(abs(Q) - abs(Q_rf)) <= tol * max(1.0_wp, maxval(abs(Q_rf)))) .and. &
+        all(IFAIL(1:M_rf) == 0), "different results for ${mfi}$ (z)")
+    call assert(maxval(abs(matmul(A, Z) - matmul(B, Z) * spread(W, 1, N))) <= &
+        10.0_wp * tol * max(1.0_wp, maxval(abs(A)), maxval(abs(B))), &
+        "generalized eigenvector residual too large for ${mfi}$")
+
+    ! range = 'I': eigenvalues 2 through 4
+    AB = AB0
+    BB = BB0
+    Z_rf = 0.0_wp
+    Q_rf = 0.0_wp
+#:if wp in ['c','z']
+    call ${f77}$('V', 'I', 'U', N, KD, KB, AB, LDAB, BB, LDBB, Q_rf, N, 0.0_wp, 0.0_wp, 2, 4, &
+                 0.0_wp, M_rf, W_rf, Z_rf, N, work, rwork, iwork, IFAIL_rf, info_rf)
+#:else
+    call ${f77}$('V', 'I', 'U', N, KD, KB, AB, LDAB, BB, LDBB, Q_rf, N, 0.0_wp, 0.0_wp, 2, 4, &
+                 0.0_wp, M_rf, W_rf, Z_rf, N, work, iwork, IFAIL_rf, info_rf)
+#:endif
+    call assert(info_rf == 0 .and. M_rf == 3, "f77 ${f77}$ failed (range = 'I')")
+    AB = AB0
+    BB = BB0
+    W = 0.0_wp
+    Z = 0.0_wp
+    call ${mfi}$(AB, BB, W, il=2, iu=4, z=Z, m=M_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. M_mfi == M_rf .and. &
+        all(abs(W(1:M_rf) - W_rf(1:M_rf)) <= tol * max(1.0_wp, maxval(abs(W_rf(1:M_rf))))) .and. &
+        all(abs(abs(Z(:,1:M_rf)) - abs(Z_rf(:,1:M_rf))) <= tol * max(1.0_wp, maxval(abs(Z_rf)))), &
+        "different results for ${mfi}$ (range = 'I')")
+
+    ! Lower triangle
+    AB = 0.0_wp
+    BB = 0.0_wp
+    do j = 1, N
+        do i = j, min(N, j+KD)
+            AB(1+i-j, j) = A(i,j)
+        end do
+        do i = j, min(N, j+KB)
+            BB(1+i-j, j) = B(i,j)
+        end do
+    end do
+    AB0 = AB
+    BB0 = BB
+    Z_rf = 0.0_wp
+    Q_rf = 0.0_wp
+#:if wp in ['c','z']
+    call ${f77}$('V', 'A', 'L', N, KD, KB, AB, LDAB, BB, LDBB, Q_rf, N, 0.0_wp, 0.0_wp, 0, 0, &
+                 0.0_wp, M_rf, W_rf, Z_rf, N, work, rwork, iwork, IFAIL_rf, info_rf)
+#:else
+    call ${f77}$('V', 'A', 'L', N, KD, KB, AB, LDAB, BB, LDBB, Q_rf, N, 0.0_wp, 0.0_wp, 0, 0, &
+                 0.0_wp, M_rf, W_rf, Z_rf, N, work, iwork, IFAIL_rf, info_rf)
+#:endif
+    call assert(info_rf == 0 .and. M_rf == N, "f77 ${f77}$ failed (uplo = 'L')")
+    AB = AB0
+    BB = BB0
+    W = 0.0_wp
+    Z = 0.0_wp
+    call mfi_${f77}$(AB, BB, W, uplo='L', z=Z, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(W - W_rf) <= tol * max(1.0_wp, maxval(abs(W_rf)))) .and. &
+        all(abs(abs(Z) - abs(Z_rf)) <= tol * max(1.0_wp, maxval(abs(Z_rf)))), &
+        "different results for mfi_${f77}$ (uplo = 'L')")
+
+    ! Error paths
+    call ${mfi}$(AB, BB, W, vl=0.5_wp, il=1, info=info_mfi)
+    call assert(info_mfi == -1001, "mixed range bounds not rejected by ${mfi}$")
+
+    call ${mfi}$(AB, BB, W, q=Q, info=info_mfi)
+    call assert(info_mfi == -1001, "q without z not rejected by ${mfi}$")
+
+    call ${mfi}$(AB, BB, W, z=Z(1:1,1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short z not rejected by ${mfi}$")
+
+    block
+        ${type(wp)}$ :: BB3(3,N)
+        BB3 = 0.0_wp
+        call ${mfi}$(AB, BB3, W, info=info_mfi)
+        call assert(info_mfi == -1001, "kb > ka not rejected by ${mfi}$")
+    end block
+
+    call ${mfi}$(AB, BB(:,1:1), W, info=info_mfi)
+    call assert(info_mfi == -1001, "short bb not rejected by ${mfi}$")
+
+    call ${mfi}$(AB, BB, W, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid uplo not rejected by ${mfi}$")
+
+    M_mfi = -1
+    call ${mfi}$(AB, BB, W, il=0, iu=N, m=M_mfi, info=info_mfi)
+    call assert(info_mfi < 0 .and. M_mfi == 0, &
+        "m not reset for LAPACK argument error in ${mfi}$")
+
+    call ${mfi}$(AB, BB, W(1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short w not rejected by ${mfi}$")
+
+    call ${mfi}$(AB, BB, W, ifail=IFAIL(1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short ifail not rejected by ${mfi}$")
+
+    call ${mfi}$(AB, BB, W, z=Z, q=Q(1:1,1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short q not rejected by ${mfi}$")
+
+    ! range = 'V': interval (2.5, 3.5]
+    AB = AB0
+    BB = BB0
+    Z_rf = 0.0_wp
+#:if wp in ['c','z']
+    call ${f77}$('V', 'V', 'L', N, KD, KB, AB, LDAB, BB, LDBB, Q_rf, N, 2.5_wp, 3.5_wp, 0, 0, &
+                 0.0_wp, M_rf, W_rf, Z_rf, N, work, rwork, iwork, IFAIL_rf, info_rf)
+#:else
+    call ${f77}$('V', 'V', 'L', N, KD, KB, AB, LDAB, BB, LDBB, Q_rf, N, 2.5_wp, 3.5_wp, 0, 0, &
+                 0.0_wp, M_rf, W_rf, Z_rf, N, work, iwork, IFAIL_rf, info_rf)
+#:endif
+    call assert(info_rf == 0 .and. M_rf > 0 .and. M_rf < N, "f77 ${f77}$ failed (range = 'V')")
+    AB = AB0
+    BB = BB0
+    W = 0.0_wp
+    Z = 0.0_wp
+    call ${mfi}$(AB, BB, W, uplo='L', vl=2.5_wp, vu=3.5_wp, z=Z, m=M_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. M_mfi == M_rf .and. &
+        all(abs(W(1:M_rf) - W_rf(1:M_rf)) <= tol * max(1.0_wp, maxval(abs(W_rf(1:M_rf))))) .and. &
+        all(abs(abs(Z(:,1:M_rf)) - abs(Z_rf(:,1:M_rf))) <= tol * max(1.0_wp, maxval(abs(Z_rf)))), &
+        "different results for ${mfi}$ (range = 'V')")
+
+    ! n = 0 quick return
+    block
+        ${type(wp)}$ :: ABn(1,0), BBn(1,0), Zn(1,1)
+        ${real(wp)}$ :: Wn(1)
+        integer :: inf0
+        ABn = 0.0_wp
+        BBn = 0.0_wp
+        Zn = 0.0_wp
+        Wn = 0.0_wp
+        call ${mfi}$(ABn, BBn, Wn, z=Zn, info=inf0)
+        call assert(inf0 == 0, "n = 0 failed for ${mfi}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

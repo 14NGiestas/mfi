@@ -130,6 +130,7 @@
 #:include "src/f77/lapack/syevx.fypp"
 #:include "src/f77/lapack/sbev_hbev.fypp"
 #:include "src/f77/lapack/hbevx.fypp"
+#:include "src/f77/lapack/hbgvx.fypp"
 #:include "src/f77/lapack/hbevd.fypp"
 #:include "src/f77/lapack/hbgvd.fypp"
 #:include "src/f77/lapack/spev_hpev.fypp"
@@ -340,6 +341,8 @@
     ('?hbev',   COMPLEX_TYPES, sbev_hbev),          &
     ('?sbevx',  REAL_TYPES,    hbevx),               &
     ('?hbevx',  COMPLEX_TYPES, hbevx),               &
+    ('?sbgvx',  REAL_TYPES,    hbgvx),                &
+    ('?hbgvx',  COMPLEX_TYPES, hbgvx),                &
     ('?sbevd',  REAL_TYPES,    hbevd),               &
     ('?hbevd',  COMPLEX_TYPES, hbevd),               &
     ('?sbgvd',  REAL_TYPES,    hbgvd),                &
