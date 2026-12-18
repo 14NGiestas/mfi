@@ -67,6 +67,7 @@
 #:include "test/lapack/macros/sbev_hbev.fypp"
 #:include "test/lapack/macros/hbevx.fypp"
 #:include "test/lapack/macros/hbevd.fypp"
+#:include "test/lapack/macros/hbgvd.fypp"
 #:include "test/lapack/macros/spev_hpev.fypp"
 #:include "test/lapack/macros/pevx.fypp"
 #:include "test/lapack/macros/pgvx.fypp"
@@ -259,6 +260,8 @@
      ('?hbevx', COMPLEX_TYPES,   hbevx),                                   &
      ('?sbevd', REAL_TYPES,      hbevd),                                   &
      ('?hbevd', COMPLEX_TYPES,   hbevd),                                   &
+     ('?sbgvd', REAL_TYPES,      hbgvd),                                   &
+     ('?hbgvd', COMPLEX_TYPES,   hbgvd),                                   &
      ('?spev',  REAL_TYPES,       spev_hpev),                               &
      ('?hpev',  COMPLEX_TYPES,    spev_hpev),                               &
      ('?hpevx', COMPLEX_TYPES,   pevx),                                   &
