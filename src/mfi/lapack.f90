@@ -194,6 +194,7 @@ module mfi_lapack
     use mfi_lapack_stevd
     use mfi_lapack_stevx
     use mfi_lapack_stevr
+    use mfi_lapack_bdsvdx
     use mfi_lapack_steqr
     use mfi_lapack_stedc
     use mfi_lapack_pteqr

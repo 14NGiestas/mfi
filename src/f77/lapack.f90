@@ -193,6 +193,7 @@ module f77_lapack
     use f77_lapack_stevd
     use f77_lapack_stevx
     use f77_lapack_stevr
+    use f77_lapack_bdsvdx
     use f77_lapack_steqr
     use f77_lapack_stedc
     use f77_lapack_pteqr
