@@ -286,6 +286,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | hegst | Reduce generalized eigenproblem to standard form |
 | :+1: | sygst | Reduce generalized eigenproblem to standard form |
 | :+1: | hegvd | Generalized Hermitian eigenproblem (D\&C) |
+| :+1: | sbgv | Generalized eigenvalues/vectors (symmetric banded) |
+| :+1: | hbgv | Generalized eigenvalues/vectors (Hermitian banded) |
 | :+1: | sygvd | Generalized symmetric eigenproblem (D\&C) |
 | :+1: | spgv  | Generalized symmetric eigenproblem (packed) |
 | :+1: | hpgv  | Generalized Hermitian eigenproblem (packed) |
