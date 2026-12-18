@@ -123,6 +123,7 @@
 #:include "src/mfi/lapack/stevd.fypp"
 #:include "src/mfi/lapack/stevx.fypp"
 #:include "src/mfi/lapack/stevr.fypp"
+#:include "src/mfi/lapack/bdsvdx.fypp"
 #:include "src/mfi/lapack/steqr.fypp"
 #:include "src/mfi/lapack/stedc.fypp"
 #:include "src/mfi/lapack/pteqr.fypp"
@@ -330,6 +331,7 @@
     ('?stevd',   REAL_TYPES,    stevd),     &
     ('?stevx',   REAL_TYPES,    stevx),     &
     ('?stevr',   REAL_TYPES,    stevr),     &
+    ('?bdsvdx',  REAL_TYPES,    bdsvdx),     &
     ('?steqr',   REAL_TYPES,    steqr),      &
     ('?stedc',   REAL_TYPES,    stedc),      &
 ('?pteqr',   REAL_TYPES,    pteqr),      &
