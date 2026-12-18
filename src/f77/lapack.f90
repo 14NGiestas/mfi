@@ -162,6 +162,8 @@ module f77_lapack
     use f77_lapack_ppsv
     use f77_lapack_ppsvx
     use f77_lapack_pptri
+    use f77_lapack_sptri
+    use f77_lapack_hptri
     use f77_lapack_pptrf
     use f77_lapack_pftrf
     use f77_lapack_pftrs
