@@ -59,6 +59,7 @@ module f77_lapack
     use f77_lapack_ggrqf
     use f77_lapack_gesdd
     use f77_lapack_gesvd
+    use f77_lapack_gesvdx
     use f77_lapack_potrf
     use f77_lapack_potrf2
     use f77_lapack_pbtrf
