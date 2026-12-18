@@ -1,0 +1,26 @@
+#:def pgvx(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes selected eigenvalues and, optionally,
+!> eigenvectors of a generalized symmetric/Hermitian-definite eigenproblem
+!> with both matrices in packed storage.
+pure subroutine ${NAME}$(itype, jobz, range, uplo, n, ap, bp, vl, vu, il, iu, abstol, m, w, &
+                         z, ldz, work, &
+#:if wp in ['c','z']
+                         rwork, iwork, ifail, info)
+#:else
+                         iwork, ifail, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, jobz, range, uplo)
+@:args(integer, in, itype, n, il, iu, ldz)
+@:args(${real(wp)}$, in, vl, vu, abstol)
+@:args(${type(wp)}$, inout, ap(*), bp(*))
+@:args(${real(wp)}$, out, w(*))
+@:args(${type(wp)}$, out, z(ldz,*), work(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:endif
+@:args(integer, out, m, iwork(*), ifail(*), info)
+end subroutine
+#:enddef
