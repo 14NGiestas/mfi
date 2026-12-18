@@ -1,0 +1,121 @@
+#:def stevr(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 5
+    ${real(wp)}$ :: D(N), E(N-1), D_in(N), E_in(N-1)
+    ${real(wp)}$ :: W(N), W_rf(N), Z(N,N), Z_rf(N,N), tol
+    integer :: ISUPPZ(2*N), ISUPPZ_rf(2*N)
+    ${real(wp)}$, allocatable :: work(:)
+    integer, allocatable :: iwork(:)
+    integer :: M_rf, M_mfi, info_rf, info_mfi, lwork, liwork
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    D = 2.0_wp
+    E = 1.0_wp
+
+    ! Workspace queries through the f77 interface
+    allocate(work(1))
+    allocate(iwork(1))
+    lwork = -1
+    liwork = -1
+    call ${f77}$('V', 'A', N, D, E, 0.0_wp, 0.0_wp, 0, 0, 0.0_wp, M_rf, W_rf, &
+                 Z_rf, N, ISUPPZ_rf, work, lwork, iwork, liwork, info_rf)
+    call assert(info_rf == 0, "workspace query failed for ${f77}$")
+    lwork = int(real(work(1), wp))
+    liwork = iwork(1)
+
+
+    ! n = 0 quick return
+    block
+        ${real(wp)}$ :: D0(0), E0(0), W0(0)
+        integer :: inf0
+        call mfi_${f77}$(D0, E0, W0, info=inf0)
+        call assert(inf0 == 0, "n = 0 failed for mfi_${f77}$")
+    end block
+
+    deallocate(work)
+    deallocate(iwork)
+    allocate(work(max(1, lwork)))
+    allocate(iwork(max(1, liwork)))
+
+    ! Reference: all eigenvalues and eigenvectors
+    D_in = D
+    E_in = E
+    Z_rf = 0.0_wp
+    ISUPPZ_rf = 0
+    call ${f77}$('V', 'A', N, D_in, E_in, 0.0_wp, 0.0_wp, 0, 0, 0.0_wp, M_rf, &
+                 W_rf, Z_rf, N, ISUPPZ_rf, work, lwork, iwork, liwork, info_rf)
+    call assert(info_rf == 0 .and. M_rf == N, "f77 ${f77}$ failed")
+
+    ! mfi short form (eigenvalues only)
+    D_in = D
+    E_in = E
+    W = 0.0_wp
+    call mfi_${f77}$(D_in, E_in, W, m=M_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. M_mfi == M_rf .and. &
+        all(abs(W - W_rf) <= tol * max(1.0_wp, maxval(abs(W_rf)))), &
+        "different results for mfi_${f77}$")
+
+    ! mfi full form: all eigenvalues and eigenvectors
+    D_in = D
+    E_in = E
+    W = 0.0_wp
+    Z = 0.0_wp
+    ISUPPZ = 0
+    call ${mfi}$(D_in, E_in, W, z=Z, m=M_mfi, isuppz=ISUPPZ, info=info_mfi)
+    call assert(info_mfi == info_rf .and. M_mfi == M_rf .and. &
+        all(abs(W - W_rf) <= tol * max(1.0_wp, maxval(abs(W_rf)))) .and. &
+        all(abs(abs(Z) - abs(Z_rf)) <= tol * max(1.0_wp, maxval(abs(Z_rf)))) .and. &
+        all(ISUPPZ == ISUPPZ_rf), "different results for ${mfi}$ (z)")
+
+    ! range = 'I': eigenvalues 2 through 4
+    D_in = D
+    E_in = E
+    Z_rf = 0.0_wp
+    call ${f77}$('V', 'I', N, D_in, E_in, 0.0_wp, 0.0_wp, 2, 4, 0.0_wp, M_rf, &
+                 W_rf, Z_rf, N, ISUPPZ_rf, work, lwork, iwork, liwork, info_rf)
+    call assert(info_rf == 0 .and. M_rf == 3, "f77 ${f77}$ failed (range = 'I')")
+    D_in = D
+    E_in = E
+    W = 0.0_wp
+    Z = 0.0_wp
+    call ${mfi}$(D_in, E_in, W, il=2, iu=4, z=Z, m=M_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. M_mfi == M_rf .and. &
+        all(abs(W(1:M_rf) - W_rf(1:M_rf)) <= tol * max(1.0_wp, maxval(abs(W_rf(1:M_rf))))) .and. &
+        all(abs(abs(Z(:,1:M_rf)) - abs(Z_rf(:,1:M_rf))) <= tol * max(1.0_wp, maxval(abs(Z_rf)))), &
+        "different results for ${mfi}$ (range = 'I')")
+
+    ! Error paths
+    D_in = D
+    E_in = E
+    call ${mfi}$(D_in, E_in, W, vl=0.5_wp, il=1, info=info_mfi)
+    call assert(info_mfi == -1001, "mixed range bounds not rejected by ${mfi}$")
+
+    call ${mfi}$(D_in, E_in, W, z=Z, isuppz=ISUPPZ(1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short isuppz not rejected by ${mfi}$")
+
+    call ${mfi}$(D_in, E_in(1:1), W, info=info_mfi)
+    call assert(info_mfi == -1001, "short e not rejected by ${mfi}$")
+
+    M_mfi = -1
+    call ${mfi}$(D_in, E_in, W, il=0, iu=N, m=M_mfi, info=info_mfi)
+    call assert(info_mfi < 0 .and. M_mfi == 0, &
+        "m not reset for LAPACK argument error in ${mfi}$")
+
+    deallocate(work)
+    deallocate(iwork)
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
