@@ -12,7 +12,7 @@ Regenerate the source listing with:
 gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | grep -E '\.(f|f90)$'
 ```
 
-**Summary:** 697 LAPACK base routines · 221 covered by MFI · 476 missing · 223 of the missing are auxiliary helpers.
+**Summary:** 697 LAPACK base routines · 222 covered by MFI · 475 missing · 223 of the missing are auxiliary helpers.
 
 (`docs/COVERAGE.md` also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
 
@@ -45,7 +45,7 @@ drivers.
 | Eigenvectors / invariant subspaces | ?trevc, ?trsna, ?trsen, ?tgevc, ?tgsen, ?tgsyl |
 | RZ factorization | ?ormrz, ?unmrz |
 | Cholesky with pivoting | (none) |
-| SVD extras | ?gesvj, ?gesvdq, ?gesvdx |
+| SVD extras | ?gesvj, ?gesvdq |
 | Generalized eigen reduction | (none) |
 
 ## Missing auxiliary routines

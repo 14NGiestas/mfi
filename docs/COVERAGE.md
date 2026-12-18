@@ -271,6 +271,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | unmhr | Multiply by Q from Hessenberg reduction (complex) |
 | :+1: | gesdd | Singular value decomposition (divide & conquer) |
 | :+1: | gesvd | Singular value decomposition |
+| :+1: | gesvdx | Selected singular values/vectors (SVD, expert) |
 | :+1: | ggev  | Generalized eigenvalues and eigenvectors |
 | :+1: | ggqrf | Generalized QR factorization |
 | :+1: | ggrqf | Generalized RQ factorization |
