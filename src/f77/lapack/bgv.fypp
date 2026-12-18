@@ -1,0 +1,24 @@
+#:def bgv(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ solves the generalized symmetric/Hermitian-definite
+!> banded eigenproblem \( A x = \lambda B x \).
+pure subroutine ${NAME}$(jobz, uplo, n, ka, kb, ab, ldab, bb, ldbb, w, z, ldz, &
+#:if wp in ['c','z']
+                         work, rwork, info)
+#:else
+                         work, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, jobz, uplo)
+@:args(integer, in, n, ka, kb, ldab, ldbb, ldz)
+@:args(${type(wp)}$, inout, ab(ldab,*), bb(ldbb,*))
+@:args(${real(wp)}$, out, w(*))
+@:args(${type(wp)}$, out, z(ldz,*))
+@:args(${type(wp)}$, inout, work(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, inout, rwork(*))
+#:endif
+@:args(integer, out, info)
+end subroutine
+#:enddef

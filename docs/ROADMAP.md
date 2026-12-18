@@ -12,7 +12,7 @@ Regenerate the source listing with:
 gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | grep -E '\.(f|f90)$'
 ```
 
-**Summary:** 697 LAPACK base routines · 203 covered by MFI · 494 missing · 225 of the missing are auxiliary helpers.
+**Summary:** 697 LAPACK base routines · 205 covered by MFI · 492 missing · 225 of the missing are auxiliary helpers.
 
 (`docs/COVERAGE.md` also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
 
@@ -24,7 +24,7 @@ gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | g
 | SVD | ?gejsv, ?bdsqr, ?bdsdc |
 | Simple linear solvers | ?sposv, ?sgesv |
 | Symmetric/Hermitian eigen | ?stevr |
-| Generalized symmetric/Hermitian eigen | ?hbgv, ?hbgvd, ?hbgvx, ?hpgvd, ?hpgvx, ?sbgv, ?sbgvd, ?sbgvx, ?spgvd, ?spgvx |
+| Generalized symmetric/Hermitian eigen | ?hbgvd, ?hbgvx, ?hpgvd, ?hpgvx, ?sbgvd, ?sbgvx, ?spgvd, ?spgvx |
 | CS decomposition | ?bbcsd, ?orcsd, ?uncsd |
 
 `?hegv`, `?hegvd` and `?sygvd` are already covered and are not listed. `?sposv` and `?sgesv` are the
