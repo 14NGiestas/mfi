@@ -1,0 +1,26 @@
+#:def hbgvd(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes all eigenvalues and, optionally, eigenvectors
+!> of a generalized symmetric (or Hermitian) definite eigenproblem with A
+!> and B both band matrices, using divide and conquer.
+pure subroutine ${NAME}$(jobz, uplo, n, ka, kb, ab, ldab, bb, ldbb, w, z, ldz, work, lwork, &
+#:if wp in ['c','z']
+                         rwork, lrwork, iwork, liwork, info)
+#:else
+                         iwork, liwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, jobz, uplo)
+@:args(integer, in, n, ka, kb, ldab, ldbb, ldz, lwork, liwork)
+@:args(${type(wp)}$, inout, ab(ldab,*), bb(ldbb,*))
+@:args(${real(wp)}$, out, w(*))
+@:args(${type(wp)}$, out, z(ldz,*), work(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, inout, rwork(*))
+@:args(integer, in, lrwork)
+#:endif
+@:args(integer, inout, iwork(*))
+@:args(integer, out, info)
+end subroutine
+#:enddef

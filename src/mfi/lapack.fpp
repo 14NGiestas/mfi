@@ -132,6 +132,7 @@
 #:include "src/mfi/lapack/sbev_hbev.fypp"
 #:include "src/mfi/lapack/hbevx.fypp"
 #:include "src/mfi/lapack/hbevd.fypp"
+#:include "src/mfi/lapack/hbgvd.fypp"
 #:include "src/mfi/lapack/spev_hpev.fypp"
 #:include "src/mfi/lapack/pevx.fypp"
 #:include "src/mfi/lapack/pgvx.fypp"
@@ -341,6 +342,8 @@
     ('?hbevx',  COMPLEX_TYPES, hbevx),        &
     ('?sbevd',  REAL_TYPES,    hbevd),        &
     ('?hbevd',  COMPLEX_TYPES, hbevd),        &
+    ('?sbgvd',  REAL_TYPES,    hbgvd),        &
+    ('?hbgvd',  COMPLEX_TYPES, hbgvd),        &
     ('?spev',   REAL_TYPES,    spev_hpev),    &
     ('?hpev',   COMPLEX_TYPES, spev_hpev),    &
     ('?hpevx',  COMPLEX_TYPES, pevx),         &
