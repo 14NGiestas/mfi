@@ -1,0 +1,15 @@
+#:def ptri(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the inverse of a symmetric/Hermitian
+!> indefinite matrix in packed storage using the factorization from
+!> ?PTRF.
+pure subroutine ${NAME}$(uplo, n, ap, ipiv, work, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo)
+@:args(integer, in, n, ipiv(*))
+@:args(${type(wp)}$, inout, ap(*))
+@:args(${type(wp)}$, out, work(*))
+@:args(integer, out, info)
+end subroutine
+#:enddef
