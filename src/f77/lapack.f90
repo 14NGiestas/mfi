@@ -42,6 +42,7 @@ module f77_lapack
     use f77_lapack_geevx
     use f77_lapack_gehrd
     use f77_lapack_hseqr
+    use f77_lapack_hgeqz
     use f77_lapack_gehd2
     use f77_lapack_gebal
     use f77_lapack_gebrd
