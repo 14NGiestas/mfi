@@ -162,6 +162,9 @@ module mfi_lapack
     use mfi_lapack_geequb
     use mfi_lapack_gbequ
     use mfi_lapack_gbequb
+    use mfi_lapack_poequ
+    use mfi_lapack_ppequ
+    use mfi_lapack_pbequ
     use mfi_lapack_gesv
     use mfi_lapack_gesvx
     use mfi_lapack_gtsv
