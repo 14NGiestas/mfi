@@ -39,6 +39,7 @@ module f77_lapack
     use f77_lapack_spevd
     use f77_lapack_syevd
     use f77_lapack_geev
+    use f77_lapack_geevx
     use f77_lapack_gehrd
     use f77_lapack_hseqr
     use f77_lapack_gehd2

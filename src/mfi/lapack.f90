@@ -63,6 +63,7 @@ module mfi_lapack
     use mfi_lapack_gglse
     use mfi_lapack_ggglm
     use mfi_lapack_geev
+    use mfi_lapack_geevx
     use mfi_lapack_gehrd
     use mfi_lapack_hseqr
     use mfi_lapack_gehd2
