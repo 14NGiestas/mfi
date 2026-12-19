@@ -37,6 +37,7 @@
 #:include "src/mfi/lapack/gesvd.fypp"
 #:include "src/mfi/lapack/bdsdc.fypp"
 #:include "src/mfi/lapack/gesvdx.fypp"
+#:include "src/mfi/lapack/bdsqr.fypp"
 #:include "src/mfi/lapack/hegv.fypp"
 #:include "src/mfi/lapack/hegvx.fypp"
 #:include "src/mfi/lapack/hegst.fypp"
@@ -222,6 +223,7 @@
     ('?gesdd',  DEFAULT_TYPES, gesdd),       &
     ('?gesvd',  DEFAULT_TYPES, gesvd),       &
     ('?bdsdc',  REAL_TYPES,    bdsdc),       &
+    ('?bdsqr',  DEFAULT_TYPES,    bdsqr),       &
     ('?gesvdx', DEFAULT_TYPES, gesvdx),      &
     ('?orgqr',  REAL_TYPES,    orgqr),       &
     ('?orgtr',  REAL_TYPES,    orgtr_ungtr), &

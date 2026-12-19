@@ -1,0 +1,128 @@
+#:def bdsqr(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NCVT = 2, NRU = 3, NCC = 2
+    ${real(wp)}$ :: D(N), E(N-1), D0(N), E0(N-1), D_rf(N), E_rf(N-1)
+    ${type(wp)}$ :: VT(N,NCVT), VT0(N,NCVT), VT_rf(N,NCVT)
+    ${type(wp)}$ :: U(NRU,N), U0(NRU,N), U_rf(NRU,N)
+    ${type(wp)}$ :: C(N,NCC), C0(N,NCC), C_rf(N,NCC)
+    ${real(wp)}$ :: work(4*N), tol
+    integer :: info_rf, info_mfi, i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    D0 = [4.0_wp, 3.0_wp, 2.0_wp, 1.0_wp]
+    E0 = 1.0_wp
+    do j = 1, NCVT
+        do i = 1, N
+            VT0(i,j) = real(i + 2*j, wp)
+        end do
+    end do
+    do j = 1, N
+        do i = 1, NRU
+            U0(i,j) = real(i - j, wp)
+        end do
+    end do
+    do j = 1, NCC
+        do i = 1, N
+            C0(i,j) = real(3*i - j, wp)
+        end do
+    end do
+
+    ! Reference
+    D = D0
+    E = E0
+    VT = VT0
+    U = U0
+    C = C0
+    call ${f77}$('U', N, NCVT, NRU, NCC, D, E, VT, N, U, NRU, C, N, work, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    D_rf = D
+    E_rf = E
+    VT_rf = VT
+    U_rf = U
+    C_rf = C
+
+    ! mfi wrapper
+    D = D0
+    E = E0
+    VT = VT0
+    U = U0
+    C = C0
+    call ${mfi}$(D, E, VT, u=U, c=C, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(D - D_rf) <= tol * max(1.0_wp, maxval(abs(D_rf)))) .and. &
+        all(abs(E - E_rf) <= tol * max(1.0_wp, maxval(abs(E_rf)))) .and. &
+        all(abs(VT - VT_rf) <= tol * max(1.0_wp, maxval(abs(VT_rf)))) .and. &
+        all(abs(U - U_rf) <= tol * max(1.0_wp, maxval(abs(U_rf)))) .and. &
+        all(abs(C - C_rf) <= tol * max(1.0_wp, maxval(abs(C_rf)))), &
+        "different results for ${mfi}$")
+
+    ! mfi short form: singular values only
+    D = D0
+    E = E0
+    call mfi_${f77}$(D, E, VT(:,1:0), info=info_mfi)
+    call assert(info_mfi == 0 .and. &
+        all(abs(D - D_rf) <= tol * max(1.0_wp, maxval(abs(D_rf)))), &
+        "different results for mfi_${f77}$ (no vectors)")
+
+    ! Lower triangle
+    D = D0
+    E = E0
+    VT = VT0
+    U = U0
+    C = C0
+    call ${f77}$('L', N, NCVT, NRU, NCC, D, E, VT, N, U, NRU, C, N, work, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed (uplo = 'L')")
+    D_rf = D
+    VT_rf = VT
+    D = D0
+    E = E0
+    VT = VT0
+    U = U0
+    C = C0
+    call ${mfi}$(D, E, VT, uplo='L', u=U, c=C, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(D - D_rf) <= tol * max(1.0_wp, maxval(abs(D_rf)))) .and. &
+        all(abs(VT - VT_rf) <= tol * max(1.0_wp, maxval(abs(VT_rf)))), &
+        "different results for ${mfi}$ (uplo = 'L')")
+
+    ! Error paths
+    D = D0
+    call ${mfi}$(D, E(1:1), VT, info=info_mfi)
+    call assert(info_mfi == -1001, "short e not rejected by ${mfi}$")
+
+    call ${mfi}$(D, E, VT(1:1,:), info=info_mfi)
+    call assert(info_mfi == -1001, "short vt not rejected by ${mfi}$")
+
+    call ${mfi}$(D, E, VT, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid uplo not rejected by ${mfi}$")
+
+    call ${mfi}$(D, E, VT, u=U(1:1,1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short u not rejected by ${mfi}$")
+
+    call ${mfi}$(D, E, VT, c=C(1:1,1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short c not rejected by ${mfi}$")
+
+    ! n = 0 quick return
+    block
+        real(wp) :: Dn(0), En(0), VTn(1,1)
+        integer :: inf0
+        VTn = 0.0_wp
+        call ${mfi}$(Dn, En, VTn, info=inf0)
+        call assert(inf0 == 0, "n = 0 failed for ${mfi}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

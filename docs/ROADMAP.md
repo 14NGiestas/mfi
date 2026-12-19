@@ -12,7 +12,7 @@ Regenerate the source listing with:
 gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | grep -E '\.(f|f90)$'
 ```
 
-**Summary:** 697 LAPACK base routines · 223 covered by MFI · 474 missing · 223 of the missing are auxiliary helpers.
+**Summary:** 697 LAPACK base routines · 224 covered by MFI · 473 missing · 223 of the missing are auxiliary helpers.
 
 (`docs/COVERAGE.md` also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
 
@@ -21,7 +21,7 @@ gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | g
 | Family | Missing routines |
 |--------|------------------|
 | General eigen (nonsymmetric) | ?gees, ?geevx, ?gges, ?ggevx |
-| SVD | ?gejsv, ?bdsqr |
+| SVD | ?gejsv |
 | Simple linear solvers | ?sposv, ?sgesv |
 | Symmetric/Hermitian eigen | (none) |
 | Generalized symmetric/Hermitian eigen | (none) |
