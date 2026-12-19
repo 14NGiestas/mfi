@@ -83,6 +83,7 @@
 #:include "src/mfi/lapack/orgtr_ungtr.fypp"
 #:include "src/mfi/lapack/ormtr_unmtr.fypp"
 #:include "src/mfi/lapack/ormqr.fypp"
+#:include "src/mfi/lapack/ormrz.fypp"
 #:include "src/mfi/lapack/org2r.fypp"
 #:include "src/mfi/lapack/orm2r.fypp"
 #:include "src/mfi/lapack/orgr2.fypp"
@@ -250,10 +251,12 @@
     ('?ormrq',  REAL_TYPES,    ormqr),       &
     ('?ormlq',  REAL_TYPES,    ormqr),       &
     ('?ormql',  REAL_TYPES,    ormqr),       &
+    ('?ormrz',  REAL_TYPES,    ormrz),       &
     ('?unmqr',  COMPLEX_TYPES, ormqr),       &
     ('?unmrq',  COMPLEX_TYPES, ormqr),       &
     ('?unmlq',  COMPLEX_TYPES, ormqr),       &
     ('?unmql',  COMPLEX_TYPES, ormqr),       &
+    ('?unmrz',  COMPLEX_TYPES, ormrz),       &
     ('?org2r',  REAL_TYPES,    org2r),       &
     ('?orgl2',  REAL_TYPES,    org2r),       &
     ('?ung2r',  COMPLEX_TYPES, org2r),       &
