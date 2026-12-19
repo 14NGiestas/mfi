@@ -136,6 +136,7 @@ module mfi_lapack
     use mfi_lapack_gbtf2
     use mfi_lapack_gbcon
     use mfi_lapack_gbtrs
+    use mfi_lapack_gbbrd
     use mfi_lapack_gbsv
     use mfi_lapack_gbsvx
     use mfi_lapack_potf2
