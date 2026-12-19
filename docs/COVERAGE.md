@@ -276,6 +276,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | bdsdc | Bidiagonal SVD (divide and conquer) |
 | :+1: | bdsqr | Bidiagonal SVD (computational core) |
 | :+1: | ggev  | Generalized eigenvalues and eigenvectors |
+| :+1: | ggevx | Expert generalized eigenvalues/eigenvectors with condition numbers |
 | :+1: | ggqrf | Generalized QR factorization |
 | :+1: | ggrqf | Generalized RQ factorization |
 | :+1: | hbev  | Hermitian band eigenvalues |

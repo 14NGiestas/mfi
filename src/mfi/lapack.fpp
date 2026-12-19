@@ -34,6 +34,7 @@
 #:include "src/mfi/lapack/ormhr_unmhr.fypp"
 #:include "src/mfi/lapack/ormbr_unmbr.fypp"
 #:include "src/mfi/lapack/ggev.fypp"
+#:include "src/mfi/lapack/ggevx.fypp"
 #:include "src/mfi/lapack/ggqrf_ggrqf.fypp"
 #:include "src/mfi/lapack/gesdd.fypp"
 #:include "src/mfi/lapack/gesvd.fypp"
@@ -223,6 +224,7 @@
     ('?unghr',   COMPLEX_TYPES, orghr_unghr),      &
     ('?unmhr',   COMPLEX_TYPES, ormhr_unmhr),      &
     ('?ggev',   DEFAULT_TYPES, ggev),        &
+    ('?ggevx',  DEFAULT_TYPES, ggevx),       &
     ('?ggqrf',   DEFAULT_TYPES, ggqrf_ggrqf),&
     ('?ggrqf',   DEFAULT_TYPES, ggqrf_ggrqf),&
     ('?gesdd',  DEFAULT_TYPES, gesdd),       &
