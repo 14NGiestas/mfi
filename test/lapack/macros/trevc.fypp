@@ -1,0 +1,186 @@
+#:def trevc(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4
+    ${type(wp)}$ :: T(N,N)
+    ${type(wp)}$ :: VL(N,N), VL_rf(N,N), VR(N,N), VR_rf(N,N)
+    ${type(wp)}$ :: work_rf(3*N)
+#:if wp in ['c','z']
+    ${real(wp)}$ :: rwork_rf(N)
+#:endif
+    ${type(wp)}$ :: T0(N,N)
+    logical :: SEL(N)
+    ${real(wp)}$ :: tol
+    integer :: info, info_rf, info_mfi, M_rf, M_mfi, i
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    ! Quasi-triangular T (one conjugate pair for real types)
+    T = 0.0_wp
+    T(1,1) = 1.0_wp
+    T(1,2) = 2.0_wp
+    T(1,3) = 0.5_wp
+    T(1,4) = -1.0_wp
+    T(2,2) = 2.0_wp
+    T(2,3) = 1.0_wp
+    T(2,4) = 0.25_wp
+    T(3,3) = 2.0_wp
+    T(3,4) = 0.75_wp
+    T(4,4) = -1.5_wp
+#:if wp in ['c','z']
+    T(2,2) = cmplx(2.0_wp, 0.5_wp, wp)
+    T(3,3) = cmplx(1.5_wp, -0.5_wp, wp)
+#:else
+    T(3,2) = -1.0_wp
+#:endif
+
+    T0 = T
+    ! Reference: all left and right eigenvectors
+    VL_rf = 0.0_wp
+    VR_rf = 0.0_wp
+    do i = 1, N
+        VL_rf(i,i) = 1.0_wp
+        VR_rf(i,i) = 1.0_wp
+    end do
+    SEL = .true.
+#:if wp in ['c','z']
+    call ${f77}$('B', 'A', SEL, N, T, N, VL_rf, N, VR_rf, N, N, M_rf, work_rf, rwork_rf, info)
+#:else
+    call ${f77}$('B', 'A', SEL, N, T, N, VL_rf, N, VR_rf, N, N, M_rf, work_rf, info)
+#:endif
+    info_rf = info
+    call assert(info_rf == 0 .and. M_rf == N, "f77 ${f77}$ failed")
+
+    ! mfi: same call (side derived as 'B', howmny 'A')
+    VL = 0.0_wp
+    VR = 0.0_wp
+    do i = 1, N
+        VL(i,i) = 1.0_wp
+        VR(i,i) = 1.0_wp
+    end do
+    call ${mfi}$(T, vl=VL, vr=VR, m=M_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. M_mfi == M_rf .and. &
+        all(abs(VL - VL_rf) <= tol * max(1.0_wp, maxval(abs(VL_rf)))) .and. &
+        all(abs(VR - VR_rf) <= tol * max(1.0_wp, maxval(abs(VR_rf)))), &
+        "different results for ${mfi}$")
+
+    ! Back-transform (howmny = 'B') with permutation Schur vectors
+    VL_rf = 0.0_wp
+    VR_rf = 0.0_wp
+    VL_rf(1,2) = 1.0_wp
+    VL_rf(2,1) = 1.0_wp
+    VL_rf(3,3) = 1.0_wp
+    VL_rf(4,4) = 1.0_wp
+    VR_rf = VL_rf
+#:if wp in ['c','z']
+    call ${f77}$('B', 'B', SEL, N, T, N, VL_rf, N, VR_rf, N, N, M_rf, work_rf, rwork_rf, info)
+#:else
+    call ${f77}$('B', 'B', SEL, N, T, N, VL_rf, N, VR_rf, N, N, M_rf, work_rf, info)
+#:endif
+    call assert(info == 0, "f77 ${f77}$ failed (howmny = 'B')")
+    VL = 0.0_wp
+    VR = 0.0_wp
+    VL(1,2) = 1.0_wp
+    VL(2,1) = 1.0_wp
+    VL(3,3) = 1.0_wp
+    VL(4,4) = 1.0_wp
+    VR = VL
+    call ${mfi}$(T, vl=VL, vr=VR, howmny='B', m=M_mfi, info=info_mfi)
+    call assert(info_mfi == 0 .and. M_mfi == M_rf .and. &
+        all(abs(VL - VL_rf) <= tol * max(1.0_wp, maxval(abs(VL_rf)))) .and. &
+        all(abs(VR - VR_rf) <= tol * max(1.0_wp, maxval(abs(VR_rf)))), &
+        "different results for ${mfi}$ (howmny = 'B')")
+
+    ! Selected eigenvectors (howmny defaults to 'S' when select is present)
+    SEL = [.false., .false., .true., .true.]
+    VL_rf = 0.0_wp
+    VR_rf = 0.0_wp
+    do i = 1, N
+        VL_rf(i,i) = 1.0_wp
+        VR_rf(i,i) = 1.0_wp
+    end do
+#:if wp in ['c','z']
+    call ${f77}$('B', 'S', SEL, N, T, N, VL_rf, N, VR_rf, N, N, M_rf, work_rf, rwork_rf, info)
+#:else
+    call ${f77}$('B', 'S', SEL, N, T, N, VL_rf, N, VR_rf, N, N, M_rf, work_rf, info)
+#:endif
+#:if wp in ['c','z']
+    call assert(info == 0 .and. M_rf == 2, "f77 ${f77}$ failed (selected)")
+#:else
+    call assert(info == 0 .and. M_rf == 3, "f77 ${f77}$ failed (selected)")
+#:endif
+    ! STREVC may standardize SELECT for the 2x2 pair; reset before the mfi call
+    SEL = [.false., .false., .true., .true.]
+    VL = 0.0_wp
+    VR = 0.0_wp
+    do i = 1, N
+        VL(i,i) = 1.0_wp
+        VR(i,i) = 1.0_wp
+    end do
+    call ${mfi}$(T, vl=VL, vr=VR, select=SEL, m=M_mfi, info=info_mfi)
+    call assert(all(SEL .eqv. [.false., .false., .true., .true.]), &
+        "select modified by ${mfi}$")
+    call assert(info_mfi == 0 .and. M_mfi == M_rf .and. &
+        all(abs(VL(:,1:M_rf) - VL_rf(:,1:M_rf)) <= tol * max(1.0_wp, maxval(abs(VL_rf)))) .and. &
+        all(abs(VR(:,1:M_rf) - VR_rf(:,1:M_rf)) <= tol * max(1.0_wp, maxval(abs(VR_rf)))), &
+        "different results for ${mfi}$ (selected)")
+
+    ! side = 'R' only
+    VR_rf = 0.0_wp
+    do i = 1, N
+        VR_rf(i,i) = 1.0_wp
+    end do
+#:if wp in ['c','z']
+    call ${f77}$('R', 'A', SEL, N, T, N, VL_rf, N, VR_rf, N, N, M_rf, work_rf, rwork_rf, info)
+#:else
+    call ${f77}$('R', 'A', SEL, N, T, N, VL_rf, N, VR_rf, N, N, M_rf, work_rf, info)
+#:endif
+    call assert(info == 0 .and. M_rf == N, "f77 ${f77}$ failed (side = 'R')")
+    VR = 0.0_wp
+    do i = 1, N
+        VR(i,i) = 1.0_wp
+    end do
+    call ${mfi}$(T, vr=VR, m=M_mfi, info=info_mfi)
+    call assert(info_mfi == 0 .and. M_mfi == M_rf .and. &
+        all(abs(VR - VR_rf) <= tol * max(1.0_wp, maxval(abs(VR_rf)))), &
+        "different results for ${mfi}$ (side = 'R')")
+
+    ! n = 0
+    call ${mfi}$(T(1:0,1:0), vl=VL(1:0,1:0), m=M_mfi, info=info_mfi)
+    call assert(info_mfi == 0 .and. M_mfi == 0, "n = 0 not handled by ${mfi}$")
+
+    ! Error paths
+    M_mfi = -1
+    call ${mfi}$(T, m=M_mfi, info=info_mfi)
+    call assert(info_mfi == -1001 .and. M_mfi == 0, "no vector array not rejected by ${mfi}$")
+
+    call ${mfi}$(T, vr=VR, side='L', info=info_mfi)
+    call assert(info_mfi == -1001, "side = 'L' without vl not rejected by ${mfi}$")
+
+    call ${mfi}$(T, vl=VL, vr=VR, howmny='S', info=info_mfi)
+    call assert(info_mfi == -1001, "howmny = 'S' without select not rejected by ${mfi}$")
+
+    call ${mfi}$(T, vl=VL, vr=VR, select=SEL(1:N-1), info=info_mfi)
+    call assert(info_mfi == -1001, "short select not rejected by ${mfi}$")
+
+    call ${mfi}$(T(1:N-1,:), vl=VL, vr=VR, info=info_mfi)
+    call assert(info_mfi == -1001, "short t not rejected by ${mfi}$")
+
+    call ${mfi}$(T, vl=VL(1:N-1,:), vr=VR, info=info_mfi)
+    call assert(info_mfi == -1001, "short vl not rejected by ${mfi}$")
+
+    call assert(all(T == T0), "t modified by ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

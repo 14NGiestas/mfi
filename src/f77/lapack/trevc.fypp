@@ -1,0 +1,25 @@
+#:def trevc(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the eigenvectors of a triangular or
+!> quasi-triangular matrix (Schur form), optionally back-transforming them.
+#:if wp in ['c','z']
+pure subroutine ${NAME}$(side, howmny, select, n, t, ldt, vl, ldvl, vr, ldvr, mm, m, &
+                         work, rwork, info)
+#:else
+pure subroutine ${NAME}$(side, howmny, select, n, t, ldt, vl, ldvl, vr, ldvr, mm, m, &
+                         work, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, side, howmny)
+@:args(logical, inout, select(*))
+@:args(${type(wp)}$, in, t(ldt,*))
+@:args(${type(wp)}$, inout, vl(ldvl,*), vr(ldvr,*), work(*))
+@:args(integer, out, m)
+#:if wp in ['c','z']
+@:args(${real(wp)}$, inout, rwork(*))
+#:endif
+@:args(integer, out, info)
+@:args(integer, in, n, ldt, ldvl, ldvr, mm)
+end subroutine
+#:enddef

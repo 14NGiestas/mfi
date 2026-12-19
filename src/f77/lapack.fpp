@@ -132,6 +132,7 @@
 #:include "src/f77/lapack/sysvx.fypp"
 #:include "src/f77/lapack/sytrs_hetrs.fypp"
 #:include "src/f77/lapack/trsyl.fypp"
+#:include "src/f77/lapack/trevc.fypp"
 #:include "src/f77/lapack/stev.fypp"
 #:include "src/f77/lapack/stevd.fypp"
 #:include "src/f77/lapack/stevx.fypp"
@@ -359,6 +360,7 @@
     ('?hesvx',  COMPLEX_TYPES, sysvx),             &
     ('?sytrs',   REAL_TYPES, sytrs_hetrs),      &
     ('?trsyl',   DEFAULT_TYPES, trsyl),            &
+    ('?trevc',   DEFAULT_TYPES, trevc),            &
     ('?hetrs',   COMPLEX_TYPES, sytrs_hetrs),      &
     ('?stev',   REAL_TYPES,    stev),               &
     ('?stevd',   REAL_TYPES,    stevd),            &
