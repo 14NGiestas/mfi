@@ -148,6 +148,7 @@
 #:include "test/lapack/macros/gbtrf.fypp"
 #:include "test/lapack/macros/gbcon.fypp"
 #:include "test/lapack/macros/gbtrs.fypp"
+#:include "test/lapack/macros/gbbrd.fypp"
 #:include "test/lapack/macros/gbsv.fypp"
 #:include "test/lapack/macros/gbsvx.fypp"
 #:include "test/lapack/macros/pstrf.fypp"
@@ -362,6 +363,7 @@
      ('?gbtf2', DEFAULT_TYPES,    gbtrf),                                   &
      ('?gbcon', DEFAULT_TYPES,    gbcon),                                   &
      ('?gbtrs', DEFAULT_TYPES,    gbtrs),                                   &
+     ('?gbbrd', DEFAULT_TYPES,    gbbrd),                                   &
      ('?gbsv', DEFAULT_TYPES,    gbsv),                                   &
      ('?gbsvx', DEFAULT_TYPES,   gbsvx),                                  &
      ('?potf2', DEFAULT_TYPES,    potrf_potri),                             &

@@ -1,0 +1,24 @@
+#:def gbbrd(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ reduces a general band matrix to bidiagonal form by
+!> an orthogonal/unitary similarity transformation.
+#:if wp in ['c','z']
+pure subroutine ${NAME}$(vect, m, n, ncc, kl, ku, ab, ldab, d, e, q, ldq, pt, ldpt, c, ldc, &
+                         work, rwork, info)
+#:else
+pure subroutine ${NAME}$(vect, m, n, ncc, kl, ku, ab, ldab, d, e, q, ldq, pt, ldpt, c, ldc, &
+                         work, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, vect)
+@:args(${type(wp)}$, inout, ab(ldab,*), c(ldc,*), work(*))
+@:args(${real(wp)}$, out, d(*), e(*))
+@:args(${type(wp)}$, out, q(ldq,*), pt(ldpt,*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:endif
+@:args(integer, out, info)
+@:args(integer, in, m, n, ncc, kl, ku, ldab, ldq, ldpt, ldc)
+end subroutine
+#:enddef
