@@ -1,0 +1,15 @@
+#:def bdsdc(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the singular value decomposition of a real
+!> bidiagonal matrix using divide and conquer.
+pure subroutine ${NAME}$(uplo, compq, n, d, e, u, ldu, vt, ldvt, q, iq, work, &
+                         iwork, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo, compq)
+@:args(integer, in, n, ldu, ldvt)
+@:args(${real(wp)}$, inout, d(*), e(*))
+@:args(${real(wp)}$, out, u(ldu,*), vt(ldvt,*), q(*), work(*))
+@:args(integer, out, iq(*), iwork(*), info)
+end subroutine
+#:enddef
