@@ -20,6 +20,7 @@ subroutine test_${f77 + suffix}$
     ${real(wp)}$ :: WR(N), WR_rf(N), WI(N), WI_rf(N)
 #:endif
     ${real(wp)}$ :: SCALE(N), SCALE_rf(N), RCONDE(N), RCONDE_rf(N), RCONDV(N), RCONDV_rf(N)
+    ${real(wp)}$ :: SCALE_big(N+1)
     ${real(wp)}$ :: ABNRM, ABNRM_rf, tol
     integer :: ILO, ILO_rf, IHI, IHI_rf
     ${type(wp)}$, allocatable :: work(:)
@@ -121,6 +122,17 @@ subroutine test_${f77 + suffix}$
         all(abs(RCONDE - RCONDE_rf) <= 10*tol*abs(RCONDE_rf)) .and. &
         all(abs(RCONDV - RCONDV_rf) <= 10*tol*abs(RCONDV_rf)), &
         "different results for ${mfi}$ (full)")
+
+    ! larger output buffers are accepted; only their first n entries are set
+    A_in = A
+    SCALE_big = -1.0_wp
+#:if wp in ['c','z']
+    call ${mfi}$(A_in, W, scale=SCALE_big, info=info_mfi)
+#:else
+    call ${mfi}$(A_in, WR, WI, scale=SCALE_big, info=info_mfi)
+#:endif
+    call assert(info_mfi == 0 .and. all(SCALE_big(1:N) == SCALE_rf) .and. SCALE_big(N+1) == -1.0_wp, &
+        "larger scale buffer mishandled by ${mfi}$")
 
     ! mfi: condition numbers only (vectors computed internally)
     A_in = A
