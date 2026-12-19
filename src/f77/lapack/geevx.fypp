@@ -1,0 +1,29 @@
+#:def geevx(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes eigenvalues and, optionally, left and/or
+!> right eigenvectors of a general matrix, with reciprocal condition
+!> numbers and error bounds.
+#:if wp in ['c','z']
+pure subroutine ${NAME}$(balanc, jobvl, jobvr, sense, n, a, lda, w, vl, ldvl, vr, ldvr, ilo, ihi, &
+                         scale, abnrm, rconde, rcondv, work, lwork, rwork, info)
+#:else
+pure subroutine ${NAME}$(balanc, jobvl, jobvr, sense, n, a, lda, wr, wi, vl, ldvl, vr, ldvr, ilo, ihi, &
+                         scale, abnrm, rconde, rcondv, work, lwork, iwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, balanc, jobvl, jobvr, sense)
+@:args(${type(wp)}$, inout, a(lda,*), work(*))
+#:if wp in ['c','z']
+@:args(${type(wp)}$, out, w(*), vl(ldvl,*), vr(ldvr,*))
+@:args(${real(wp)}$, out, rwork(*))
+#:else
+@:args(${real(wp)}$, out, wr(*), wi(*))
+@:args(${type(wp)}$, out, vl(ldvl,*), vr(ldvr,*))
+@:args(integer, out, iwork(*))
+#:endif
+@:args(${real(wp)}$, out, scale(*), abnrm, rconde(*), rcondv(*))
+@:args(integer, out, ilo, ihi, info)
+@:args(integer, in, n, lda, ldvl, ldvr, lwork)
+end subroutine
+#:enddef
