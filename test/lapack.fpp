@@ -122,6 +122,7 @@
 #:include "test/lapack/macros/ungr2.fypp"
 #:include "test/lapack/macros/orm2r.fypp"
 #:include "test/lapack/macros/ormqr.fypp"
+#:include "test/lapack/macros/ormrz.fypp"
 #:include "test/lapack/macros/unmrq.fypp"
 #:include "test/lapack/macros/unmlq.fypp"
 #:include "test/lapack/macros/unmql.fypp"
@@ -333,6 +334,7 @@
      ('?orgrq', REAL_TYPES,       orgqr),                                   &
      ('?ormqr', REAL_TYPES,       ormqr),                                   &
      ('?ormrq', REAL_TYPES,       ormrq),                                   &
+     ('?ormrz', REAL_TYPES,       ormrz),                                   &
      ('?ormlq', REAL_TYPES,       ormlq),                                   &
      ('?ormql', REAL_TYPES,       ormql),                                   &
      ('?orm2r', REAL_TYPES,       orm2r),                                   &
@@ -382,6 +384,7 @@
      ('?ungrq', COMPLEX_TYPES,    orgqr),                                   &
      ('?unmqr', COMPLEX_TYPES,    ormqr),                                   &
      ('?unmrq', COMPLEX_TYPES,    unmrq),                                   &
+     ('?unmrz', COMPLEX_TYPES,    ormrz),                                   &
      ('?unmlq', COMPLEX_TYPES,    unmlq),                                   &
      ('?unmql', COMPLEX_TYPES,    unmql),                                   &
      ('?unm2r', COMPLEX_TYPES,    unm2r),                                   &
