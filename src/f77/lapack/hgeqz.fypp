@@ -1,0 +1,28 @@
+#:def hgeqz(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes eigenvalues and, optionally, the generalized
+!> Schur form of a matrix pair already reduced to Hessenberg-triangular
+!> form.
+#:if wp in ['c','z']
+pure subroutine ${NAME}$(job, compq, compz, n, ilo, ihi, h, ldh, t, ldt, alpha, beta, &
+                         q, ldq, z, ldz, work, lwork, rwork, info)
+#:else
+pure subroutine ${NAME}$(job, compq, compz, n, ilo, ihi, h, ldh, t, ldt, alphar, alphai, beta, &
+                         q, ldq, z, ldz, work, lwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, job, compq, compz)
+@:args(${type(wp)}$, inout, h(ldh,*), t(ldt,*), work(*))
+#:if wp in ['c','z']
+@:args(${type(wp)}$, out, alpha(*), beta(*))
+@:args(${type(wp)}$, inout, q(ldq,*), z(ldz,*))
+@:args(${real(wp)}$, out, rwork(*))
+#:else
+@:args(${real(wp)}$, out, alphar(*), alphai(*), beta(*))
+@:args(${type(wp)}$, inout, q(ldq,*), z(ldz,*))
+#:endif
+@:args(integer, out, info)
+@:args(integer, in, n, ilo, ihi, ldh, ldt, ldq, ldz, lwork)
+end subroutine
+#:enddef
