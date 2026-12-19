@@ -2,6 +2,7 @@
 #:include "common.fpp"
 #:include "src/f77/lapack/lartg.fypp"
 #:include "src/f77/lapack/lanst.fypp"
+#:include "src/f77/lapack/lansy.fypp"
 #:include "src/f77/lapack/latrs.fypp"
 #:include "src/f77/lapack/latbs.fypp"
 #:include "src/f77/lapack/larfg.fypp"
@@ -270,6 +271,8 @@
     ('?lartg',  DEFAULT_TYPES, lartg),             &
     ('?lanst',  REAL_TYPES, lanst),                &
     ('?lanht',  COMPLEX_TYPES, lanst),             &
+    ('?lansy',  DEFAULT_TYPES, lansy),             &
+    ('?lanhe',  COMPLEX_TYPES, lansy),             &
     ('?latrs',  DEFAULT_TYPES, latrs),             &
     ('?latbs',  DEFAULT_TYPES, latbs),             &
     ('?larfg',  DEFAULT_TYPES, larfg),             &

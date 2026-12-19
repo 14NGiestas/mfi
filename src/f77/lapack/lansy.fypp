@@ -1,0 +1,12 @@
+#:def lansy(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes a norm of a symmetric/Hermitian matrix.
+pure function ${NAME}$(norm, uplo, n, a, lda, work)
+    import :: ${kind(wp)}$
+    real(${kind(wp)}$) :: ${NAME}$
+    character, intent(in) :: norm, uplo
+    integer, intent(in) :: n, lda
+    ${type(wp)}$, intent(in) :: a(lda,*)
+    real(${kind(wp)}$), intent(in) :: work(*)
+end function
+#:enddef

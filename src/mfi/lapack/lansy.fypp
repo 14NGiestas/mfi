@@ -1,0 +1,32 @@
+#:def lansy(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes a norm of a symmetric (or Hermitian) matrix stored in the
+!> triangle selected by `uplo`.
+!>
+!> `norm` selects LAPACK's norm (upper case, as in LAPACK): `'1'` (default)
+!> or `'O'` for the one-norm, `'I'` for the infinity-norm, `'F'` or `'E'`
+!> for the Frobenius norm and `'M'` for the maximum absolute value.
+!>
+!> `uplo` is `'U'` by default. MFI's own error is reported through an
+!> `error stop` (the function cannot return an `info`) for an invalid
+!> `norm`/`uplo`.
+pure function ${MFI_NAME}$(a, uplo, norm) result(res)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, in, a(:,:))
+@:optional(character, in, uplo)
+@:optional(character, in, norm)
+    real(${kind(wp)}$) :: res
+    integer :: n, lda
+    real(${kind(wp)}$) :: work(max(1,size(a,2)))
+    n = size(a,2)
+    lda = max(1,size(a,1))
+@:defaults(uplo='U', norm='1')
+    if (index('UuLl', local_uplo) == 0) then
+        error stop "${MFI_NAME}$: invalid uplo, expected 'U' or 'L'"
+    end if
+    if (index('1OoIiFfEeMm', local_norm) == 0) then
+        error stop "${MFI_NAME}$: invalid norm, expected one of '1', 'O', 'I', 'F', 'E', 'M'"
+    end if
+    res = ${F77_NAME}$(local_norm, local_uplo, n, a, lda, work)
+end function
+#:enddef
