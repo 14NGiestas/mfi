@@ -105,10 +105,12 @@ module mfi_lapack
     use mfi_lapack_ormrq
     use mfi_lapack_ormlq
     use mfi_lapack_ormql
+    use mfi_lapack_ormrz
     use mfi_lapack_unmqr
     use mfi_lapack_unmrq
     use mfi_lapack_unmlq
     use mfi_lapack_unmql
+    use mfi_lapack_unmrz
     use mfi_lapack_org2r
     use mfi_lapack_orgl2
     use mfi_lapack_ung2r
