@@ -225,15 +225,6 @@ pure subroutine ${MFI_NAME}$(a, b, alphar, alphai, beta, balanc, sense, vl, vr, 
         if (present(bbnrm)) bbnrm = local_bbnrm
         if (present(ilo)) ilo = local_ilo
         if (present(ihi)) ihi = local_ihi
-    else
-        if (present(lscale)) lscale(1:n) = 0.0_wp
-        if (present(rscale)) rscale(1:n) = 0.0_wp
-        if (present(rconde)) rconde(1:n) = 0.0_wp
-        if (present(rcondv)) rcondv(1:n) = 0.0_wp
-        if (present(abnrm)) abnrm = 0.0_wp
-        if (present(bbnrm)) bbnrm = 0.0_wp
-        if (present(ilo)) ilo = 0
-        if (present(ihi)) ihi = 0
     end if
     if (associated(work)) deallocate(work, stat=deallocation_status)
     if (associated(local_lscale)) deallocate(local_lscale, stat=deallocation_status)
