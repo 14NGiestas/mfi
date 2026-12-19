@@ -85,6 +85,7 @@ module mfi_lapack
     use mfi_lapack_ggrqf
     use mfi_lapack_gesdd
     use mfi_lapack_gesvd
+    use mfi_lapack_gejsv
     use mfi_lapack_bdsdc
     use mfi_lapack_bdsqr
     use mfi_lapack_gesvdx
