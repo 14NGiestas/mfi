@@ -1,0 +1,245 @@
+#:def geevx(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes eigenvalues and, optionally, left and/or right eigenvectors of
+!> a general matrix, together with reciprocal condition numbers and error
+!> bounds. Like `mfi_geev`, real types return the eigenvalues as `wr`
+!> (real part) and `wi` (imaginary part) and pack the eigenvectors of a
+!> conjugate pair in two consecutive columns; complex types return `w`.
+!>
+!> `balanc` (default `'B'`) selects the balancing: `'N'` none, `'P'`
+!> permute, `'S'` scale, `'B'` both. `sense` (default `'B'` when `rconde`
+!> and `rcondv` are present, `'E'` for `rconde` only, `'V'` for `rcondv`
+!> only, `'N'` otherwise) selects the condition estimates: `'N'` none,
+!> `'E'` eigenvalues, `'V'` right eigenvectors, `'B'` both. LAPACK
+!> requires both eigenvector sets to be computed for `'E'`/`'B'`, so
+!> they are computed internally when the caller does not ask for them.
+!>
+!> `vl`/`vr`, when present, must be at least `n x n`; the eigenvectors
+!> of a conjugate pair are stored packed as in `mfi_geev`.
+!>
+!> `scale` (at least `n`), `rconde`/`rcondv` (at least `n`) and
+!> `ilo`/`ihi` describe the balancing; `abnrm` is the one-norm of the
+!> balanced matrix. `rconde`/`rcondv` are set to zero when the selected
+!> `sense` does not compute them.
+!>
+!> `A` is overwritten. `info` follows the LAPACK convention (negative:
+!> invalid argument, positive: the QR algorithm failed to converge);
+!> MFI's own errors are `-1000` (allocation failure) and `-1001`
+!> (invalid wrapper argument).
+#:if wp in ['c','z']
+pure subroutine ${MFI_NAME}$(a, w, balanc, sense, vl, vr, scale, abnrm, rconde, rcondv, ilo, ihi, info)
+#:else
+pure subroutine ${MFI_NAME}$(a, wr, wi, balanc, sense, vl, vr, scale, abnrm, rconde, rcondv, ilo, ihi, info)
+#:endif
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(:,:))
+#:if wp in ['c','z']
+@:args(${type(wp)}$, out, w(:))
+#:else
+@:args(${real(wp)}$, out, wr(:), wi(:))
+#:endif
+    ${type(wp)}$, intent(out), optional, target :: vl(:,:), vr(:,:)
+    ${real(wp)}$, intent(out), optional :: scale(:), rconde(:), rcondv(:), abnrm
+    integer,     intent(out), optional :: ilo, ihi
+@:optional(character, in, balanc)
+@:optional(character, in, sense)
+@:optional(integer, out, info)
+    character :: jobvl, jobvr
+    logical :: own_vl, own_vr, need_vectors
+    integer :: n, lda, ldvl, ldvr, lwork, allocation_status, deallocation_status
+    ${type(wp)}$, target :: s_work(1), l_a2(1,1), l_b2(1,1)
+    ${type(wp)}$, pointer :: local_vl(:,:), local_vr(:,:), work(:)
+    ${real(wp)}$, pointer :: local_scale(:), local_rconde(:), local_rcondv(:)
+    ${real(wp)}$ :: local_abnrm
+    integer :: local_ilo, local_ihi
+#:if wp in ['c','z']
+    ${real(wp)}$, pointer :: rwork(:)
+#:else
+    integer,     pointer :: iwork(:)
+#:endif
+    own_vl = .false.
+    own_vr = .false.
+    need_vectors = .false.
+    local_vl => null()
+    local_vr => null()
+    work => null()
+    local_scale => null()
+    local_rconde => null()
+    local_rcondv => null()
+#:if wp in ['c','z']
+    rwork => null()
+#:else
+    iwork => null()
+#:endif
+    allocation_status = 0
+    local_info = 0
+    local_ilo = 0
+    local_ihi = 0
+    local_abnrm = 0.0_wp
+    n = size(a,2)
+    lda = max(1,size(a,1))
+    if (size(a,1) < n) then
+        local_info = -1001
+        goto 404
+    end if
+#:if wp in ['c','z']
+    if (size(w) < n) then
+#:else
+    if (size(wr) < n .or. size(wi) < n) then
+#:endif
+        local_info = -1001
+        goto 404
+    end if
+    if (present(scale)) then
+        if (size(scale) < n) then
+            local_info = -1001
+            goto 404
+        end if
+    end if
+    if (present(rconde)) then
+        if (size(rconde) < n) then
+            local_info = -1001
+            goto 404
+        end if
+    end if
+    if (present(rcondv)) then
+        if (size(rcondv) < n) then
+            local_info = -1001
+            goto 404
+        end if
+    end if
+@:defaults(balanc='B')
+    if (present(sense)) then
+        local_sense = sense
+    else if (present(rconde)) then
+        if (present(rcondv)) then
+            local_sense = 'B'
+        else
+            local_sense = 'E'
+        end if
+    else if (present(rcondv)) then
+        local_sense = 'V'
+    else
+        local_sense = 'N'
+    end if
+    if (index('EeBb', local_sense) > 0) need_vectors = .true.
+    if (present(vl)) then
+        if (size(vl,1) < n .or. size(vl,2) < n) then
+            local_info = -1001
+            goto 404
+        end if
+        local_vl => vl
+        ldvl = max(1,size(vl,1))
+        jobvl = 'V'
+    else if (need_vectors) then
+        allocate(local_vl(max(1,n),max(1,n)), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+        own_vl = .true.
+        ldvl = max(1,n)
+        jobvl = 'V'
+    else
+        local_vl => l_a2
+        ldvl = 1
+        jobvl = 'N'
+    end if
+    if (present(vr)) then
+        if (size(vr,1) < n .or. size(vr,2) < n) then
+            local_info = -1001
+            goto 404
+        end if
+        local_vr => vr
+        ldvr = max(1,size(vr,1))
+        jobvr = 'V'
+    else if (need_vectors) then
+        allocate(local_vr(max(1,n),max(1,n)), stat=allocation_status)
+        if (allocation_status /= 0) then
+            local_info = -1000
+            goto 404
+        end if
+        own_vr = .true.
+        ldvr = max(1,n)
+        jobvr = 'V'
+    else
+        local_vr => l_b2
+        ldvr = 1
+        jobvr = 'N'
+    end if
+    allocate(local_scale(max(1,n)), local_rconde(max(1,n)), local_rcondv(max(1,n)), &
+             stat=allocation_status)
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+    local_scale = 0.0_wp
+    local_rconde = 0.0_wp
+    local_rcondv = 0.0_wp
+#:if wp in ['c','z']
+    allocate(rwork(max(1,2*n)), stat=allocation_status)
+#:else
+    allocate(iwork(max(1,2*n-2)), stat=allocation_status)
+#:endif
+    if (allocation_status /= 0) then
+        local_info = -1000
+        goto 404
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+#:if wp in ['c','z']
+    call ${F77_NAME}$(local_balanc, jobvl, jobvr, local_sense, n, a, lda, w, local_vl, ldvl, &
+                      local_vr, ldvr, local_ilo, local_ihi, local_scale, local_abnrm, &
+                      local_rconde, local_rcondv, s_work, lwork, rwork, local_info)
+#:else
+    call ${F77_NAME}$(local_balanc, jobvl, jobvr, local_sense, n, a, lda, wr, wi, local_vl, ldvl, &
+                      local_vr, ldvr, local_ilo, local_ihi, local_scale, local_abnrm, &
+                      local_rconde, local_rcondv, s_work, lwork, iwork, local_info)
+#:endif
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(real(s_work(1), wp)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+#:if wp in ['c','z']
+        call ${F77_NAME}$(local_balanc, jobvl, jobvr, local_sense, n, a, lda, w, local_vl, ldvl, &
+                          local_vr, ldvr, local_ilo, local_ihi, local_scale, local_abnrm, &
+                          local_rconde, local_rcondv, work, lwork, rwork, local_info)
+#:else
+        call ${F77_NAME}$(local_balanc, jobvl, jobvr, local_sense, n, a, lda, wr, wi, local_vl, ldvl, &
+                          local_vr, ldvr, local_ilo, local_ihi, local_scale, local_abnrm, &
+                          local_rconde, local_rcondv, work, lwork, iwork, local_info)
+#:endif
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (local_info /= -1000) then
+        if (present(scale) .and. associated(local_scale)) scale(1:n) = local_scale(1:n)
+        if (present(rconde) .and. associated(local_rconde)) rconde(1:n) = local_rconde(1:n)
+        if (present(rcondv) .and. associated(local_rcondv)) rcondv(1:n) = local_rcondv(1:n)
+    end if
+    if (present(abnrm)) abnrm = local_abnrm
+    if (present(ilo)) ilo = local_ilo
+    if (present(ihi)) ihi = local_ihi
+    if (own_vl .and. associated(local_vl)) deallocate(local_vl, stat=deallocation_status)
+    if (own_vr .and. associated(local_vr)) deallocate(local_vr, stat=deallocation_status)
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (associated(local_scale)) deallocate(local_scale, stat=deallocation_status)
+    if (associated(local_rconde)) deallocate(local_rconde, stat=deallocation_status)
+    if (associated(local_rcondv)) deallocate(local_rcondv, stat=deallocation_status)
+#:if wp in ['c','z']
+    if (associated(rwork)) deallocate(rwork, stat=deallocation_status)
+#:else
+    if (associated(iwork)) deallocate(iwork, stat=deallocation_status)
+#:endif
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef

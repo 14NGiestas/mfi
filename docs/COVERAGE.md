@@ -260,6 +260,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gebak | Back-transform balanced eigenvectors |
 | :+1: | ggbak | Back-transform balanced pencil eigenvectors |
 | :+1: | geev  | General eigenvalues and eigenvectors |
+| :+1: | geevx | Expert general eigenvalues/eigenvectors with condition numbers |
 | :+1: | gehd2 | Hessenberg reduction (unblocked) |
 | :+1: | gehrd | Hessenberg reduction |
 | :+1: | hseqr | Schur factorization of Hessenberg matrix |
