@@ -266,6 +266,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gehd2 | Hessenberg reduction (unblocked) |
 | :+1: | gehrd | Hessenberg reduction |
 | :+1: | hseqr | Schur factorization of Hessenberg matrix |
+| :+1: | hgeqz | Generalized Schur factorization of Hessenberg-triangular pair |
 | :+1: | orghr | Generate Q from Hessenberg reduction (real) |
 | :+1: | ormbr | Multiply by Q\/P from bidiagonal reduction (real) |
 | :+1: | ormhr | Multiply by Q from Hessenberg reduction (real) |

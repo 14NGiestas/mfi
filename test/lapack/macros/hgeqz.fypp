@@ -1,0 +1,250 @@
+#:def hgeqz(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+#:if wp in ['c','z']
+#:set eig_expr = 'ALPHA, BETA'
+#:set eig_zero = 'ALPHA(1:0), BETA(1:0)'
+#:else
+#:set eig_expr = 'ALPHAR, ALPHAI, BETA'
+#:set eig_zero = 'ALPHAR(1:0), ALPHAI(1:0), BETA(1:0)'
+#:endif
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4
+    ${type(wp)}$ :: H(N,N), H_in(N,N), H_rf(N,N), T(N,N), T_in(N,N), T_rf(N,N)
+    ${type(wp)}$ :: Q(N,N), Q_rf(N,N), Z(N,N), Z_rf(N,N), Q0(N,N), Z0(N,N)
+#:if wp in ['c','z']
+    ${type(wp)}$ :: ALPHA(N), ALPHA_rf(N), BETA(N), BETA_rf(N)
+#:else
+    ${real(wp)}$ :: ALPHAR(N), ALPHAR_rf(N), ALPHAI(N), ALPHAI_rf(N), BETA(N), BETA_rf(N)
+#:endif
+    ${real(wp)}$ :: tol
+    ${type(wp)}$, allocatable :: work(:)
+#:if wp in ['c','z']
+    ${real(wp)}$, allocatable :: rwork(:)
+#:endif
+    integer :: info, info_rf, info_mfi, lwork, i
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    ! Upper Hessenberg H and upper triangular T
+    H = 0.0_wp
+    H(1,1) = 1.0_wp
+    H(1,2) = 2.0_wp
+    H(1,3) = -0.5_wp
+    H(1,4) = 0.25_wp
+    H(2,1) = 3.0_wp
+    H(2,2) = 0.5_wp
+    H(2,3) = 1.0_wp
+    H(2,4) = -1.0_wp
+    H(3,2) = 0.75_wp
+    H(3,3) = 2.0_wp
+    H(3,4) = 0.5_wp
+    H(4,3) = -0.25_wp
+    H(4,4) = 1.5_wp
+    T = 0.0_wp
+    T(1,1) = 1.0_wp
+    T(1,2) = 0.5_wp
+    T(1,3) = 0.25_wp
+    T(1,4) = -0.5_wp
+    T(2,2) = 2.0_wp
+    T(2,3) = 1.0_wp
+    T(2,4) = 0.5_wp
+    T(3,3) = 1.5_wp
+    T(3,4) = -0.25_wp
+    T(4,4) = 0.75_wp
+#:if wp in ['c','z']
+    H(2,1) = cmplx(3.0_wp, 0.5_wp, wp)
+    H(3,2) = cmplx(0.75_wp, -0.25_wp, wp)
+    T(2,2) = cmplx(2.0_wp, 0.5_wp, wp)
+    T(1,4) = cmplx(-0.5_wp, 0.25_wp, wp)
+#:endif
+
+    ! Non-trivial orthogonal bases so COMPQ='V' can be told apart from 'I'
+    Q0 = 0.0_wp
+    Z0 = 0.0_wp
+    do i = 1, N
+        Q0(i,i) = 1.0_wp
+        Z0(i,i) = 1.0_wp
+    end do
+    Q0(1,2) = 1.0_wp
+    Q0(2,1) = -1.0_wp
+    Z0(3,4) = 1.0_wp
+    Z0(4,3) = -1.0_wp
+
+    ! Reference: Schur form with both Schur-vector sets
+    allocate(work(1))
+#:if wp in ['c','z']
+    allocate(rwork(N))
+#:endif
+    H_in = H
+    T_in = T
+    Q_rf = Q0
+    Z_rf = Z0
+    lwork = -1
+#:if wp in ['c','z']
+    call ${f77}$('S', 'V', 'V', N, 1, N, H_in, N, T_in, N, ALPHA_rf, BETA_rf, Q_rf, N, &
+                 Z_rf, N, work, lwork, rwork, info)
+#:else
+    call ${f77}$('S', 'V', 'V', N, 1, N, H_in, N, T_in, N, ALPHAR_rf, ALPHAI_rf, BETA_rf, &
+                 Q_rf, N, Z_rf, N, work, lwork, info)
+#:endif
+    call assert(info == 0, "workspace query failed for ${f77}$")
+    lwork = int(real(work(1), wp))
+    deallocate(work)
+    allocate(work(max(1, lwork)))
+    H_in = H
+    T_in = T
+    Q_rf = Q0
+    Z_rf = Z0
+#:if wp in ['c','z']
+    call ${f77}$('S', 'V', 'V', N, 1, N, H_in, N, T_in, N, ALPHA_rf, BETA_rf, Q_rf, N, &
+                 Z_rf, N, work, lwork, rwork, info)
+#:else
+    call ${f77}$('S', 'V', 'V', N, 1, N, H_in, N, T_in, N, ALPHAR_rf, ALPHAI_rf, BETA_rf, &
+                 Q_rf, N, Z_rf, N, work, lwork, info)
+#:endif
+    info_rf = info
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    H_rf = H_in
+    T_rf = T_in
+
+    ! mfi: Schur form with both Schur-vector sets
+    H_in = H
+    T_in = T
+    Q = Q0
+    Z = Z0
+#:if wp in ['c','z']
+    call ${mfi}$(H_in, T_in, ALPHA, BETA, q=Q, z=Z, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(ALPHA - ALPHA_rf) <= tol * max(1.0_wp, maxval(abs(ALPHA_rf)))) .and. &
+        all(abs(BETA - BETA_rf) <= tol * max(1.0_wp, maxval(abs(BETA_rf)))) .and. &
+#:else
+    call ${mfi}$(H_in, T_in, ALPHAR, ALPHAI, BETA, q=Q, z=Z, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(ALPHAR - ALPHAR_rf) <= tol * max(1.0_wp, maxval(abs(ALPHAR_rf)))) .and. &
+        all(abs(ALPHAI - ALPHAI_rf) <= tol * max(1.0_wp, maxval(abs(ALPHAI_rf)))) .and. &
+        all(abs(BETA - BETA_rf) <= tol * max(1.0_wp, maxval(abs(BETA_rf)))) .and. &
+#:endif
+        all(abs(H_in - H_rf) <= tol * max(1.0_wp, maxval(abs(H_rf)))) .and. &
+        all(abs(T_in - T_rf) <= tol * max(1.0_wp, maxval(abs(T_rf)))) .and. &
+        all(abs(abs(Q) - abs(Q_rf)) <= tol * max(1.0_wp, maxval(abs(Q_rf)))) .and. &
+        all(abs(abs(Z) - abs(Z_rf)) <= tol * max(1.0_wp, maxval(abs(Z_rf)))), &
+        "different results for ${mfi}$")
+
+    ! mfi: eigenvalues only
+    H_in = H
+    T_in = T
+#:if wp in ['c','z']
+    call ${mfi}$(H_in, T_in, ALPHA, BETA, job='E', info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(ALPHA - ALPHA_rf) <= tol * max(1.0_wp, maxval(abs(ALPHA_rf)))) .and. &
+        all(abs(BETA - BETA_rf) <= tol * max(1.0_wp, maxval(abs(BETA_rf)))), &
+        "different eigenvalues for ${mfi}$ (job = 'E')")
+#:else
+    call ${mfi}$(H_in, T_in, ALPHAR, ALPHAI, BETA, job='E', info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(ALPHAR - ALPHAR_rf) <= tol * max(1.0_wp, maxval(abs(ALPHAR_rf)))) .and. &
+        all(abs(ALPHAI - ALPHAI_rf) <= tol * max(1.0_wp, maxval(abs(ALPHAI_rf)))) .and. &
+        all(abs(BETA - BETA_rf) <= tol * max(1.0_wp, maxval(abs(BETA_rf)))), &
+        "different eigenvalues for ${mfi}$ (job = 'E')")
+#:endif
+
+    ! Error paths
+    H_in = H
+    T_in = T
+#:if wp in ['c','z']
+    call ${mfi}$(H_in, T_in, ALPHA(1:N-1), BETA, info=info_mfi)
+#:else
+    call ${mfi}$(H_in, T_in, ALPHAR(1:N-1), ALPHAI, BETA, info=info_mfi)
+#:endif
+    call assert(info_mfi == -1001, "short eigenvalue array not rejected by ${mfi}$")
+
+    call ${mfi}$(H_in(1:N-1,:), T_in, ${eig_expr}$, info=info_mfi)
+    call assert(info_mfi == -1001 .and. all(H_in == H) .and. all(T_in == T), &
+        "short h not rejected by ${mfi}$ or matrices modified")
+
+    call ${mfi}$(H_in, T_in, ${eig_expr}$, q=Q(1:N-1,:), info=info_mfi)
+    call assert(info_mfi == -1001, "short q not rejected by ${mfi}$")
+
+    call ${mfi}$(H_in, T_in, ${eig_expr}$, z=Z(1:N-1,:), info=info_mfi)
+    call assert(info_mfi == -1001, "short z not rejected by ${mfi}$")
+
+    call ${mfi}$(H_in, T_in, ${eig_expr}$, ilo=0, info=info_mfi)
+    call assert(info_mfi == -1001, "ilo = 0 not rejected by ${mfi}$")
+
+    call ${mfi}$(H_in, T_in, ${eig_expr}$, ihi=N+1, info=info_mfi)
+    call assert(info_mfi == -1001, "ihi > n not rejected by ${mfi}$")
+
+    call ${mfi}$(H_in, T_in, ${eig_expr}$, ilo=3, ihi=2, info=info_mfi)
+    call assert(info_mfi == -1001, "ilo > ihi not rejected by ${mfi}$")
+
+    ! Valid partial range (ilo = 2, ihi = 3) with an isolated 2x2 block
+    H = 0.0_wp
+    T = 0.0_wp
+    H(1,1) = 2.0_wp
+    H(1,2) = 0.5_wp
+    H(1,3) = -0.25_wp
+    H(1,4) = 1.0_wp
+    H(2,2) = 1.0_wp
+    H(2,3) = 0.75_wp
+    H(3,2) = 1.5_wp
+    H(3,3) = 0.5_wp
+    H(3,4) = -0.5_wp
+    H(4,4) = 1.25_wp
+    T(1,1) = 1.0_wp
+    T(1,2) = 0.25_wp
+    T(1,3) = 0.5_wp
+    T(1,4) = -0.75_wp
+    T(2,2) = 2.0_wp
+    T(2,3) = 0.5_wp
+    T(3,3) = 1.5_wp
+    T(3,4) = 0.25_wp
+    T(4,4) = 0.5_wp
+    H_in = H
+    T_in = T
+    Q_rf = Q0
+    Z_rf = Z0
+#:if wp in ['c','z']
+    call ${f77}$('S', 'V', 'V', N, 2, 3, H_in, N, T_in, N, ALPHA_rf, BETA_rf, Q_rf, N, &
+                 Z_rf, N, work, lwork, rwork, info)
+#:else
+    call ${f77}$('S', 'V', 'V', N, 2, 3, H_in, N, T_in, N, ALPHAR_rf, ALPHAI_rf, BETA_rf, &
+                 Q_rf, N, Z_rf, N, work, lwork, info)
+#:endif
+    call assert(info == 0, "f77 ${f77}$ failed (ilo = 2, ihi = 3)")
+    H_rf = H_in
+    T_rf = T_in
+    H_in = H
+    T_in = T
+    Q = Q0
+    Z = Z0
+#:if wp in ['c','z']
+    call ${mfi}$(H_in, T_in, ALPHA, BETA, q=Q, z=Z, ilo=2, ihi=3, info=info_mfi)
+#:else
+    call ${mfi}$(H_in, T_in, ALPHAR, ALPHAI, BETA, q=Q, z=Z, ilo=2, ihi=3, info=info_mfi)
+#:endif
+    call assert(info_mfi == 0 .and. &
+        all(abs(H_in - H_rf) <= tol * max(1.0_wp, maxval(abs(H_rf)))) .and. &
+        all(abs(T_in - T_rf) <= tol * max(1.0_wp, maxval(abs(T_rf)))), &
+        "different results for ${mfi}$ (ilo = 2, ihi = 3)")
+
+    call ${mfi}$(H(1:0,1:0), T(1:0,1:0), ${eig_zero}$, info=info_mfi)
+    call assert(info_mfi == 0, "n = 0 not handled by ${mfi}$")
+
+    deallocate(work)
+#:if wp in ['c','z']
+    deallocate(rwork)
+#:endif
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

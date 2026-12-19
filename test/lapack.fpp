@@ -79,6 +79,7 @@
 #:include "test/lapack/macros/geevx.fypp"
 #:include "test/lapack/macros/gehrd.fypp"
 #:include "test/lapack/macros/hseqr.fypp"
+#:include "test/lapack/macros/hgeqz.fypp"
 #:include "test/lapack/macros/gehd2.fypp"
 #:include "test/lapack/macros/gebal.fypp"
 #:include "test/lapack/macros/gebrd.fypp"
@@ -193,6 +194,7 @@
      ('?geevx', DEFAULT_TYPES,    geevx),                                   &
      ('?gehrd',  DEFAULT_TYPES,    gehrd),                                  &
      ('?hseqr',  DEFAULT_TYPES,    hseqr),                                  &
+     ('?hgeqz',  DEFAULT_TYPES,    hgeqz),                                  &
      ('?gehd2',  DEFAULT_TYPES,    gehd2),                                  &
      ('?gebal',  DEFAULT_TYPES,    gebal),                                  &
      ('?gebrd',  DEFAULT_TYPES,    gebrd),                                  &
