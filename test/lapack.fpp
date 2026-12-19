@@ -20,6 +20,9 @@
 #:include "test/lapack/macros/laswp.fypp"
 #:include "test/lapack/macros/geequ.fypp"
 #:include "test/lapack/macros/gbequ.fypp"
+#:include "test/lapack/macros/poequ.fypp"
+#:include "test/lapack/macros/ppequ.fypp"
+#:include "test/lapack/macros/pbequ.fypp"
 #:include "test/lapack/macros/gesv.fypp"
 #:include "test/lapack/macros/gesvx.fypp"
 #:include "test/lapack/macros/ggglm.fypp"
@@ -224,6 +227,9 @@
      ('?geequb', DEFAULT_TYPES,    geequ),                                  &
      ('?gbequ', DEFAULT_TYPES,    gbequ),                                   &
      ('?gbequb', DEFAULT_TYPES,    gbequ),                                  &
+     ('?poequ', DEFAULT_TYPES,    poequ),           &
+     ('?ppequ', DEFAULT_TYPES,    ppequ),           &
+     ('?pbequ', DEFAULT_TYPES,    pbequ),           &
      ('?gesv',  DEFAULT_TYPES,    gesv),                                    &
      ('?gesvx', DEFAULT_TYPES,    gesvx),                                   &
      ('?gtsv',  DEFAULT_TYPES,    gtsv),                                    &

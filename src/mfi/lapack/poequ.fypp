@@ -1,0 +1,38 @@
+#:def poequ(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes row and column scaling factors `s` (at least `n`) that
+!> equilibrate a symmetric/Hermitian positive definite matrix so that
+!> `diag(s) * a * diag(s)` has unit diagonal. `scond` (smallest over
+!> largest factor) and `amax` (largest element magnitude) are optional
+!> diagnostics: a small `scond` or an extreme `amax` means the matrix is
+!> badly scaled.
+!>
+!> `info` follows the LAPACK convention (`> 0`: `a(i,i)` is not
+!> positive); MFI's own errors are `-1001` (invalid wrapper argument).
+pure subroutine ${MFI_NAME}$(a, s, scond, amax, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, in, a(:,:))
+@:args(${real(wp)}$, out, s(:))
+@:optional(real(wp), out, scond, amax)
+@:optional(integer, out, info)
+    integer :: n, lda
+    n = size(a,2)
+    lda = max(1,size(a,1))
+    local_scond = 1.0_wp
+    local_amax = 0.0_wp
+    if (size(a,1) < n .or. size(s) < n) then
+        local_info = -1001
+    else if (n == 0) then
+        local_info = 0
+    else
+        call ${F77_NAME}$(n, a, lda, s, local_scond, local_amax, local_info)
+    end if
+    if (present(scond)) scond = local_scond
+    if (present(amax)) amax = local_amax
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef

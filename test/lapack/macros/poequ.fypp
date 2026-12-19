@@ -1,0 +1,66 @@
+#:def poequ(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4
+    ${type(wp)}$ :: A(N,N)
+    ${real(wp)}$ :: S_rf(N), S_mfi(N), sc_rf, sc_mfi, am_rf, am_mfi
+    integer :: info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Symmetric matrix with a large spread of diagonal magnitudes
+    A = 0.0_wp
+    A(1,1) = 4.0_wp
+    A(2,2) = 0.25_wp
+    A(3,3) = 100.0_wp
+    A(4,4) = 1.0_wp
+    A(1,2) = 1.0_wp
+    A(2,1) = 1.0_wp
+    A(3,4) = 2.0_wp
+    A(4,3) = 2.0_wp
+
+    call ${f77}$(N, A, N, S_rf, sc_rf, am_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    call ${mfi}$(A, S_mfi, scond=sc_mfi, amax=am_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))) .and. &
+                abs(sc_mfi - sc_rf) < sqrt(epsilon(1.0_wp)) .and. &
+                abs(am_mfi - am_rf) < sqrt(epsilon(1.0_wp)), &
+                "different results for ${mfi}$")
+
+    ! Diagnostics omitted
+    S_mfi = -1.0_wp
+    call ${mfi}$(A, S_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+                all(abs(S_mfi - S_rf) < sqrt(epsilon(1.0_wp))), &
+                "different results for ${mfi}$ without diagnostics")
+
+    ! Not positive definite: info = i
+    A(2,2) = 0.0_wp
+    call ${f77}$(N, A, N, S_rf, sc_rf, am_rf, info_rf)
+    call ${mfi}$(A, S_mfi, info=info_mfi)
+    call assert(info_rf == 2 .and. info_mfi == info_rf, &
+                "non-positive diagonal not reported by ${mfi}$")
+
+    ! Error paths
+    call ${mfi}$(A(1:N-1,:), S_mfi, info=info_mfi)
+    call assert(info_mfi == -1001, "short a not rejected by ${mfi}$")
+    call ${mfi}$(A, S_mfi(1:N-1), info=info_mfi)
+    call assert(info_mfi == -1001, "short s not rejected by ${mfi}$")
+
+    call ${mfi}$(A(1:0,1:0), S_mfi(1:0), info=info_mfi)
+    call assert(info_mfi == 0, "n = 0 not handled by ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

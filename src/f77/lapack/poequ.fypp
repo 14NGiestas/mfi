@@ -1,0 +1,13 @@
+#:def poequ(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes row and column scaling factors to equilibrate
+!> a symmetric/Hermitian positive definite matrix.
+pure subroutine ${NAME}$(n, a, lda, s, scond, amax, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, in, a(lda,*))
+@:args(${real(wp)}$, out, s(*), scond, amax)
+@:args(integer, out, info)
+@:args(integer, in, n, lda)
+end subroutine
+#:enddef
