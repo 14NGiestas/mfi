@@ -1,0 +1,16 @@
+#:def gejsv(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the singular value decomposition of a real
+!> matrix with the preconditioned Jacobi algorithm.
+pure subroutine ${NAME}$(joba, jobu, jobv, jobr, jobt, jobp, m, n, a, lda, sva, &
+                         u, ldu, v, ldv, work, lwork, iwork, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, joba, jobu, jobv, jobr, jobt, jobp)
+@:args(${type(wp)}$, inout, a(lda,*), work(*))
+@:args(${real(wp)}$, out, sva(*))
+@:args(${type(wp)}$, out, u(ldu,*), v(ldv,*))
+@:args(integer, out, iwork(*), info)
+@:args(integer, in, m, n, lda, ldu, ldv, lwork)
+end subroutine
+#:enddef
