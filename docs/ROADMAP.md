@@ -12,7 +12,7 @@ Regenerate the source listing with:
 gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | grep -E '\.(f|f90)$'
 ```
 
-**Summary:** 697 LAPACK base routines · 227 covered by MFI · 470 missing · 221 of the missing are auxiliary helpers.
+**Summary:** 697 LAPACK base routines · 228 covered by MFI · 469 missing · 221 of the missing are auxiliary helpers.
 
 (`docs/COVERAGE.md` also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
 
@@ -20,7 +20,7 @@ gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | g
 
 | Family | Missing routines |
 |--------|------------------|
-| General eigen (nonsymmetric) | ?gees, ?gges, ?ggevx |
+| General eigen (nonsymmetric) | ?gees, ?gges |
 | SVD | ?gejsv |
 | Simple linear solvers | ?sposv, ?sgesv |
 | Symmetric/Hermitian eigen | (none) |
@@ -67,8 +67,8 @@ implementation details; the handful exposed so far (`?lartg`, `?larfg`, `?larf`,
 - `?larf` Householder reflector application, exposed as `mfi_larf`.
 - `?lacpy` matrix copy, exposed as `mfi_lacpy`.
 - `?gesdd` divide-and-conquer SVD.
-- `?geev` general eigenproblem driver.
-- `?ggev` generalized eigenproblem driver.
+- `?geev`/`?geevx` general eigenproblem driver (expert variant with condition numbers).
+- `?ggev`/`?ggevx` generalized eigenproblem driver (expert variant with condition numbers).
 - `?geqp3` QR with column pivoting.
 - `?pstrf` pivoted Cholesky.
 - `?trtri` triangular inverse.

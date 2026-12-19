@@ -1,0 +1,31 @@
+#:def ggevx(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes eigenvalues and, optionally, left and/or
+!> right eigenvectors of a generalized eigenproblem, with balancing and
+!> reciprocal condition numbers.
+#:if wp in ['c','z']
+pure subroutine ${NAME}$(balanc, jobvl, jobvr, sense, n, a, lda, b, ldb, alpha, beta, &
+                         vl, ldvl, vr, ldvr, ilo, ihi, lscale, rscale, abnrm, bbnrm, &
+                         rconde, rcondv, work, lwork, rwork, iwork, bwork, info)
+#:else
+pure subroutine ${NAME}$(balanc, jobvl, jobvr, sense, n, a, lda, b, ldb, alphar, alphai, beta, &
+                         vl, ldvl, vr, ldvr, ilo, ihi, lscale, rscale, abnrm, bbnrm, &
+                         rconde, rcondv, work, lwork, iwork, bwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, balanc, jobvl, jobvr, sense)
+@:args(${type(wp)}$, inout, a(lda,*), b(ldb,*), work(*))
+#:if wp in ['c','z']
+@:args(${type(wp)}$, out, alpha(*), beta(*), vl(ldvl,*), vr(ldvr,*))
+@:args(${real(wp)}$, out, rwork(*))
+#:else
+@:args(${real(wp)}$, out, alphar(*), alphai(*), beta(*))
+@:args(${type(wp)}$, out, vl(ldvl,*), vr(ldvr,*))
+#:endif
+@:args(${real(wp)}$, out, lscale(*), rscale(*), abnrm, bbnrm, rconde(*), rcondv(*))
+@:args(integer, out, ilo, ihi, iwork(*), info)
+@:args(logical, out, bwork(*))
+@:args(integer, in, n, lda, ldb, ldvl, ldvr, lwork)
+end subroutine
+#:enddef
