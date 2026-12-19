@@ -1,0 +1,64 @@
+#:def lansy(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4
+    ${type(wp)}$ :: A(N,N)
+    ${real(wp)}$ :: work(N), r_rf, r_mfi, tol
+    integer :: i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    A = 0.0_wp
+    do j = 1, N
+        do i = 1, N
+            A(i,j) = real(i + 2*j, wp)
+        end do
+    end do
+#:if wp in ['c','z']
+    A(1,2) = cmplx(1.0_wp, 0.5_wp, wp)
+    A(2,1) = conjg(A(1,2))
+    A(2,3) = cmplx(-0.5_wp, 1.0_wp, wp)
+    A(3,2) = conjg(A(2,3))
+#:endif
+    do i = 1, N
+        A(i,i) = real(10 + i, wp)
+    end do
+
+    r_rf = ${f77}$('1', 'U', N, A, N, work)
+    r_mfi = ${mfi}$(A)
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different 1-norm for ${mfi}$")
+
+    r_rf = ${f77}$('I', 'U', N, A, N, work)
+    r_mfi = ${mfi}$(A, norm='I')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different infinity-norm for ${mfi}$")
+
+    r_rf = ${f77}$('F', 'U', N, A, N, work)
+    r_mfi = ${mfi}$(A, norm='F')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different Frobenius-norm for ${mfi}$")
+
+    r_rf = ${f77}$('M', 'U', N, A, N, work)
+    r_mfi = ${mfi}$(A, norm='M')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different max-norm for ${mfi}$")
+
+    r_rf = ${f77}$('1', 'L', N, A, N, work)
+    r_mfi = ${mfi}$(A, uplo='L')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different 1-norm for ${mfi}$ (uplo = 'L')")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

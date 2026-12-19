@@ -365,6 +365,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | mfi_lascl | s, d, c, z | Scale a matrix safely |
 | mfi_lanst | s, d | Tridiagonal matrix norm |
 | mfi_lanht | c, z | Tridiagonal matrix norm (Hermitian) |
+| mfi_lansy | s, d, c, z | Symmetric matrix norm |
+| mfi_lanhe | c, z | Hermitian matrix norm |
 | mfi_tfttp | s, d, c, z | RFP to packed conversion |
 | mfi_tpttf | s, d, c, z | Packed to RFP conversion |
 | mfi_tfttr | s, d, c, z | RFP to full conversion |
