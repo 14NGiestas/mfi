@@ -134,6 +134,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gbtrf | LU factorization (banded) |
 | :+1: | gbtf2 | LU factorization (banded, unblocked) |
 | :+1: | gbtrs | Solve with banded LU factors |
+| :+1: | gbbrd | Reduce band matrix to bidiagonal form |
 | :+1: | getf2 | LU factorization (unblocked) |
 | :+1: | getrf | LU factorization |
 | :+1: | getri | Matrix inverse (from LU) |
