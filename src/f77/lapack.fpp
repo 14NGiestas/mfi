@@ -94,6 +94,9 @@
 #:include "src/f77/lapack/laswp.fypp"
 #:include "src/f77/lapack/geequ.fypp"
 #:include "src/f77/lapack/gbequ.fypp"
+#:include "src/f77/lapack/poequ.fypp"
+#:include "src/f77/lapack/ppequ.fypp"
+#:include "src/f77/lapack/pbequ.fypp"
 #:include "src/f77/lapack/gesv.fypp"
 #:include "src/f77/lapack/gesvx.fypp"
 #:include "src/f77/lapack/gtsv.fypp"
@@ -309,6 +312,9 @@
     ('?geequb',  DEFAULT_TYPES, geequ),            &
     ('?gbequ',  DEFAULT_TYPES, gbequ),             &
     ('?gbequb',  DEFAULT_TYPES, gbequ),            &
+    ('?poequ',  DEFAULT_TYPES, poequ),          &
+    ('?ppequ',  DEFAULT_TYPES, ppequ),          &
+    ('?pbequ',  DEFAULT_TYPES, pbequ),          &
     ('?gesv',   DEFAULT_TYPES, gesv),              &
     ('?gesvx',  DEFAULT_TYPES, gesvx),             &
     ('?gtsv',   DEFAULT_TYPES, gtsv),              &
