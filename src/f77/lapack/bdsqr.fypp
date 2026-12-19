@@ -1,0 +1,26 @@
+#:def bdsqr(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the SVD of a bidiagonal matrix, optionally
+!> updating matrices of singular vectors (applying \( P^T \), \( P \) or
+!> \( Q \) to them).
+pure subroutine ${NAME}$(uplo, n, ncvt, nru, ncc, d, e, vt, ldvt, u, ldu, c, &
+                         ldc, &
+#:if wp in ['c','z']
+                         rwork, info)
+#:else
+                         work, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo)
+@:args(integer, in, n, ncvt, nru, ncc, ldvt, ldu, ldc)
+@:args(${real(wp)}$, inout, d(*), e(*))
+@:args(${type(wp)}$, inout, vt(ldvt,*), u(ldu,*), c(ldc,*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:else
+@:args(${real(wp)}$, out, work(*))
+#:endif
+@:args(integer, out, info)
+end subroutine
+#:enddef
