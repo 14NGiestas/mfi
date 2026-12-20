@@ -1,0 +1,129 @@
+#:def porfs(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$, ${pfxs[0]}$potrf, ${pfxs[0]}$potrs
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NRHS = 2
+    ${type(wp)}$ :: A(N,N), AF(N,N), B(N,NRHS), A0(N,N), AF0(N,N), B0(N,NRHS)
+    ${type(wp)}$ :: X(N,NRHS), X_rf(N,NRHS), X_mfi(N,NRHS)
+    ${real(wp)}$ :: FERR_rf(NRHS), BERR_rf(NRHS), FERR(NRHS), BERR(NRHS)
+    ${type(wp)}$ :: work_rf(3*N)
+#:if wp in ['c','z']
+    ${real(wp)}$ :: rwork_rf(N)
+#:else
+    integer :: iwork_rf(N)
+#:endif
+    ${real(wp)}$ :: tol
+    integer :: info, info_rf, info_mfi, i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    ! Symmetric (Hermitian) positive definite matrix
+    A = 0.0_wp
+    do i = 1, N
+        A(i,i) = 4.0_wp
+    end do
+    do i = 1, N-1
+        A(i,i+1) = 1.0_wp
+        A(i+1,i) = 1.0_wp
+    end do
+#:if wp in ['c','z']
+    do i = 1, N-1
+        A(i,i+1) = cmplx(1.0_wp, 0.5_wp, wp)
+        A(i+1,i) = cmplx(1.0_wp, -0.5_wp, wp)
+    end do
+#:endif
+    do j = 1, NRHS
+        do i = 1, N
+            B(i,j) = real(i - j, wp) + 0.5_wp
+        end do
+    end do
+
+    ! Cholesky factor and a perturbed initial solution
+    AF = A
+    call ${pfxs[0]}$potrf('U', N, AF, N, info)
+    call assert(info == 0, "potrf failed")
+    X = B
+    call ${pfxs[0]}$potrs('U', N, NRHS, AF, N, X, N, info)
+    call assert(info == 0, "potrs failed")
+    X = X + 0.01_wp * B
+
+    ! Reference
+    X_rf = X
+#:if wp in ['c','z']
+    call ${f77}$('U', N, NRHS, A, N, AF, N, B, N, X_rf, N, FERR_rf, BERR_rf, work_rf, rwork_rf, info)
+#:else
+    call ${f77}$('U', N, NRHS, A, N, AF, N, B, N, X_rf, N, FERR_rf, BERR_rf, work_rf, iwork_rf, info)
+#:endif
+    info_rf = info
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! mfi
+    X_mfi = X
+    FERR = -1.0_wp
+    BERR = -1.0_wp
+    call ${mfi}$(A, AF, B, X_mfi, FERR, BERR, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(X_mfi - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))) .and. &
+        all(abs(FERR - FERR_rf) <= tol * max(1.0_wp, maxval(abs(FERR_rf)))) .and. &
+        all(abs(BERR - BERR_rf) <= tol * max(1.0_wp, maxval(abs(BERR_rf)))), &
+        "different results for ${mfi}$")
+
+    ! Lower triangle
+    AF = A
+    call ${pfxs[0]}$potrf('L', N, AF, N, info)
+    call assert(info == 0, "potrf failed (lower)")
+    X = B
+    call ${pfxs[0]}$potrs('L', N, NRHS, AF, N, X, N, info)
+    call assert(info == 0, "potrs failed (lower)")
+    X = X + 0.01_wp * B
+    X_rf = X
+#:if wp in ['c','z']
+    call ${f77}$('L', N, NRHS, A, N, AF, N, B, N, X_rf, N, FERR_rf, BERR_rf, work_rf, rwork_rf, info)
+#:else
+    call ${f77}$('L', N, NRHS, A, N, AF, N, B, N, X_rf, N, FERR_rf, BERR_rf, work_rf, iwork_rf, info)
+#:endif
+    call assert(info == 0, "f77 ${f77}$ failed (lower)")
+    X_mfi = X
+    call ${mfi}$(A, AF, B, X_mfi, FERR, BERR, uplo='L', info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(X_mfi - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))) .and. &
+        all(abs(FERR - FERR_rf) <= tol * max(1.0_wp, maxval(abs(FERR_rf)))) .and. &
+        all(abs(BERR - BERR_rf) <= tol * max(1.0_wp, maxval(abs(BERR_rf)))), &
+        "different results for ${mfi}$ (lower)")
+
+    ! Error paths
+    A0 = A
+    AF0 = AF
+    B0 = B
+    call ${mfi}$(A, AF(1:N-1,:), B, X_mfi, FERR, BERR, info=info_mfi)
+    call assert(info_mfi == -1001, "short af not rejected by ${mfi}$")
+    call ${mfi}$(A, AF, B, X_mfi(:,1:1), FERR, BERR, info=info_mfi)
+    call assert(info_mfi == -1001, "short x not rejected by ${mfi}$")
+    call ${mfi}$(A, AF, B, X_mfi, FERR(1:1), BERR, info=info_mfi)
+    call assert(info_mfi == -1001, "short ferr not rejected by ${mfi}$")
+    call ${mfi}$(A, AF, B, X_mfi, FERR, BERR(1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short berr not rejected by ${mfi}$")
+    call ${mfi}$(A, AF(:,1:N-1), B, X_mfi, FERR, BERR, info=info_mfi)
+    call assert(info_mfi == -1001, "short af (columns) not rejected by ${mfi}$")
+    call ${mfi}$(A(1:N-1,:), AF, B, X_mfi, FERR, BERR, info=info_mfi)
+    call assert(info_mfi == -1001, "short a not rejected by ${mfi}$")
+    call ${mfi}$(A, AF, B(1:N-1,:), X_mfi, FERR, BERR, info=info_mfi)
+    call assert(info_mfi == -1001, "short b not rejected by ${mfi}$")
+    call ${mfi}$(A, AF, B, X_mfi, FERR, BERR, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid uplo not rejected by ${mfi}$")
+
+    call assert(all(A == A0) .and. all(AF == AF0) .and. all(B == B0), &
+        "a, af or b modified by ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
