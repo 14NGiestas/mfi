@@ -37,6 +37,7 @@
 #:include "src/f77/lapack/hetrf.fypp"
 #:include "src/f77/lapack/gesvd.fypp"
 #:include "src/f77/lapack/gejsv.fypp"
+#:include "src/f77/lapack/gesvj.fypp"
 #:include "src/f77/lapack/bdsdc.fypp"
 #:include "src/f77/lapack/gesvdx.fypp"
 #:include "src/f77/lapack/bdsqr.fypp"
@@ -219,6 +220,7 @@
     ('?gesdd',  DEFAULT_TYPES, gesdd),             &
     ('?gesvd',  DEFAULT_TYPES, gesvd),             &
     ('?gejsv',  REAL_TYPES,    gejsv),             &
+    ('?gesvj',  REAL_TYPES,    gesvj),             &
     ('?bdsdc',  REAL_TYPES,    bdsdc),             &
     ('?bdsqr',  DEFAULT_TYPES,    bdsqr),             &
     ('?gesvdx', DEFAULT_TYPES, gesvdx),            &

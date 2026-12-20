@@ -1,0 +1,86 @@
+#:def gesvj(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes the SVD \( A = U \Sigma V^T \) of a real `m x n` matrix
+!> (`m >= n`) with the Jacobi method. `sva` receives the singular values
+!> in descending order; when `v` is present the `n x n` matrix of right
+!> singular vectors is stored in it. With `jobu = 'U'` (the default) `a`
+!> is overwritten with the leading `n` columns of \( U \).
+!>
+!> `joba` (default `'G'`) selects the input shape: `'G'` general, `'L'`
+!> lower triangular, `'U'` upper triangular. `jobu` is `'U'` (default)
+!> or `'N'`. LAPACK may return the singular values in factored form
+!> (`scale * sva`) for extreme spectra; the wrapper applies the factor, so
+!> `sva` holds the actual values (which may overflow to infinity).
+!>
+!> `info` follows the LAPACK convention (negative: invalid argument,
+!> positive: the Jacobi iteration did not converge); MFI's own errors
+!> are `-1000` (allocation failure) and `-1001` (invalid wrapper
+!> argument).
+pure subroutine ${MFI_NAME}$(a, sva, joba, jobu, v, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(:,:))
+@:args(${real(wp)}$, out, sva(:))
+@:optional(character, in, joba)
+@:optional(character, in, jobu)
+    ${type(wp)}$, intent(out), optional, target :: v(:,:)
+@:optional(integer, out, info)
+    character :: jobv
+    integer :: m, n, lda, ldv, mv, lwork, allocation_status, deallocation_status
+    ${type(wp)}$, target :: s_work(1), l_v2(1,1)
+    ${type(wp)}$, pointer :: local_v(:,:), work(:)
+    local_v => null()
+    work => null()
+    m = size(a,1)
+    n = size(a,2)
+    lda = max(1,m)
+    if (m < n .or. size(sva) < n) then
+        local_info = -1001
+        goto 404
+    end if
+@:defaults(joba='G', jobu='U')
+    if (index('UuNn', local_jobu) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(v)) then
+        if (size(v,1) < n .or. size(v,2) < n) then
+            local_info = -1001
+            goto 404
+        end if
+        local_v => v
+        ldv = max(1,size(v,1))
+        jobv = 'V'
+        mv = n
+    else
+        local_v => l_v2
+        ldv = 1
+        jobv = 'N'
+        mv = 0
+    end if
+
+    ! Retrieve work array size
+    lwork = -1
+    call ${F77_NAME}$(local_joba, local_jobu, jobv, m, n, a, lda, sva, mv, local_v, ldv, &
+                      s_work, lwork, local_info)
+    if (local_info /= 0) goto 404
+
+    lwork = max(1, int(s_work(1)))
+    allocate(work(lwork), stat=allocation_status)
+    if (allocation_status == 0) then
+        call ${F77_NAME}$(local_joba, local_jobu, jobv, m, n, a, lda, sva, mv, local_v, ldv, &
+                          work, lwork, local_info)
+        if (local_info >= 0 .and. work(1) /= 1.0_wp) sva(1:n) = work(1) * sva(1:n)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef

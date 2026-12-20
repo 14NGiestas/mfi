@@ -1,0 +1,14 @@
+#:def gesvj(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the SVD of a real matrix with the Jacobi method,
+!> optionally accumulating the right singular vectors.
+pure subroutine ${NAME}$(joba, jobu, jobv, m, n, a, lda, sva, mv, v, ldv, work, lwork, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, joba, jobu, jobv)
+@:args(${type(wp)}$, inout, a(lda,*), v(ldv,*), work(*))
+@:args(${real(wp)}$, out, sva(*))
+@:args(integer, out, info)
+@:args(integer, in, m, n, lda, mv, ldv, lwork)
+end subroutine
+#:enddef
