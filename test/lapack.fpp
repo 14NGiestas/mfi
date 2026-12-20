@@ -155,6 +155,7 @@
 #:include "test/lapack/macros/gbsvx.fypp"
 #:include "test/lapack/macros/pstrf.fypp"
 #:include "test/lapack/macros/potrs.fypp"
+#:include "test/lapack/macros/porfs.fypp"
 #:include "test/lapack/macros/sytrf.fypp"
 #:include "test/lapack/macros/sytri_hetri.fypp"
 #:include "test/lapack/macros/sytrd_hetrd.fypp"
@@ -374,6 +375,7 @@
      ('?pstrf', DEFAULT_TYPES,    pstrf),                                   &
      ('?pstf2', DEFAULT_TYPES,    pstrf),                                   &
      ('?potrs', DEFAULT_TYPES,    potrs),                                   &
+     ('?porfs', DEFAULT_TYPES,    porfs),                                   &
      ('?potri', DEFAULT_TYPES,    potrf_potri),                             &
      ('?sytrf', REAL_TYPES,       sytrf),                                   &
      ('?sytri', REAL_TYPES,       sytri_hetri),                             &

@@ -68,6 +68,7 @@
 #:include "src/f77/lapack/gbsvx.fypp"
 #:include "src/f77/lapack/pstrf.fypp"
 #:include "src/f77/lapack/potrs.fypp"
+#:include "src/f77/lapack/porfs.fypp"
 #:include "src/f77/lapack/pocon.fypp"
 #:include "src/f77/lapack/gels_gelst_getsls.fypp"
 #:include "src/f77/lapack/gelsd.fypp"
@@ -242,6 +243,7 @@
     ('?pstf2',  DEFAULT_TYPES, pstrf),             &
     ('?potri',  DEFAULT_TYPES, potrf_potri),       &
     ('?potrs',  DEFAULT_TYPES, potrs),             &
+    ('?porfs',  DEFAULT_TYPES, porfs),             &
     ('?pocon',  DEFAULT_TYPES, pocon),             &
     ('?heevx',  COMPLEX_TYPES, heevx),             &
     ('?heevr',  COMPLEX_TYPES, heevr),             &

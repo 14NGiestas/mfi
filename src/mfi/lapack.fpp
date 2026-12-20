@@ -71,6 +71,7 @@
 #:include "src/mfi/lapack/gbsvx.fypp"
 #:include "src/mfi/lapack/pstrf.fypp"
 #:include "src/mfi/lapack/potrs.fypp"
+#:include "src/mfi/lapack/porfs.fypp"
 #:include "src/mfi/lapack/pocon.fypp"
 #:include "src/mfi/lapack/trtrs.fypp"
 #:include "src/mfi/lapack/tptrs.fypp"
@@ -297,6 +298,7 @@
     ('?pstf2',  DEFAULT_TYPES, pstrf),       &
     ('?potri',  DEFAULT_TYPES, potrf_potri), &
     ('?potrs',  DEFAULT_TYPES, potrs),       &
+    ('?porfs',  DEFAULT_TYPES, porfs),       &
     ('?pocon',  DEFAULT_TYPES, pocon),       &
     ('?trtrs',  DEFAULT_TYPES, trtrs),       &
     ('?tptrs',  DEFAULT_TYPES, tptrs),       &
