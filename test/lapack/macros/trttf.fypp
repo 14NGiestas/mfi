@@ -1,0 +1,97 @@
+#:def trttf(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+#:if wp in ['c','z']
+#:set transr_t = 'C'
+#:else
+#:set transr_t = 'T'
+#:endif
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${pfxs[0]}$tfttr
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NP = N*(N+1)/2
+    ${type(wp)}$ :: A(N,N), A_rf(N,N)
+    ${type(wp)}$ :: ARF(NP), ARF_rf(NP), ARF_mfi(NP)
+    ${real(wp)}$ :: tol
+    integer :: info, info_rf, info_mfi, i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    A = 0.0_wp
+    do j = 1, N
+        do i = 1, j
+            A(i,j) = real(10*i + j, wp)
+        end do
+    end do
+#:if wp in ['c','z']
+    do j = 1, N
+        do i = 1, j
+            A(i,j) = cmplx(real(10*i + j, wp), real(i - j, wp), wp)
+        end do
+    end do
+#:endif
+
+    ! Reference
+    call ${f77}$('N', 'U', N, A, N, ARF_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! mfi
+    call ${mfi}$(A, ARF_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(ARF_mfi - ARF_rf) <= tol * max(1.0_wp, maxval(abs(ARF_rf)))), &
+        "different results for ${mfi}$")
+
+    ! Round trip through ?tfttr: RFP -> full triangular
+    A_rf = 0.0_wp
+    call ${pfxs[0]}$tfttr('N', 'U', N, ARF_mfi, A_rf, N, info)
+    call assert(info == 0 .and. all(abs(A_rf - A) <= tol * max(1.0_wp, maxval(abs(A)))), &
+        "${mfi}$: RFP round trip changed the matrix")
+
+    ! Transposed RFP storage
+    call ${f77}$('${transr_t}$', 'U', N, A, N, ARF_rf, info_rf)
+    call ${mfi}$(A, ARF_mfi, transr='${transr_t}$', info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(ARF_mfi - ARF_rf) <= tol * max(1.0_wp, maxval(abs(ARF_rf)))), &
+        "different results for ${mfi}$ (transr = ${transr_t}$)")
+
+    ! Lower triangle
+    A = 0.0_wp
+    do j = 1, N
+        do i = j, N
+            A(i,j) = real(10*i + j, wp)
+        end do
+    end do
+    call ${f77}$('N', 'L', N, A, N, ARF_rf, info_rf)
+    call ${mfi}$(A, ARF_mfi, uplo='L', info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(ARF_mfi - ARF_rf) <= tol * max(1.0_wp, maxval(abs(ARF_rf)))), &
+        "different results for ${mfi}$ (lower)")
+
+    ! Round trip of the lower triangle
+    A_rf = 0.0_wp
+    call ${pfxs[0]}$tfttr('N', 'L', N, ARF_mfi, A_rf, N, info)
+    call assert(info == 0 .and. all(abs(A_rf - A) <= tol * max(1.0_wp, maxval(abs(A)))), &
+        "${mfi}$: lower RFP round trip changed the matrix")
+
+    ! Error paths
+    call ${mfi}$(A, ARF_mfi(1:NP-1), info=info_mfi)
+    call assert(info_mfi == -1001, "short arf not rejected by ${mfi}$")
+    call ${mfi}$(A(1:N-1,:), ARF_mfi, info=info_mfi)
+    call assert(info_mfi == -1001, "short a not rejected by ${mfi}$")
+    call ${mfi}$(A(1:0,1:0), ARF_mfi(1:0), info=info_mfi)
+    call assert(info_mfi == 0, "n = 0 not handled by ${mfi}$")
+    call ${mfi}$(A, ARF_mfi, transr='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid transr not rejected by ${mfi}$")
+    call ${mfi}$(A, ARF_mfi, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid uplo not rejected by ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

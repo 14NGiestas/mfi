@@ -188,6 +188,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gtcon | Condition number estimate (tridiagonal) |
 | :+1: | pftrf | Cholesky factorization (RFP) |
 | :+1: | pftrs | Solve with RFP Cholesky factors |
+| :+1: | pftri | Inverse (RFP Cholesky) |
 | :+1: | pttrs | Solve with tridiagonal Cholesky-factored matrix |
 | :+1: | hetrd | Tridiagonal reduction (Hermitian) |
 | :+1: | sytrd | Tridiagonal reduction (symmetric) |
@@ -389,5 +390,6 @@ LAPACK coverage is growing — routines are implemented as needed.
 | mfi_tfttp | s, d, c, z | RFP to packed conversion |
 | mfi_tpttf | s, d, c, z | Packed to RFP conversion |
 | mfi_tfttr | s, d, c, z | RFP to full conversion |
+| mfi_trttf | s, d, c, z | Full to RFP conversion |
 | mfi_tftri | s, d, c, z | Inverse of an RFP triangular matrix |
 | mfi_laswp | s, d, c, z | Apply row interchanges |

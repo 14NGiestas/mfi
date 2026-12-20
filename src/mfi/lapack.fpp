@@ -118,7 +118,9 @@
 #:include "src/mfi/lapack/pptrf.fypp"
 #:include "src/mfi/lapack/pftrf.fypp"
 #:include "src/mfi/lapack/pftrs.fypp"
+#:include "src/mfi/lapack/pftri.fypp"
 #:include "src/mfi/lapack/tfttp_tfttr.fypp"
+#:include "src/mfi/lapack/trttf.fypp"
 #:include "src/mfi/lapack/tftri.fypp"
 #:include "src/mfi/lapack/pptrs.fypp"
 #:include "src/mfi/lapack/spsv.fypp"
@@ -345,9 +347,11 @@
     ('?pptrf',   DEFAULT_TYPES, pptrf),      &
     ('?pftrf',   DEFAULT_TYPES, pftrf),      &
     ('?pftrs',   DEFAULT_TYPES, pftrs),      &
+    ('?pftri',   DEFAULT_TYPES, pftri),      &
     ('?tpttf',   DEFAULT_TYPES, tfttp_tfttr),&
     ('?tfttr',   DEFAULT_TYPES, tfttp_tfttr),&
     ('?tfttp',   DEFAULT_TYPES, tfttp_tfttr),&
+    ('?trttf',   DEFAULT_TYPES, trttf),      &
     ('?tftri',   DEFAULT_TYPES, tftri),      &
     ('?pptrs',   DEFAULT_TYPES, pptrs),      &
     ('?spsv',   DEFAULT_TYPES, spsv),        &
