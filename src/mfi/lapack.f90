@@ -214,6 +214,7 @@ module mfi_lapack
     use mfi_lapack_trsyl
     use mfi_lapack_trevc
     use mfi_lapack_tgevc
+    use mfi_lapack_trsna
     use mfi_lapack_hetrs
     use mfi_lapack_syrfs
     use mfi_lapack_herfs
