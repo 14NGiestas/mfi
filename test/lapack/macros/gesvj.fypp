@@ -1,0 +1,114 @@
+#:def gesvj(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 5, N = 3
+    ${type(wp)}$ :: A(M,N), A_in(M,N), A_rf(M,N)
+    ${real(wp)}$ :: SVA(N), SVA_rf(N), tol
+    ${type(wp)}$ :: V(N,N), V_rf(N,N)
+    ${type(wp)}$, allocatable :: work(:)
+    integer :: info, info_rf, info_mfi, lwork, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    A = 0.0_wp
+    A(1,1) = 1.0_wp
+    A(1,3) = 0.25_wp
+    A(2,2) = 2.0_wp
+    A(3,3) = 3.0_wp
+    A(4,1) = 0.5_wp
+    A(4,2) = -1.0_wp
+    A(5,3) = 2.5_wp
+
+    ! Reference: U in A, V accumulated
+    A_in = A
+    V_rf = 0.0_wp
+    allocate(work(1))
+    lwork = -1
+    call ${f77}$('G', 'U', 'V', M, N, A_in, M, SVA_rf, N, V_rf, N, work, lwork, info)
+    call assert(info == 0, "workspace query failed for ${f77}$")
+    lwork = int(work(1))
+    deallocate(work)
+    allocate(work(max(1, lwork)))
+    A_in = A
+    V_rf = 0.0_wp
+    call ${f77}$('G', 'U', 'V', M, N, A_in, M, SVA_rf, N, V_rf, N, work, lwork, info)
+    info_rf = info
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    A_rf = A_in
+
+    ! mfi: singular values, V, and U in A
+    A_in = A
+    SVA = 0.0_wp
+    V = 0.0_wp
+    call ${mfi}$(A_in, SVA, v=V, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(SVA - SVA_rf) <= tol * max(1.0_wp, maxval(abs(SVA_rf)))) .and. &
+        all(abs(abs(V) - abs(V_rf)) <= tol * max(1.0_wp, maxval(abs(V_rf)))) .and. &
+        all(abs(abs(A_in) - abs(A_rf)) <= tol * max(1.0_wp, maxval(abs(A_rf)))), &
+        "different results for ${mfi}$")
+
+    ! A holds U: A * V(:,j) = SVA(j) * U(:,j)
+    do j = 1, N
+        call assert(maxval(abs(matmul(A, V(:,j)) - SVA(j) * A_in(:,j))) <= &
+            tol * max(1.0_wp, SVA(j)), "${mfi}$: bad singular triplet")
+    end do
+
+    ! mfi: singular values only
+    A_in = A
+    SVA = 0.0_wp
+    call ${mfi}$(A_in, SVA, info=info_mfi)
+    call assert(info_mfi == 0 .and. &
+        all(abs(SVA - SVA_rf) <= tol * max(1.0_wp, maxval(abs(SVA_rf)))), &
+        "different singular values for ${mfi}$ (defaults)")
+
+    ! jobu = 'N': A is not returned as U
+    A_in = A
+    SVA = 0.0_wp
+    call ${mfi}$(A_in, SVA, jobu='N', v=V, info=info_mfi)
+    call assert(info_mfi == 0 .and. &
+        all(abs(SVA - SVA_rf) <= tol * max(1.0_wp, maxval(abs(SVA_rf)))), &
+        "different results for ${mfi}$ (jobu = 'N')")
+
+    ! joba = 'U': only the upper triangle is referenced
+    A_in = A
+    SVA_rf = 0.0_wp
+    call ${f77}$('U', 'U', 'V', M, N, A_in, M, SVA_rf, N, V_rf, N, work, lwork, info)
+    call assert(info == 0, "f77 ${f77}$ failed (joba = 'U')")
+    A_in = A
+    SVA = 0.0_wp
+    call ${mfi}$(A_in, SVA, joba='U', info=info_mfi)
+    call assert(info_mfi == 0 .and. &
+        all(abs(SVA - SVA_rf) <= tol * max(1.0_wp, maxval(abs(SVA_rf)))), &
+        "different results for ${mfi}$ (joba = 'U')")
+
+    ! n = 0
+    call ${mfi}$(A(1:0,1:0), SVA(1:0), info=info_mfi)
+    call assert(info_mfi == 0, "n = 0 not handled by ${mfi}$")
+
+    ! Error paths
+    A_in = A
+    call ${mfi}$(A_in, SVA(1:N-1), info=info_mfi)
+    call assert(info_mfi == -1001, "short sva not rejected by ${mfi}$")
+    call ${mfi}$(A_in, SVA, v=V(1:N-1,:), info=info_mfi)
+    call assert(info_mfi == -1001, "short v not rejected by ${mfi}$")
+    call ${mfi}$(A_in(1:2,:), SVA, info=info_mfi)
+    call assert(info_mfi == -1001, "m < n not rejected by ${mfi}$")
+    call ${mfi}$(A_in, SVA, jobu='C', info=info_mfi)
+    call assert(info_mfi == -1001, "jobu = 'C' not rejected by ${mfi}$")
+    call assert(all(A_in == A), "a modified by ${mfi}$ on error")
+
+    deallocate(work)
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

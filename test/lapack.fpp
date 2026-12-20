@@ -101,6 +101,7 @@
 #:include "test/lapack/macros/gesdd.fypp"
 #:include "test/lapack/macros/gesvd.fypp"
 #:include "test/lapack/macros/gejsv.fypp"
+#:include "test/lapack/macros/gesvj.fypp"
 #:include "test/lapack/macros/bdsdc.fypp"
 #:include "test/lapack/macros/gesvdx.fypp"
 #:include "test/lapack/macros/bdsqr.fypp"
@@ -223,6 +224,7 @@
      ('?gesdd', DEFAULT_TYPES,    gesdd),                                   &
      ('?gesvd', DEFAULT_TYPES,    gesvd),                                   &
      ('?gejsv', REAL_TYPES,       gejsv),                                   &
+     ('?gesvj', REAL_TYPES,       gesvj),                                   &
      ('?bdsdc', REAL_TYPES,      bdsdc),                                   &
      ('?bdsqr', DEFAULT_TYPES,      bdsqr),                                   &
      ('?gesvdx', DEFAULT_TYPES,    gesvdx),                                  &
