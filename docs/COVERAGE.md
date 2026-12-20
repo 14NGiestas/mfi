@@ -201,6 +201,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | trsyl | Sylvester equation (triangular) |
 | :+1: | trevc | Eigenvectors of a triangular matrix |
 | :+1: | tgevc | Generalized eigenvectors of a triangular pair |
+| :+1: | trsna | Condition numbers of Schur form eigenvalues/eigenvectors |
 | :+1: | sytrs | Solve with symmetric factors |
 | :+1: | hetrs | Solve with Hermitian factors |
 | :+1: | syrfs | Refine solution and error bounds (symmetric indefinite) |
