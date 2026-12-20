@@ -1,0 +1,28 @@
+#:def trsna(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ estimates reciprocal condition numbers for eigenvalues
+!> and/or eigenvectors of a matrix in Schur form.
+#:if wp in ['c','z']
+pure subroutine ${NAME}$(job, howmny, select, n, t, ldt, vl, ldvl, vr, ldvr, s, sep, mm, m, &
+                         work, ldwork, rwork, info)
+#:else
+pure subroutine ${NAME}$(job, howmny, select, n, t, ldt, vl, ldvl, vr, ldvr, s, sep, mm, m, &
+                         work, ldwork, iwork, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, job, howmny)
+@:args(logical, in, select(*))
+@:args(${type(wp)}$, in, t(ldt,*), vl(ldvl,*), vr(ldvr,*))
+@:args(${type(wp)}$, inout, work(ldwork,*))
+@:args(${real(wp)}$, out, s(*), sep(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:else
+@:args(integer, out, iwork(*))
+#:endif
+@:args(integer, in, mm)
+@:args(integer, out, m, info)
+@:args(integer, in, n, ldt, ldvl, ldvr, ldwork)
+end subroutine
+#:enddef

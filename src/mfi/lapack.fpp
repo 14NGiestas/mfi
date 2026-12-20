@@ -139,6 +139,7 @@
 #:include "src/mfi/lapack/trsyl.fypp"
 #:include "src/mfi/lapack/trevc.fypp"
 #:include "src/mfi/lapack/tgevc.fypp"
+#:include "src/mfi/lapack/trsna.fypp"
 #:include "src/mfi/lapack/stev.fypp"
 #:include "src/mfi/lapack/stevd.fypp"
 #:include "src/mfi/lapack/stevx.fypp"
@@ -371,6 +372,7 @@
     ('?trsyl',   DEFAULT_TYPES, trsyl),      &
     ('?trevc',   DEFAULT_TYPES, trevc),      &
     ('?tgevc',   DEFAULT_TYPES, tgevc),      &
+    ('?trsna',   DEFAULT_TYPES, trsna),      &
     ('?hetrs',   COMPLEX_TYPES, sytrs_hetrs),&
     ('?syrfs',  REAL_TYPES,    herfs),      &
     ('?herfs',  COMPLEX_TYPES, herfs),      &
