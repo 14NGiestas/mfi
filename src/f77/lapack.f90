@@ -88,6 +88,7 @@ module f77_lapack
     use f77_lapack_pstf2
     use f77_lapack_potri
     use f77_lapack_potrs
+    use f77_lapack_porfs
     use f77_lapack_pocon
     use f77_lapack_heevx
     use f77_lapack_heevr
