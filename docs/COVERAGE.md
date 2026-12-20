@@ -203,6 +203,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | tgevc | Generalized eigenvectors of a triangular pair |
 | :+1: | sytrs | Solve with symmetric factors |
 | :+1: | hetrs | Solve with Hermitian factors |
+| :+1: | syrfs | Refine solution and error bounds (symmetric indefinite) |
+| :+1: | herfs | Refine solution and error bounds (Hermitian indefinite) |
 | :+1: | trcon | Condition number estimate (triangular) |
 | :+1: | tptrs | Solve with packed triangular matrix |
 | :+1: | tpttr | Packed to full triangular conversion |
