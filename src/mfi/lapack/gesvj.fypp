@@ -69,7 +69,7 @@ pure subroutine ${MFI_NAME}$(a, sva, joba, jobu, v, info)
     if (allocation_status == 0) then
         call ${F77_NAME}$(local_joba, local_jobu, jobv, m, n, a, lda, sva, mv, local_v, ldv, &
                           work, lwork, local_info)
-        if (local_info >= 0 .and. work(1) /= 1.0_wp) sva(1:n) = work(1) * sva(1:n)
+        if (n > 0 .and. local_info >= 0 .and. work(1) /= 1.0_wp) sva(1:n) = work(1) * sva(1:n)
     else
         local_info = -1000
     end if
