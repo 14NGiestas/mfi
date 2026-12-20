@@ -60,6 +60,7 @@
 #:include "test/lapack/macros/sytrs_hetrs.fypp"
 #:include "test/lapack/macros/trsyl.fypp"
 #:include "test/lapack/macros/trevc.fypp"
+#:include "test/lapack/macros/tgevc.fypp"
 #:include "test/lapack/macros/stev.fypp"
 #:include "test/lapack/macros/stevd.fypp"
 #:include "test/lapack/macros/stevx.fypp"
@@ -275,6 +276,7 @@
      ('?sytrs',  REAL_TYPES,    sytrs_hetrs),                            &
      ('?trsyl',  DEFAULT_TYPES,    trsyl),                                  &
      ('?trevc',  DEFAULT_TYPES,    trevc),                                  &
+     ('?tgevc',  DEFAULT_TYPES,    tgevc),                                  &
      ('?hetrs',  COMPLEX_TYPES,    sytrs_hetrs),                            &
      ('?stev',  REAL_TYPES,       stev),                                    &
      ('?stevd',  REAL_TYPES,       stevd),                                 &
