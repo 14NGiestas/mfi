@@ -208,6 +208,7 @@ module f77_lapack
     use f77_lapack_sytrs
     use f77_lapack_trsyl
     use f77_lapack_trevc
+    use f77_lapack_tgevc
     use f77_lapack_hetrs
     use f77_lapack_stev
     use f77_lapack_stevd
