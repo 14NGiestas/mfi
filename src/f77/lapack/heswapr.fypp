@@ -1,0 +1,12 @@
+#:def heswapr(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ applies an elementary permutation to the rows and
+!> columns of a Hermitian (symmetric) matrix.
+pure subroutine ${NAME}$(uplo, n, a, lda, i1, i2)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo)
+@:args(${type(wp)}$, inout, a(lda,*))
+@:args(integer, in, n, lda, i1, i2)
+end subroutine
+#:enddef
