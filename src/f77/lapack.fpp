@@ -94,6 +94,7 @@
 #:include "src/f77/lapack/trcon.fypp"
 #:include "src/f77/lapack/trtri.fypp"
 #:include "src/f77/lapack/sytrf.fypp"
+#:include "src/f77/lapack/sytf2.fypp"
 #:include "src/f77/lapack/sytri_hetri.fypp"
 #:include "src/f77/lapack/sytrd_hetrd.fypp"
 #:include "src/f77/lapack/sycon_hecon.fypp"
@@ -326,6 +327,8 @@
     ('?trtri',  DEFAULT_TYPES, trtri),             &
     ('?trti2',  DEFAULT_TYPES, trtri),             &
     ('?sytrf',  REAL_TYPES,    sytrf),             &
+    ('?sytf2',  REAL_TYPES,    sytf2),             &
+    ('?hetf2',  COMPLEX_TYPES, sytf2),             &
     ('?sytri',  REAL_TYPES,    sytri_hetri),       &
     ('?sytrd',  REAL_TYPES,    sytrd_hetrd),       &
     ('?hetrd',  COMPLEX_TYPES,    sytrd_hetrd),    &

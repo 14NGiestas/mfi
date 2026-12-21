@@ -149,6 +149,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gttrf | LU factorization (tridiagonal) |
 | :+1: | gttrs | Solve with tridiagonal LU factors |
 | :+1: | hetrf | Bunch-Kaufman factorization (Hermitian) |
+| :+1: | hetf2 | Bunch-Kaufman factorization (Hermitian, unblocked) |
 | :+1: | hecon | Condition number estimate (Hermitian) |
 | :+1: | hesv  | Solve linear system (Hermitian indefinite) |
 | :+1: | pbsv  | Solve banded system (Cholesky) |
@@ -196,6 +197,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | hetrd | Tridiagonal reduction (Hermitian) |
 | :+1: | sytrd | Tridiagonal reduction (symmetric) |
 | :+1: | sytrf | Bunch-Kaufman factorization (symmetric) |
+| :+1: | sytf2 | Bunch-Kaufman factorization (symmetric, unblocked) |
 | :+1: | sytri | Inverse from Bunch-Kaufman factors (symmetric) |
 | :+1: | hetri | Inverse from Bunch-Kaufman factors (Hermitian) |
 | :+1: | sycon | Condition number estimate (symmetric) |

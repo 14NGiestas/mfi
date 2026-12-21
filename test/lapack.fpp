@@ -168,6 +168,7 @@
 #:include "test/lapack/macros/potrs.fypp"
 #:include "test/lapack/macros/porfs.fypp"
 #:include "test/lapack/macros/sytrf.fypp"
+#:include "test/lapack/macros/sytf2.fypp"
 #:include "test/lapack/macros/sytri_hetri.fypp"
 #:include "test/lapack/macros/sytrd_hetrd.fypp"
 #:include "test/lapack/macros/sycon_hecon.fypp"
@@ -403,6 +404,8 @@
      ('?porfs', DEFAULT_TYPES,    porfs),                                   &
      ('?potri', DEFAULT_TYPES,    potrf_potri),                             &
      ('?sytrf', REAL_TYPES,       sytrf),                                   &
+     ('?sytf2', REAL_TYPES,       sytf2),                                   &
+     ('?hetf2', COMPLEX_TYPES,    sytf2),                                   &
      ('?sytri', REAL_TYPES,       sytri_hetri),                             &
      ('?sytrd', REAL_TYPES,       sytrd_hetrd),                             &
      ('?hetrd', COMPLEX_TYPES,       sytrd_hetrd),                          &
