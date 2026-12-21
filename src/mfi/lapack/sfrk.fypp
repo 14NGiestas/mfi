@@ -1,0 +1,82 @@
+#:def sfrk(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+#:if wp in ['c','z']
+!> Performs the Hermitian rank-k update
+!> \( C := \alpha A A^H + \beta C \) (`trans='N'`) or
+!> \( C := \alpha A^H A + \beta C \) (`trans='C'`), with `c` in
+!> rectangular full packed (RFP) storage (`n(n+1)/2` elements; `n` is
+!> derived from `size(c)`) and `a` (`n x k` for `'N'`, `k x n` otherwise).
+#:else
+!> Performs the symmetric rank-k update
+!> \( C := \alpha A A^T + \beta C \) (`trans='N'`) or
+!> \( C := \alpha A^T A + \beta C \) (`trans='T'`), with `c` in
+!> rectangular full packed (RFP) storage (`n(n+1)/2` elements; `n` is
+!> derived from `size(c)`) and `a` (`n x k` for `'N'`, `k x n` otherwise).
+#:endif
+!>
+!> `alpha`/`beta` are real (also for complex types, as in LAPACK) and
+!> default to `1`. `transr` (default `'N'`) selects the RFP storage
+!> (`'T'` for real types, `'C'` for complex ones, when transposed),
+!> `uplo` (default `'U'`) the triangle and `trans` (default `'N'`) the
+!> form of the product.
+!>
+!> `info` is an MFI extension (LAPACK has none here): `0` on success and
+!> `-1001` for an invalid wrapper argument.
+pure subroutine ${MFI_NAME}$(a, c, alpha, beta, transr, uplo, trans, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, in, a(:,:))
+@:args(${type(wp)}$, inout, c(:))
+@:optional(real(wp), in, alpha, beta)
+@:optional(character, in, transr)
+@:optional(character, in, uplo)
+@:optional(character, in, trans)
+@:optional(integer, out, info)
+    integer :: n, k, lda, cn
+    cn = size(c)
+    n = int((-1.0_wp + sqrt(1.0_wp + 8.0_wp*real(cn, wp)))/2.0_wp)
+    do while (n > 0 .and. int(n,int64)*(int(n,int64)+1)/2 > int(cn,int64))
+        n = n - 1
+    end do
+    do while (int(n+1,int64)*(int(n+2,int64))/2 <= int(cn,int64))
+        n = n + 1
+    end do
+    lda = max(1,size(a,1))
+@:defaults(alpha=1.0_wp, beta=1.0_wp, transr='N', uplo='U', trans='N')
+#:if wp in ['c','z']
+    if (index('NnCc', local_transr) == 0 .or. index('NnCc', local_trans) == 0 .or. &
+        index('UuLl', local_uplo) == 0) then
+#:else
+    if (index('NnTt', local_transr) == 0 .or. index('NnTt', local_trans) == 0 .or. &
+        index('UuLl', local_uplo) == 0) then
+#:endif
+        local_info = -1001
+    else if (index('Nn', local_trans) > 0) then
+        if (size(a,1) < n) then
+            local_info = -1001
+        else if (n == 0) then
+            local_info = 0
+        else
+            k = size(a,2)
+            call ${F77_NAME}$(local_transr, local_uplo, local_trans, n, k, local_alpha, a, lda, &
+                              local_beta, c)
+            local_info = 0
+        end if
+    else
+        k = size(a,1)
+        if (size(a,2) < n) then
+            local_info = -1001
+        else if (n == 0) then
+            local_info = 0
+        else
+            call ${F77_NAME}$(local_transr, local_uplo, local_trans, n, k, local_alpha, a, lda, &
+                              local_beta, c)
+            local_info = 0
+        end if
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef
