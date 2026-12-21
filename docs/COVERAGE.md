@@ -139,6 +139,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | getrf | LU factorization |
 | :+1: | getri | Matrix inverse (from LU) |
 | :+1: | getrs | Solve with LU-factored matrix |
+| :+1: | getc2 | LU factorization with complete pivoting |
+| :+1: | gesc2 | Solve with complete-pivoting LU factors |
 | :+1: | gesv  | Solve linear system (LU + solve) |
 | :+1: | gesvx | Expert solve linear system (equilibration, condition + error bounds) |
 | :+1: | gtsv  | Solve tridiagonal system |
