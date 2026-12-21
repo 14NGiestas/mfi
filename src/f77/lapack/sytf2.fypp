@@ -1,0 +1,13 @@
+#:def sytf2(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the Bunch-Kaufman factorization of a
+!> symmetric/Hermitian indefinite matrix (unblocked).
+pure subroutine ${NAME}$(uplo, n, a, lda, ipiv, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo)
+@:args(${type(wp)}$, inout, a(lda,*))
+@:args(integer, out, ipiv(*), info)
+@:args(integer, in, n, lda)
+end subroutine
+#:enddef
