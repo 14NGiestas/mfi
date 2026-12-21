@@ -194,6 +194,8 @@ module mfi_lapack
     use mfi_lapack_tfttr
     use mfi_lapack_tfttp
     use mfi_lapack_trttf
+    use mfi_lapack_sfrk
+    use mfi_lapack_hfrk
     use mfi_lapack_tftri
     use mfi_lapack_pptrs
     use mfi_lapack_spsv

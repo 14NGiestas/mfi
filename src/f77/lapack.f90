@@ -193,6 +193,8 @@ module f77_lapack
     use f77_lapack_tfttr
     use f77_lapack_tfttp
     use f77_lapack_trttf
+    use f77_lapack_sfrk
+    use f77_lapack_hfrk
     use f77_lapack_tftri
     use f77_lapack_pptrs
     use f77_lapack_spsv
