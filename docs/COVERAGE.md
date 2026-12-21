@@ -393,5 +393,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | mfi_tpttf | s, d, c, z | Packed to RFP conversion |
 | mfi_tfttr | s, d, c, z | RFP to full conversion |
 | mfi_trttf | s, d, c, z | Full to RFP conversion |
+| mfi_sfrk | s, d | Rank-k update in RFP storage |
+| mfi_hfrk | c, z | Hermitian rank-k update in RFP storage |
 | mfi_tftri | s, d, c, z | Inverse of an RFP triangular matrix |
 | mfi_laswp | s, d, c, z | Apply row interchanges |

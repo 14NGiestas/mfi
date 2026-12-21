@@ -1,0 +1,14 @@
+#:def sfrk(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ performs a symmetric/Hermitian rank-k update in
+!> rectangular full packed (RFP) storage.
+pure subroutine ${NAME}$(transr, uplo, trans, n, k, alpha, a, lda, beta, c)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, transr, uplo, trans)
+@:args(integer, in, n, k, lda)
+@:args(${real(wp)}$, in, alpha, beta)
+@:args(${type(wp)}$, in, a(lda,*))
+@:args(${type(wp)}$, inout, c(*))
+end subroutine
+#:enddef
