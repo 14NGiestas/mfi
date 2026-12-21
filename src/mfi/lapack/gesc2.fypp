@@ -1,0 +1,38 @@
+#:def gesc2(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Solves \( A x = b \) using the LU factors and complete-pivoting
+!> permutations from `mfi_getc2`: `rhs` (at least `n`) is overwritten with
+!> `x` and `scale` receives the scaling factor, so the computed solution
+!> satisfies `a * x = scale * b`.
+!>
+!> `a` (the factors), `ipiv` and `jpiv` are not modified. `info` is an MFI
+!> extension (LAPACK has none here): it is `0` on success and `-1001` for
+!> an invalid wrapper argument.
+pure subroutine ${MFI_NAME}$(a, rhs, ipiv, jpiv, scale, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, in, a(:,:))
+@:args(${type(wp)}$, inout, rhs(:))
+@:args(integer, in, ipiv(:), jpiv(:))
+@:args(${real(wp)}$, out, scale)
+@:optional(integer, out, info)
+    integer :: n, lda
+    n = size(a,2)
+    lda = max(1,size(a,1))
+    scale = 0.0_wp
+    if (size(a,1) < n .or. size(rhs) < n .or. size(ipiv) < n .or. size(jpiv) < n) then
+        local_info = -1001
+    else
+        local_info = 0
+        if (n > 0) then
+            call ${F77_NAME}$(n, a, lda, rhs, ipiv, jpiv, scale)
+        else
+            scale = 1.0_wp
+        end if
+    end if
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef

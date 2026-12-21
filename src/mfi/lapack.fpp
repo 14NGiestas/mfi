@@ -16,6 +16,8 @@
 #:include "src/mfi/lapack/getrf.fypp"
 #:include "src/mfi/lapack/getri.fypp"
 #:include "src/mfi/lapack/getrs.fypp"
+#:include "src/mfi/lapack/getc2.fypp"
+#:include "src/mfi/lapack/gesc2.fypp"
 #:include "src/mfi/lapack/hetrf.fypp"
 #:include "src/mfi/lapack/gelss.fypp"
 #:include "src/mfi/lapack/ggglm.fypp"
@@ -189,6 +191,8 @@
     ('?getf2',  DEFAULT_TYPES, getrf),       &
     ('?getri',  DEFAULT_TYPES, getri),       &
     ('?getrs',  DEFAULT_TYPES, getrs),       &
+    ('?getc2',  DEFAULT_TYPES, getc2),       &
+    ('?gesc2',  DEFAULT_TYPES, gesc2),       &
     ('?hetrf',  COMPLEX_TYPES, hetrf),       &
     ('?hetri',  COMPLEX_TYPES, sytri_hetri), &
     ('?hecon',  COMPLEX_TYPES, sycon_hecon), &

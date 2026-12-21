@@ -1,0 +1,12 @@
+#:def getc2(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the LU factorization with complete pivoting
+!> of a square matrix, together with the row and column pivots.
+pure subroutine ${NAME}$(n, a, lda, ipiv, jpiv, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(lda,*))
+@:args(integer, out, ipiv(*), jpiv(*), info)
+@:args(integer, in, n, lda)
+end subroutine
+#:enddef

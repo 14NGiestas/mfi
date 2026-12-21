@@ -34,6 +34,8 @@
 #:include "src/f77/lapack/getrf.fypp"
 #:include "src/f77/lapack/getri.fypp"
 #:include "src/f77/lapack/getrs.fypp"
+#:include "src/f77/lapack/getc2.fypp"
+#:include "src/f77/lapack/gesc2.fypp"
 #:include "src/f77/lapack/hetrf.fypp"
 #:include "src/f77/lapack/gesvd.fypp"
 #:include "src/f77/lapack/gejsv.fypp"
@@ -176,6 +178,8 @@
     ('?getf2',  DEFAULT_TYPES, getrf),             &
     ('?getri',  DEFAULT_TYPES, getri),             &
     ('?getrs',  DEFAULT_TYPES, getrs),             &
+    ('?getc2',  DEFAULT_TYPES, getc2),             &
+    ('?gesc2',  DEFAULT_TYPES, gesc2),             &
     ('?hetrf',  COMPLEX_TYPES, hetrf),             &
     ('?hetri',  COMPLEX_TYPES, sytri_hetri),       &
     ('?hecon',  COMPLEX_TYPES, sycon_hecon),       &

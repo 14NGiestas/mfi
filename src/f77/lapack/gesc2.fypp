@@ -1,0 +1,14 @@
+#:def gesc2(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ solves a linear system using the LU factors with
+!> complete pivoting, with scaling.
+pure subroutine ${NAME}$(n, a, lda, rhs, ipiv, jpiv, scale)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, in, a(lda,*))
+@:args(${type(wp)}$, inout, rhs(*))
+@:args(integer, in, ipiv(*), jpiv(*))
+@:args(${real(wp)}$, out, scale)
+@:args(integer, in, n, lda)
+end subroutine
+#:enddef
