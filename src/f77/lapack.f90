@@ -159,6 +159,8 @@ module f77_lapack
     use f77_lapack_trtri
     use f77_lapack_trti2
     use f77_lapack_sytrf
+    use f77_lapack_sytf2
+    use f77_lapack_hetf2
     use f77_lapack_sytri
     use f77_lapack_sytrd
     use f77_lapack_hetrd

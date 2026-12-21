@@ -160,6 +160,8 @@ module mfi_lapack
     use mfi_lapack_trtri
     use mfi_lapack_trti2
     use mfi_lapack_sytrf
+    use mfi_lapack_sytf2
+    use mfi_lapack_hetf2
     use mfi_lapack_sytri
     use mfi_lapack_sytrd
     use mfi_lapack_hetrd
