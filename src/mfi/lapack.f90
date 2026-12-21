@@ -218,6 +218,8 @@ module mfi_lapack
     use mfi_lapack_hesvx
     use mfi_lapack_sytrs
     use mfi_lapack_syconv
+    use mfi_lapack_syswapr
+    use mfi_lapack_heswapr
     use mfi_lapack_trsyl
     use mfi_lapack_trevc
     use mfi_lapack_tgevc

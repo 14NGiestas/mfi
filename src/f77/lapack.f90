@@ -217,6 +217,8 @@ module f77_lapack
     use f77_lapack_hesvx
     use f77_lapack_sytrs
     use f77_lapack_syconv
+    use f77_lapack_syswapr
+    use f77_lapack_heswapr
     use f77_lapack_trsyl
     use f77_lapack_trevc
     use f77_lapack_tgevc
