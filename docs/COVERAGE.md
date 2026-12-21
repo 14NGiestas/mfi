@@ -130,6 +130,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | tzrzf | RZ factorization |
 | :+1: | gbsv  | Solve banded system (LU) |
 | :+1: | gbsvx | Expert solve banded linear system (equilibration, condition + error bounds) |
+| :+1: | gbrfs | Refine solution and error bounds (banded) |
 | :+1: | gbcon | Condition number estimate (banded) |
 | :+1: | gbtrf | LU factorization (banded) |
 | :+1: | gbtf2 | LU factorization (banded, unblocked) |
