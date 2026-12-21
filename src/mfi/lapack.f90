@@ -144,6 +144,7 @@ module mfi_lapack
     use mfi_lapack_gbbrd
     use mfi_lapack_gbsv
     use mfi_lapack_gbsvx
+    use mfi_lapack_gbrfs
     use mfi_lapack_potf2
     use mfi_lapack_pstrf
     use mfi_lapack_pstf2
