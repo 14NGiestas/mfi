@@ -35,3 +35,22 @@ built ones.
 **Fix:** delete stray `*.mod` files from the repository root before
 rebuilding, and always pass `-J <dir>` to manual gfortran invocations.
 After cleaning them, `?lanst`/`?lanht` compile and pass all four precisions.
+
+## Abort in the threaded BLAS when OpenMP is enabled
+
+**Status:** Environment-specific (OpenMP-enabled Reference BLAS), not an
+MFI defect.
+
+**Symptom:** a test exercising `?tgsna` with `JOB='V'`/`'B'` aborted with
+`munmap_chunk(): invalid pointer` inside `gomp_team_end`, called from
+`exec_blas`/`blas_level1_thread` (from `slaswp_` in `slatdf_`, itself called
+by `stgsy2_`/`stgsyl_`/`stgsna_`).
+
+**Analysis:** the same call sequence runs fine in executables that do not
+link libgomp and under AddressSanitizer, so the abort comes from the
+OpenMP-enabled Reference BLAS creating a team for a level-1 operation on
+a tiny matrix and corrupting the heap when the team ends. The MFI wrapper
+arguments were validated against Reference LAPACK.
+
+**Workaround:** in this environment, avoid testing routines that drive
+`?tgsyl` (for example `?tgsna` with `JOB='V'` or `'B'`).

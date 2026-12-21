@@ -1,0 +1,120 @@
+#:def syconv(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+#:if wp in ['c','z']
+#:set trf = pfxs[0] + 'hetrf'
+#:else
+#:set trf = pfxs[0] + 'sytrf'
+#:endif
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${trf}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4
+    ${type(wp)}$ :: A(N,N), AF(N,N), AF_orig(N,N), AF_rf(N,N), AF_mfi(N,N)
+    ${type(wp)}$ :: E(N), E_rf(N), E_mfi(N), E2_rf(N), E2_mfi(N)
+    ${type(wp)}$ :: work2(64)
+    integer :: IPIV(N)
+    ${real(wp)}$ :: tol
+    integer :: info, info_rf, info_mfi, i
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    ! Hermitian (symmetric) indefinite matrix forcing a 2x2 pivot
+    A = 0.0_wp
+    A(1,2) = 1.0_wp
+    A(2,1) = 1.0_wp
+    A(3,3) = 3.0_wp
+    A(4,4) = -2.0_wp
+    A(3,4) = 0.5_wp
+    A(4,3) = 0.5_wp
+#:if wp in ['c','z']
+    A(1,2) = cmplx(1.0_wp, 0.5_wp, wp)
+    A(2,1) = cmplx(1.0_wp, -0.5_wp, wp)
+#:endif
+
+    ! Bunch-Kaufman factorization (f77, covered elsewhere)
+    AF = A
+    call ${trf}$('U', N, AF, N, IPIV, work2, size(work2), info)
+    call assert(info == 0, "${trf}$ failed")
+    call assert(any(IPIV < 0), "the test matrix did not produce a 2x2 pivot")
+    AF_orig = AF
+
+    ! Convert to L D L^T
+    AF_rf = AF
+    call ${f77}$('U', 'C', N, AF_rf, N, IPIV, E_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    AF_mfi = AF
+    call ${mfi}$(AF_mfi, IPIV, E_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(AF_mfi - AF_rf) <= tol * max(1.0_wp, maxval(abs(AF_rf)))) .and. &
+        all(abs(E_mfi - E_rf) <= tol * max(1.0_wp, maxval(abs(E_rf)))), &
+        "different results for ${mfi}$")
+
+    ! Revert to the interchange format (E is an input here)
+    E2_rf = E_rf
+    call ${f77}$('U', 'R', N, AF_rf, N, IPIV, E2_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed (revert)")
+    E2_mfi = E_mfi
+    call ${mfi}$(AF_mfi, IPIV, E2_mfi, way='R', info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(AF_mfi - AF_orig) <= tol * max(1.0_wp, maxval(abs(AF_orig)))) .and. &
+        all(abs(E2_mfi - E2_rf) <= tol * max(1.0_wp, maxval(abs(E2_rf)))), &
+        "different results for ${mfi}$ (revert)")
+
+    ! Lowercase selectors
+    AF_rf = AF_orig
+    call ${f77}$('U', 'C', N, AF_rf, N, IPIV, E_rf, info_rf)
+    AF_mfi = AF_orig
+    call ${mfi}$(AF_mfi, IPIV, E_mfi, uplo='u', way='c', info=info_mfi)
+    call assert(info_mfi == 0 .and. &
+        all(abs(AF_mfi - AF_rf) <= tol * max(1.0_wp, maxval(abs(AF_rf)))), &
+        "different results for ${mfi}$ (lowercase)")
+
+    ! Lower triangle, convert and revert
+    AF = A
+    call ${trf}$('L', N, AF, N, IPIV, work2, size(work2), info)
+    call assert(info == 0, "${trf}$ failed (lower)")
+    AF_orig = AF
+    AF_rf = AF
+    call ${f77}$('L', 'C', N, AF_rf, N, IPIV, E_rf, info_rf)
+    AF_mfi = AF
+    call ${mfi}$(AF_mfi, IPIV, E_mfi, uplo='L', info=info_mfi)
+    call assert(info_mfi == 0 .and. &
+        all(abs(AF_mfi - AF_rf) <= tol * max(1.0_wp, maxval(abs(AF_rf)))) .and. &
+        all(abs(E_mfi - E_rf) <= tol * max(1.0_wp, maxval(abs(E_rf)))), &
+        "different results for ${mfi}$ (lower)")
+    E2_rf = E_rf
+    call ${f77}$('L', 'R', N, AF_rf, N, IPIV, E2_rf, info_rf)
+    E2_mfi = E_mfi
+    call ${mfi}$(AF_mfi, IPIV, E2_mfi, uplo='L', way='R', info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(AF_mfi - AF_orig) <= tol * max(1.0_wp, maxval(abs(AF_orig)))) .and. &
+        all(abs(E2_mfi - E2_rf) <= tol * max(1.0_wp, maxval(abs(E2_rf)))), &
+        "different results for ${mfi}$ (lower revert)")
+
+    ! Error paths
+    AF_mfi = AF
+    call ${mfi}$(AF_mfi, IPIV(1:N-1), E_mfi, info=info_mfi)
+    call assert(info_mfi == -1001, "short ipiv not rejected by ${mfi}$")
+    call ${mfi}$(AF_mfi, IPIV, E_mfi(1:N-1), info=info_mfi)
+    call assert(info_mfi == -1001, "short e not rejected by ${mfi}$")
+    call ${mfi}$(AF_mfi(1:N-1,:), IPIV, E_mfi, info=info_mfi)
+    call assert(info_mfi == -1001, "short a not rejected by ${mfi}$")
+    call ${mfi}$(AF_mfi, IPIV, E_mfi, way='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid way not rejected by ${mfi}$")
+    call ${mfi}$(AF_mfi, IPIV, E_mfi, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid uplo not rejected by ${mfi}$")
+
+    call ${mfi}$(A(1:0,1:0), IPIV(1:0), E_mfi(1:0), info=info_mfi)
+    call assert(info_mfi == 0, "n = 0 not handled by ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

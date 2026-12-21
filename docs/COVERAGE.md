@@ -207,6 +207,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | trsna | Condition numbers of Schur form eigenvalues/eigenvectors |
 | :+1: | sytrs | Solve with symmetric factors |
 | :+1: | hetrs | Solve with Hermitian factors |
+| :+1: | syconv | Convert between LU and LDL^T factor forms |
 | :+1: | syrfs | Refine solution and error bounds (symmetric indefinite) |
 | :+1: | herfs | Refine solution and error bounds (Hermitian indefinite) |
 | :+1: | trcon | Condition number estimate (triangular) |
