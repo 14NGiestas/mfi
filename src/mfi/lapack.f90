@@ -29,6 +29,8 @@ module mfi_lapack
     use mfi_lapack_getf2
     use mfi_lapack_getri
     use mfi_lapack_getrs
+    use mfi_lapack_getc2
+    use mfi_lapack_gesc2
     use mfi_lapack_hetrf
     use mfi_lapack_hetri
     use mfi_lapack_hecon

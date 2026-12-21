@@ -15,6 +15,8 @@ module f77_lapack
     use f77_lapack_getf2
     use f77_lapack_getri
     use f77_lapack_getrs
+    use f77_lapack_getc2
+    use f77_lapack_gesc2
     use f77_lapack_hetrf
     use f77_lapack_hetri
     use f77_lapack_hecon
