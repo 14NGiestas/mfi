@@ -82,6 +82,7 @@
 #:include "src/mfi/lapack/tptrs.fypp"
 #:include "src/mfi/lapack/tprfs.fypp"
 #:include "src/mfi/lapack/tbrfs.fypp"
+#:include "src/mfi/lapack/gtrfs.fypp"
 #:include "src/mfi/lapack/trttp_tpttr.fypp"
 #:include "src/mfi/lapack/trcon.fypp"
 #:include "src/mfi/lapack/trtri.fypp"
@@ -327,6 +328,7 @@
     ('?tptrs',  DEFAULT_TYPES, tptrs),       &
     ('?tprfs',  DEFAULT_TYPES, tprfs),       &
     ('?tbrfs',  DEFAULT_TYPES, tbrfs),       &
+    ('?gtrfs',  DEFAULT_TYPES, gtrfs),       &
     ('?trttp',  DEFAULT_TYPES, trttp_tpttr), &
     ('?tpttr',  DEFAULT_TYPES, trttp_tpttr), &
     ('?trcon',  DEFAULT_TYPES, trcon),       &
