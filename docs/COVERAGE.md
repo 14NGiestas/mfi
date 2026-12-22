@@ -194,6 +194,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | pftrs | Solve with RFP Cholesky factors |
 | :+1: | pftri | Inverse (RFP Cholesky) |
 | :+1: | pttrs | Solve with tridiagonal Cholesky-factored matrix |
+| :+1: | ptrfs | Refine solution and error bounds (tridiagonal positive definite) |
 | :+1: | hetrd | Tridiagonal reduction (Hermitian) |
 | :+1: | sytrd | Tridiagonal reduction (symmetric) |
 | :+1: | sytrf | Bunch-Kaufman factorization (symmetric) |

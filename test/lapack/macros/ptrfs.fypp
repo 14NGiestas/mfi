@@ -1,0 +1,116 @@
+#:def ptrfs(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${pfxs[0]}$pttrf, ${pfxs[0]}$pttrs
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 5, NRHS = 2
+    ${real(wp)}$ :: D(N), DF(N), D0(N)
+    ${type(wp)}$ :: E(N-1), EF(N-1), E0(N-1)
+    ${type(wp)}$ :: B(N,NRHS), X(N,NRHS), X_rf(N,NRHS), B0(N,NRHS)
+    ${real(wp)}$ :: FERR_rf(NRHS), BERR_rf(NRHS), FERR(NRHS), BERR(NRHS)
+    ${type(wp)}$ :: work_rf(2*N)
+#:if wp in ['c','z']
+    ${real(wp)}$ :: rwork_rf(N)
+#:endif
+    ${real(wp)}$ :: tol
+    integer :: info, info_rf, info_mfi, i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    ! Positive definite tridiagonal matrix
+    do i = 1, N
+        D(i) = 4.0_wp
+    end do
+    do i = 1, N-1
+        E(i) = 1.0_wp
+    end do
+#:if wp in ['c','z']
+    do i = 1, N-1
+        E(i) = cmplx(1.0_wp, 0.5_wp, wp)
+    end do
+#:endif
+    do j = 1, NRHS
+        do i = 1, N
+            B(i,j) = real(i + j, wp) - 1.0_wp
+        end do
+    end do
+    D0 = D
+    E0 = E
+
+    ! Factor and initial solution (f77, covered elsewhere)
+    call ${pfxs[0]}$pttrf(N, D, E, info)
+    call assert(info == 0, "pttrf failed")
+    X = B
+#:if wp in ['c','z']
+    call ${pfxs[0]}$pttrs('U', N, NRHS, D, E, X, N, info)
+#:else
+    call ${pfxs[0]}$pttrs(N, NRHS, D, E, X, N, info)
+#:endif
+    call assert(info == 0, "pttrs failed")
+    X = X + 0.01_wp * B
+
+    B0 = B
+    ! Reference
+    X_rf = X
+#:if wp in ['c','z']
+    call ${f77}$('U', N, NRHS, D0, E0, D, E, B, N, X_rf, N, FERR_rf, BERR_rf, work_rf, &
+                 rwork_rf, info)
+#:else
+    call ${f77}$(N, NRHS, D0, E0, D, E, B, N, X_rf, N, FERR_rf, BERR_rf, work_rf, info)
+#:endif
+    info_rf = info
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! mfi
+    FERR = -1.0_wp
+    BERR = -1.0_wp
+#:if wp in ['c','z']
+    call ${mfi}$(D0, E0, D, E, B, X, FERR, BERR, uplo='U', info=info_mfi)
+#:else
+    call ${mfi}$(D0, E0, D, E, B, X, FERR, BERR, info=info_mfi)
+#:endif
+    call assert(info_mfi == info_rf .and. &
+        all(B == B0) .and. &
+        all(abs(X - X_rf) <= tol * max(1.0_wp, maxval(abs(X_rf)))) .and. &
+        all(abs(FERR - FERR_rf) <= tol * max(maxval(abs(FERR_rf)), epsilon(1.0_wp))) .and. &
+        all(abs(BERR - BERR_rf) <= tol * max(maxval(abs(BERR_rf)), epsilon(1.0_wp))), &
+        "different results for ${mfi}$")
+
+    ! n = 0
+    call ${mfi}$(D0(1:0), E0(1:0), D(1:0), E(1:0), B(1:0,1:0), X(1:0,1:0), FERR(1:0), &
+        BERR(1:0), info=info_mfi)
+    call assert(info_mfi == 0, "n = 0 not handled by ${mfi}$")
+
+    ! Error paths
+    call ${mfi}$(D0, E0, D, EF(1:N-2), B, X, FERR, BERR, info=info_mfi)
+    call assert(info_mfi == -1001, "short ef not rejected by ${mfi}$")
+    call ${mfi}$(D0, E0(1:N-2), D, E, B, X, FERR, BERR, info=info_mfi)
+    call assert(info_mfi == -1001, "short e not rejected by ${mfi}$")
+    call ${mfi}$(D0, E0, D, E, B, X(1:N-1,:), FERR, BERR, info=info_mfi)
+    call assert(info_mfi == -1001, "short x not rejected by ${mfi}$")
+    call ${mfi}$(D0, E0, D, E, B, X, FERR(1:1), BERR, info=info_mfi)
+    call assert(info_mfi == -1001, "short ferr not rejected by ${mfi}$")
+    call ${mfi}$(D0, E0, D(1:N-1), E, B, X, FERR, BERR, info=info_mfi)
+    call assert(info_mfi == -1001, "short df not rejected by ${mfi}$")
+    call ${mfi}$(D0, E0, D, E, B(1:N-1,:), X, FERR, BERR, info=info_mfi)
+    call assert(info_mfi == -1001, "short b not rejected by ${mfi}$")
+    call ${mfi}$(D0, E0, D, E, B, X(:,1:1), FERR, BERR, info=info_mfi)
+    call assert(info_mfi == -1001, "short x (cols) not rejected by ${mfi}$")
+    call ${mfi}$(D0, E0, D, E, B, X, FERR, BERR(1:1), info=info_mfi)
+    call assert(info_mfi == -1001, "short berr not rejected by ${mfi}$")
+#:if wp in ['c','z']
+    call ${mfi}$(D0, E0, D, E, B, X, FERR, BERR, uplo='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid uplo not rejected by ${mfi}$")
+#:endif
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

@@ -58,6 +58,7 @@
 #:include "test/lapack/macros/pttrf.fypp"
 #:include "test/lapack/macros/ptcon_gtcon.fypp"
 #:include "test/lapack/macros/pttrs.fypp"
+#:include "test/lapack/macros/ptrfs.fypp"
 #:include "test/lapack/macros/sysv.fypp"
 #:include "test/lapack/macros/sysvx.fypp"
 #:include "test/lapack/macros/sytrs_hetrs.fypp"
@@ -292,6 +293,7 @@
      ('?ptcon', DEFAULT_TYPES,    ptcon_gtcon),                              &
      ('?gtcon', DEFAULT_TYPES,    ptcon_gtcon),                              &
      ('?pttrs', DEFAULT_TYPES,    pttrs),                                    &
+     ('?ptrfs', DEFAULT_TYPES,    ptrfs),                                    &
      ('?sysv',  DEFAULT_TYPES,    sysv),                                    &
      ('?sysvx', DEFAULT_TYPES,    sysvx),                                   &
      ('?hesvx', COMPLEX_TYPES,   sysvx),                                   &
