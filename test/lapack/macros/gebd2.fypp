@@ -1,0 +1,77 @@
+#:def gebd2(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 5, N = 3, MN = min(M,N)
+    ${type(wp)}$ :: A(M,N), A_rf(M,N), A_mfi(M,N)
+    ${real(wp)}$ :: D(MN), D_rf(MN), E(MN), E_rf(MN)
+    ${type(wp)}$ :: TAUQ(MN), TAUQ_rf(MN), TAUP(MN), TAUP_rf(MN)
+    ${type(wp)}$ :: work_rf(max(M,N))
+    ${real(wp)}$ :: tol
+    integer :: info_rf, info_mfi, i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    A = 0.0_wp
+    do j = 1, N
+        do i = 1, M
+            A(i,j) = 1.0_wp / real(i + j, wp)
+        end do
+    end do
+#:if wp in ['c','z']
+    A(1,2) = cmplx(0.5_wp, 0.25_wp, wp)
+    A(3,1) = cmplx(-0.75_wp, 0.5_wp, wp)
+#:endif
+
+    ! Reference (E has min(m,n)-1 meaningful entries, TAUP min(m,n)-1)
+    A_rf = A
+    D_rf = 0.0_wp
+    E_rf = 0.0_wp
+    TAUQ_rf = 0.0_wp
+    TAUP_rf = 0.0_wp
+    call ${f77}$(M, N, A_rf, M, D_rf, E_rf, TAUQ_rf, TAUP_rf, work_rf, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    ! mfi
+    A_mfi = A
+    D = 0.0_wp
+    E = 0.0_wp
+    TAUQ = 0.0_wp
+    TAUP = 0.0_wp
+    call ${mfi}$(A_mfi, D, E, TAUQ, TAUP, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(A_mfi - A_rf) <= tol * max(1.0_wp, maxval(abs(A_rf)))) .and. &
+        all(abs(D - D_rf) <= tol * max(1.0_wp, maxval(abs(D_rf)))) .and. &
+        all(abs(E(1:MN-1) - E_rf(1:MN-1)) <= tol * max(1.0_wp, maxval(abs(E_rf)))) .and. &
+        all(abs(TAUQ - TAUQ_rf) <= tol * max(1.0_wp, maxval(abs(TAUQ_rf)))) .and. &
+        all(abs(TAUP(1:MN-1) - TAUP_rf(1:MN-1)) <= tol * max(1.0_wp, maxval(abs(TAUP_rf)))), &
+        "different results for ${mfi}$")
+
+    ! Error paths
+    A_mfi = A
+    call ${mfi}$(A_mfi, D(1:MN-1), E, TAUQ, TAUP, info=info_mfi)
+    call assert(info_mfi == -1001, "short d not rejected by ${mfi}$")
+    call ${mfi}$(A_mfi, D, E, TAUQ(1:MN-1), TAUP, info=info_mfi)
+    call assert(info_mfi == -1001, "short tauq not rejected by ${mfi}$")
+    call ${mfi}$(A_mfi, D, E, TAUQ, TAUP(1:MN-1), info=info_mfi)
+    call assert(info_mfi == -1001, "short taup not rejected by ${mfi}$")
+    call ${mfi}$(A_mfi, D, E(1:MN-2), TAUQ, TAUP, info=info_mfi)
+    call assert(info_mfi == -1001, "short e not rejected by ${mfi}$")
+
+    call ${mfi}$(A(1:0,1:0), D(1:0), E(1:0), TAUQ(1:0), TAUP(1:0), info=info_mfi)
+    call assert(info_mfi == 0, "n = 0 not handled by ${mfi}$")
+    call assert(all(abs(A_mfi - A) <= tol * max(1.0_wp, maxval(abs(A)))), &
+        "a modified by ${mfi}$ on error")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
