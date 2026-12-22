@@ -1,0 +1,111 @@
+#:def orm2l(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${pfxs[0]}$geqlf
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 5, N = 3, P = 4, K = min(M,N)
+    ${type(wp)}$ :: A(M,N), A1(M,N), A_q(M,N), TAU(K), TAU_BAD(M+1)
+    ${type(wp)}$ :: C0(M,P), C_rf(M,P), C_mfi(M,P)
+    ${type(wp)}$ :: C0r(P,N), C_rfr(P,N), C_mfir(P,N)
+    ${type(wp)}$ :: work(128)
+    ${real(wp)}$ :: tol
+    integer :: info, info_rf, info_mfi, i, j
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    do j = 1, N
+        do i = 1, M
+            A(i,j) = 1.0_wp / real(i + j, wp)
+        end do
+    end do
+    do j = 1, P
+        do i = 1, M
+            C0(i,j) = real(i, wp) - 0.5_wp * real(j, wp)
+        end do
+    end do
+    do j = 1, N
+        do i = 1, P
+            C0r(i,j) = real(j, wp) + 0.25_wp * real(i, wp)
+        end do
+    end do
+#:if wp in ['c','z']
+    A(1,2) = cmplx(0.5_wp, 0.25_wp, wp)
+    A(3,1) = cmplx(-0.75_wp, 0.5_wp, wp)
+    C0(1,2) = cmplx(0.5_wp, 0.25_wp, wp)
+#:endif
+
+    ! QL factorization (f77, covered elsewhere)
+    A1 = A
+    call ${pfxs[0]}$geqlf(M, N, A1, M, TAU, work, size(work), info)
+    call assert(info == 0, "geqlf failed")
+    A_q = A1
+    TAU_BAD = 0.0_wp
+
+    ! side = 'L', trans = 'N'
+    C_rf = C0
+    call ${f77}$('L', 'N', M, P, K, A1, M, TAU, C_rf, M, work, info)
+    info_rf = info
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    C_mfi = C0
+    call ${mfi}$(A1, TAU, C_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. &
+        all(abs(C_mfi - C_rf) <= tol * max(1.0_wp, maxval(abs(C_rf)))), &
+        "different results for ${mfi}$")
+
+    ! side = 'L', transposed
+    C_rf = C0
+#:if wp in ['c','z']
+    call ${f77}$('L', 'C', M, P, K, A1, M, TAU, C_rf, M, work, info)
+    call assert(info == 0, "f77 ${f77}$ failed (trans)")
+    C_mfi = C0
+    call ${mfi}$(A1, TAU, C_mfi, trans='C', info=info_mfi)
+#:else
+    call ${f77}$('L', 'T', M, P, K, A1, M, TAU, C_rf, M, work, info)
+    call assert(info == 0, "f77 ${f77}$ failed (trans)")
+    C_mfi = C0
+    call ${mfi}$(A1, TAU, C_mfi, trans='T', info=info_mfi)
+#:endif
+    call assert(info_mfi == 0 .and. &
+        all(abs(C_mfi - C_rf) <= tol * max(1.0_wp, maxval(abs(C_rf)))), &
+        "different results for ${mfi}$ (trans)")
+
+    ! side = 'R'
+    C_rfr = C0r
+    call ${f77}$('R', 'N', P, N, K, A1, M, TAU, C_rfr, P, work, info)
+    call assert(info == 0, "f77 ${f77}$ failed (side = 'R')")
+    C_mfir = C0r
+    call ${mfi}$(A1, TAU, C_mfir, side='R', info=info_mfi)
+    call assert(info_mfi == 0 .and. &
+        all(abs(C_mfir - C_rfr) <= tol * max(1.0_wp, maxval(abs(C_rfr)))), &
+        "different results for ${mfi}$ (side = 'R')")
+
+    ! Quick return k = 0
+    C_mfi = C0
+    call ${mfi}$(A1, TAU(1:0), C_mfi, info=info_mfi)
+    call assert(info_mfi == 0 .and. all(C_mfi == C0), "k = 0 changed c in ${mfi}$")
+    call assert(all(A1 == A_q), "a modified by ${mfi}$")
+
+    ! Error paths
+    C_mfi = C0
+    call ${mfi}$(A1, TAU, C_mfi, side='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid side not rejected by ${mfi}$")
+    call ${mfi}$(A1, TAU_BAD, C_mfi, info=info_mfi)
+    call assert(info_mfi == -1001, "k > nq not rejected by ${mfi}$")
+    call ${mfi}$(A1(1:2,:), TAU, C_mfi, info=info_mfi)
+    call assert(info_mfi == -1001, "short a rows not rejected by ${mfi}$")
+    call ${mfi}$(A1(:,1:K-1), TAU, C_mfi, info=info_mfi)
+    call assert(info_mfi == -1001, "short a columns not rejected by ${mfi}$")
+    call ${mfi}$(A1, TAU, C_mfi, trans='X', info=info_mfi)
+    call assert(info_mfi == -1001, "invalid trans not rejected by ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
