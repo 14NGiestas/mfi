@@ -139,6 +139,8 @@ module f77_lapack
     use f77_lapack_unmtr
     use f77_lapack_unglq
     use f77_lapack_ungql
+    use f77_lapack_org2l
+    use f77_lapack_ung2l
     use f77_lapack_ungrq
     use f77_lapack_lartg
     use f77_lapack_lanst

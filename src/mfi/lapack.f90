@@ -105,6 +105,8 @@ module mfi_lapack
     use mfi_lapack_unmtr
     use mfi_lapack_unglq
     use mfi_lapack_ungql
+    use mfi_lapack_org2l
+    use mfi_lapack_ung2l
     use mfi_lapack_ungrq
     use mfi_lapack_ormqr
     use mfi_lapack_ormrq
