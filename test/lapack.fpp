@@ -96,6 +96,7 @@
 #:include "test/lapack/macros/gehd2.fypp"
 #:include "test/lapack/macros/gebal.fypp"
 #:include "test/lapack/macros/gebrd.fypp"
+#:include "test/lapack/macros/gebd2.fypp"
 #:include "test/lapack/macros/orgbr_ungbr.fypp"
 #:include "test/lapack/macros/gebak.fypp"
 #:include "test/lapack/macros/ggbak.fypp"
@@ -222,6 +223,7 @@
      ('?gehd2',  DEFAULT_TYPES,    gehd2),                                  &
      ('?gebal',  DEFAULT_TYPES,    gebal),                                  &
      ('?gebrd',  DEFAULT_TYPES,    gebrd),                                  &
+     ('?gebd2',  DEFAULT_TYPES,    gebd2),                                  &
      ('?orgbr',  REAL_TYPES,    orgbr_ungbr),                            &
      ('?ungbr',  COMPLEX_TYPES,    orgbr_ungbr),                            &
      ('?gebak',  DEFAULT_TYPES,    gebak),                                  &

@@ -1,0 +1,45 @@
+#:def gebd2(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Reduces a general `m x n` matrix `a` to upper bidiagonal form
+!> \( Q^T A Z = B \) with the diagonal `d` (`min(m,n)` elements) and
+!> off-diagonal `e` (`min(m,n)-1`), storing the Householder vectors in
+!> `a` and the reflectors in `tauq`/`taup` (`min(m,n)` each). Unblocked
+!> form of `mfi_gebrd`.
+!>
+!> `info` follows the LAPACK convention (negative: invalid argument);
+!> MFI's own errors are `-1000` (allocation failure) and `-1001`
+!> (invalid wrapper argument).
+pure subroutine ${MFI_NAME}$(a, d, e, tauq, taup, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(:,:))
+@:args(${real(wp)}$, out, d(:), e(:))
+@:args(${type(wp)}$, out, tauq(:), taup(:))
+@:optional(integer, out, info)
+    integer :: m, n, lda, mn, allocation_status, deallocation_status
+    ${type(wp)}$, pointer :: work(:)
+    work => null()
+    m = size(a,1)
+    n = size(a,2)
+    lda = max(1,m)
+    mn = min(m,n)
+    if (size(d) < mn .or. size(e) < max(0,mn-1) .or. size(tauq) < mn .or. size(taup) < mn) then
+        local_info = -1001
+        goto 404
+    end if
+    allocate(work(max(1,max(m,n))), stat=allocation_status)
+    if (allocation_status == 0) then
+        call ${F77_NAME}$(m, n, a, lda, d, e, tauq, taup, work, local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef

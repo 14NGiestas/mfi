@@ -12,7 +12,7 @@ Regenerate the source listing with:
 gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | grep -E '\.(f|f90)$'
 ```
 
-**Summary:** 697 LAPACK base routines · 262 covered by MFI · 435 missing · 221 of the missing are auxiliary helpers.
+**Summary:** 697 LAPACK base routines · 263 covered by MFI · 434 missing · 221 of the missing are auxiliary helpers.
 
 (`docs/COVERAGE.md` also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
 
@@ -77,6 +77,7 @@ implementation details; the handful exposed so far (`?lartg`, `?larfg`, `?larf`,
 - `?gelqf` LQ factorization.
 - `?sytf2`/`?hetf2` unblocked Bunch-Kaufman factorization.
 - `?getc2`/`?gesc2` complete-pivoting LU and solve.
+- `?gebd2` unblocked bidiagonal reduction.
 - `?sytrd`/`?hetrd` tridiagonal reduction.
 - `?geqlf` QL factorization.
 - `?orglq`, `?orgql`, `?unglq`, `?ungql` Q generation from LQ/QL.
