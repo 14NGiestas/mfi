@@ -91,6 +91,7 @@
 #:include "src/f77/lapack/trtrs.fypp"
 #:include "src/f77/lapack/trrfs.fypp"
 #:include "src/f77/lapack/tptrs.fypp"
+#:include "src/f77/lapack/tprfs.fypp"
 #:include "src/f77/lapack/trttp_tpttr.fypp"
 #:include "src/f77/lapack/trcon.fypp"
 #:include "src/f77/lapack/trtri.fypp"
@@ -323,6 +324,7 @@
     ('?trtrs',  DEFAULT_TYPES, trtrs),             &
     ('?trrfs',  DEFAULT_TYPES, trrfs),             &
     ('?tptrs',  DEFAULT_TYPES, tptrs),             &
+    ('?tprfs',  DEFAULT_TYPES, tprfs),             &
     ('?trttp',  DEFAULT_TYPES, trttp_tpttr),       &
     ('?tpttr',  DEFAULT_TYPES, trttp_tpttr),       &
     ('?trcon',  DEFAULT_TYPES, trcon),             &
