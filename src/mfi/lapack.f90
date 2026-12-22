@@ -220,6 +220,7 @@ module mfi_lapack
     use mfi_lapack_ptcon
     use mfi_lapack_gtcon
     use mfi_lapack_pttrs
+    use mfi_lapack_ptrfs
     use mfi_lapack_sysv
     use mfi_lapack_sysvx
     use mfi_lapack_hesvx

@@ -219,6 +219,7 @@ module f77_lapack
     use f77_lapack_ptcon
     use f77_lapack_gtcon
     use f77_lapack_pttrs
+    use f77_lapack_ptrfs
     use f77_lapack_sysv
     use f77_lapack_sysvx
     use f77_lapack_hesvx
