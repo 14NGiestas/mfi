@@ -157,6 +157,7 @@ module mfi_lapack
     use mfi_lapack_tptrs
     use mfi_lapack_tprfs
     use mfi_lapack_tbrfs
+    use mfi_lapack_gtrfs
     use mfi_lapack_trttp
     use mfi_lapack_tpttr
     use mfi_lapack_trcon
