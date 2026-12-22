@@ -1,0 +1,26 @@
+#:def ptrfs(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ refines the solution of a positive definite
+!> tridiagonal system and computes error bounds.
+#:if wp in ['c','z']
+pure subroutine ${NAME}$(uplo, n, nrhs, d, e, df, ef, b, ldb, x, ldx, ferr, berr, work, rwork, info)
+#:else
+pure subroutine ${NAME}$(n, nrhs, d, e, df, ef, b, ldb, x, ldx, ferr, berr, work, info)
+#:endif
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+#:if wp in ['c','z']
+@:args(character, in, uplo)
+#:endif
+@:args(${real(wp)}$, in, d(*), df(*))
+@:args(${type(wp)}$, in, e(*), ef(*), b(ldb,*))
+@:args(${type(wp)}$, inout, x(ldx,*))
+@:args(${type(wp)}$, out, work(*))
+@:args(${real(wp)}$, out, ferr(*), berr(*))
+#:if wp in ['c','z']
+@:args(${real(wp)}$, out, rwork(*))
+#:endif
+@:args(integer, out, info)
+@:args(integer, in, n, nrhs, ldb, ldx)
+end subroutine
+#:enddef
