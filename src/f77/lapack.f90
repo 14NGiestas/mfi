@@ -152,6 +152,7 @@ module f77_lapack
     use f77_lapack_laset
     use f77_lapack_lascl
     use f77_lapack_trtrs
+    use f77_lapack_trrfs
     use f77_lapack_tptrs
     use f77_lapack_trttp
     use f77_lapack_tpttr
