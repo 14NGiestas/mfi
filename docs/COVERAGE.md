@@ -240,6 +240,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | orgl2 | Generate Q from LQ2 (real) |
 | :+1: | orglq | Generate Q from LQ (real) |
 | :+1: | orgql | Generate Q from QL (real) |
+| :+1: | org2l | Generate Q from QL (real, unblocked) |
 | :+1: | orgbr | Generate Q\/P from bidiagonal reduction (real) |
 | :+1: | orgqr | Generate Q from QR (real) |
 | :+1: | orgtr | Generate Q from tridiagonal reduction (real) |
@@ -258,6 +259,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | ungl2 | Generate Q from LQ2 (complex) |
 | :+1: | unglq | Generate Q from LQ (complex) |
 | :+1: | ungql | Generate Q from QL (complex) |
+| :+1: | ung2l | Generate Q from QL (complex, unblocked) |
 | :+1: | ungbr | Generate Q\/P from bidiagonal reduction (complex) |
 | :+1: | ungqr | Generate Q from QR (complex) |
 | :+1: | ungtr | Generate Q from tridiagonal reduction (complex) |

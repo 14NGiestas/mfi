@@ -93,6 +93,7 @@
 #:include "src/mfi/lapack/sytrd_hetrd.fypp"
 #:include "src/mfi/lapack/sycon_hecon.fypp"
 #:include "src/mfi/lapack/orgqr.fypp"
+#:include "src/mfi/lapack/org2l.fypp"
 #:include "src/mfi/lapack/orgtr_ungtr.fypp"
 #:include "src/mfi/lapack/ormtr_unmtr.fypp"
 #:include "src/mfi/lapack/ormqr.fypp"
@@ -278,6 +279,8 @@
     ('?unmtr',  COMPLEX_TYPES, ormtr_unmtr), &
     ('?unglq',  COMPLEX_TYPES, orgqr),       &
     ('?ungql',  COMPLEX_TYPES, orgqr),       &
+    ('?org2l',  REAL_TYPES,    org2l),       &
+    ('?ung2l',  COMPLEX_TYPES, org2l),       &
     ('?ungrq',  COMPLEX_TYPES, orgqr),       &
     ('?ormqr',  REAL_TYPES,    ormqr),       &
     ('?ormrq',  REAL_TYPES,    ormqr),       &

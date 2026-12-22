@@ -1,0 +1,14 @@
+#:def org2l(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ generates the orthogonal/unitary matrix Q from a QL
+!> factorization (unblocked).
+pure subroutine ${NAME}$(m, n, k, a, lda, tau, work, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(lda,*))
+@:args(${type(wp)}$, in, tau(*))
+@:args(${type(wp)}$, out, work(*))
+@:args(integer, out, info)
+@:args(integer, in, m, n, k, lda)
+end subroutine
+#:enddef
