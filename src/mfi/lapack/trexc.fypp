@@ -1,0 +1,92 @@
+#:def trexc(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Reorders the Schur factorization \( A = Q T Q^H \) so that the diagonal
+!> block (real) or element (complex) of `t` with row index `ifst` is moved
+!> to row `ilst`, by an orthogonal/unitary similarity transformation.
+!>
+!> `t` is the Schur form (upper quasi-triangular for real types, upper
+!> triangular for complex) and is updated in place. `ifst` and `ilst` are
+!> 1-based indices (inout): on exit they may be adjusted to point to the
+!> first row of the affected block (real 2x2 blocks).
+!>
+!> If `q` is present it is updated with the Schur vectors (`compq='V'`);
+!> otherwise the vectors are not updated (`compq='N'`). `q` may be passed
+!> without `compq` to request updating.
+!>
+!> `info` follows the LAPACK convention (negative: invalid argument; for
+!> real types `info == 1` means two adjacent blocks were too close to
+!> swap); MFI's own errors are `-1000` (allocation failure) and `-1001`
+!> (invalid wrapper argument).
+pure subroutine ${MFI_NAME}$(t, ifst, ilst, q, compq, info)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, t(:,:))
+@:args(integer, inout, ifst, ilst)
+    ${type(wp)}$, intent(inout), optional, target :: q(:,:)
+@:optional(character, in, compq)
+@:optional(integer, out, info)
+    integer :: n, ldt, ldq, allocation_status
+#:if wp in ['s','d']
+    integer :: deallocation_status
+#:endif
+    ${type(wp)}$, target :: l_q(1,1)
+    ${type(wp)}$, pointer :: local_q(:,:)
+#:if wp in ['s','d']
+    ${type(wp)}$, pointer :: work(:)
+    work => null()
+#:endif
+    local_q => null()
+    n = size(t,2)
+    ldt = max(1,size(t,1))
+    if (size(t,1) < n) then
+        local_info = -1001
+        goto 404
+    end if
+    if (present(q)) then
+        if (size(q,1) < n .or. size(q,2) < n) then
+            local_info = -1001
+            goto 404
+        end if
+        local_q => q
+        ldq = max(1,size(q,1))
+    else
+        local_q => l_q
+        ldq = 1
+    end if
+    if (present(compq)) then
+        local_compq = compq
+    else if (present(q)) then
+        local_compq = 'V'
+    else
+        local_compq = 'N'
+    end if
+    if (index('VvNn', local_compq) == 0) then
+        local_info = -1001
+        goto 404
+    end if
+    if ((local_compq == 'V' .or. local_compq == 'v') .and. .not. present(q)) then
+        local_info = -1001
+        goto 404
+    end if
+#:if wp in ['s','d']
+    allocate(work(max(1,n)), stat=allocation_status)
+#:else
+    allocation_status = 0
+#:endif
+    if (allocation_status == 0) then
+        call ${F77_NAME}$(local_compq, n, t, ldt, local_q, ldq, ifst, ilst${', work' if wp in ['s','d'] else ''}$, local_info)
+    else
+        local_info = -1000
+    end if
+
+    ! Error handling
+ 404 continue
+#:if wp in ['s','d']
+    if (associated(work)) deallocate(work, stat=deallocation_status)
+#:endif
+    if (present(info)) then
+        info = local_info
+    else if (local_info <= -1000) then
+        call mfi_error('${F77_NAME}$', local_info)
+    end if
+end subroutine
+#:enddef
