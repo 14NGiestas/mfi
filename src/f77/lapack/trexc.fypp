@@ -1,0 +1,17 @@
+#:def trexc(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ reorders the Schur factorization of a matrix by an
+!> orthogonal/unitary similarity transformation.
+pure subroutine ${NAME}$(compq, n, t, ldt, q, ldq, ifst, ilst${', work' if wp in ['s','d'] else ''}$, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, compq)
+@:args(integer, in, n, ldt, ldq)
+@:args(${type(wp)}$, inout, t(ldt,*), q(ldq,*))
+@:args(integer, inout, ifst, ilst)
+#:if wp in ['s','d']
+@:args(${type(wp)}$, out, work(*))
+#:endif
+@:args(integer, out, info)
+end subroutine
+#:enddef
