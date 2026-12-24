@@ -102,6 +102,7 @@
 #:include "src/mfi/lapack/org2r.fypp"
 #:include "src/mfi/lapack/orm2r.fypp"
 #:include "src/mfi/lapack/orm2l.fypp"
+#:include "src/mfi/lapack/orml2.fypp"
 #:include "src/mfi/lapack/orgr2.fypp"
 #:include "src/mfi/lapack/ormr2.fypp"
 #:include "src/mfi/lapack/gels.fypp"
@@ -303,6 +304,8 @@
     ('?unm2r',  COMPLEX_TYPES, orm2r),       &
     ('?orm2l',  REAL_TYPES,    orm2l),       &
     ('?unm2l',  COMPLEX_TYPES, orm2l),       &
+    ('?orml2',  REAL_TYPES,    orml2),       &
+    ('?unml2',  COMPLEX_TYPES, orml2),       &
     ('?orgr2',  REAL_TYPES,    orgr2),       &
     ('?ungr2',  COMPLEX_TYPES, orgr2),       &
     ('?ormr2',  REAL_TYPES,    ormr2),       &
