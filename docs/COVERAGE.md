@@ -168,6 +168,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | hptri | Inverse of a packed Hermitian indefinite matrix |
 | :+1: | pptrf | Cholesky factorization (packed) |
 | :+1: | pptrs | Solve with packed Cholesky factors |
+| :+1: | pprfs | Refinement of solution (packed SPD) |
 | :+1: | spsv  | Solve linear system (packed symmetric indefinite) |
 | :+1: | spsvx | Expert solve linear system (packed symmetric indefinite, condition + error bounds) |
 | :+1: | hpsvx | Expert solve linear system (packed Hermitian indefinite, condition + error bounds) |
