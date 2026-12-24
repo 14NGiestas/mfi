@@ -132,6 +132,7 @@ module f77_lapack
     use f77_lapack_orml2
     use f77_lapack_unml2
     use f77_lapack_trexc
+    use f77_lapack_pprfs
     use f77_lapack_unmr2
     use f77_lapack_unmqr
     use f77_lapack_unmrq
