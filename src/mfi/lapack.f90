@@ -130,6 +130,7 @@ module mfi_lapack
     use mfi_lapack_unm2l
     use mfi_lapack_orml2
     use mfi_lapack_unml2
+    use mfi_lapack_trexc
     use mfi_lapack_orgr2
     use mfi_lapack_ungr2
     use mfi_lapack_ormr2
