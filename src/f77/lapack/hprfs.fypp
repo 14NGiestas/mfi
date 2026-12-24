@@ -1,0 +1,23 @@
+#:def hprfs(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ refines the solution of a symmetric/Hermitian
+!> indefinite system in packed storage and provides error bounds.
+pure subroutine ${NAME}$(uplo, n, nrhs, ap, afp, ipiv, b, ldb, x, ldx, ferr, berr${', work, iwork' if wp in ['s','d'] else ', work, rwork'}$, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, uplo)
+@:args(integer, in, n, nrhs, ldb, ldx)
+@:args(${type(wp)}$, in, ap(*), afp(*), b(ldb,*))
+@:args(integer, in, ipiv(*))
+@:args(${type(wp)}$, inout, x(ldx,*))
+@:args(${real(wp)}$, out, ferr(*), berr(*))
+#:if wp in ['s','d']
+@:args(${type(wp)}$, out, work(*))
+@:args(integer, out, iwork(*))
+#:else
+@:args(${type(wp)}$, out, work(*))
+@:args(${real(wp)}$, out, rwork(*))
+#:endif
+@:args(integer, out, info)
+end subroutine
+#:enddef

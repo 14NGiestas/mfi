@@ -143,6 +143,7 @@
 #:include "test/lapack/macros/orml2.fypp"
 #:include "test/lapack/macros/trexc.fypp"
 #:include "test/lapack/macros/pprfs.fypp"
+#:include "test/lapack/macros/hprfs.fypp"
 #:include "test/lapack/macros/ormqr.fypp"
 #:include "test/lapack/macros/ormrz.fypp"
 #:include "test/lapack/macros/ormr3.fypp"
@@ -458,6 +459,8 @@
      ('?unml2', COMPLEX_TYPES,    orml2),                                   &
      ('?trexc', DEFAULT_TYPES,    trexc),                                   &
      ('?pprfs', DEFAULT_TYPES,    pprfs),                                   &
+     ('?sprfs', REAL_TYPES,    hprfs),                                   &
+     ('?hprfs', COMPLEX_TYPES, hprfs),                                   &
      ('?unmr2', COMPLEX_TYPES,    unmr2),                                   &
 ]
 #:set _modname = lambda name: name.replace('?','')
