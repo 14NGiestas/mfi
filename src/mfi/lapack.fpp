@@ -77,6 +77,7 @@
 #:include "src/mfi/lapack/gbsv.fypp"
 #:include "src/mfi/lapack/gbsvx.fypp"
 #:include "src/mfi/lapack/gbrfs.fypp"
+#:include "src/mfi/lapack/gerfs.fypp"
 #:include "src/mfi/lapack/pstrf.fypp"
 #:include "src/mfi/lapack/potrs.fypp"
 #:include "src/mfi/lapack/porfs.fypp"
@@ -343,6 +344,7 @@
     ('?gbsv',  DEFAULT_TYPES, gbsv),       &
     ('?gbsvx', DEFAULT_TYPES, gbsvx),      &
     ('?gbrfs', DEFAULT_TYPES, gbrfs),      &
+    ('?gerfs', DEFAULT_TYPES, gerfs),      &
     ('?potf2',  DEFAULT_TYPES, potrf_potri), &
     ('?pstrf',  DEFAULT_TYPES, pstrf),       &
     ('?pstf2',  DEFAULT_TYPES, pstrf),       &
