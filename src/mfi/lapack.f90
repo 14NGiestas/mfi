@@ -11,6 +11,7 @@ module mfi_lapack
     use mfi_lapack_lanht
     use mfi_lapack_langt
     use mfi_lapack_lanhs
+    use mfi_lapack_lantp
     use mfi_lapack_lansy
     use mfi_lapack_lanhe
     use mfi_lapack_latrs
