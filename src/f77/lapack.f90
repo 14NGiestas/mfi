@@ -135,6 +135,7 @@ module f77_lapack
     use f77_lapack_pprfs
     use f77_lapack_sprfs
     use f77_lapack_hprfs
+    use f77_lapack_pbrfs
     use f77_lapack_unmr2
     use f77_lapack_unmqr
     use f77_lapack_unmrq

@@ -134,6 +134,7 @@ module mfi_lapack
     use mfi_lapack_pprfs
     use mfi_lapack_sprfs
     use mfi_lapack_hprfs
+    use mfi_lapack_pbrfs
     use mfi_lapack_orgr2
     use mfi_lapack_ungr2
     use mfi_lapack_ormr2
