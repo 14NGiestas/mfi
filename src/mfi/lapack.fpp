@@ -106,6 +106,7 @@
 #:include "src/mfi/lapack/trexc.fypp"
 #:include "src/mfi/lapack/pprfs.fypp"
 #:include "src/mfi/lapack/hprfs.fypp"
+#:include "src/mfi/lapack/pbrfs.fypp"
 #:include "src/mfi/lapack/orgr2.fypp"
 #:include "src/mfi/lapack/ormr2.fypp"
 #:include "src/mfi/lapack/gels.fypp"
@@ -313,6 +314,7 @@
     ('?pprfs',  DEFAULT_TYPES, pprfs),       &
     ('?sprfs',  REAL_TYPES,    hprfs),       &
     ('?hprfs',  COMPLEX_TYPES, hprfs),       &
+    ('?pbrfs',  DEFAULT_TYPES, pbrfs),       &
     ('?orgr2',  REAL_TYPES,    orgr2),       &
     ('?ungr2',  COMPLEX_TYPES, orgr2),       &
     ('?ormr2',  REAL_TYPES,    ormr2),       &
