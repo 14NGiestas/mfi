@@ -1,0 +1,12 @@
+#:def langt(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes a norm of a general tridiagonal matrix
+!> given by its lower diagonal, diagonal and upper diagonal vectors.
+pure function ${NAME}$(norm, n, dl, d, du)
+    import :: ${kind(wp)}$
+    real(${kind(wp)}$) :: ${NAME}$
+    character, intent(in) :: norm
+    integer, intent(in) :: n
+    ${type(wp)}$, intent(in) :: dl(*), d(*), du(*)
+end function
+#:enddef
