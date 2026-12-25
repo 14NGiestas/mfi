@@ -1,0 +1,12 @@
+#:def lanhs(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes a norm of an upper Hessenberg matrix.
+pure function ${NAME}$(norm, n, a, lda, work)
+    import :: ${kind(wp)}$
+    real(${kind(wp)}$) :: ${NAME}$
+    character, intent(in) :: norm
+    integer, intent(in) :: n, lda
+    ${type(wp)}$, intent(in) :: a(lda,*)
+    real(${kind(wp)}$), intent(in) :: work(*)
+end function
+#:enddef

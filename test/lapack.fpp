@@ -4,6 +4,7 @@
 #:include "test/lapack/macros/lartg.fypp"
 #:include "test/lapack/macros/lanst.fypp"
 #:include "test/lapack/macros/langt.fypp"
+#:include "test/lapack/macros/lanhs.fypp"
 #:include "test/lapack/macros/lansy.fypp"
 #:include "test/lapack/macros/latrs.fypp"
 #:include "test/lapack/macros/latbs.fypp"
@@ -201,6 +202,7 @@
      ('?lanst', REAL_TYPES,      lanst),                                   &
      ('?lanht', COMPLEX_TYPES,   lanst),                                   &
      ('?langt', DEFAULT_TYPES,    langt),                                   &
+     ('?lanhs', DEFAULT_TYPES,    lanhs),                                   &
      ('?lansy', DEFAULT_TYPES,    lansy),                                   &
      ('?lanhe', COMPLEX_TYPES,   lansy),                                   &
      ('?latrs', DEFAULT_TYPES,    latrs),                                    &
