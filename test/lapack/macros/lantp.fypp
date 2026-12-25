@@ -1,0 +1,56 @@
+#:def lantp(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3, APN = N*(N+1)/2
+    ${real(wp)}$ :: r_rf, r_mfi, tol, work(N)
+    ${type(wp)}$ :: AP(APN)
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+
+    ! Upper packed: columns 1..N, rows 1..j
+    AP = [${type(wp)}$ :: 4.0_wp, 1.0_wp, 5.0_wp, 2.0_wp, 3.0_wp, 6.0_wp]
+#:if wp in ['c','z']
+    AP = [cmplx(4.0_wp,0.0_wp,wp), cmplx(1.0_wp,0.5_wp,wp), cmplx(5.0_wp,0.0_wp,wp), &
+          cmplx(2.0_wp,-1.0_wp,wp), cmplx(3.0_wp,0.25_wp,wp), cmplx(6.0_wp,0.0_wp,wp)]
+#:endif
+
+    r_rf = ${f77}$('1', 'U', 'N', N, AP, work)
+    r_mfi = ${mfi}$(AP)
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different 1-norm for ${mfi}$")
+
+    r_rf = ${f77}$('I', 'U', 'N', N, AP, work)
+    r_mfi = ${mfi}$(AP, norm='I')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different infinity-norm for ${mfi}$")
+
+    r_rf = ${f77}$('F', 'U', 'N', N, AP, work)
+    r_mfi = ${mfi}$(AP, norm='F')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different Frobenius-norm for ${mfi}$")
+
+    ! Lower packed: columns 1..N, rows j..N
+    AP = [${type(wp)}$ :: 4.0_wp, 1.0_wp, 2.0_wp, 5.0_wp, 3.0_wp, 6.0_wp]
+#:if wp in ['c','z']
+    AP = [cmplx(4.0_wp,0.0_wp,wp), cmplx(1.0_wp,0.5_wp,wp), cmplx(2.0_wp,-1.0_wp,wp), &
+          cmplx(5.0_wp,0.0_wp,wp), cmplx(3.0_wp,0.25_wp,wp), cmplx(6.0_wp,0.0_wp,wp)]
+#:endif
+    r_rf = ${f77}$('1', 'L', 'N', N, AP, work)
+    r_mfi = ${mfi}$(AP, uplo='L')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different lower 1-norm for ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
