@@ -145,6 +145,7 @@
 #:include "test/lapack/macros/orm2l.fypp"
 #:include "test/lapack/macros/orml2.fypp"
 #:include "test/lapack/macros/trexc.fypp"
+#:include "test/lapack/macros/tgexc.fypp"
 #:include "test/lapack/macros/pprfs.fypp"
 #:include "test/lapack/macros/hprfs.fypp"
 #:include "test/lapack/macros/pbrfs.fypp"
@@ -467,6 +468,7 @@
      ('?orml2', REAL_TYPES,       orml2),                                   &
      ('?unml2', COMPLEX_TYPES,    orml2),                                   &
      ('?trexc', DEFAULT_TYPES,    trexc),                                   &
+     ('?tgexc', DEFAULT_TYPES,    tgexc),                                   &
      ('?pprfs', DEFAULT_TYPES,    pprfs),                                   &
      ('?sprfs', REAL_TYPES,    hprfs),                                   &
      ('?hprfs', COMPLEX_TYPES, hprfs),                                   &
