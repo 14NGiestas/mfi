@@ -1,0 +1,49 @@
+#:def lantb(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes a norm of a triangular band matrix `ab`.
+!>
+!> `norm` selects LAPACK's norm (upper case, as in LAPACK): `'1'` (default)
+!> or `'O'` for the one-norm, `'I'` for the infinity-norm, `'F'` or `'E'`
+!> for the Frobenius norm, `'M'` for the max-abs element.
+!> `uplo` (default `'U'`) selects upper (`'U'`) or lower (`'L'`) triangle;
+!> `diag` (default `'N'`) indicates non-unit (`'N'`) or unit (`'U'`) diagonal.
+!> `k` defaults to `max(0, size(ab,1) - 1)` (the number of
+!> super-/sub-diagonals implied by the leading dimension).
+!>
+!> Invalid arguments are reported through an `error stop` (the function
+!> cannot return an `info`).
+pure function ${MFI_NAME}$(ab, k, uplo, diag, norm) result(res)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, in, ab(:,:))
+@:optional(integer, in, k)
+@:optional(character, in, uplo, diag, norm)
+    real(${kind(wp)}$) :: res
+    integer :: n, ldab, l_k
+    real(${kind(wp)}$) :: work(max(1,size(ab,2)))
+    n = size(ab,2)
+    ldab = max(1,size(ab,1))
+    l_k = max(0, ldab-1)
+    if (present(k)) l_k = k
+@:defaults(uplo='U', diag='N', norm='1')
+    if (index('UuLl', local_uplo) == 0) then
+        error stop "${MFI_NAME}$: invalid uplo, expected 'U' or 'L'"
+    end if
+    if (index('NnUu', local_diag) == 0) then
+        error stop "${MFI_NAME}$: invalid diag, expected 'N' or 'U'"
+    end if
+    if (index('1OoIiFfEeMm', local_norm) == 0) then
+        error stop "${MFI_NAME}$: invalid norm, expected one of '1', 'O', 'I', 'F', 'E', 'M'"
+    end if
+    if (l_k < 0) then
+        error stop "${MFI_NAME}$: invalid k, expected >= 0"
+    end if
+    if (n == 0) then
+        res = 0.0_${kind(wp)}$
+        return
+    end if
+    if (size(ab,1) < l_k + 1) then
+        error stop "${MFI_NAME}$: invalid ab leading dimension, expected >= k+1"
+    end if
+    res = ${F77_NAME}$(local_norm, local_uplo, local_diag, n, l_k, ab, ldab, work)
+end function
+#:enddef

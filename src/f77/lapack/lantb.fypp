@@ -1,0 +1,12 @@
+#:def lantb(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes a norm of a triangular band matrix.
+pure function ${NAME}$(norm, uplo, diag, n, k, ab, ldab, work)
+    import :: ${kind(wp)}$
+    real(${kind(wp)}$) :: ${NAME}$
+    character, intent(in) :: norm, uplo, diag
+    integer, intent(in) :: n, k, ldab
+    ${type(wp)}$, intent(in) :: ab(ldab,*)
+    real(${kind(wp)}$), intent(in) :: work(*)
+end function
+#:enddef

@@ -1,0 +1,99 @@
+#:def lantb(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, K = 1, LDAB = K + 1
+    ${real(wp)}$ :: r_rf, r_mfi, tol, work(N)
+    ${type(wp)}$ :: ABU(LDAB,N), ABL(LDAB,N)
+    ${type(wp)}$ :: ABP(LDAB+1,N), AB0(1,N), ABZ(1,0)
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+
+    ! Upper triangular band (k=1): ABU(2,j)=A(j,j), ABU(1,j)=A(j-1,j)
+    ABU = 0.0_wp
+    ABU(2,1) = 4.0_wp; ABU(2,2) = 5.0_wp; ABU(2,3) = 6.0_wp; ABU(2,4) = 7.0_wp
+    ABU(1,2) = 1.0_wp; ABU(1,3) = -2.0_wp; ABU(1,4) = 3.0_wp
+#:if wp in ['c','z']
+    ABU(1,3) = cmplx(-2.0_wp, 0.5_wp, wp)
+    ABU(1,4) = cmplx(3.0_wp, -1.0_wp, wp)
+#:endif
+
+    r_rf = ${f77}$('1', 'U', 'N', N, K, ABU, LDAB, work)
+    r_mfi = ${mfi}$(ABU, k=K)
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different 1-norm for ${mfi}$")
+
+    r_rf = ${f77}$('I', 'U', 'N', N, K, ABU, LDAB, work)
+    r_mfi = ${mfi}$(ABU, k=K, norm='I')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different infinity-norm for ${mfi}$")
+
+    r_rf = ${f77}$('F', 'U', 'N', N, K, ABU, LDAB, work)
+    r_mfi = ${mfi}$(ABU, norm='F')   ! default k = ldab-1
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different Frobenius-norm for ${mfi}$")
+
+    r_rf = ${f77}$('M', 'U', 'U', N, K, ABU, LDAB, work)
+    r_mfi = ${mfi}$(ABU, k=K, diag='U', norm='M')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different unit-diag max-norm for ${mfi}$")
+
+    ! Lower triangular band (k=1): ABL(1,j)=A(j,j), ABL(2,j)=A(j+1,j)
+    ABL = 0.0_wp
+    ABL(1,1) = 2.0_wp; ABL(1,2) = 3.0_wp; ABL(1,3) = 4.0_wp; ABL(1,4) = 5.0_wp
+    ABL(2,1) = -1.0_wp; ABL(2,2) = 2.0_wp; ABL(2,3) = -3.0_wp
+#:if wp in ['c','z']
+    ABL(2,2) = cmplx(2.0_wp, -0.75_wp, wp)
+#:endif
+    r_rf = ${f77}$('1', 'L', 'N', N, K, ABL, LDAB, work)
+    r_mfi = ${mfi}$(ABL, k=K, uplo='L')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different lower 1-norm for ${mfi}$")
+
+    r_rf = ${f77}$('O', 'L', 'N', N, K, ABL, LDAB, work)
+    r_mfi = ${mfi}$(ABL, k=K, uplo='L', norm='O')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different lower one-norm alias for ${mfi}$")
+
+    r_rf = ${f77}$('I', 'L', 'N', N, K, ABL, LDAB, work)
+    r_mfi = ${mfi}$(ABL, k=K, uplo='L', norm='I')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different lower infinity-norm for ${mfi}$")
+
+    ! Padded leading dimension: explicit k must be honored (default would be wrong).
+    ABP = 0.0_wp
+    ABP(2,:) = ABU(2,:)
+    ABP(1,:) = ABU(1,:)
+    r_rf = ${f77}$('F', 'U', 'N', N, K, ABP, LDAB+1, work)
+    r_mfi = ${mfi}$(ABP, k=K, norm='F')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different padded-ldab Frobenius-norm for ${mfi}$")
+
+    ! k=0 (diagonal only).
+    AB0 = 0.0_wp
+    AB0(1,1) = 2.0_wp; AB0(1,2) = -3.0_wp; AB0(1,3) = 1.0_wp; AB0(1,4) = 4.0_wp
+#:if wp in ['c','z']
+    AB0(1,2) = cmplx(-3.0_wp, 1.0_wp, wp)
+#:endif
+    r_rf = ${f77}$('1', 'U', 'N', N, 0, AB0, 1, work)
+    r_mfi = ${mfi}$(AB0, k=0)
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different k=0 1-norm for ${mfi}$")
+
+    ! n=0.
+    r_mfi = ${mfi}$(ABZ, k=0)
+    call assert(abs(r_mfi) <= tol, "n=0 should return 0 for ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
