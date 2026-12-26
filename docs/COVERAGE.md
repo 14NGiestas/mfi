@@ -415,6 +415,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | mfi_langt | s, d, c, z | General tridiagonal matrix norm |
 | mfi_lanhs | s, d, c, z | Upper Hessenberg matrix norm |
 | mfi_lantp | s, d, c, z | Triangular packed matrix norm |
+| mfi_lantr | s, d, c, z | Triangular/trapezoidal matrix norm |
 | mfi_lansy | s, d, c, z | Symmetric matrix norm |
 | mfi_lanhe | c, z | Hermitian matrix norm |
 | mfi_tfttp | s, d, c, z | RFP to packed conversion |
