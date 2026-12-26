@@ -213,6 +213,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | trsyl | Sylvester equation (triangular) |
 | :+1: | trevc | Eigenvectors of a triangular matrix |
 | :+1: | trexc | Reorder Schur form |
+| :+1: | tgexc | Reorder generalized Schur form |
 | :+1: | tgevc | Generalized eigenvectors of a triangular pair |
 | :+1: | trsna | Condition numbers of Schur form eigenvalues/eigenvectors |
 | :+1: | sytrs | Solve with symmetric factors |

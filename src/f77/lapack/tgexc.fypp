@@ -1,0 +1,18 @@
+#:def tgexc(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ reorders the generalized Schur factorization by an
+!> orthogonal/unitary equivalence transformation.
+pure subroutine ${NAME}$(wantq, wantz, n, a, lda, b, ldb, q, ldq, z, ldz, ifst, ilst${', work, lwork' if wp in ['s','d'] else ''}$, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(logical, in, wantq, wantz)
+@:args(integer, in, n, lda, ldb, ldq, ldz)
+@:args(${type(wp)}$, inout, a(lda,*), b(ldb,*), q(ldq,*), z(ldz,*))
+@:args(integer, inout, ifst, ilst)
+#:if wp in ['s','d']
+@:args(${type(wp)}$, out, work(*))
+@:args(integer, in, lwork)
+#:endif
+@:args(integer, out, info)
+end subroutine
+#:enddef
