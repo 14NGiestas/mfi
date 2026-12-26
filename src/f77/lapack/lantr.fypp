@@ -1,0 +1,12 @@
+#:def lantr(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes a norm of a trapezoidal or triangular matrix.
+pure function ${NAME}$(norm, uplo, diag, m, n, a, lda, work)
+    import :: ${kind(wp)}$
+    real(${kind(wp)}$) :: ${NAME}$
+    character, intent(in) :: norm, uplo, diag
+    integer, intent(in) :: m, n, lda
+    ${type(wp)}$, intent(in) :: a(lda,*)
+    real(${kind(wp)}$), intent(in) :: work(*)
+end function
+#:enddef
