@@ -8,6 +8,7 @@
 #:include "test/lapack/macros/lantp.fypp"
 #:include "test/lapack/macros/lantr.fypp"
 #:include "test/lapack/macros/lantb.fypp"
+#:include "test/lapack/macros/langb.fypp"
 #:include "test/lapack/macros/lansy.fypp"
 #:include "test/lapack/macros/latrs.fypp"
 #:include "test/lapack/macros/latbs.fypp"
@@ -211,6 +212,7 @@
      ('?lantp', DEFAULT_TYPES,    lantp),                                   &
      ('?lantr', DEFAULT_TYPES,    lantr),                                   &
      ('?lantb', DEFAULT_TYPES,    lantb),                                   &
+     ('?langb', DEFAULT_TYPES,    langb),                                   &
      ('?lansy', DEFAULT_TYPES,    lansy),                                   &
      ('?lanhe', COMPLEX_TYPES,   lansy),                                   &
      ('?latrs', DEFAULT_TYPES,    latrs),                                    &
