@@ -9,6 +9,7 @@
 #:include "src/mfi/lapack/lantp.fypp"
 #:include "src/mfi/lapack/lantr.fypp"
 #:include "src/mfi/lapack/lantb.fypp"
+#:include "src/mfi/lapack/langb.fypp"
 #:include "src/mfi/lapack/lansy.fypp"
 #:include "src/mfi/lapack/latrs.fypp"
 #:include "src/mfi/lapack/latbs.fypp"
@@ -201,6 +202,7 @@
     ('?lantp',  DEFAULT_TYPES, lantp),       &
     ('?lantr',  DEFAULT_TYPES, lantr),       &
     ('?lantb',  DEFAULT_TYPES, lantb),       &
+    ('?langb',  DEFAULT_TYPES, langb),       &
     ('?lansy',  DEFAULT_TYPES, lansy),        &
     ('?lanhe',  COMPLEX_TYPES, lansy),        &
     ('?latrs',  DEFAULT_TYPES, latrs),       &

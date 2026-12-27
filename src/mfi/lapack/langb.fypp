@@ -1,0 +1,41 @@
+#:def langb(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes a norm of a general band matrix `ab`.
+!>
+!> `norm` selects LAPACK's norm (upper case, as in LAPACK): `'1'` (default)
+!> or `'O'` for the one-norm, `'I'` for the infinity-norm, `'F'` or `'E'`
+!> for the Frobenius norm, `'M'` for the max-abs element.
+!> `kl` and `ku` are the numbers of sub- and super-diagonals.
+!>
+!> Invalid arguments are reported through an `error stop` (the function
+!> cannot return an `info`).
+pure function ${MFI_NAME}$(ab, kl, ku, norm) result(res)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, in, ab(:,:))
+    integer, intent(in) :: kl, ku
+@:optional(character, in, norm)
+    real(${kind(wp)}$) :: res
+    integer :: n, ldab
+    real(${kind(wp)}$) :: work(max(1,size(ab,2)))
+    n = size(ab,2)
+    ldab = max(1,size(ab,1))
+@:defaults(norm='1')
+    if (index('1OoIiFfEeMm', local_norm) == 0) then
+        error stop "${MFI_NAME}$: invalid norm, expected one of '1', 'O', 'I', 'F', 'E', 'M'"
+    end if
+    if (kl < 0) then
+        error stop "${MFI_NAME}$: invalid kl, expected >= 0"
+    end if
+    if (ku < 0) then
+        error stop "${MFI_NAME}$: invalid ku, expected >= 0"
+    end if
+    if (n == 0) then
+        res = 0.0_${kind(wp)}$
+        return
+    end if
+    if (size(ab,1) < kl + ku + 1) then
+        error stop "${MFI_NAME}$: invalid ab leading dimension, expected >= kl+ku+1"
+    end if
+    res = ${F77_NAME}$(local_norm, n, kl, ku, ab, ldab, work)
+end function
+#:enddef
