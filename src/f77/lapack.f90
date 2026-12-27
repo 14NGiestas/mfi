@@ -162,6 +162,8 @@ module f77_lapack
     use f77_lapack_lantr
     use f77_lapack_lantb
     use f77_lapack_langb
+    use f77_lapack_lansb
+    use f77_lapack_lanhb
     use f77_lapack_lansy
     use f77_lapack_lanhe
     use f77_lapack_latrs
