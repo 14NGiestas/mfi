@@ -1,0 +1,12 @@
+#:def lansp(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes a norm of a symmetric (or Hermitian) packed matrix.
+pure function ${NAME}$(norm, uplo, n, ap, work)
+    import :: ${kind(wp)}$
+    real(${kind(wp)}$) :: ${NAME}$
+    character, intent(in) :: norm, uplo
+    integer, intent(in) :: n
+    ${type(wp)}$, intent(in) :: ap(*)
+    real(${kind(wp)}$), intent(in) :: work(*)
+end function
+#:enddef

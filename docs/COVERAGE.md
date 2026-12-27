@@ -420,6 +420,8 @@ LAPACK coverage is growing — routines are implemented as needed.
 | mfi_langb | s, d, c, z | General band matrix norm |
 | mfi_lansb | s, d, c, z | Symmetric band matrix norm |
 | mfi_lanhb | c, z | Hermitian band matrix norm |
+| mfi_lansp | s, d, c, z | Symmetric packed matrix norm |
+| mfi_lanhp | c, z | Hermitian packed matrix norm |
 | mfi_lansy | s, d, c, z | Symmetric matrix norm |
 | mfi_lanhe | c, z | Hermitian matrix norm |
 | mfi_tfttp | s, d, c, z | RFP to packed conversion |
