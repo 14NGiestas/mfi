@@ -1,0 +1,57 @@
+#:def lansf(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes a norm of a symmetric (or Hermitian) matrix in RFP format `a`.
+!>
+!> `a` is an RFP matrix (length >= `n*(n+1)/2`); `n` defaults to the order
+!> inferred from `size(a)`. `transr` (default `'N'`) selects the RFP storage
+!> (`'N'`/`'T'` for real, `'N'`/`'C'` for complex). `uplo` (default `'U'`)
+!> selects the triangle.
+!>
+!> `norm` selects LAPACK's norm (upper case, as in LAPACK): `'1'` (default)
+!> or `'O'` for the one-norm, `'I'` for the infinity-norm, `'F'` or `'E'`
+!> for the Frobenius norm, `'M'` for the max-abs element.
+!>
+!> Invalid arguments are reported through an `error stop` (the function
+!> cannot return an `info`).
+pure function ${MFI_NAME}$(a, transr, uplo, norm, n) result(res)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, in, a(:))
+@:optional(character, in, transr, uplo, norm)
+@:optional(integer, in, n)
+    real(${kind(wp)}$) :: res
+    integer :: l_n, nt
+    real(${kind(wp)}$) :: work(max(1,size(a)))
+    nt = size(a)
+    l_n = int((-1.0_wp + sqrt(1.0_wp + 8.0_wp*real(nt, wp)))/2.0_wp)
+    do while (l_n > 0 .and. int(l_n,int64)*(int(l_n,int64)+1_int64)/2_int64 > int(nt,int64))
+        l_n = l_n - 1
+    end do
+    do while (int(l_n+1,int64)*(int(l_n+2,int64))/2_int64 <= int(nt,int64))
+        l_n = l_n + 1
+    end do
+    if (present(n)) l_n = n
+@:defaults(transr='N', uplo='U', norm='1')
+#:if wp in ['s','d']
+    if (index('NnTt', local_transr) == 0) then
+        error stop "${MFI_NAME}$: invalid transr, expected 'N' or 'T'"
+    end if
+#:else
+    if (index('NnCc', local_transr) == 0) then
+        error stop "${MFI_NAME}$: invalid transr, expected 'N' or 'C'"
+    end if
+#:endif
+    if (index('UuLl', local_uplo) == 0) then
+        error stop "${MFI_NAME}$: invalid uplo, expected 'U' or 'L'"
+    end if
+    if (index('1OoIiFfEeMm', local_norm) == 0) then
+        error stop "${MFI_NAME}$: invalid norm, expected one of '1', 'O', 'I', 'F', 'E', 'M'"
+    end if
+    if (l_n < 0) then
+        error stop "${MFI_NAME}$: invalid n, expected >= 0"
+    end if
+    if (int(nt,int64) < int(l_n,int64)*(int(l_n,int64)+1_int64)/2_int64) then
+        error stop "${MFI_NAME}$: invalid a size, expected >= n*(n+1)/2"
+    end if
+    res = ${F77_NAME}$(local_norm, local_transr, local_uplo, l_n, a, work)
+end function
+#:enddef

@@ -1,0 +1,78 @@
+#:def lansf(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NT = N*(N+1)/2
+    ${real(wp)}$ :: r_rf, r_mfi, tol, work(N)
+    ${type(wp)}$ :: A(NT)
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+#:if wp in ['c','z']
+    A = [${type(wp)}$ :: &
+        cmplx(4.0_wp,0.0_wp,wp), cmplx(1.0_wp,0.5_wp,wp), cmplx(-2.0_wp,-1.0_wp,wp), cmplx(0.5_wp,0.2_wp,wp), &
+        cmplx(5.0_wp,0.0_wp,wp), cmplx(2.0_wp,0.3_wp,wp), cmplx(-1.0_wp,0.1_wp,wp), &
+        cmplx(6.0_wp,0.0_wp,wp), cmplx(3.0_wp,-0.4_wp,wp), &
+        cmplx(7.0_wp,0.0_wp,wp)]
+#:else
+    A = [${type(wp)}$ :: &
+        4.0_wp, 1.0_wp, -2.0_wp, 0.5_wp, &
+        5.0_wp, 2.0_wp, -1.0_wp, &
+        6.0_wp, 3.0_wp, &
+        7.0_wp]
+#:endif
+
+    r_rf = ${f77}$('1', 'N', 'U', N, A, work)
+    r_mfi = ${mfi}$(A)
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different 1-norm for ${mfi}$")
+
+    r_rf = ${f77}$('I', 'N', 'U', N, A, work)
+    r_mfi = ${mfi}$(A, norm='I')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different infinity-norm for ${mfi}$")
+
+    r_rf = ${f77}$('F', 'N', 'U', N, A, work)
+    r_mfi = ${mfi}$(A, norm='F')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different Frobenius-norm for ${mfi}$")
+
+    r_rf = ${f77}$('M', 'N', 'L', N, A, work)
+    r_mfi = ${mfi}$(A, uplo='L', norm='M')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different lower max-norm for ${mfi}$")
+
+#:if wp in ['c','z']
+    r_rf = ${f77}$('1', 'C', 'U', N, A, work)
+    r_mfi = ${mfi}$(A, transr='C')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different transr=C 1-norm for ${mfi}$")
+#:else
+    r_rf = ${f77}$('1', 'T', 'U', N, A, work)
+    r_mfi = ${mfi}$(A, transr='T')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different transr=T 1-norm for ${mfi}$")
+#:endif
+
+    r_rf = ${f77}$('O', 'N', 'L', N, A, work)
+    r_mfi = ${mfi}$(A, uplo='L', norm='O')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different one-norm alias for ${mfi}$")
+
+    r_rf = ${f77}$('E', 'N', 'U', N, A, work)
+    r_mfi = ${mfi}$(A, norm='E')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different E-norm alias for ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
