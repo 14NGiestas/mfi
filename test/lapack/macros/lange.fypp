@@ -1,0 +1,78 @@
+#:def lange(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 3, N = 2
+    ${real(wp)}$ :: r_rf, r_mfi, tol, work(M)
+    ${type(wp)}$ :: A(M,N)
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    tol = sqrt(epsilon(1.0_wp))
+    A = 0.0_wp
+    A(1,1) =  1.0_wp; A(1,2) = -2.0_wp
+    A(2,1) =  3.0_wp; A(2,2) =  0.5_wp
+    A(3,1) = -1.0_wp; A(3,2) =  4.0_wp
+#:if wp in ['c','z']
+    A(2,1) = cmplx(3.0_wp, -1.0_wp, wp)
+    A(3,2) = cmplx(4.0_wp,  0.5_wp, wp)
+#:endif
+
+    r_rf = ${f77}$('1', M, N, A, M, work)
+    r_mfi = ${mfi}$(A)
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different 1-norm for ${mfi}$")
+
+    r_rf = ${f77}$('I', M, N, A, M, work)
+    r_mfi = ${mfi}$(A, norm='I')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different infinity-norm for ${mfi}$")
+
+    r_rf = ${f77}$('F', M, N, A, M, work)
+    r_mfi = ${mfi}$(A, norm='F')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different Frobenius-norm for ${mfi}$")
+
+    r_rf = ${f77}$('M', M, N, A, M, work)
+    r_mfi = ${mfi}$(A, norm='M')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different max-norm for ${mfi}$")
+
+    r_rf = ${f77}$('O', M, N, A, M, work)
+    r_mfi = ${mfi}$(A, norm='O')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different one-norm alias for ${mfi}$")
+
+    r_rf = ${f77}$('E', M, N, A, M, work)
+    r_mfi = ${mfi}$(A, norm='E')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different E-norm alias for ${mfi}$")
+
+    r_rf = ${f77}$('i', M, N, A, M, work)
+    r_mfi = ${mfi}$(A, norm='i')
+    call assert(abs(r_mfi - r_rf) <= tol*max(1.0_wp, abs(r_rf)), &
+        "different lowercase i-norm for ${mfi}$")
+
+    ! n=0 / m=0
+    block
+        ${type(wp)}$ :: A0(0,2), A1(2,0)
+        ${real(wp)}$ :: w0(1)
+        r_rf = ${f77}$('I', 0, 2, A0, 1, w0)
+        r_mfi = ${mfi}$(A0, norm='I')
+        call assert(abs(r_mfi - r_rf) <= tol, "different m=0 norm for ${mfi}$")
+        r_rf = ${f77}$('1', 2, 0, A1, 2, w0)
+        r_mfi = ${mfi}$(A1)
+        call assert(abs(r_mfi - r_rf) <= tol, "different n=0 norm for ${mfi}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

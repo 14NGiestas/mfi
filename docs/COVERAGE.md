@@ -421,6 +421,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | mfi_lansb | s, d, c, z | Symmetric band matrix norm |
 | mfi_lanhb | c, z | Hermitian band matrix norm |
 | mfi_lansp | s, d, c, z | Symmetric packed matrix norm |
+| mfi_lange | s, d, c, z | General matrix norm |
 | mfi_lansf | s, d | Symmetric RFP matrix norm |
 | mfi_lanhp | c, z | Hermitian packed matrix norm |
 | mfi_lanhf | c, z | Hermitian RFP matrix norm |
