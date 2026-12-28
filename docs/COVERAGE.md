@@ -410,7 +410,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | mfi_lacpy | s, d, c, z | Copy a matrix |
 | mfi_laset | s, d, c, z | Initialize a matrix |
 | mfi_lascl | s, d, c, z | Scale a matrix safely |
-| mfi_lanst | s, d | Tridiagonal matrix norm |
+| mfi_lanst | s, d | Symmetric tridiagonal matrix norm |
 | mfi_lanht | c, z | Tridiagonal matrix norm (Hermitian) |
 | mfi_langt | s, d, c, z | General tridiagonal matrix norm |
 | mfi_lanhs | s, d, c, z | Upper Hessenberg matrix norm |
