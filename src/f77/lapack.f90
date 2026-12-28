@@ -165,6 +165,7 @@ module f77_lapack
     use f77_lapack_lansb
     use f77_lapack_lansp
     use f77_lapack_lansf
+    use f77_lapack_lange
     use f77_lapack_lanhb
     use f77_lapack_lanhp
     use f77_lapack_lanhf
