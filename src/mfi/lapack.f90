@@ -17,8 +17,10 @@ module mfi_lapack
     use mfi_lapack_langb
     use mfi_lapack_lansb
     use mfi_lapack_lansp
+    use mfi_lapack_lansf
     use mfi_lapack_lanhb
     use mfi_lapack_lanhp
+    use mfi_lapack_lanhf
     use mfi_lapack_lansy
     use mfi_lapack_lanhe
     use mfi_lapack_latrs
