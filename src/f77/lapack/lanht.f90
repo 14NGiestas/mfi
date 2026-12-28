@@ -8,8 +8,7 @@ module f77_lapack_lanht
 interface f77_lanht
 !> Original interface for CLANHT
 !> See also: [[mfi_lanht]], [[lanht]].
-!> CLANHT computes a norm of a symmetric/Hermitian tridiagonal
-!> matrix given by its diagonal and off-diagonal vectors.
+!> CLANHT computes a norm of a symmetric/Hermitian tridiagonal matrix.
 pure function clanht(norm, n, d, e)
     import :: REAL32
     real(REAL32) :: clanht
@@ -20,8 +19,7 @@ pure function clanht(norm, n, d, e)
 end function
 !> Original interface for ZLANHT
 !> See also: [[mfi_lanht]], [[lanht]].
-!> ZLANHT computes a norm of a symmetric/Hermitian tridiagonal
-!> matrix given by its diagonal and off-diagonal vectors.
+!> ZLANHT computes a norm of a symmetric/Hermitian tridiagonal matrix.
 pure function zlanht(norm, n, d, e)
     import :: REAL64
     real(REAL64) :: zlanht

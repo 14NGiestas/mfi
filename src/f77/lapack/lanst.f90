@@ -8,8 +8,7 @@ module f77_lapack_lanst
 interface f77_lanst
 !> Original interface for SLANST
 !> See also: [[mfi_lanst]], [[lanst]].
-!> SLANST computes a norm of a symmetric/Hermitian tridiagonal
-!> matrix given by its diagonal and off-diagonal vectors.
+!> SLANST computes a norm of a symmetric/Hermitian tridiagonal matrix.
 pure function slanst(norm, n, d, e)
     import :: REAL32
     real(REAL32) :: slanst
@@ -20,8 +19,7 @@ pure function slanst(norm, n, d, e)
 end function
 !> Original interface for DLANST
 !> See also: [[mfi_lanst]], [[lanst]].
-!> DLANST computes a norm of a symmetric/Hermitian tridiagonal
-!> matrix given by its diagonal and off-diagonal vectors.
+!> DLANST computes a norm of a symmetric/Hermitian tridiagonal matrix.
 pure function dlanst(norm, n, d, e)
     import :: REAL64
     real(REAL64) :: dlanst
