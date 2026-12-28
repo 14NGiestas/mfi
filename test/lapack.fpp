@@ -11,6 +11,7 @@
 #:include "test/lapack/macros/langb.fypp"
 #:include "test/lapack/macros/lansb.fypp"
 #:include "test/lapack/macros/lansp.fypp"
+#:include "test/lapack/macros/lansf.fypp"
 #:include "test/lapack/macros/lansy.fypp"
 #:include "test/lapack/macros/latrs.fypp"
 #:include "test/lapack/macros/latbs.fypp"
@@ -217,8 +218,10 @@
      ('?langb', DEFAULT_TYPES,    langb),                                   &
      ('?lansb', DEFAULT_TYPES,    lansb),                                   &
      ('?lansp', DEFAULT_TYPES,    lansp),                                   &
+     ('?lansf', REAL_TYPES,       lansf),                                   &
      ('?lanhb', COMPLEX_TYPES,   lansb),                                   &
      ('?lanhp', COMPLEX_TYPES,   lansp),                                   &
+     ('?lanhf', COMPLEX_TYPES,   lansf),                                   &
      ('?lansy', DEFAULT_TYPES,    lansy),                                   &
      ('?lanhe', COMPLEX_TYPES,   lansy),                                   &
      ('?latrs', DEFAULT_TYPES,    latrs),                                    &

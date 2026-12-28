@@ -1,0 +1,12 @@
+#:def lansf(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes a norm of a symmetric (or Hermitian) matrix in RFP format.
+pure function ${NAME}$(norm, transr, uplo, n, a, work)
+    import :: ${kind(wp)}$
+    real(${kind(wp)}$) :: ${NAME}$
+    character, intent(in) :: norm, transr, uplo
+    integer, intent(in) :: n
+    ${type(wp)}$, intent(in) :: a(*)
+    real(${kind(wp)}$), intent(in) :: work(*)
+end function
+#:enddef
