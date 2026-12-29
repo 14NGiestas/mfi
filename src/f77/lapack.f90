@@ -212,6 +212,7 @@ module f77_lapack
     use f77_lapack_gtsvx
     use f77_lapack_gttrf
     use f77_lapack_gttrs
+    use f77_lapack_gtts2
     use f77_lapack_hesv
     use f77_lapack_posv
     use f77_lapack_posvx
