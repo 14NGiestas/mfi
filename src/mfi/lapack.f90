@@ -29,6 +29,7 @@ module mfi_lapack
     use mfi_lapack_larfg
     use mfi_lapack_larf
     use mfi_lapack_lacpy
+    use mfi_lapack_lacgv
     use mfi_lapack_laset
     use mfi_lapack_lascl
     use mfi_lapack_gerq2
