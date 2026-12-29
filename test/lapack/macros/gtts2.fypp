@@ -1,0 +1,63 @@
+#:def gtts2(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f77.replace('gtts2','gttrf')}$
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NRHS = 2
+    ${type(wp)}$ :: dl(N-1), d(N), du(N-1), du2(N-2)
+    ${type(wp)}$ :: dl_rf(N-1), d_rf(N), du_rf(N-1), du2_rf(N-2)
+    ${type(wp)}$ :: b(N,NRHS), b_rf(N,NRHS), b_mfi(N,NRHS)
+    integer :: ipiv(N), ipiv_rf(N), info
+
+    dl = -1.0_wp
+    d  = 2.0_wp
+    du = -1.0_wp
+    du2 = 0.0_wp
+    b = 0.0_wp
+    b(1,1) = 1.0_wp; b(2,1) = 0.0_wp; b(3,1) = 0.0_wp; b(4,1) = 1.0_wp
+    b(1,2) = 0.0_wp; b(2,2) = 1.0_wp; b(3,2) = 1.0_wp; b(4,2) = 0.0_wp
+#:if wp in ['c','z']
+    dl = dl * cmplx(1.0_wp, 0.2_wp, wp)
+    du = du * cmplx(1.0_wp,-0.1_wp, wp)
+    d  = d  + cmplx(0.0_wp, 0.5_wp, wp)
+    b(1,1) = cmplx(1.0_wp,  1.0_wp, wp)
+    b(4,2) = cmplx(0.0_wp, -1.0_wp, wp)
+#:endif
+
+    dl_rf = dl; d_rf = d; du_rf = du; du2_rf = du2; ipiv_rf = 0
+    call ${f77.replace('gtts2','gttrf')}$(N, dl_rf, d_rf, du_rf, du2_rf, ipiv_rf, info)
+    call assert(info == 0, "${f77.replace('gtts2','gttrf')}$ factorization failed")
+
+    dl = dl_rf; d = d_rf; du = du_rf; du2 = du2_rf; ipiv = ipiv_rf
+    b_rf = b; b_mfi = b
+    call ${f77}$(0, N, NRHS, dl_rf, d_rf, du_rf, du2_rf, ipiv_rf, b_rf, N)
+    call ${mfi}$(dl, d, du, du2, ipiv, b_mfi)
+
+    call assert(all(abs(b_mfi - b_rf) <= 100*epsilon(1.0_wp)*max(1.0_wp, abs(b_rf))), &
+        "different result for ${mfi}$")
+
+    ! transpose
+    b_rf = b; b_mfi = b
+    call ${f77}$(1, N, NRHS, dl_rf, d_rf, du_rf, du2_rf, ipiv_rf, b_rf, N)
+    call ${mfi}$(dl, d, du, du2, ipiv, b_mfi, trans='T')
+
+    call assert(all(abs(b_mfi - b_rf) <= 100*epsilon(1.0_wp)*max(1.0_wp, abs(b_rf))), &
+        "different result for ${mfi}$ (trans=T)")
+
+    ! conjugate transpose (equivalent to T for real types)
+    b_rf = b; b_mfi = b
+    call ${f77}$(2, N, NRHS, dl_rf, d_rf, du_rf, du2_rf, ipiv_rf, b_rf, N)
+    call ${mfi}$(dl, d, du, du2, ipiv, b_mfi, trans='C')
+
+    call assert(all(abs(b_mfi - b_rf) <= 100*epsilon(1.0_wp)*max(1.0_wp, abs(b_rf))), &
+        "different result for ${mfi}$ (trans=C)")
+
+    block
+        ${type(wp)}$ :: dl0(0), d0(0), du0(0), du20(0), b0(0,0)
+        integer :: ipiv0(0)
+        call ${mfi}$(dl0, d0, du0, du20, ipiv0, b0)
+    end block
+end subroutine
+#:enddef
