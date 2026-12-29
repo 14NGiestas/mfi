@@ -136,6 +136,7 @@
 #:include "src/f77/lapack/gtsvx.fypp"
 #:include "src/f77/lapack/gttrf.fypp"
 #:include "src/f77/lapack/gttrs.fypp"
+#:include "src/f77/lapack/gtts2.fypp"
 #:include "src/f77/lapack/hesv.fypp"
 #:include "src/f77/lapack/posv.fypp"
 #:include "src/f77/lapack/posvx.fypp"
@@ -406,6 +407,7 @@
     ('?gtsvx',  DEFAULT_TYPES, gtsvx),             &
     ('?gttrf',  DEFAULT_TYPES, gttrf),             &
     ('?gttrs',  DEFAULT_TYPES, gttrs),             &
+    ('?gtts2',  DEFAULT_TYPES, gtts2),             &
     ('?hesv',   COMPLEX_TYPES, hesv),              &
     ('?posv',   DEFAULT_TYPES, posv),              &
     ('?posvx',  DEFAULT_TYPES, posvx),             &

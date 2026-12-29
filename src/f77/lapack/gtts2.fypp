@@ -1,0 +1,13 @@
+#:def gtts2(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ solves a tridiagonal system using the LU factorization
+!> computed by ?gttrf.
+pure subroutine ${NAME}$(itrans, n, nrhs, dl, d, du, du2, ipiv, b, ldb)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(integer,  in,    itrans, n, nrhs, ldb)
+@:args(${type(wp)}$, in,    dl(*), d(*), du(*), du2(*))
+@:args(integer,  in,    ipiv(*))
+@:args(${type(wp)}$, inout, b(ldb,*))
+end subroutine
+#:enddef

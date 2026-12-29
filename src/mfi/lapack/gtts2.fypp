@@ -1,0 +1,33 @@
+#:def gtts2(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Solves \( A X = B \) (`trans='N'`, the default), \( A^T X = B \)
+!> (`trans='T'`) or \( A^H X = B \) (`trans='C'`; equivalent to `T` for real
+!> types) using the LU factorization computed by [[mfi_gttrf]].
+pure subroutine ${MFI_NAME}$(dl, d, du, du2, ipiv, b, trans)
+@:args(${type(wp)}$,   in, dl(:), d(:), du(:), du2(:))
+@:args(integer,       in, ipiv(:))
+@:args(${type(wp)}$, inout, b(:,:))
+@:optional(character, in, trans)
+    integer :: n, nrhs, ldb, itrans
+@:defaults(trans='N')
+    n = size(d)
+    nrhs = size(b,2)
+    ldb = max(1,size(b,1))
+    select case (local_trans)
+    case ('N','n')
+        itrans = 0
+    case ('T','t')
+        itrans = 1
+    case ('C','c')
+        itrans = 2
+    case default
+        error stop "${MFI_NAME}$: invalid trans"
+    end select
+    if (size(dl) < max(0,n-1) .or. size(du) < max(0,n-1) .or. &
+        size(du2) < max(0,n-2) .or. size(ipiv) < n .or. size(b,1) < n) then
+        error stop "${MFI_NAME}$: invalid argument sizes"
+    end if
+    if (n == 0) return
+    call ${F77_NAME}$(itrans, n, nrhs, dl, d, du, du2, ipiv, b, ldb)
+end subroutine
+#:enddef
