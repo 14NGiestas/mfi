@@ -177,6 +177,7 @@ module f77_lapack
     use f77_lapack_larf
     use f77_lapack_lacpy
     use f77_lapack_lacgv
+    use f77_lapack_lagtm
     use f77_lapack_laset
     use f77_lapack_lascl
     use f77_lapack_trtrs
