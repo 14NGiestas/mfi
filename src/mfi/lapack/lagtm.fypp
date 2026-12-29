@@ -1,0 +1,31 @@
+#:def lagtm(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Performs a matrix-matrix product where `A` is a tridiagonal matrix:
+!> `B := alpha * op(A) * X + beta * B`, with `op(A)` selected by `trans`
+!> (`N`, `T`, or `C`; `C` is equivalent to `T` for real types).
+pure subroutine ${MFI_NAME}$(dl, d, du, x, b, alpha, beta, trans)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, in,    dl(:), d(:), du(:), x(:,:))
+@:args(${type(wp)}$, inout, b(:,:))
+@:args(${real(wp)}$, in,    alpha, beta)
+@:optional(character, in, trans)
+    integer :: n, nrhs, ldx, ldb
+@:defaults(trans='N')
+    n = size(d)
+    nrhs = size(x,2)
+    ldx = max(1,size(x,1))
+    ldb = max(1,size(b,1))
+    select case (local_trans)
+    case ('N','n','T','t','C','c')
+        continue
+    case default
+        error stop "${MFI_NAME}$: invalid trans"
+    end select
+    if (size(dl) < max(0,n-1) .or. size(du) < max(0,n-1) .or. &
+        size(x,1) < n .or. size(b,1) < n .or. size(b,2) < nrhs) then
+        error stop "${MFI_NAME}$: invalid argument sizes"
+    end if
+    if (n == 0) return
+    call ${F77_NAME}$(local_trans, n, nrhs, alpha, dl, d, du, x, ldx, beta, b, ldb)
+end subroutine
+#:enddef

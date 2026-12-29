@@ -1,0 +1,49 @@
+#:def lagtm(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, NRHS = 2
+    real(wp), parameter :: alpha = 1.0_wp, beta = 0.0_wp
+    ${type(wp)}$ :: dl(N-1), d(N), du(N-1), x(N,NRHS), b(N,NRHS), b_rf(N,NRHS), b_mfi(N,NRHS)
+
+    dl = -1.0_wp
+    d  = 2.0_wp
+    du = -1.0_wp
+    x = 0.0_wp
+    b = 1.0_wp
+    x(1,1) = 1.0_wp; x(2,1) = 2.0_wp; x(3,1) = 3.0_wp; x(4,1) = 4.0_wp
+    x(1,2) = 0.0_wp; x(2,2) = 1.0_wp; x(3,2) = 0.0_wp; x(4,2) = 1.0_wp
+#:if wp in ['c','z']
+    dl = dl * cmplx(1.0_wp, 0.2_wp, wp)
+    du = du * cmplx(1.0_wp,-0.1_wp, wp)
+    d  = d  + cmplx(0.0_wp, 0.3_wp, wp)
+    x(1,1) = cmplx(1.0_wp, -1.0_wp, wp)
+    b(2,2) = cmplx(1.0_wp, 0.5_wp, wp)
+#:endif
+
+    b_rf = b
+    b_mfi = b
+    call ${f77}$('N', N, NRHS, alpha, dl, d, du, x, N, beta, b_rf, N)
+    call ${mfi}$(dl, d, du, x, b_mfi, alpha, beta)
+
+    call assert(all(abs(b_mfi - b_rf) <= 100*epsilon(1.0_wp)*max(1.0_wp, abs(b_rf))), &
+        "different result for ${mfi}$")
+
+    ! transpose
+    b_rf = b; b_mfi = b
+    call ${f77}$('T', N, NRHS, alpha, dl, d, du, x, N, beta, b_rf, N)
+    call ${mfi}$(dl, d, du, x, b_mfi, alpha, beta, trans='T')
+    call assert(all(abs(b_mfi - b_rf) <= 100*epsilon(1.0_wp)*max(1.0_wp, abs(b_rf))), &
+        "different result for ${mfi}$ (trans=T)")
+
+    ! conjugate transpose (equivalent to T for real types)
+    b_rf = b; b_mfi = b
+    call ${f77}$('C', N, NRHS, alpha, dl, d, du, x, N, beta, b_rf, N)
+    call ${mfi}$(dl, d, du, x, b_mfi, alpha, beta, trans='C')
+    call assert(all(abs(b_mfi - b_rf) <= 100*epsilon(1.0_wp)*max(1.0_wp, abs(b_rf))), &
+        "different result for ${mfi}$ (trans=C)")
+end subroutine
+#:enddef
