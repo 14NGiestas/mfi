@@ -1,0 +1,29 @@
+#:def lacgv(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 5
+    ${type(wp)}$ :: x(N), x_rf(N), x_mfi(N)
+    integer :: i
+
+    do i = 1, N
+        x(i) = cmplx(real(i,wp), -real(i,wp)/2.0_wp, wp)
+    end do
+    x_rf = x
+    x_mfi = x
+
+    call ${f77}$(N, x_rf, 1)
+    call ${mfi}$(x_mfi)
+
+    call assert(all(x_mfi == x_rf), &
+        "different result for ${mfi}$")
+
+    block
+        ${type(wp)}$ :: x0(0)
+        call ${mfi}$(x0)
+    end block
+end subroutine
+#:enddef

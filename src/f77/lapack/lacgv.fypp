@@ -1,0 +1,10 @@
+#:def lacgv(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ conjugates a complex vector of length n.
+pure subroutine ${NAME}$(n, x, incx)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(integer,  in,    n, incx)
+    ${type(wp)}$, intent(inout) :: x(*)
+end subroutine
+#:enddef
