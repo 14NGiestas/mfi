@@ -19,6 +19,7 @@
 #:include "test/lapack/macros/larfg.fypp"
 #:include "test/lapack/macros/larf.fypp"
 #:include "test/lapack/macros/lacpy.fypp"
+#:include "test/lapack/macros/lacgv.fypp"
 #:include "test/lapack/macros/laset.fypp"
 #:include "test/lapack/macros/lascl.fypp"
 #:include "test/lapack/macros/geqrf_gerqf.fypp"
@@ -231,6 +232,7 @@
      ('?larfg', DEFAULT_TYPES,    larfg),                                    &
      ('?larf', DEFAULT_TYPES,    larf),                                      &
      ('?lacpy', DEFAULT_TYPES,    lacpy),                                    &
+     ('?lacgv', COMPLEX_TYPES,    lacgv),                                    &
      ('?laset', DEFAULT_TYPES,    laset),                                    &
      ('?lascl', DEFAULT_TYPES,    lascl),                                    &
      ('?gerq2', DEFAULT_TYPES,    geqr2_gerq2),                             &

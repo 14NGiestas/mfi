@@ -1,0 +1,11 @@
+#:def lacgv(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Conjugates a complex vector in place.
+pure subroutine ${MFI_NAME}$(x)
+@:args(${type(wp)}$, inout, x(:))
+    integer :: n
+    n = size(x)
+    if (n == 0) return
+    call ${F77_NAME}$(n, x, 1)
+end subroutine
+#:enddef
