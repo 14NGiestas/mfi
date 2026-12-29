@@ -1,0 +1,13 @@
+#:def lagtm(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ performs a matrix-matrix product with a tridiagonal matrix.
+pure subroutine ${NAME}$(trans, n, nrhs, alpha, dl, d, du, x, ldx, beta, b, ldb)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character,    in,    trans)
+@:args(integer,      in,    n, nrhs, ldx, ldb)
+@:args(${real(wp)}$, in,    alpha, beta)
+@:args(${type(wp)}$, in,    dl(*), d(*), du(*), x(ldx,*))
+@:args(${type(wp)}$, inout, b(ldb,*))
+end subroutine
+#:enddef
