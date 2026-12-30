@@ -306,6 +306,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gebd2 | Bidiagonal reduction (unblocked) |
 | :+1: | gebak | Back-transform balanced eigenvectors |
 | :+1: | ggbak | Back-transform balanced pencil eigenvectors |
+| :+1: | ggbal | Balance matrix pair |
 | :+1: | geev  | General eigenvalues and eigenvectors |
 | :+1: | geevx | Expert general eigenvalues/eigenvectors with condition numbers |
 | :+1: | gehd2 | Hessenberg reduction (unblocked) |

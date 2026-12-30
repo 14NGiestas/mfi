@@ -1,0 +1,94 @@
+#:def ggbal(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3
+    ${type(wp)}$ :: A(N,N), B(N,N), A_rf(N,N), B_rf(N,N), A_mfi(N,N), B_mfi(N,N)
+    real(wp) :: LS(N), RS(N), LS_rf(N), RS_rf(N), WORK(6*N)
+    integer :: ILO_rf, IHI_rf, ILO_mfi, IHI_mfi, info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    A = 0.0_wp; B = 0.0_wp
+    A(1,1)=1.0_wp; A(1,2)=2.0_wp; A(2,2)=4.0_wp; A(2,3)=1.0_wp; A(3,3)=3.0_wp
+    B(1,1)=2.0_wp; B(2,2)=1.0_wp; B(3,3)=5.0_wp
+#:if wp in ['c','z']
+    A(1,2)=cmplx(2.0_wp,0.5_wp,wp)
+    B(3,3)=cmplx(5.0_wp,-1.0_wp,wp)
+#:endif
+
+    A_rf=A; B_rf=B
+    call ${f77}$('B', N, A_rf, N, B_rf, N, ILO_rf, IHI_rf, LS_rf, RS_rf, WORK, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+
+    A_mfi=A; B_mfi=B
+    call mfi_${f77}$(A_mfi, B_mfi, lscale=LS, rscale=RS, ilo=ILO_mfi, ihi=IHI_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. ILO_mfi == ILO_rf .and. IHI_mfi == IHI_rf, &
+        "ilo/ihi mismatch mfi_${f77}$")
+    call assert(all(abs(LS-LS_rf) < sqrt(epsilon(1.0_wp))) .and. all(abs(RS-RS_rf) < sqrt(epsilon(1.0_wp))), &
+        "scale mismatch mfi_${f77}$")
+    call assert(all(abs(A_mfi-A_rf) < 100*epsilon(1.0_wp)*max(1.0_wp,abs(A_rf))) .and. &
+                all(abs(B_mfi-B_rf) < 100*epsilon(1.0_wp)*max(1.0_wp,abs(B_rf))), &
+        "A/B mismatch mfi_${f77}$")
+
+    ! job='N' leaves A,B unchanged
+    A_mfi=A; B_mfi=B
+    call ${mfi}$(A_mfi, B_mfi, job='N', info=info_mfi)
+    call assert(info_mfi == 0 .and. all(abs(A_mfi-A) < sqrt(epsilon(1.0_wp))) .and. &
+                all(abs(B_mfi-B) < sqrt(epsilon(1.0_wp))), "job='N' should not modify A/B")
+
+    ! all job modes agree with reference
+    block
+        ${type(wp)}$ :: Aj(N,N), Bj(N,N), Ajr(N,N), Bjr(N,N)
+        real(wp) :: LSj(N), RSj(N), LSjr(N), RSjr(N)
+        integer :: iloj, ihij, ilojr, ihijr, infoj, k
+        character :: job
+        do k = 1, 4
+            job = 'NPSB'(k:k)
+            Ajr=A; Bjr=B
+            call ${f77}$(job, N, Ajr, N, Bjr, N, ilojr, ihijr, LSjr, RSjr, WORK, infoj)
+            call assert(infoj == 0, "f77 ${f77}$ failed for job="//job)
+            Aj=A; Bj=B
+            call mfi_${f77}$(Aj, Bj, job=job, lscale=LSj, rscale=RSj, ilo=iloj, ihi=ihij, info=infoj)
+            call assert(infoj == 0 .and. iloj == ilojr .and. ihij == ihijr, "ilo/ihi mismatch for job="//job)
+            call assert(all(abs(LSj-LSjr) < sqrt(epsilon(1.0_wp))) .and. all(abs(RSj-RSjr) < sqrt(epsilon(1.0_wp))), &
+                "scale mismatch for job="//job)
+            call assert(all(abs(Aj-Ajr) < 100*epsilon(1.0_wp)*max(1.0_wp,abs(Ajr))) .and. &
+                        all(abs(Bj-Bjr) < 100*epsilon(1.0_wp)*max(1.0_wp,abs(Bjr))), "A/B mismatch for job="//job)
+        end do
+    end block
+
+    ! n=0
+    block
+        ${type(wp)}$ :: A0(0,0), B0(0,0)
+        integer :: ilo0, ihi0, info0
+        call mfi_${f77}$(A0, B0, ilo=ilo0, ihi=ihi0, info=info0)
+        call assert(info0 == 0 .and. ilo0 == 1 .and. ihi0 == 0, "n=0 should succeed for mfi_${f77}$")
+    end block
+
+    ! short lscale/rscale rejected
+    block
+        real(wp) :: Sbad(1)
+        ${type(wp)}$ :: A2(N,N), B2(N,N)
+        integer :: ilo0, ihi0, info0
+        Sbad = 0.0_wp; A2=A; B2=B
+        call mfi_${f77}$(A2, B2, lscale=Sbad, ilo=ilo0, ihi=ihi0, info=info0)
+        call assert(info0 == -1001 .and. all(A2 == A) .and. all(B2 == B) .and. ilo0 == 1 .and. ihi0 == N, &
+            "short lscale not rejected by mfi_${f77}$")
+        A2=A; B2=B
+        call mfi_${f77}$(A2, B2, rscale=Sbad, ilo=ilo0, ihi=ihi0, info=info0)
+        call assert(info0 == -1001 .and. all(A2 == A) .and. all(B2 == B) .and. ilo0 == 1 .and. ihi0 == N, &
+            "short rscale not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
