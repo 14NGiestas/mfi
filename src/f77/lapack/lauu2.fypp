@@ -1,0 +1,12 @@
+#:def lauu2(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the product U*U**H or L**H*L (unblocked).
+pure subroutine ${NAME}$(uplo, n, a, lda, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character,    in,    uplo)
+@:args(integer,      in,    n, lda)
+@:args(${type(wp)}$, inout, a(lda,*))
+@:args(integer,      out,   info)
+end subroutine
+#:enddef

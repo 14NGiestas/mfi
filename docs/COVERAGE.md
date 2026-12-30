@@ -151,6 +151,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | gttrs | Solve with tridiagonal LU factors |
 | :+1: | gtts2 | Solve tridiagonal system (from LU factor) |
 | :+1: | lagtm | Tridiagonal matrix-matrix product |
+| :+1: | lauu2 | Triangular factor product (unblocked) |
 | :+1: | hetrf | Bunch-Kaufman factorization (Hermitian) |
 | :+1: | hetf2 | Bunch-Kaufman factorization (Hermitian, unblocked) |
 | :+1: | hecon | Condition number estimate (Hermitian) |
