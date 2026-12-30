@@ -21,6 +21,7 @@
 #:include "src/f77/lapack/lacgv.fypp"
 #:include "src/f77/lapack/lagtm.fypp"
 #:include "src/f77/lapack/laset.fypp"
+#:include "src/f77/lapack/lauu2.fypp"
 #:include "src/f77/lapack/lascl.fypp"
 #:include "src/f77/lapack/geqp3.fypp"
 #:include "src/f77/lapack/geqr2_gerq2.fypp"
@@ -375,6 +376,7 @@
     ('?lacgv',  COMPLEX_TYPES, lacgv),             &
     ('?lagtm',  DEFAULT_TYPES, lagtm),             &
     ('?laset',  DEFAULT_TYPES, laset),             &
+    ('?lauu2',  DEFAULT_TYPES, lauu2),             &
     ('?lascl',  DEFAULT_TYPES, lascl),             &
     ('?trtrs',  DEFAULT_TYPES, trtrs),             &
     ('?trrfs',  DEFAULT_TYPES, trrfs),             &
