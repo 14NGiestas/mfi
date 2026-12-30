@@ -1,0 +1,12 @@
+#:def lasr(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ applies a sequence of plane rotations to a matrix.
+pure subroutine ${NAME}$(side, pivot, direct, m, n, c, s, a, lda)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character,    in,    side, pivot, direct)
+@:args(integer,      in,    m, n, lda)
+@:args(${real(wp)}$, in,    c(*), s(*))
+@:args(${type(wp)}$, inout, a(lda,*))
+end subroutine
+#:enddef
