@@ -1,0 +1,44 @@
+#:def lasr(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Applies a sequence of plane rotations to a matrix.
+!> `side` (`'L'`/`'R'`, default `'L'`) selects left/right application,
+!> `pivot` (`'V'`/`'T'`/`'B'`, default `'V'`) selects variable/top/bottom
+!> pivot, and `direct` (`'F'`/`'B'`, default `'F'`) selects forward/backward
+!> ordering. `c` and `s` hold the rotation cosines/sines and must have length
+!> at least `m-1` for left application or `n-1` for right application.
+pure subroutine ${MFI_NAME}$(a, c, s, side, pivot, direct)
+@:args(${type(wp)}$, inout, a(:,:))
+@:args(${real(wp)}$, in,    c(:), s(:))
+@:optional(character, in, side, pivot, direct)
+    integer :: m, n, lda, nrot
+@:defaults(side='L', pivot='V', direct='F')
+    m = size(a,1)
+    n = size(a,2)
+    lda = max(1,m)
+    select case (local_side)
+    case ('L','l')
+        nrot = max(0,m-1)
+    case ('R','r')
+        nrot = max(0,n-1)
+    case default
+        error stop "${MFI_NAME}$: invalid side"
+    end select
+    select case (local_pivot)
+    case ('V','v','T','t','B','b')
+        continue
+    case default
+        error stop "${MFI_NAME}$: invalid pivot"
+    end select
+    select case (local_direct)
+    case ('F','f','B','b')
+        continue
+    case default
+        error stop "${MFI_NAME}$: invalid direct"
+    end select
+    if (size(c) < nrot .or. size(s) < nrot) then
+        error stop "${MFI_NAME}$: invalid c/s size"
+    end if
+    if (m == 0 .or. n == 0) return
+    call ${F77_NAME}$(local_side, local_pivot, local_direct, m, n, c, s, a, lda)
+end subroutine
+#:enddef
