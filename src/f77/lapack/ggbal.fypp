@@ -1,0 +1,14 @@
+#:def ggbal(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ balances a pair of general matrices (A,B).
+pure subroutine ${NAME}$(job, n, a, lda, b, ldb, ilo, ihi, lscale, rscale, work, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character,    in,    job)
+@:args(integer,      in,    n, lda, ldb)
+@:args(${type(wp)}$, inout, a(lda,*), b(ldb,*))
+@:args(integer,      out,   ilo, ihi)
+@:args(${real(wp)}$, out,   lscale(*), rscale(*), work(*))
+@:args(integer,      out,   info)
+end subroutine
+#:enddef
