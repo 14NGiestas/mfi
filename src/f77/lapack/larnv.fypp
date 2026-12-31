@@ -1,0 +1,11 @@
+#:def larnv(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ returns a vector of n random numbers from a uniform or normal distribution.
+pure subroutine ${NAME}$(idist, iseed, n, x)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(integer, in,    idist, n)
+@:args(integer, inout, iseed(4))
+@:args(${type(wp)}$, out, x(*))
+end subroutine
+#:enddef
