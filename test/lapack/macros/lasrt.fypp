@@ -1,0 +1,65 @@
+#:def lasrt(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 6
+    real(wp) :: d_rf(N), d_mfi(N)
+    integer :: info_rf, info_mfi
+
+    ! increasing
+    d_rf = [3.0_wp, 1.0_wp, 4.0_wp, 1.0_wp, 5.0_wp, 2.0_wp]
+    d_mfi = d_rf
+    call ${f77}$('I', N, d_rf, info_rf)
+    call ${mfi}$(d_mfi, id='I', info=info_mfi)
+    call assert(info_rf == 0, "f77 info /= 0 for ${f77}$")
+    call assert(info_mfi == 0, "mfi info /= 0 for ${mfi}$")
+    call assert(all(abs(d_mfi-d_rf) <= 0.0_wp), "different result for ${mfi}$ (I)")
+
+    ! decreasing
+    d_rf = [3.0_wp, 1.0_wp, 4.0_wp, 1.0_wp, 5.0_wp, 2.0_wp]
+    d_mfi = d_rf
+    call ${f77}$('D', N, d_rf, info_rf)
+    call ${mfi}$(d_mfi, id='D', info=info_mfi)
+    call assert(info_rf == 0, "f77 info /= 0 for ${f77}$ (D)")
+    call assert(info_mfi == 0, "mfi info /= 0 for ${mfi}$ (D)")
+    call assert(all(abs(d_mfi-d_rf) <= 0.0_wp), "different result for ${mfi}$ (D)")
+
+    ! default id='I'
+    d_rf = [2.0_wp, 1.0_wp, 3.0_wp, 0.0_wp, -1.0_wp, 5.0_wp]
+    d_mfi = d_rf
+    call ${f77}$('I', N, d_rf, info_rf)
+    call ${mfi}$(d_mfi, info=info_mfi)
+    call assert(info_rf == 0, "f77 info /= 0 for ${f77}$ (default)")
+    call assert(info_mfi == 0, "mfi default id failed for ${mfi}$")
+    call assert(all(abs(d_mfi-d_rf) <= 0.0_wp), "default id mismatch for ${mfi}$")
+
+    ! lowercase id
+    d_rf = [2.0_wp, 1.0_wp, 3.0_wp, 0.0_wp, -1.0_wp, 5.0_wp]
+    d_mfi = d_rf
+    call ${f77}$('i', N, d_rf, info_rf)
+    call ${mfi}$(d_mfi, id='i', info=info_mfi)
+    call assert(info_rf == 0, "f77 info /= 0 for ${f77}$ (i)")
+    call assert(info_mfi == 0, "mfi info /= 0 for ${mfi}$ (i)")
+    call assert(all(abs(d_mfi-d_rf) <= 0.0_wp), "lowercase id mismatch for ${mfi}$")
+
+    ! n=0
+    block
+        real(wp) :: d0(0)
+        integer :: i0
+        call ${mfi}$(d0, info=i0)
+        call assert(i0 == 0, "n=0 failed for ${mfi}$")
+    end block
+
+    ! invalid id
+    block
+        real(wp) :: db(3)
+        integer :: ib
+        db = [1.0_wp, 2.0_wp, 3.0_wp]
+        call ${mfi}$(db, id='X', info=ib)
+        call assert(ib == -1001, "invalid id not detected for ${mfi}$")
+    end block
+end subroutine
+#:enddef
