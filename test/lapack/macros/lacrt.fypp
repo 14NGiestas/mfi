@@ -6,6 +6,7 @@ subroutine test_${f77 + suffix}$
 
     integer, parameter :: wp = ${kind(wp)}$
     integer, parameter :: N = 3
+    integer :: i
     ${type(wp)}$ :: cx(N), cy(N), cx_rf(N), cy_rf(N), cx_mfi(N), cy_mfi(N), c, s
 
     cx = [ (cmplx(real(i,wp), -real(i,wp), wp), i=1,N) ]
