@@ -1,0 +1,14 @@
+#:def laruv(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Returns a vector of random real numbers from a uniform (0,1) distribution.
+!> `iseed` is the 4-element integer seed (modified in place; elements in
+!> 0..4095 and `iseed(4)` must be odd). LAPACK requires `size(x) <= 128`.
+pure subroutine ${MFI_NAME}$(iseed, x)
+@:args(integer, inout, iseed(4))
+@:args(${real(wp)}$, out, x(:))
+    integer :: n
+    n = size(x)
+    if (n == 0) return
+    call ${F77_NAME}$(iseed, n, x)
+end subroutine
+#:enddef

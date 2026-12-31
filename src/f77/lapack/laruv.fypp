@@ -1,0 +1,11 @@
+#:def laruv(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ returns a vector of n random real numbers from a uniform (0,1) distribution.
+pure subroutine ${NAME}$(iseed, n, x)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(integer, inout, iseed(4))
+@:args(integer, in,    n)
+@:args(${real(wp)}$, out, x(*))
+end subroutine
+#:enddef
