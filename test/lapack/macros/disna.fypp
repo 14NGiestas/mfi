@@ -1,0 +1,56 @@
+#:def disna(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4
+    real(wp) :: d(N), sep_rf(N), sep_mfi(N)
+    integer :: info
+
+    d = [1.0_wp, 2.0_wp, 4.0_wp, 7.0_wp]
+    sep_rf = 0.0_wp; sep_mfi = 0.0_wp
+    call ${f77}$('E', N, N, d, sep_rf, info)
+    call assert(info == 0, "${f77}$ failed")
+    call ${mfi}$(d, sep_mfi, job='E', info=info)
+    call assert(info == 0, "${mfi}$ failed")
+    call assert(all(abs(sep_mfi-sep_rf) <= 0.0_wp), "different result for ${mfi}$")
+
+    ! default job == 'E'
+    sep_mfi = 0.0_wp
+    call ${mfi}$(d, sep_mfi, info=info)
+    call assert(info == 0, "${mfi}$ default job failed")
+    call assert(all(abs(sep_mfi-sep_rf) <= 0.0_wp), "default job mismatch for ${mfi}$")
+
+    block
+        real(wp) :: s(3), s_mfi(3), sv(3)
+        sv = [3.0_wp, 2.0_wp, 1.0_wp]
+        s = 0.0_wp; s_mfi = 0.0_wp
+        call ${f77}$('L', 3, 3, sv, s, info)
+        call assert(info == 0, "${f77}$ (L) failed")
+        call ${mfi}$(sv, s_mfi, job='L', m=3, n=3, info=info)
+        call assert(info == 0, "${mfi}$ (L) failed")
+        call assert(all(abs(s-s_mfi) <= 0.0_wp), "different result for ${mfi}$ (L)")
+
+        s = 0.0_wp; s_mfi = 0.0_wp
+        call ${f77}$('R', 3, 3, sv, s, info)
+        call assert(info == 0, "${f77}$ (R) failed")
+        call ${mfi}$(sv, s_mfi, job='R', m=3, n=3, info=info)
+        call assert(info == 0, "${mfi}$ (R) failed")
+        call assert(all(abs(s-s_mfi) <= 0.0_wp), "different result for ${mfi}$ (R)")
+
+        ! invalid job
+        call ${mfi}$(sv, s_mfi, job='X', info=info)
+        call assert(info == -1001, "${mfi}$ should reject invalid job")
+
+        ! undersized sep
+        call ${mfi}$(sv, s_mfi(1:2), job='L', m=3, n=3, info=info)
+        call assert(info == -1001, "${mfi}$ should reject short sep")
+
+        ! undersized d
+        call ${mfi}$(sv(1:2), s_mfi, job='L', m=3, n=3, info=info)
+        call assert(info == -1001, "${mfi}$ should reject short d")
+    end block
+end subroutine
+#:enddef
