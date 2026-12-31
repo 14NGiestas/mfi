@@ -7,6 +7,7 @@ module mfi_lapack
     use mfi_lapack_gelq2
     use mfi_lapack_geql2
     use mfi_lapack_lartg
+    use mfi_lapack_lapy2
     use mfi_lapack_lanst
     use mfi_lapack_lanht
     use mfi_lapack_langt
