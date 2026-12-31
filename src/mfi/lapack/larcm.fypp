@@ -1,0 +1,28 @@
+#:def larcm(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Performs the matrix-matrix operation `C = A * B` where `A` is real and
+!> `B` and `C` are complex.
+pure subroutine ${MFI_NAME}$(a, b, c)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${real(wp)}$, in,  a(:,:))
+@:args(${type(wp)}$, in,  b(:,:))
+@:args(${type(wp)}$, out, c(:,:))
+    integer :: m, n, lda, ldb, ldc, i_stat
+    ${real(wp)}$, allocatable :: rwork(:)
+    m = size(b,1)
+    n = size(b,2)
+    lda = max(1,m)
+    ldb = max(1,m)
+    ldc = max(1,m)
+    if (size(a,1) /= m .or. size(a,2) /= m .or. size(c,1) /= m .or. size(c,2) /= n) then
+        error stop "${MFI_NAME}$: invalid argument sizes"
+    end if
+    if (m == 0 .or. n == 0) return
+    allocate(rwork(2*m*n), stat=i_stat)
+    if (i_stat /= 0) then
+        error stop "${MFI_NAME}$: allocation failed"
+    end if
+    call ${F77_NAME}$(m, n, a, lda, b, ldb, c, ldc, rwork)
+    deallocate(rwork, stat=i_stat)
+end subroutine
+#:enddef

@@ -1,0 +1,13 @@
+#:def larcm(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ performs a real matrix-matrix multiply by a complex matrix.
+pure subroutine ${NAME}$(m, n, a, lda, b, ldb, c, ldc, rwork)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(integer, in, m, n, lda, ldb, ldc)
+@:args(${real(wp)}$, in,  a(lda,*))
+@:args(${type(wp)}$, in,  b(ldb,*))
+@:args(${type(wp)}$, out, c(ldc,*))
+@:args(${real(wp)}$, out, rwork(*))
+end subroutine
+#:enddef

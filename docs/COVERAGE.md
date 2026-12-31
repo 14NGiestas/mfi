@@ -420,6 +420,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | mfi_lacgv | c, z | Conjugate a complex vector |
 | mfi_lacrt | c, z | Apply plane rotation to complex vectors |
 | mfi_lacrm | c, z | Complex matrix times real matrix |
+| mfi_larcm | c, z | Real matrix times complex matrix |
 | mfi_laset | s, d, c, z | Initialize a matrix |
 | mfi_lascl | s, d, c, z | Scale a matrix safely |
 | mfi_lanst | s, d | Symmetric tridiagonal matrix norm |

@@ -21,6 +21,7 @@
 #:include "src/f77/lapack/lacgv.fypp"
 #:include "src/f77/lapack/lacrt.fypp"
 #:include "src/f77/lapack/lacrm.fypp"
+#:include "src/f77/lapack/larcm.fypp"
 #:include "src/f77/lapack/lagtm.fypp"
 #:include "src/f77/lapack/laset.fypp"
 #:include "src/f77/lapack/lasr.fypp"
@@ -385,6 +386,7 @@
     ('?lacgv',  COMPLEX_TYPES, lacgv),             &
     ('?lacrt',  COMPLEX_TYPES, lacrt),             &
     ('?lacrm',  COMPLEX_TYPES, lacrm),             &
+    ('?larcm',  COMPLEX_TYPES, larcm),             &
     ('?lagtm',  DEFAULT_TYPES, lagtm),             &
     ('?laset',  DEFAULT_TYPES, laset),             &
     ('?lasr',   DEFAULT_TYPES, lasr),              &

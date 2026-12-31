@@ -22,6 +22,7 @@
 #:include "test/lapack/macros/lacgv.fypp"
 #:include "test/lapack/macros/lacrt.fypp"
 #:include "test/lapack/macros/lacrm.fypp"
+#:include "test/lapack/macros/larcm.fypp"
 #:include "test/lapack/macros/lagtm.fypp"
 #:include "test/lapack/macros/laset.fypp"
 #:include "test/lapack/macros/lasr.fypp"
@@ -246,6 +247,7 @@
      ('?lacgv', COMPLEX_TYPES,    lacgv),                                    &
      ('?lacrt', COMPLEX_TYPES,    lacrt),                                    &
      ('?lacrm', COMPLEX_TYPES,    lacrm),                                    &
+     ('?larcm', COMPLEX_TYPES,    larcm),                                    &
      ('?lagtm', DEFAULT_TYPES,    lagtm),                                    &
      ('?laset', DEFAULT_TYPES,    laset),                                    &
      ('?lasr',  DEFAULT_TYPES,    lasr),                                     &
