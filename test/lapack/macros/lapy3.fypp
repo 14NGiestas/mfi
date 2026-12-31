@@ -1,0 +1,65 @@
+#:def lapy3(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    real(wp) :: x, y, z, r_rf, r_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    x = 1.0_wp
+    y = 2.0_wp
+    z = 2.0_wp
+    r_rf = ${f77}$(x, y, z)
+    r_mfi = ${mfi}$(x, y, z)
+    call assert(abs(r_mfi - r_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(r_rf)), "different result for ${mfi}$")
+
+    x = 0.0_wp
+    y = 0.0_wp
+    z = 0.0_wp
+    r_rf = ${f77}$(x, y, z)
+    r_mfi = ${mfi}$(x, y, z)
+    call assert(abs(r_mfi - r_rf) <= 0.0_wp, "zero case mismatch for ${mfi}$")
+
+    ! negative values
+    x = -1.0_wp
+    y = 2.0_wp
+    z = -2.0_wp
+    r_rf = ${f77}$(x, y, z)
+    r_mfi = ${mfi}$(x, y, z)
+    call assert(abs(r_mfi - r_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(r_rf)), "negative case mismatch for ${mfi}$")
+
+    ! large magnitude (avoid overflow in naive sqrt(x*x+y*y+z*z))
+    x = huge(1.0_wp) / 8.0_wp
+    y = huge(1.0_wp) / 8.0_wp
+    z = huge(1.0_wp) / 8.0_wp
+    r_rf = ${f77}$(x, y, z)
+    r_mfi = ${mfi}$(x, y, z)
+    call assert(abs(r_mfi - r_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(r_rf)), "large case mismatch for ${mfi}$")
+
+    ! small magnitude
+    x = tiny(1.0_wp) * 4.0_wp
+    y = tiny(1.0_wp) * 2.0_wp
+    z = tiny(1.0_wp) * 3.0_wp
+    r_rf = ${f77}$(x, y, z)
+    r_mfi = ${mfi}$(x, y, z)
+    call assert(abs(r_mfi - r_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(r_rf)), "small case mismatch for ${mfi}$")
+
+    ! mixed magnitudes
+    x = huge(1.0_wp) / 8.0_wp
+    y = 1.0_wp
+    z = tiny(1.0_wp) * 4.0_wp
+    r_rf = ${f77}$(x, y, z)
+    r_mfi = ${mfi}$(x, y, z)
+    call assert(abs(r_mfi - r_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(r_rf)), "mixed case mismatch for ${mfi}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
