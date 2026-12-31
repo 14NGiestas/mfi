@@ -18,8 +18,8 @@ display: public
          protected
          private
 source: true 
-graph: true 
-search: true 
+graph: true
+search: false 
 sort: type
 license: by-nc
 max_frontpage_items: 4
