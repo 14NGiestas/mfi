@@ -1,0 +1,13 @@
+#:def disna(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes reciprocal condition numbers for eigenvectors / singular vectors.
+pure subroutine ${NAME}$(job, m, n, d, sep, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character,    in,  job)
+@:args(integer,      in,  m, n)
+@:args(${real(wp)}$, in,  d(*))
+@:args(${real(wp)}$, out, sep(*))
+@:args(integer,      out, info)
+end subroutine
+#:enddef
