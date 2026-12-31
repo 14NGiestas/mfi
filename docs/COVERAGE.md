@@ -418,6 +418,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | mfi_larf | s, d, c, z | Apply Householder reflector |
 | mfi_lacpy | s, d, c, z | Copy a matrix |
 | mfi_lacgv | c, z | Conjugate a complex vector |
+| mfi_lacrt | c, z | Apply plane rotation to complex vectors |
 | mfi_laset | s, d, c, z | Initialize a matrix |
 | mfi_lascl | s, d, c, z | Scale a matrix safely |
 | mfi_lanst | s, d | Symmetric tridiagonal matrix norm |

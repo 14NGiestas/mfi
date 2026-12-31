@@ -1,0 +1,11 @@
+#:def lacrt(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ applies a plane rotation to two complex vectors.
+pure subroutine ${NAME}$(n, cx, incx, cy, incy, c, s)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(integer, in,    n, incx, incy)
+@:args(${type(wp)}$, in,    c, s)
+@:args(${type(wp)}$, inout, cx(*), cy(*))
+end subroutine
+#:enddef
