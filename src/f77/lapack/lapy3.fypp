@@ -1,0 +1,9 @@
+#:def lapy3(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ returns sqrt(x**2 + y**2 + z**2), avoiding unnecessary overflow/underflow.
+pure function ${NAME}$(x, y, z)
+    import :: ${kind(wp)}$
+    real(${kind(wp)}$) :: ${NAME}$
+@:args(${real(wp)}$, in, x, y, z)
+end function
+#:enddef
