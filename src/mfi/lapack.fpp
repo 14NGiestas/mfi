@@ -25,6 +25,7 @@
 #:include "src/mfi/lapack/laset.fypp"
 #:include "src/mfi/lapack/lasr.fypp"
 #:include "src/mfi/lapack/disna.fypp"
+#:include "src/mfi/lapack/laruv.fypp"
 #:include "src/mfi/lapack/lauu2.fypp"
 #:include "src/mfi/lapack/lauum.fypp"
 #:include "src/mfi/lapack/lascl.fypp"
@@ -234,6 +235,7 @@
     ('?laset',  DEFAULT_TYPES, laset),       &
     ('?lasr',   DEFAULT_TYPES, lasr),        &
     ('?disna',  REAL_TYPES,    disna),       &
+    ('?laruv',  REAL_TYPES,    laruv),       &
     ('?lauu2',  DEFAULT_TYPES, lauu2),       &
     ('?lauum',  DEFAULT_TYPES, lauum),       &
     ('?lascl',  DEFAULT_TYPES, lascl),       &

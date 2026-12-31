@@ -1,0 +1,30 @@
+#:def laruv(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 10
+    integer :: iseed_rf(4), iseed_mfi(4)
+    real(wp) :: x_rf(N), x_mfi(N)
+
+    iseed_rf = [1, 2, 3, 5]
+    iseed_mfi = iseed_rf
+    x_rf = 0.0_wp
+    x_mfi = 0.0_wp
+
+    call ${f77}$(iseed_rf, N, x_rf)
+    call ${mfi}$(iseed_mfi, x_mfi)
+
+    call assert(all(iseed_mfi == iseed_rf), "iseed mismatch for ${mfi}$")
+    call assert(all(abs(x_mfi - x_rf) <= 0.0_wp), "different result for ${mfi}$")
+
+    block
+        integer :: s(4)
+        real(wp) :: x0(0)
+        s = [1, 2, 3, 5]
+        call ${mfi}$(s, x0)
+    end block
+end subroutine
+#:enddef
