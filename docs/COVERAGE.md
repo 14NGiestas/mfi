@@ -412,6 +412,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | Name      | Types | Description |
 |-----------|-------|-------------|
 | mfi_lartg | s, d, c, z | Generate plane rotation |
+| mfi_lapy2 | s, d | Safe sqrt(x^2 + y^2) |
 | mfi_latrs | s, d, c, z | Solve triangular system with scaling |
 | mfi_latbs | s, d, c, z | Solve triangular band system with scaling |
 | mfi_larfg | s, d, c, z | Generate Householder reflector |

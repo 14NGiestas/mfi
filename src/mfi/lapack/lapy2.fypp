@@ -1,0 +1,10 @@
+#:def lapy2(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Returns `sqrt(x**2 + y**2)`, taking care to avoid unnecessary overflow and underflow.
+pure function ${MFI_NAME}$(x, y) result(res)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${real(wp)}$, in, x, y)
+    real(${kind(wp)}$) :: res
+    res = ${F77_NAME}$(x, y)
+end function
+#:enddef
