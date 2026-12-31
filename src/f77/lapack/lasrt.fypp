@@ -1,0 +1,12 @@
+#:def lasrt(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ sorts the numbers in a real array in increasing or decreasing order.
+pure subroutine ${NAME}$(id, n, d, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, id)
+@:args(integer,   in, n)
+@:args(${real(wp)}$, inout, d(*))
+@:args(integer,  out, info)
+end subroutine
+#:enddef

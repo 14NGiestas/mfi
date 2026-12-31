@@ -28,6 +28,7 @@
 #:include "test/lapack/macros/lagtm.fypp"
 #:include "test/lapack/macros/laset.fypp"
 #:include "test/lapack/macros/lasr.fypp"
+#:include "test/lapack/macros/lasrt.fypp"
 #:include "test/lapack/macros/disna.fypp"
 #:include "test/lapack/macros/laruv.fypp"
 #:include "test/lapack/macros/larnv.fypp"
@@ -255,6 +256,7 @@
      ('?lagtm', DEFAULT_TYPES,    lagtm),                                    &
      ('?laset', DEFAULT_TYPES,    laset),                                    &
      ('?lasr',  DEFAULT_TYPES,    lasr),                                     &
+     ('?lasrt', REAL_TYPES,       lasrt),                                    &
      ('?disna', REAL_TYPES,       disna),                                   &
      ('?laruv', REAL_TYPES,       laruv),                                   &
      ('?larnv', DEFAULT_TYPES,    larnv),                                   &
