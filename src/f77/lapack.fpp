@@ -24,6 +24,7 @@
 #:include "src/f77/lapack/lasr.fypp"
 #:include "src/f77/lapack/disna.fypp"
 #:include "src/f77/lapack/laruv.fypp"
+#:include "src/f77/lapack/larnv.fypp"
 #:include "src/f77/lapack/lauu2.fypp"
 #:include "src/f77/lapack/lauum.fypp"
 #:include "src/f77/lapack/lascl.fypp"
@@ -385,6 +386,7 @@
     ('?lasr',   DEFAULT_TYPES, lasr),              &
     ('?disna',  REAL_TYPES,    disna),             &
     ('?laruv',  REAL_TYPES,    laruv),             &
+    ('?larnv',  DEFAULT_TYPES, larnv),             &
     ('?lauu2',  DEFAULT_TYPES, lauu2),             &
     ('?lauum',  DEFAULT_TYPES, lauum),             &
     ('?lascl',  DEFAULT_TYPES, lascl),             &

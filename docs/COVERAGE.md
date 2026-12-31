@@ -154,6 +154,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | lasr  | Apply plane rotations |
 | :+1: | disna | Eigenvector/singular vector condition numbers |
 | :+1: | laruv | Uniform(0,1) random vector |
+| :+1: | larnv | Random vector (uniform/normal) |
 | :+1: | lauu2 | Triangular factor product (unblocked) |
 | :+1: | lauum | Triangular factor product |
 | :+1: | hetrf | Bunch-Kaufman factorization (Hermitian) |

@@ -1,0 +1,18 @@
+#:def larnv(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Returns a vector of random numbers from a uniform or normal distribution.
+!> `idist` selects the distribution: 1 = uniform (0,1), 2 = uniform (-1,1),
+!> 3 = normal (0,1). For complex types, 1-3 apply to real/imaginary parts and
+!> 4 = uniform on the unit disc (`|z| < 1`), 5 = uniform on the unit circle
+!> (`|z| = 1`). `iseed` is the 4-element integer seed (modified in place;
+!> elements in 0..4095 and `iseed(4)` odd).
+pure subroutine ${MFI_NAME}$(idist, iseed, x)
+@:args(integer, in,    idist)
+@:args(integer, inout, iseed(4))
+@:args(${type(wp)}$, out, x(:))
+    integer :: n
+    n = size(x)
+    if (n == 0) return
+    call ${F77_NAME}$(idist, iseed, n, x)
+end subroutine
+#:enddef
