@@ -21,6 +21,7 @@
 #:include "src/mfi/lapack/larf.fypp"
 #:include "src/mfi/lapack/lacpy.fypp"
 #:include "src/mfi/lapack/lacgv.fypp"
+#:include "src/mfi/lapack/lacrt.fypp"
 #:include "src/mfi/lapack/lagtm.fypp"
 #:include "src/mfi/lapack/laset.fypp"
 #:include "src/mfi/lapack/lasr.fypp"
@@ -232,6 +233,7 @@
     ('?larf',  DEFAULT_TYPES, larf),         &
     ('?lacpy',  DEFAULT_TYPES, lacpy),       &
     ('?lacgv',  COMPLEX_TYPES, lacgv),       &
+    ('?lacrt',  COMPLEX_TYPES, lacrt),       &
     ('?lagtm',  DEFAULT_TYPES, lagtm),       &
     ('?laset',  DEFAULT_TYPES, laset),       &
     ('?lasr',   DEFAULT_TYPES, lasr),        &

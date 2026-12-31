@@ -1,0 +1,29 @@
+#:def lacrt(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3
+    ${type(wp)}$ :: cx(N), cy(N), cx_rf(N), cy_rf(N), cx_mfi(N), cy_mfi(N), c, s
+
+    cx = [ (cmplx(real(i,wp), -real(i,wp), wp), i=1,N) ]
+    cy = [ (cmplx(real(i+1,wp), real(i,wp), wp), i=1,N) ]
+    c = cmplx(0.6_wp, 0.0_wp, wp)
+    s = cmplx(0.8_wp, 0.1_wp, wp)
+
+    cx_rf = cx; cy_rf = cy
+    cx_mfi = cx; cy_mfi = cy
+    call ${f77}$(N, cx_rf, 1, cy_rf, 1, c, s)
+    call ${mfi}$(cx_mfi, cy_mfi, c, s)
+
+    call assert(all(abs(cx_mfi-cx_rf) <= 100*epsilon(1.0_wp)*max(1.0_wp,abs(cx_rf))), "cx mismatch ${mfi}$")
+    call assert(all(abs(cy_mfi-cy_rf) <= 100*epsilon(1.0_wp)*max(1.0_wp,abs(cy_rf))), "cy mismatch ${mfi}$")
+
+    block
+        ${type(wp)}$ :: x0(0), y0(0)
+        call ${mfi}$(x0, y0, c, s)
+    end block
+end subroutine
+#:enddef
