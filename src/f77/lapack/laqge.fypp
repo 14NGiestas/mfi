@@ -1,0 +1,13 @@
+#:def laqge(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ equilibrates a general M by N matrix using row and
+!> column scaling factors.
+pure subroutine ${NAME}$(m, n, a, lda, r, c, rowcnd, colcnd, amax, equed)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$,  inout, a(lda,*))
+@:args(${real(wp)}$,  in, r(*), c(*), rowcnd, colcnd, amax)
+@:args(character,     out, equed)
+@:args(integer,       in, m, n, lda)
+end subroutine
+#:enddef
