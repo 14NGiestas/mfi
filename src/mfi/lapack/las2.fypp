@@ -1,0 +1,11 @@
+#:def las2(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes the singular values of the 2-by-2 triangular matrix
+!> `[ f g; 0 h ]`: `ssmin` (smaller) and `ssmax` (larger).
+pure subroutine ${MFI_NAME}$(f, g, h, ssmin, ssmax)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${real(wp)}$, in,  f, g, h)
+@:args(${real(wp)}$, out, ssmin, ssmax)
+    call ${F77_NAME}$(f, g, h, ssmin, ssmax)
+end subroutine
+#:enddef

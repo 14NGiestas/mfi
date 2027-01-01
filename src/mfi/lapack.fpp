@@ -28,6 +28,7 @@
 #:include "src/mfi/lapack/larcm.fypp"
 #:include "src/mfi/lapack/lagtm.fypp"
 #:include "src/mfi/lapack/laset.fypp"
+#:include "src/mfi/lapack/las2.fypp"
 #:include "src/mfi/lapack/lasr.fypp"
 #:include "src/mfi/lapack/lasrt.fypp"
 #:include "src/mfi/lapack/lassq.fypp"
@@ -246,6 +247,7 @@
     ('?larcm',  COMPLEX_TYPES, larcm),       &
     ('?lagtm',  DEFAULT_TYPES, lagtm),       &
     ('?laset',  DEFAULT_TYPES, laset),       &
+    ('?las2',   REAL_TYPES,    las2),        &
     ('?lasr',   DEFAULT_TYPES, lasr),        &
     ('?lasrt',  REAL_TYPES,    lasrt),       &
     ('?lassq',  DEFAULT_TYPES, lassq),       &

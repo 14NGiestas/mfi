@@ -1,0 +1,36 @@
+#:def las2(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    real(wp) :: f, g, h, smin_rf, smax_rf, smin_mfi, smax_mfi
+
+    f = 3.0_wp; g = 4.0_wp; h = 5.0_wp
+    call ${f77}$(f, g, h, smin_rf, smax_rf)
+    call ${mfi}$(f, g, h, smin_mfi, smax_mfi)
+    call assert(abs(smin_mfi-smin_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(smin_rf)), "ssmin mismatch ${mfi}$")
+    call assert(abs(smax_mfi-smax_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(smax_rf)), "ssmax mismatch ${mfi}$")
+
+    f = 1.0_wp; g = 0.0_wp; h = 2.0_wp
+    call ${f77}$(f, g, h, smin_rf, smax_rf)
+    call ${mfi}$(f, g, h, smin_mfi, smax_mfi)
+    call assert(abs(smin_mfi-smin_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(smin_rf)), "ssmin mismatch ${mfi}$ (diag)")
+    call assert(abs(smax_mfi-smax_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(smax_rf)), "ssmax mismatch ${mfi}$ (diag)")
+
+    ! mixed signs
+    f = -3.0_wp; g = 4.0_wp; h = -5.0_wp
+    call ${f77}$(f, g, h, smin_rf, smax_rf)
+    call ${mfi}$(f, g, h, smin_mfi, smax_mfi)
+    call assert(abs(smin_mfi-smin_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(smin_rf)), "ssmin mismatch ${mfi}$ (signs)")
+    call assert(abs(smax_mfi-smax_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(smax_rf)), "ssmax mismatch ${mfi}$ (signs)")
+
+    ! zero diagonal
+    f = 0.0_wp; g = 2.0_wp; h = 0.0_wp
+    call ${f77}$(f, g, h, smin_rf, smax_rf)
+    call ${mfi}$(f, g, h, smin_mfi, smax_mfi)
+    call assert(abs(smin_mfi-smin_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(smin_rf)), "ssmin mismatch ${mfi}$ (zero)")
+    call assert(abs(smax_mfi-smax_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(smax_rf)), "ssmax mismatch ${mfi}$ (zero)")
+end subroutine
+#:enddef

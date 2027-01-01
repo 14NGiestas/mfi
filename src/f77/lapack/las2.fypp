@@ -1,0 +1,10 @@
+#:def las2(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the singular values of a 2-by-2 triangular matrix.
+pure subroutine ${NAME}$(f, g, h, ssmin, ssmax)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${real(wp)}$, in,  f, g, h)
+@:args(${real(wp)}$, out, ssmin, ssmax)
+end subroutine
+#:enddef
