@@ -1,0 +1,10 @@
+#:def lanv2(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the Schur factorization of a real 2-by-2 nonsymmetric matrix.
+pure subroutine ${NAME}$(a, b, c, d, rt1r, rt1i, rt2r, rt2i, cs, sn)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${real(wp)}$, inout, a, b, c, d)
+@:args(${real(wp)}$, out,   rt1r, rt1i, rt2r, rt2i, cs, sn)
+end subroutine
+#:enddef

@@ -1,0 +1,11 @@
+#:def lanv2(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes the Schur factorization of a real 2-by-2 nonsymmetric matrix
+!> `[a b; c d]` in standard form.
+pure subroutine ${MFI_NAME}$(a, b, c, d, rt1r, rt1i, rt2r, rt2i, cs, sn)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${real(wp)}$, inout, a, b, c, d)
+@:args(${real(wp)}$, out,   rt1r, rt1i, rt2r, rt2i, cs, sn)
+    call ${F77_NAME}$(a, b, c, d, rt1r, rt1i, rt2r, rt2i, cs, sn)
+end subroutine
+#:enddef

@@ -1,0 +1,61 @@
+#:def lanv2(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    real(wp) :: a, b, c, d
+    real(wp) :: a_rf, b_rf, c_rf, d_rf, rt1r_rf, rt1i_rf, rt2r_rf, rt2i_rf, cs_rf, sn_rf
+    real(wp) :: a_mfi, b_mfi, c_mfi, d_mfi, rt1r_mfi, rt1i_mfi, rt2r_mfi, rt2i_mfi, cs_mfi, sn_mfi
+
+    ! real eigenvalues
+    a = 4.0_wp; b = -5.0_wp; c = 2.0_wp; d = -3.0_wp
+    a_rf=a; b_rf=b; c_rf=c; d_rf=d
+    a_mfi=a; b_mfi=b; c_mfi=c; d_mfi=d
+    call ${f77}$(a_rf, b_rf, c_rf, d_rf, rt1r_rf, rt1i_rf, rt2r_rf, rt2i_rf, cs_rf, sn_rf)
+    call ${mfi}$(a_mfi, b_mfi, c_mfi, d_mfi, rt1r_mfi, rt1i_mfi, rt2r_mfi, rt2i_mfi, cs_mfi, sn_mfi)
+    call assert(abs(a_mfi-a_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(a_rf)), "a mismatch ${mfi}$")
+    call assert(abs(b_mfi-b_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(b_rf)), "b mismatch ${mfi}$")
+    call assert(abs(c_mfi-c_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(c_rf)), "c mismatch ${mfi}$")
+    call assert(abs(d_mfi-d_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(d_rf)), "d mismatch ${mfi}$")
+    call assert(abs(rt1r_mfi-rt1r_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(rt1r_rf)), "rt1r mismatch ${mfi}$")
+    call assert(abs(rt1i_mfi-rt1i_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(rt1i_rf)), "rt1i mismatch ${mfi}$")
+    call assert(abs(rt2r_mfi-rt2r_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(rt2r_rf)), "rt2r mismatch ${mfi}$")
+    call assert(abs(rt2i_mfi-rt2i_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(rt2i_rf)), "rt2i mismatch ${mfi}$")
+    call assert(abs(cs_mfi-cs_rf) <= 10*epsilon(1.0_wp), "cs mismatch ${mfi}$")
+    call assert(abs(sn_mfi-sn_rf) <= 10*epsilon(1.0_wp), "sn mismatch ${mfi}$")
+
+    ! complex conjugate eigenvalues
+    a = 1.0_wp; b = 5.0_wp; c = -2.0_wp; d = 1.0_wp
+    a_rf=a; b_rf=b; c_rf=c; d_rf=d
+    a_mfi=a; b_mfi=b; c_mfi=c; d_mfi=d
+    call ${f77}$(a_rf, b_rf, c_rf, d_rf, rt1r_rf, rt1i_rf, rt2r_rf, rt2i_rf, cs_rf, sn_rf)
+    call ${mfi}$(a_mfi, b_mfi, c_mfi, d_mfi, rt1r_mfi, rt1i_mfi, rt2r_mfi, rt2i_mfi, cs_mfi, sn_mfi)
+    call assert(abs(a_mfi-a_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(a_rf)), "a mismatch ${mfi}$ (complex)")
+    call assert(abs(b_mfi-b_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(b_rf)), "b mismatch ${mfi}$ (complex)")
+    call assert(abs(c_mfi-c_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(c_rf)), "c mismatch ${mfi}$ (complex)")
+    call assert(abs(d_mfi-d_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(d_rf)), "d mismatch ${mfi}$ (complex)")
+    call assert(abs(rt1r_mfi-rt1r_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(rt1r_rf)), "rt1r mismatch ${mfi}$ (complex)")
+    call assert(abs(rt1i_mfi-rt1i_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(rt1i_rf)), "rt1i mismatch ${mfi}$ (complex)")
+    call assert(abs(rt2r_mfi-rt2r_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(rt2r_rf)), "rt2r mismatch ${mfi}$ (complex)")
+    call assert(abs(rt2i_mfi-rt2i_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(rt2i_rf)), "rt2i mismatch ${mfi}$ (complex)")
+    call assert(abs(cs_mfi-cs_rf) <= 10*epsilon(1.0_wp), "cs mismatch ${mfi}$ (complex)")
+    call assert(abs(sn_mfi-sn_rf) <= 10*epsilon(1.0_wp), "sn mismatch ${mfi}$ (complex)")
+
+    ! zero / trivial
+    a = 0.0_wp; b = 0.0_wp; c = 0.0_wp; d = 0.0_wp
+    a_rf=a; b_rf=b; c_rf=c; d_rf=d
+    a_mfi=a; b_mfi=b; c_mfi=c; d_mfi=d
+    call ${f77}$(a_rf, b_rf, c_rf, d_rf, rt1r_rf, rt1i_rf, rt2r_rf, rt2i_rf, cs_rf, sn_rf)
+    call ${mfi}$(a_mfi, b_mfi, c_mfi, d_mfi, rt1r_mfi, rt1i_mfi, rt2r_mfi, rt2i_mfi, cs_mfi, sn_mfi)
+    call assert(abs(a_mfi-a_rf) <= 10*epsilon(1.0_wp), "a mismatch ${mfi}$ (zero)")
+    call assert(abs(b_mfi-b_rf) <= 10*epsilon(1.0_wp), "b mismatch ${mfi}$ (zero)")
+    call assert(abs(c_mfi-c_rf) <= 10*epsilon(1.0_wp), "c mismatch ${mfi}$ (zero)")
+    call assert(abs(d_mfi-d_rf) <= 10*epsilon(1.0_wp), "d mismatch ${mfi}$ (zero)")
+    call assert(abs(rt1r_mfi-rt1r_rf) <= 10*epsilon(1.0_wp), "rt1r mismatch ${mfi}$ (zero)")
+    call assert(abs(rt1i_mfi-rt1i_rf) <= 10*epsilon(1.0_wp), "rt1i mismatch ${mfi}$ (zero)")
+    call assert(abs(rt2r_mfi-rt2r_rf) <= 10*epsilon(1.0_wp), "rt2r mismatch ${mfi}$ (zero)")
+    call assert(abs(rt2i_mfi-rt2i_rf) <= 10*epsilon(1.0_wp), "rt2i mismatch ${mfi}$ (zero)")
+end subroutine
+#:enddef

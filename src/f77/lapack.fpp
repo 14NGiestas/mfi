@@ -11,6 +11,7 @@
 #:include "src/f77/lapack/lantr.fypp"
 #:include "src/f77/lapack/lantb.fypp"
 #:include "src/f77/lapack/langb.fypp"
+#:include "src/f77/lapack/lanv2.fypp"
 #:include "src/f77/lapack/lansb.fypp"
 #:include "src/f77/lapack/lansp.fypp"
 #:include "src/f77/lapack/lansf.fypp"
@@ -379,6 +380,7 @@
     ('?lantr',  DEFAULT_TYPES, lantr),             &
     ('?lantb',  DEFAULT_TYPES, lantb),             &
     ('?langb',  DEFAULT_TYPES, langb),             &
+    ('?lanv2',  REAL_TYPES,    lanv2),             &
     ('?lansb',  DEFAULT_TYPES, lansb),             &
     ('?lansp',  DEFAULT_TYPES, lansp),             &
     ('?lansf',  REAL_TYPES,    lansf),             &
