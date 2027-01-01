@@ -1,0 +1,12 @@
+#:def lasv2(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Computes the singular value decomposition of the 2-by-2 triangular matrix
+!> `[ f g; 0 h ]`, returning singular values (`ssmin`, `ssmax`) and the
+!> right/left rotation parameters (`snr,csr`, `snl,csl`).
+pure subroutine ${MFI_NAME}$(f, g, h, ssmin, ssmax, snr, csr, snl, csl)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${real(wp)}$, in,  f, g, h)
+@:args(${real(wp)}$, out, ssmin, ssmax, snr, csr, snl, csl)
+    call ${F77_NAME}$(f, g, h, ssmin, ssmax, snr, csr, snl, csl)
+end subroutine
+#:enddef

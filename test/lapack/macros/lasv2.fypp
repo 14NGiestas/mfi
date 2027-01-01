@@ -1,0 +1,55 @@
+#:def lasv2(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    real(wp) :: f, g, h
+    real(wp) :: smin_rf, smax_rf, snr_rf, csr_rf, snl_rf, csl_rf
+    real(wp) :: smin_mfi, smax_mfi, snr_mfi, csr_mfi, snl_mfi, csl_mfi
+
+    f = 3.0_wp; g = 4.0_wp; h = 5.0_wp
+    call ${f77}$(f, g, h, smin_rf, smax_rf, snr_rf, csr_rf, snl_rf, csl_rf)
+    call ${mfi}$(f, g, h, smin_mfi, smax_mfi, snr_mfi, csr_mfi, snl_mfi, csl_mfi)
+    call assert(abs(smin_mfi-smin_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(smin_rf)), "ssmin mismatch ${mfi}$")
+    call assert(abs(smax_mfi-smax_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(smax_rf)), "ssmax mismatch ${mfi}$")
+    call assert(abs(snr_mfi-snr_rf) <= 10*epsilon(1.0_wp), "snr mismatch ${mfi}$")
+    call assert(abs(csr_mfi-csr_rf) <= 10*epsilon(1.0_wp), "csr mismatch ${mfi}$")
+    call assert(abs(snl_mfi-snl_rf) <= 10*epsilon(1.0_wp), "snl mismatch ${mfi}$")
+    call assert(abs(csl_mfi-csl_rf) <= 10*epsilon(1.0_wp), "csl mismatch ${mfi}$")
+
+    ! mixed signs
+    f = -3.0_wp; g = 4.0_wp; h = -5.0_wp
+    call ${f77}$(f, g, h, smin_rf, smax_rf, snr_rf, csr_rf, snl_rf, csl_rf)
+    call ${mfi}$(f, g, h, smin_mfi, smax_mfi, snr_mfi, csr_mfi, snl_mfi, csl_mfi)
+    call assert(abs(smin_mfi-smin_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(smin_rf)), "ssmin mismatch ${mfi}$ (signs)")
+    call assert(abs(smax_mfi-smax_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(smax_rf)), "ssmax mismatch ${mfi}$ (signs)")
+    call assert(abs(snr_mfi-snr_rf) <= 10*epsilon(1.0_wp), "snr mismatch ${mfi}$ (signs)")
+    call assert(abs(csr_mfi-csr_rf) <= 10*epsilon(1.0_wp), "csr mismatch ${mfi}$ (signs)")
+    call assert(abs(snl_mfi-snl_rf) <= 10*epsilon(1.0_wp), "snl mismatch ${mfi}$ (signs)")
+    call assert(abs(csl_mfi-csl_rf) <= 10*epsilon(1.0_wp), "csl mismatch ${mfi}$ (signs)")
+
+    ! diagonal (g == 0)
+    f = 1.0_wp; g = 0.0_wp; h = 2.0_wp
+    call ${f77}$(f, g, h, smin_rf, smax_rf, snr_rf, csr_rf, snl_rf, csl_rf)
+    call ${mfi}$(f, g, h, smin_mfi, smax_mfi, snr_mfi, csr_mfi, snl_mfi, csl_mfi)
+    call assert(abs(smin_mfi-smin_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(smin_rf)), "ssmin mismatch ${mfi}$ (diag)")
+    call assert(abs(smax_mfi-smax_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(smax_rf)), "ssmax mismatch ${mfi}$ (diag)")
+    call assert(abs(snr_mfi-snr_rf) <= 10*epsilon(1.0_wp), "snr mismatch ${mfi}$ (diag)")
+    call assert(abs(csr_mfi-csr_rf) <= 10*epsilon(1.0_wp), "csr mismatch ${mfi}$ (diag)")
+    call assert(abs(snl_mfi-snl_rf) <= 10*epsilon(1.0_wp), "snl mismatch ${mfi}$ (diag)")
+    call assert(abs(csl_mfi-csl_rf) <= 10*epsilon(1.0_wp), "csl mismatch ${mfi}$ (diag)")
+
+    ! zero diagonal
+    f = 0.0_wp; g = 2.0_wp; h = 0.0_wp
+    call ${f77}$(f, g, h, smin_rf, smax_rf, snr_rf, csr_rf, snl_rf, csl_rf)
+    call ${mfi}$(f, g, h, smin_mfi, smax_mfi, snr_mfi, csr_mfi, snl_mfi, csl_mfi)
+    call assert(abs(smin_mfi-smin_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(smin_rf)), "ssmin mismatch ${mfi}$ (zero)")
+    call assert(abs(smax_mfi-smax_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(smax_rf)), "ssmax mismatch ${mfi}$ (zero)")
+    call assert(abs(snr_mfi-snr_rf) <= 10*epsilon(1.0_wp), "snr mismatch ${mfi}$ (zero)")
+    call assert(abs(csr_mfi-csr_rf) <= 10*epsilon(1.0_wp), "csr mismatch ${mfi}$ (zero)")
+    call assert(abs(snl_mfi-snl_rf) <= 10*epsilon(1.0_wp), "snl mismatch ${mfi}$ (zero)")
+    call assert(abs(csl_mfi-csl_rf) <= 10*epsilon(1.0_wp), "csl mismatch ${mfi}$ (zero)")
+end subroutine
+#:enddef

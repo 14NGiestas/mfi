@@ -1,0 +1,10 @@
+#:def lasv2(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ computes the singular value decomposition of a 2-by-2 triangular matrix.
+pure subroutine ${NAME}$(f, g, h, ssmin, ssmax, snr, csr, snl, csl)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${real(wp)}$, in,  f, g, h)
+@:args(${real(wp)}$, out, ssmin, ssmax, snr, csr, snl, csl)
+end subroutine
+#:enddef
