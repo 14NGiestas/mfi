@@ -39,6 +39,7 @@ module mfi_lapack
     use mfi_lapack_laset
     use mfi_lapack_lasr
     use mfi_lapack_lasrt
+    use mfi_lapack_lassq
     use mfi_lapack_disna
     use mfi_lapack_laruv
     use mfi_lapack_larnv
