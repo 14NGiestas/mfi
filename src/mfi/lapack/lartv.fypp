@@ -1,0 +1,17 @@
+#:def lartv(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Applies a vector of plane rotations to the vectors `x` and `y`.
+pure subroutine ${MFI_NAME}$(x, y, c, s)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, x(:), y(:))
+@:args(${real(wp)}$, in,    c(:))
+@:args(${type(wp)}$, in,    s(:))
+    integer :: n
+    n = size(x)
+    if (size(y) /= n .or. size(c) /= n .or. size(s) /= n) then
+        error stop "${MFI_NAME}$: invalid argument sizes"
+    end if
+    if (n == 0) return
+    call ${F77_NAME}$(n, x, 1, y, 1, c, s, 1)
+end subroutine
+#:enddef

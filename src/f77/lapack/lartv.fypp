@@ -1,0 +1,12 @@
+#:def lartv(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ applies a vector of plane rotations to two vectors.
+pure subroutine ${NAME}$(n, x, incx, y, incy, c, s, incc)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(integer, in,    n, incx, incy, incc)
+@:args(${real(wp)}$, in,    c(*))
+@:args(${type(wp)}$, in,    s(*))
+@:args(${type(wp)}$, inout, x(*), y(*))
+end subroutine
+#:enddef

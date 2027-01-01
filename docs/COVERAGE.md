@@ -416,6 +416,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | Name      | Types | Description |
 |-----------|-------|-------------|
 | mfi_lartg | s, d, c, z | Generate plane rotation |
+| mfi_lartv | s, d, c, z | Apply vector of plane rotations |
 | mfi_lapy2 | s, d | Safe sqrt(x^2 + y^2) |
 | mfi_lapy3 | s, d | Safe sqrt(x^2 + y^2 + z^2) |
 | mfi_latrs | s, d, c, z | Solve triangular system with scaling |

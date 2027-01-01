@@ -1,0 +1,40 @@
+#:def lartv(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3
+    integer :: i
+    ${type(wp)}$ :: x(N), y(N), x_rf(N), y_rf(N), x_mfi(N), y_mfi(N)
+    ${real(wp)}$ :: c(N)
+    ${type(wp)}$ :: s(N)
+
+#:if wp in ['s','d']
+    x = [1.0_wp, 2.0_wp, 3.0_wp]
+    y = [4.0_wp, 5.0_wp, 6.0_wp]
+    c = [0.6_wp, 0.8_wp, 1.0_wp]
+    s = [0.8_wp, 0.6_wp, 0.0_wp]
+#:else
+    x = [(cmplx(real(i,wp), 1.0_wp, wp), i=1,N)]
+    y = [(cmplx(real(i+3,wp), -1.0_wp, wp), i=1,N)]
+    c = [0.6_wp, 0.8_wp, 1.0_wp]
+    s = [cmplx(0.8_wp, 0.1_wp, wp), cmplx(0.6_wp, -0.2_wp, wp), cmplx(0.0_wp, 0.0_wp, wp)]
+#:endif
+
+    x_rf = x; y_rf = y
+    x_mfi = x; y_mfi = y
+    call ${f77}$(N, x_rf, 1, y_rf, 1, c, s, 1)
+    call ${mfi}$(x_mfi, y_mfi, c, s)
+
+    call assert(all(abs(x_mfi-x_rf) <= 100*epsilon(1.0_wp)*max(1.0_wp,abs(x_rf))), "x mismatch ${mfi}$")
+    call assert(all(abs(y_mfi-y_rf) <= 100*epsilon(1.0_wp)*max(1.0_wp,abs(y_rf))), "y mismatch ${mfi}$")
+
+    block
+        ${type(wp)}$ :: x0(0), y0(0), s0(0)
+        real(wp) :: c0(0)
+        call ${mfi}$(x0, y0, c0, s0)
+    end block
+end subroutine
+#:enddef
