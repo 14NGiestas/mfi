@@ -156,6 +156,7 @@ module f77_lapack
     use f77_lapack_ungrq
     use f77_lapack_lartg
     use f77_lapack_lapy2
+    use f77_lapack_lapy3
     use f77_lapack_lanst
     use f77_lapack_lanht
     use f77_lapack_langt
@@ -185,6 +186,7 @@ module f77_lapack
     use f77_lapack_lagtm
     use f77_lapack_laset
     use f77_lapack_lasr
+    use f77_lapack_lasrt
     use f77_lapack_disna
     use f77_lapack_laruv
     use f77_lapack_larnv

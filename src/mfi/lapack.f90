@@ -8,6 +8,7 @@ module mfi_lapack
     use mfi_lapack_geql2
     use mfi_lapack_lartg
     use mfi_lapack_lapy2
+    use mfi_lapack_lapy3
     use mfi_lapack_lanst
     use mfi_lapack_lanht
     use mfi_lapack_langt
@@ -37,6 +38,7 @@ module mfi_lapack
     use mfi_lapack_lagtm
     use mfi_lapack_laset
     use mfi_lapack_lasr
+    use mfi_lapack_lasrt
     use mfi_lapack_disna
     use mfi_lapack_laruv
     use mfi_lapack_larnv
