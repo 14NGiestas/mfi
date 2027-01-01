@@ -1,0 +1,13 @@
+#:def gghrd(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ reduces a pair of matrices (A,B) to generalized upper
+!> Hessenberg form using orthogonal/unitary transformations.
+pure subroutine ${NAME}$(compq, compz, n, ilo, ihi, a, lda, b, ldb, q, ldq, z, ldz, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, compq, compz)
+@:args(${type(wp)}$, inout, a(lda,*), b(ldb,*), q(ldq,*), z(ldz,*))
+@:args(integer, in, n, ilo, ihi, lda, ldb, ldq, ldz)
+@:args(integer, out, info)
+end subroutine
+#:enddef

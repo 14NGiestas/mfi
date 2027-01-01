@@ -132,6 +132,7 @@
 #:include "test/lapack/macros/gebak.fypp"
 #:include "test/lapack/macros/ggbak.fypp"
 #:include "test/lapack/macros/ggbal.fypp"
+#:include "test/lapack/macros/gghrd.fypp"
 #:include "test/lapack/macros/orghr_unghr.fypp"
 #:include "test/lapack/macros/ormhr_unmhr.fypp"
 #:include "test/lapack/macros/ormbr_unmbr.fypp"
@@ -304,6 +305,7 @@
      ('?gebak',  DEFAULT_TYPES,    gebak),                                  &
      ('?ggbak',  DEFAULT_TYPES,    ggbak),                                  &
      ('?ggbal',  DEFAULT_TYPES,    ggbal),                                  &
+     ('?gghrd',  DEFAULT_TYPES,    gghrd),                                  &
      ('?orghr',  REAL_TYPES,    orghr_unghr),                                  &
      ('?ormhr',  REAL_TYPES,    ormhr_unmhr),                                  &
      ('?ormbr',  REAL_TYPES,    ormbr_unmbr),                                  &
