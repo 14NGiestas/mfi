@@ -18,6 +18,7 @@ module mfi_lapack
     use mfi_lapack_lantr
     use mfi_lapack_lantb
     use mfi_lapack_langb
+    use mfi_lapack_lanv2
     use mfi_lapack_lansb
     use mfi_lapack_lansp
     use mfi_lapack_lansf
