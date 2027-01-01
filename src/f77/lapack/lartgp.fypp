@@ -1,0 +1,10 @@
+#:def lartgp(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ generates a plane rotation with nonnegative diagonal.
+pure subroutine ${NAME}$(f, g, cs, sn, r)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${real(wp)}$, in,  f, g)
+@:args(${real(wp)}$, out, cs, sn, r)
+end subroutine
+#:enddef

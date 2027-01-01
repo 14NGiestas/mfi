@@ -1,0 +1,11 @@
+#:def lartgp(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Generates a plane rotation so that
+!> `[[cs, sn], [-sn, cs]] * [f, g]^T = [r, 0]^T`, with `r >= 0` and `cs**2 + sn**2 = 1`.
+pure subroutine ${MFI_NAME}$(f, g, cs, sn, r)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${real(wp)}$, in,  f, g)
+@:args(${real(wp)}$, out, cs, sn, r)
+    call ${F77_NAME}$(f, g, cs, sn, r)
+end subroutine
+#:enddef
