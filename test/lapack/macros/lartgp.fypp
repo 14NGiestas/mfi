@@ -1,0 +1,49 @@
+#:def lartgp(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    real(wp) :: f, g, cs_rf, sn_rf, r_rf, cs_mfi, sn_mfi, r_mfi
+
+    ! typical case
+    f = 3.0_wp; g = 4.0_wp
+    call ${f77}$(f, g, cs_rf, sn_rf, r_rf)
+    call ${mfi}$(f, g, cs_mfi, sn_mfi, r_mfi)
+    call assert(abs(cs_mfi-cs_rf) <= 10*epsilon(1.0_wp), "cs mismatch ${mfi}$")
+    call assert(abs(sn_mfi-sn_rf) <= 10*epsilon(1.0_wp), "sn mismatch ${mfi}$")
+    call assert(abs(r_mfi-r_rf)   <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(r_rf)), "r mismatch ${mfi}$")
+    call assert(r_mfi >= 0.0_wp, "r not nonnegative ${mfi}$")
+    call assert(abs(cs_mfi**2 + sn_mfi**2 - 1.0_wp) <= 10*epsilon(1.0_wp), "rotation not orthogonal ${mfi}$")
+    call assert(abs(-sn_mfi*f + cs_mfi*g) <= 10*epsilon(1.0_wp)*(abs(f)+abs(g)), "rotation did not annihilate g ${mfi}$")
+    call assert(abs(cs_mfi*f + sn_mfi*g - r_mfi) <= 10*epsilon(1.0_wp)*(abs(f)+abs(g)), "rotation did not produce r ${mfi}$")
+
+    ! g = 0
+    f = -5.0_wp; g = 0.0_wp
+    call ${f77}$(f, g, cs_rf, sn_rf, r_rf)
+    call ${mfi}$(f, g, cs_mfi, sn_mfi, r_mfi)
+    call assert(abs(cs_mfi-cs_rf) <= 10*epsilon(1.0_wp), "cs mismatch ${mfi}$ (g=0)")
+    call assert(abs(sn_mfi-sn_rf) <= 10*epsilon(1.0_wp), "sn mismatch ${mfi}$ (g=0)")
+    call assert(abs(r_mfi-r_rf)   <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(r_rf)), "r mismatch ${mfi}$ (g=0)")
+    call assert(r_mfi >= 0.0_wp, "r not nonnegative ${mfi}$ (g=0)")
+
+    ! f = 0, g != 0
+    f = 0.0_wp; g = 7.0_wp
+    call ${f77}$(f, g, cs_rf, sn_rf, r_rf)
+    call ${mfi}$(f, g, cs_mfi, sn_mfi, r_mfi)
+    call assert(abs(cs_mfi-cs_rf) <= 10*epsilon(1.0_wp), "cs mismatch ${mfi}$ (f=0)")
+    call assert(abs(sn_mfi-sn_rf) <= 10*epsilon(1.0_wp), "sn mismatch ${mfi}$ (f=0)")
+    call assert(abs(r_mfi-r_rf)   <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(r_rf)), "r mismatch ${mfi}$ (f=0)")
+    call assert(r_mfi >= 0.0_wp, "r not nonnegative ${mfi}$ (f=0)")
+
+    ! mixed signs
+    f = -3.0_wp; g = -4.0_wp
+    call ${f77}$(f, g, cs_rf, sn_rf, r_rf)
+    call ${mfi}$(f, g, cs_mfi, sn_mfi, r_mfi)
+    call assert(abs(cs_mfi-cs_rf) <= 10*epsilon(1.0_wp), "cs mismatch ${mfi}$ (signs)")
+    call assert(abs(sn_mfi-sn_rf) <= 10*epsilon(1.0_wp), "sn mismatch ${mfi}$ (signs)")
+    call assert(abs(r_mfi-r_rf)   <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(r_rf)), "r mismatch ${mfi}$ (signs)")
+    call assert(r_mfi >= 0.0_wp, "r not nonnegative ${mfi}$ (signs)")
+end subroutine
+#:enddef
