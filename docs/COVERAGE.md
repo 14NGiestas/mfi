@@ -153,6 +153,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | lagtm | Tridiagonal matrix-matrix product |
 | :+1: | las2  | Singular values of 2x2 triangular |
 | :+1: | lasv2 | SVD of 2x2 triangular |
+| :+1: | lanv2 | Schur factorization of 2x2 real matrix |
 | :+1: | lasr  | Apply plane rotations |
 | :+1: | lasrt | Sort vector |
 | :+1: | lassq | Scaled sum of squares update |
