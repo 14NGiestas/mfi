@@ -2,6 +2,7 @@
 #:set wp = pfxs[0]
 subroutine test_${f77 + suffix}$
     use f77_lapack, only: ${f77}$, ${f77.replace('laqge','geequ')}$
+    use mfi_blas
     use mfi_lapack, only: ${mfi}$, mfi_${f77}$
 
     integer, parameter :: wp = ${kind(wp)}$
