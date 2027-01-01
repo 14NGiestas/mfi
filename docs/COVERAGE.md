@@ -153,6 +153,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | lagtm | Tridiagonal matrix-matrix product |
 | :+1: | lasr  | Apply plane rotations |
 | :+1: | lasrt | Sort vector |
+| :+1: | lassq | Scaled sum of squares update |
 | :+1: | disna | Eigenvector/singular vector condition numbers |
 | :+1: | laruv | Uniform(0,1) random vector |
 | :+1: | larnv | Random vector (uniform/normal) |

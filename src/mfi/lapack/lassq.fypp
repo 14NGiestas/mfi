@@ -1,0 +1,15 @@
+#:def lassq(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Updates a sum of squares represented in scaled form:
+!> `(scale**2)*sumsq := x(1)**2 + ... + x(n)**2 + (scale**2)*sumsq`.
+!>
+!> `scale` and `sumsq` are updated in place. `sumsq` is assumed non-negative.
+pure subroutine ${MFI_NAME}$(x, scale, sumsq)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, in, x(:))
+@:args(${real(wp)}$, inout, scale, sumsq)
+    integer :: n
+    n = size(x)
+    call ${F77_NAME}$(n, x, 1, scale, sumsq)
+end subroutine
+#:enddef

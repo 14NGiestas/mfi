@@ -1,0 +1,46 @@
+#:def lassq(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_lapack, only: ${mfi}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4
+    integer :: i
+    ${type(wp)}$ :: x(N)
+    real(wp) :: scale_rf, sumsq_rf, scale_mfi, sumsq_mfi
+
+#:if wp in ['s','d']
+    x = [1.0_wp, 2.0_wp, 3.0_wp, 4.0_wp]
+#:else
+    x = [(cmplx(real(i,wp), real(i,wp)/2.0_wp, wp), i=1,N)]
+#:endif
+
+    scale_rf = 1.0_wp; sumsq_rf = 0.0_wp
+    scale_mfi = 1.0_wp; sumsq_mfi = 0.0_wp
+    call ${f77}$(N, x, 1, scale_rf, sumsq_rf)
+    call ${mfi}$(x, scale_mfi, sumsq_mfi)
+
+    call assert(abs(scale_mfi-scale_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(scale_rf)), "scale mismatch ${mfi}$")
+    call assert(abs(sumsq_mfi-sumsq_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(sumsq_rf)), "sumsq mismatch ${mfi}$")
+
+    ! nonzero initial scale/sumsq
+    scale_rf = 2.0_wp; sumsq_rf = 3.0_wp
+    scale_mfi = 2.0_wp; sumsq_mfi = 3.0_wp
+    call ${f77}$(N, x, 1, scale_rf, sumsq_rf)
+    call ${mfi}$(x, scale_mfi, sumsq_mfi)
+    call assert(abs(scale_mfi-scale_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(scale_rf)), "scale mismatch ${mfi}$ (update)")
+    call assert(abs(sumsq_mfi-sumsq_rf) <= 10*epsilon(1.0_wp)*max(1.0_wp,abs(sumsq_rf)), "sumsq mismatch ${mfi}$ (update)")
+
+    ! n=0
+    block
+        ${type(wp)}$ :: x0(0)
+        real(wp) :: sc_rf, ss_rf, sc_mfi, ss_mfi
+        sc_rf = 2.0_wp; ss_rf = 3.0_wp
+        sc_mfi = 2.0_wp; ss_mfi = 3.0_wp
+        call ${f77}$(0, x0, 1, sc_rf, ss_rf)
+        call ${mfi}$(x0, sc_mfi, ss_mfi)
+        call assert(abs(sc_mfi-sc_rf) <= 0.0_wp .and. abs(ss_mfi-ss_rf) <= 0.0_wp, "n=0 mismatch ${mfi}$")
+    end block
+end subroutine
+#:enddef
