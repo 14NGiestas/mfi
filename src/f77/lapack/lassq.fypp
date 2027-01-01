@@ -1,0 +1,11 @@
+#:def lassq(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ updates a sum of squares represented in scaled form.
+pure subroutine ${NAME}$(n, x, incx, scale, sumsq)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(integer, in,    n, incx)
+@:args(${type(wp)}$, in, x(*))
+@:args(${real(wp)}$, inout, scale, sumsq)
+end subroutine
+#:enddef
