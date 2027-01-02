@@ -120,6 +120,7 @@
 #:include "src/mfi/lapack/tprfs.fypp"
 #:include "src/mfi/lapack/tbrfs.fypp"
 #:include "src/mfi/lapack/tbcon.fypp"
+#:include "src/mfi/lapack/tpcon.fypp"
 #:include "src/mfi/lapack/gtrfs.fypp"
 #:include "src/mfi/lapack/trttp_tpttr.fypp"
 #:include "src/mfi/lapack/trcon.fypp"
@@ -430,6 +431,7 @@
     ('?tprfs',  DEFAULT_TYPES, tprfs),       &
     ('?tbrfs',  DEFAULT_TYPES, tbrfs),       &
     ('?tbcon',  DEFAULT_TYPES, tbcon),       &
+    ('?tpcon',  DEFAULT_TYPES, tpcon),       &
     ('?gtrfs',  DEFAULT_TYPES, gtrfs),       &
     ('?trttp',  DEFAULT_TYPES, trttp_tpttr), &
     ('?tpttr',  DEFAULT_TYPES, trttp_tpttr), &
