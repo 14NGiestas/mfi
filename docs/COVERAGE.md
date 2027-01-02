@@ -117,6 +117,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | pbequ | Equilibration (positive definite, band) |
 | :+1: | gbequb | Equilibration (band matrix, radix powers) |
 | :+1: | geequb | Equilibration by powers of the radix |
+| :+1: | laqge | Scale/equilibrate general matrix (from geequ factors) |
 | :+1: | gelqf | LQ factorization |
 | :+1: | geqlf | QL factorization |
 | :+1: | geqp3 | QR factorization with column pivoting |

@@ -149,6 +149,7 @@
 #:include "src/mfi/lapack/gecon.fypp"
 #:include "src/mfi/lapack/laswp.fypp"
 #:include "src/mfi/lapack/geequ.fypp"
+#:include "src/mfi/lapack/laqge.fypp"
 #:include "src/mfi/lapack/gbequ.fypp"
 #:include "src/mfi/lapack/poequ.fypp"
 #:include "src/mfi/lapack/ppequ.fypp"
@@ -440,6 +441,7 @@
     ('?laswp',  DEFAULT_TYPES, laswp),       &
     ('?geequ',  DEFAULT_TYPES, geequ),       &
     ('?geequb',  DEFAULT_TYPES, geequ),      &
+    ('?laqge',   DEFAULT_TYPES, laqge),      &
     ('?gbequ',  DEFAULT_TYPES, gbequ),       &
     ('?gbequb',  DEFAULT_TYPES, gbequ),      &
     ('?poequ',  DEFAULT_TYPES, poequ),          &

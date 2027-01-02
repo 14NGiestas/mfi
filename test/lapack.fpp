@@ -49,6 +49,7 @@
 #:include "test/lapack/macros/gecon.fypp"
 #:include "test/lapack/macros/laswp.fypp"
 #:include "test/lapack/macros/geequ.fypp"
+#:include "test/lapack/macros/laqge.fypp"
 #:include "test/lapack/macros/gbequ.fypp"
 #:include "test/lapack/macros/poequ.fypp"
 #:include "test/lapack/macros/ppequ.fypp"
@@ -327,6 +328,7 @@
      ('?laswp', DEFAULT_TYPES,    laswp),                                   &
      ('?geequ', DEFAULT_TYPES,    geequ),                                   &
      ('?geequb', DEFAULT_TYPES,    geequ),                                  &
+     ('?laqge',  DEFAULT_TYPES,    laqge),                                  &
      ('?gbequ', DEFAULT_TYPES,    gbequ),                                   &
      ('?gbequb', DEFAULT_TYPES,    gbequ),                                  &
      ('?poequ', DEFAULT_TYPES,    poequ),           &

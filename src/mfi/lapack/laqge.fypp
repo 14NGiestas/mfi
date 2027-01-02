@@ -1,0 +1,28 @@
+#:def laqge(MFI_NAME,F77_NAME,pfxs)
+#:set wp = pfxs[0]
+!> Equilibrates a general M-by-N matrix `a` in place using row and column
+!> scaling factors `r` (length M) and `c` (length N), as returned by
+!> `?geequ`. `rowcnd`, `colcnd` and `amax` (from `?geequ`) control which
+!> scaling is applied.
+!>
+!> `equed` (optional) reports the equilibration actually performed:
+!> `'N'` none, `'R'` rows, `'C'` columns, `'B'` both. Invalid input
+!> (short `r`/`c`) is ignored.
+pure subroutine ${MFI_NAME}$(a, r, c, rowcnd, colcnd, amax, equed)
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(${type(wp)}$, inout, a(:,:))
+@:args(${real(wp)}$, in, r(:), c(:), rowcnd, colcnd, amax)
+@:optional(character, out, equed)
+    integer :: m, n, lda
+    m = size(a,1)
+    n = size(a,2)
+    lda = max(1,m)
+    local_equed = 'N'
+    if (size(r) < m .or. size(c) < n) then
+        if (present(equed)) equed = local_equed
+        return
+    end if
+    call ${F77_NAME}$(m, n, a, lda, r, c, rowcnd, colcnd, amax, local_equed)
+    if (present(equed)) equed = local_equed
+end subroutine
+#:enddef

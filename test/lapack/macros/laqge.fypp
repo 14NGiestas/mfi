@@ -1,0 +1,60 @@
+#:def laqge(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f77.replace('laqge','geequ')}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 3, N = 3
+    ${real(wp)}$, parameter :: tol = 10*epsilon(1.0_wp)
+    ${type(wp)}$ :: A(M,N), A_rf(M,N), A_mfi(M,N)
+    ${real(wp)}$ :: R(M), C(N), rowcnd, colcnd, amax
+    character :: equed_rf, equed_mfi
+    integer :: info
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Matrix with very different row scales -> row equilibration expected
+    A = 0.0_wp
+    A(1,1) = 1.0e-10_wp
+    A(2,2) = 1.0_wp
+    A(3,3) = 1.0e+10_wp
+
+    call ${f77.replace('laqge','geequ')}$(M, N, A, M, R, C, rowcnd, colcnd, amax, info)
+    call assert(info == 0, "geequ setup failed for ${f77}$")
+
+    A_rf = A
+    call ${f77}$(M, N, A_rf, M, R, C, rowcnd, colcnd, amax, equed_rf)
+
+    A_mfi = A
+    call mfi_${f77}$(A_mfi, R, C, rowcnd, colcnd, amax, equed_mfi)
+    call assert(equed_mfi == equed_rf, "mfi_${f77}$ equed differs")
+    call assert(all(abs(A_mfi - A_rf) < tol), "mfi_${f77}$ A differs")
+
+    ! Generic entry, equed omitted
+    A_mfi = A
+    call ${mfi}$(A_mfi, R, C, rowcnd, colcnd, amax)
+    call assert(all(abs(A_mfi - A_rf) < tol), "${mfi}$ (no equed) differs")
+
+    ! No equilibration when factors are already good
+    A_rf = A
+    call ${f77}$(M, N, A_rf, M, R, C, 1.0_wp, 1.0_wp, amax, equed_rf)
+    A_mfi = A
+    call mfi_${f77}$(A_mfi, R, C, 1.0_wp, 1.0_wp, amax, equed_mfi)
+    call assert(equed_mfi == equed_rf .and. equed_mfi == 'N', "mfi_${f77}$ should report N")
+    call assert(all(abs(A_mfi - A_rf) < tol), "mfi_${f77}$ N-case A differs")
+
+    ! Short r/c is ignored (no crash, equed N)
+    A_mfi = A
+    call mfi_${f77}$(A_mfi, R(1:1), C, rowcnd, colcnd, amax, equed_mfi)
+    call assert(equed_mfi == 'N', "mfi_${f77}$ short r should be ignored")
+    call assert(all(abs(A_mfi - A) < tol), "mfi_${f77}$ short r modified A")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef
