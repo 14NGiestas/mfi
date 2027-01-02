@@ -241,6 +241,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | herfs | Refine solution and error bounds (Hermitian indefinite) |
 | :+1: | trcon | Condition number estimate (triangular) |
 | :+1: | tptrs | Solve with packed triangular matrix |
+| :+1: | tpcon | Condition number estimate (packed triangular) |
 | :+1: | tprfs | Error bounds for packed triangular solve |
 | :+1: | tbrfs | Error bounds for banded triangular solve |
 | :+1: | tbtrs | Solve with banded triangular matrix |
