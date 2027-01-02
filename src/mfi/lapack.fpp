@@ -200,6 +200,7 @@
 #:include "src/mfi/lapack/heswapr.fypp"
 #:include "src/mfi/lapack/herfs.fypp"
 #:include "src/mfi/lapack/trsyl.fypp"
+#:include "src/mfi/lapack/tgsyl.fypp"
 #:include "src/mfi/lapack/trevc.fypp"
 #:include "src/mfi/lapack/tgevc.fypp"
 #:include "src/mfi/lapack/trsna.fypp"
@@ -506,6 +507,7 @@
     ('?syswapr', REAL_TYPES,    heswapr),     &
     ('?heswapr', COMPLEX_TYPES, heswapr),     &
     ('?trsyl',   DEFAULT_TYPES, trsyl),      &
+    ('?tgsyl',   DEFAULT_TYPES, tgsyl),      &
     ('?trevc',   DEFAULT_TYPES, trevc),      &
     ('?tgevc',   DEFAULT_TYPES, tgevc),      &
     ('?trsna',   DEFAULT_TYPES, trsna),      &

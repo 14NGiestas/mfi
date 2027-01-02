@@ -12,7 +12,7 @@ Regenerate the source listing with:
 gh api repos/Reference-LAPACK/lapack/contents/SRC --paginate --jq '.[].name' | grep -E '\.(f|f90)$'
 ```
 
-**Summary:** 697 LAPACK base routines · 318 covered by MFI · 379 missing · 187 of the missing are auxiliary helpers.
+**Summary:** 697 LAPACK base routines · 319 covered by MFI · 378 missing · 187 of the missing are auxiliary helpers.
 
 (`docs/COVERAGE.md` also covers `?lamch`, which lives in `INSTALL` rather than `SRC` and is therefore not part of the 697.)
 
@@ -42,7 +42,7 @@ drivers.
 | Tall-skinny QR (TSQR) | ?gelq, ?gelqt, ?gemqr, ?gemqrt, ?geqr, ?geqrt, ?getsqrhrt, ?orgtsqr, ?ungtsqr |
 | Pivoted QR | ?geqp3rk |
 | Hessenberg/Schur | ?hsein |
-| Eigenvectors / invariant subspaces | ?trsen, ?tgsen, ?tgsyl |
+| Eigenvectors / invariant subspaces | ?trsen, ?tgsen |
 | RZ factorization | (none) |
 | Cholesky with pivoting | (none) |
 | SVD extras | ?gesvdq |

@@ -199,6 +199,7 @@
 #:include "src/f77/lapack/heswapr.fypp"
 #:include "src/f77/lapack/herfs.fypp"
 #:include "src/f77/lapack/trsyl.fypp"
+#:include "src/f77/lapack/tgsyl.fypp"
 #:include "src/f77/lapack/trevc.fypp"
 #:include "src/f77/lapack/tgevc.fypp"
 #:include "src/f77/lapack/trsna.fypp"
@@ -506,6 +507,7 @@
     ('?syswapr', REAL_TYPES,    heswapr),           &
     ('?heswapr', COMPLEX_TYPES, heswapr),           &
     ('?trsyl',   DEFAULT_TYPES, trsyl),            &
+    ('?tgsyl',   DEFAULT_TYPES, tgsyl),            &
     ('?trevc',   DEFAULT_TYPES, trevc),            &
     ('?tgevc',   DEFAULT_TYPES, tgevc),            &
     ('?trsna',   DEFAULT_TYPES, trsna),            &
