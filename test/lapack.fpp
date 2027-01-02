@@ -222,6 +222,7 @@
 #:include "test/lapack/macros/trtrs.fypp"
 #:include "test/lapack/macros/trrfs.fypp"
 #:include "test/lapack/macros/tptrs.fypp"
+#:include "test/lapack/macros/tbtrs.fypp"
 #:include "test/lapack/macros/tprfs.fypp"
 #:include "test/lapack/macros/tbrfs.fypp"
 #:include "test/lapack/macros/gtrfs.fypp"
@@ -506,6 +507,7 @@
      ('?trtrs', DEFAULT_TYPES,    trtrs),                                   &
      ('?trrfs', DEFAULT_TYPES,    trrfs),                                   &
      ('?tptrs', DEFAULT_TYPES,    tptrs),                                   &
+     ('?tbtrs', DEFAULT_TYPES,    tbtrs),                                   &
      ('?tprfs', DEFAULT_TYPES,    tprfs),                                   &
      ('?tbrfs', DEFAULT_TYPES,    tbrfs),                                   &
      ('?gtrfs', DEFAULT_TYPES,    gtrfs),                                   &
