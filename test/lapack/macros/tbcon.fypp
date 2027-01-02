@@ -1,0 +1,112 @@
+#:def tbcon(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${f90}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 4, KD = 1
+    ${type(wp)}$ :: AB(KD+1,N)
+    ${type(wp)}$ :: work(3*N)
+    ${real(wp)}$ :: rcond_rf, rcond_mfi
+#:if wp in ['c','z']
+    ${real(wp)}$ :: rwork(N)
+#:else
+    integer :: iwork(N)
+#:endif
+    integer :: info_rf, info_mfi
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Upper triangular banded matrix (kd=1): diagonal 4, superdiagonal -1
+    AB = 0.0_wp
+    AB(1,2:N) = -1.0_wp   ! superdiagonal
+    AB(2,:)   =  4.0_wp   ! diagonal
+
+    ! 1-norm (specific entry points)
+#:if wp in ['c','z']
+    call ${f77}$('1', 'U', 'N', N, KD, AB, KD+1, rcond_rf, work, rwork, info_rf)
+#:else
+    call ${f77}$('1', 'U', 'N', N, KD, AB, KD+1, rcond_rf, work, iwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    call mfi_${f77}$(AB, rcond_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
+                "different results for mfi_${f77}$")
+
+    ! Infinity-norm (generic entry points)
+#:if wp in ['c','z']
+    call ${f90}$('I', 'U', 'N', N, KD, AB, KD+1, rcond_rf, work, rwork, info_rf)
+#:else
+    call ${f90}$('I', 'U', 'N', N, KD, AB, KD+1, rcond_rf, work, iwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed for infinity norm")
+    call ${mfi}$(AB, rcond_mfi, norm='I', info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
+                "different results for infinity norm mfi_${f77}$")
+
+    ! 'O' is the 1-norm
+#:if wp in ['c','z']
+    call ${f77}$('O', 'U', 'N', N, KD, AB, KD+1, rcond_rf, work, rwork, info_rf)
+#:else
+    call ${f77}$('O', 'U', 'N', N, KD, AB, KD+1, rcond_rf, work, iwork, info_rf)
+#:endif
+    call ${mfi}$(AB, rcond_mfi, norm='O', info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
+                "norm='O' results differ for mfi_${f77}$")
+
+    ! Lower triangle with unit diagonal: the diagonal is NOT referenced, so a
+    ! non-unit one must still match the reference
+    block
+        ${type(wp)}$ :: AB_L(KD+1,N)
+        AB_L = 0.0_wp
+        AB_L(1,:)     = 4.0_wp   ! diagonal
+        AB_L(2,1:N-1) = -0.5_wp  ! subdiagonal
+#:if wp in ['c','z']
+        call ${f77}$('1', 'L', 'U', N, KD, AB_L, KD+1, rcond_rf, work, rwork, info_rf)
+#:else
+        call ${f77}$('1', 'L', 'U', N, KD, AB_L, KD+1, rcond_rf, work, iwork, info_rf)
+#:endif
+        call assert(info_rf == 0, "f77 ${f77}$ failed for uplo='L', diag='U'")
+        call mfi_${f77}$(AB_L, rcond_mfi, uplo='L', diag='U', info=info_mfi)
+        call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < sqrt(epsilon(1.0_wp)), &
+                    "different results for uplo='L', diag='U' mfi_${f77}$")
+    end block
+
+    ! Invalid arguments are forwarded
+    call ${mfi}$(AB, rcond_mfi, norm='X', info=info_mfi)
+    call assert(info_mfi == -1, "invalid norm not reported by mfi_${f77}$")
+    call ${mfi}$(AB, rcond_mfi, uplo='X', info=info_mfi)
+    call assert(info_mfi == -2, "invalid uplo not reported by mfi_${f77}$")
+    call ${mfi}$(AB, rcond_mfi, diag='X', info=info_mfi)
+    call assert(info_mfi == -3, "invalid diag not reported by mfi_${f77}$")
+
+    ! n=0 and n=1
+    block
+        ${type(wp)}$ :: AB0(0,0), AB1(1,1)
+        integer :: info0
+        call ${mfi}$(AB0, rcond_mfi, info=info0)
+        call assert(info0 == 0 .and. abs(rcond_mfi - 1.0_wp) < sqrt(epsilon(1.0_wp)), &
+                    "n=0 should succeed for mfi_${f77}$")
+        AB1 = 4.0_wp
+        call ${mfi}$(AB1, rcond_mfi, info=info0)
+        call assert(info0 == 0 .and. abs(rcond_mfi - 1.0_wp) < sqrt(epsilon(1.0_wp)), &
+                    "n=1 results differ for mfi_${f77}$")
+    end block
+
+    ! Empty band with n>0 must be rejected
+    block
+        ${type(wp)}$ :: AB_bad(0,N)
+        integer :: info_bad
+        call ${mfi}$(AB_bad, rcond_mfi, info=info_bad)
+        call assert(info_bad == -1001, "empty band with n>0 not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

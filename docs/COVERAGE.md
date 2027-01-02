@@ -244,6 +244,7 @@ LAPACK coverage is growing — routines are implemented as needed.
 | :+1: | tprfs | Error bounds for packed triangular solve |
 | :+1: | tbrfs | Error bounds for banded triangular solve |
 | :+1: | tbtrs | Solve with banded triangular matrix |
+| :+1: | tbcon | Condition number estimate (banded triangular) |
 | :+1: | gtrfs | Refine solution and error bounds (tridiagonal) |
 | :+1: | tpttr | Packed to full triangular conversion |
 | :+1: | trttp | Full to packed triangular conversion |
