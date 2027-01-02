@@ -1,0 +1,99 @@
+#:def tgsyl(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: M = 2, N = 2
+    ${type(wp)}$ :: A(M,M), B(N,N), Dm(M,M), E(N,N)
+    ${type(wp)}$ :: C_rf(M,N), F_rf(M,N), C_mfi(M,N), F_mfi(M,N)
+    ${type(wp)}$ :: C_in(M,N), F_in(M,N)
+    ${type(wp)}$ :: A_save(M,M), B_save(N,N), D_save(M,M), E_save(N,N)
+    ${type(wp)}$ :: work(64)
+    integer :: iwork(32)
+    ${real(wp)}$ :: scale_rf, scale_mfi, dif_rf, dif_mfi
+    integer :: info_rf, info_mfi, lwork
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    lwork = 64
+
+    ! Generalized Schur form: upper triangular (quasi-triangular for real)
+    A = 0.0_wp; B = 0.0_wp; Dm = 0.0_wp; E = 0.0_wp
+    A(1,1) = 1.0_wp; A(1,2) =  0.5_wp; A(2,2) = 3.0_wp
+    B(1,1) = 2.0_wp; B(1,2) = -0.3_wp; B(2,2) = 4.0_wp
+    Dm(1,1) = 1.0_wp; Dm(1,2) = 0.2_wp; Dm(2,2) = 2.0_wp
+    E(1,1)  = 1.0_wp; E(1,2)  = 0.1_wp; E(2,2)  = 1.5_wp
+#:if wp in ['c','z']
+    A(1,2) = cmplx(0.5_wp, -0.2_wp, wp)
+    B(1,2) = cmplx(-0.3_wp, 0.4_wp, wp)
+    C_in = cmplx(1.0_wp, 0.5_wp, wp)
+    F_in = cmplx(-0.5_wp, 1.0_wp, wp)
+    C_in(2,1) = cmplx(0.2_wp, -0.3_wp, wp)
+    F_in(1,2) = cmplx(0.7_wp,  0.1_wp, wp)
+#:else
+    C_in = 1.0_wp
+    F_in = 0.5_wp
+    C_in(2,1) = -0.2_wp
+    F_in(1,2) =  0.7_wp
+#:endif
+
+    A_save = A; B_save = B; D_save = Dm; E_save = E
+
+    ! Reference: solve (ijob=0)
+    C_rf = C_in; F_rf = F_in
+    call ${f77}$('N', 0, M, N, A, M, B, N, C_rf, M, Dm, M, E, N, F_rf, M, &
+                 scale_rf, dif_rf, work, lwork, iwork, info_rf)
+    call assert(info_rf == 0, "f77 ${f77}$ failed")
+    call assert(abs(scale_rf - 1.0_wp) < sqrt(epsilon(1.0_wp)), "unexpected scale from f77 ${f77}$")
+
+    ! MFI
+    C_mfi = C_in; F_mfi = F_in
+    call mfi_${f77}$(A, B, C_mfi, Dm, E, F_mfi, scale=scale_mfi, dif=dif_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(scale_mfi - scale_rf) < sqrt(epsilon(1.0_wp)) .and. &
+                all(abs(C_mfi - C_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(C_rf)))) .and. &
+                all(abs(F_mfi - F_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(F_rf)))), &
+                "different results for mfi_${f77}$")
+    call assert(all(A == A_save) .and. all(B == B_save) .and. &
+                all(Dm == D_save) .and. all(E == E_save), &
+                "mfi_${f77}$ modified inputs")
+
+    ! Transposed system
+    C_rf = C_in; F_rf = F_in
+#:if wp in ['c','z']
+    call ${f77}$('C', 0, M, N, A, M, B, N, C_rf, M, Dm, M, E, N, F_rf, M, &
+                 scale_rf, dif_rf, work, lwork, iwork, info_rf)
+#:else
+    call ${f77}$('T', 0, M, N, A, M, B, N, C_rf, M, Dm, M, E, N, F_rf, M, &
+                 scale_rf, dif_rf, work, lwork, iwork, info_rf)
+#:endif
+    call assert(info_rf == 0, "f77 ${f77}$ failed (transposed)")
+    C_mfi = C_in; F_mfi = F_in
+#:if wp in ['c','z']
+    call ${mfi}$(A, B, C_mfi, Dm, E, F_mfi, trans='C', info=info_mfi)
+#:else
+    call ${mfi}$(A, B, C_mfi, Dm, E, F_mfi, trans='T', info=info_mfi)
+#:endif
+    call assert(info_mfi == info_rf .and. &
+                all(abs(C_mfi - C_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(C_rf)))) .and. &
+                all(abs(F_mfi - F_rf) < sqrt(epsilon(1.0_wp))*max(1.0_wp, maxval(abs(F_rf)))), &
+                "transposed results differ for ${mfi}$")
+
+    ! Invalid selector is rejected, leaving C,F untouched
+    C_mfi = C_in; F_mfi = F_in
+    call mfi_${f77}$(A, B, C_mfi, Dm, E, F_mfi, trans='X', info=info_mfi)
+    call assert(info_mfi == -1001 .and. all(C_mfi == C_in) .and. all(F_mfi == F_in), &
+        "invalid trans not rejected by mfi_${f77}$")
+    call mfi_${f77}$(A, B, C_mfi, Dm, E, F_mfi, ijob=5, info=info_mfi)
+    call assert(info_mfi == -1001 .and. all(C_mfi == C_in) .and. all(F_mfi == F_in), &
+        "invalid ijob not rejected by mfi_${f77}$")
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

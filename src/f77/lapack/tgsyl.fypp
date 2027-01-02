@@ -1,0 +1,17 @@
+#:def tgsyl(NAME,pfxs)
+#:set wp=pfxs[0]
+!> ${NAME.upper()}$ solves the generalized Sylvester equation.
+pure subroutine ${NAME}$(trans, ijob, m, n, a, lda, b, ldb, c, ldc, d, ldd, e, lde, f, ldf, &
+                         scale, dif, work, lwork, iwork, info)
+    import :: ${kind(wp)}$
+@:parameter(integer, wp=${kind(wp)}$)
+@:args(character, in, trans)
+@:args(integer, in, ijob, m, n, lda, ldb, ldc, ldd, lde, ldf, lwork)
+@:args(${type(wp)}$, in,    a(lda,*), b(ldb,*), d(ldd,*), e(lde,*))
+@:args(${type(wp)}$, inout, c(ldc,*), f(ldf,*))
+@:args(${real(wp)}$, out, scale, dif)
+@:args(${type(wp)}$, inout, work(*))
+@:args(integer, inout, iwork(*))
+@:args(integer, out, info)
+end subroutine
+#:enddef

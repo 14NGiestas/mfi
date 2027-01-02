@@ -98,6 +98,7 @@
 #:include "test/lapack/macros/heswapr.fypp"
 #:include "test/lapack/macros/herfs.fypp"
 #:include "test/lapack/macros/trsyl.fypp"
+#:include "test/lapack/macros/tgsyl.fypp"
 #:include "test/lapack/macros/trevc.fypp"
 #:include "test/lapack/macros/tgevc.fypp"
 #:include "test/lapack/macros/trsna.fypp"
@@ -391,6 +392,7 @@
      ('?syrfs',  REAL_TYPES,    herfs),                                  &
      ('?herfs',  COMPLEX_TYPES, herfs),                                  &
      ('?trsyl',  DEFAULT_TYPES,    trsyl),                                  &
+     ('?tgsyl',  DEFAULT_TYPES,    tgsyl),                                  &
      ('?trevc',  DEFAULT_TYPES,    trevc),                                  &
      ('?tgevc',  DEFAULT_TYPES,    tgevc),                                  &
      ('?trsna',  DEFAULT_TYPES,    trsna),                                  &
