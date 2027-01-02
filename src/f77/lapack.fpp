@@ -126,6 +126,7 @@
 #:include "src/f77/lapack/trexc.fypp"
 #:include "src/f77/lapack/tgexc.fypp"
 #:include "src/f77/lapack/pprfs.fypp"
+#:include "src/f77/lapack/ppcon.fypp"
 #:include "src/f77/lapack/hprfs.fypp"
 #:include "src/f77/lapack/pbrfs.fypp"
 #:include "src/f77/lapack/ormqr_ormrq_unmqr_unmrq.fypp"
@@ -317,6 +318,7 @@
     ('?potrs',  DEFAULT_TYPES, potrs),             &
     ('?porfs',  DEFAULT_TYPES, porfs),             &
     ('?pocon',  DEFAULT_TYPES, pocon),             &
+    ('?ppcon',  DEFAULT_TYPES, ppcon),             &
     ('?heevx',  COMPLEX_TYPES, heevx),             &
     ('?heevr',  COMPLEX_TYPES, heevr),             &
     ('?syevr',  REAL_TYPES, heevr),                &
