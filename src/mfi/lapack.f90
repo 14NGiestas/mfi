@@ -202,6 +202,7 @@ module mfi_lapack
     use mfi_lapack_potrs
     use mfi_lapack_porfs
     use mfi_lapack_pocon
+    use mfi_lapack_ppcon
     use mfi_lapack_trtrs
     use mfi_lapack_trrfs
     use mfi_lapack_tptrs

@@ -99,6 +99,7 @@ module f77_lapack
     use f77_lapack_potrs
     use f77_lapack_porfs
     use f77_lapack_pocon
+    use f77_lapack_ppcon
     use f77_lapack_heevx
     use f77_lapack_heevr
     use f77_lapack_syevr
