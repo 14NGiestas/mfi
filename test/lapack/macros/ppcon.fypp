@@ -1,0 +1,144 @@
+#:def ppcon(f77,f90,mfi,pfxs,suffix='')
+#:set wp = pfxs[0]
+subroutine test_${f77 + suffix}$
+    use f77_lapack, only: ${f77}$, ${pfxs[0]}$pptrf
+    use mfi_blas
+    use mfi_lapack, only: ${mfi}$, mfi_${f77}$
+
+    integer, parameter :: wp = ${kind(wp)}$
+    integer, parameter :: N = 3, NP = N*(N+1)/2
+    ${type(wp)}$ :: A(N,N), AP(NP), AP_rf(NP), AP_mfi(NP)
+    ${real(wp)}$ :: anorm, rcond, rcond_rf, rcond_mfi
+    ${real(wp)}$ :: col_sum
+    integer :: info, info_rf, info_mfi, i, j, k
+#:if type(wp) == complex(wp)
+    ${type(wp)}$, allocatable :: work(:)
+    ${real(wp)}$, allocatable :: rwork(:)
+#:else
+    ${real(wp)}$, allocatable :: work(:)
+    integer, allocatable :: iwork(:)
+#:endif
+
+#:if suffix
+    call mfi_force_gpu()
+#:endif
+
+    ! Positive definite Hermitian/symmetric matrix
+    A = reshape([4.0_wp, 1.0_wp, 1.0_wp, &
+                 1.0_wp, 4.0_wp, 1.0_wp, &
+                 1.0_wp, 1.0_wp, 4.0_wp], [N,N])
+#:if type(wp) == complex(wp)
+    A(1,2) = cmplx(1.0_wp, 0.5_wp, wp)
+    A(2,1) = cmplx(1.0_wp,-0.5_wp, wp)
+    A(1,3) = cmplx(1.0_wp,-0.2_wp, wp)
+    A(3,1) = cmplx(1.0_wp, 0.2_wp, wp)
+    A(2,3) = cmplx(0.5_wp, 0.3_wp, wp)
+    A(3,2) = cmplx(0.5_wp,-0.3_wp, wp)
+#:endif
+
+    ! 1-norm of A (maximum absolute column sum)
+    anorm = 0.0_wp
+    do j = 1, N
+        col_sum = 0.0_wp
+        do i = 1, N
+            col_sum = col_sum + abs(A(i,j))
+        end do
+        if (col_sum > anorm) anorm = col_sum
+    end do
+
+    ! Upper packed storage
+    k = 0
+    do j = 1, N
+        do i = 1, j
+            k = k + 1
+            AP(k) = A(i,j)
+        end do
+    end do
+
+    AP_rf = AP
+    call ${pfxs[0]}$pptrf('U', N, AP_rf, info)
+    call assert(info == 0, "${pfxs[0]}$pptrf failed (upper)")
+
+#:if type(wp) == real(wp)
+    allocate(work(3*N))
+    allocate(iwork(N))
+    call ${f77}$('U', N, AP_rf, anorm, rcond, work, iwork, info)
+    if (allocated(work)) deallocate(work)
+    if (allocated(iwork)) deallocate(iwork)
+#:elif type(wp) == complex(wp)
+    allocate(work(2*N))
+    allocate(rwork(N))
+    call ${f77}$('U', N, AP_rf, anorm, rcond, work, rwork, info)
+    if (allocated(work)) deallocate(work)
+    if (allocated(rwork)) deallocate(rwork)
+#:endif
+    rcond_rf = rcond
+    info_rf = info
+    call assert(info_rf == 0, "f77 ${f77}$ failed (upper)")
+    call assert(rcond_rf > 0.0_wp .and. rcond_rf <= 1.0_wp, "unexpected rcond from f77 ${f77}$")
+
+    AP_mfi = AP
+    call ${pfxs[0]}$pptrf('U', N, AP_mfi, info)
+    call mfi_${f77}$(AP_mfi, anorm, rcond_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < 1e-3_wp, &
+                "different results for mfi_${f77}$ (upper)")
+
+    AP_mfi = AP
+    call ${pfxs[0]}$pptrf('U', N, AP_mfi, info)
+    call ${mfi}$(AP_mfi, anorm, rcond_mfi, info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < 1e-3_wp, &
+                "different results for ${mfi}$ (upper)")
+
+    ! Lower packed storage
+    k = 0
+    do j = 1, N
+        do i = j, N
+            k = k + 1
+            AP(k) = A(i,j)
+        end do
+    end do
+
+    AP_rf = AP
+    call ${pfxs[0]}$pptrf('L', N, AP_rf, info)
+    call assert(info == 0, "${pfxs[0]}$pptrf failed (lower)")
+
+#:if type(wp) == real(wp)
+    allocate(work(3*N))
+    allocate(iwork(N))
+    call ${f77}$('L', N, AP_rf, anorm, rcond, work, iwork, info)
+    if (allocated(work)) deallocate(work)
+    if (allocated(iwork)) deallocate(iwork)
+#:elif type(wp) == complex(wp)
+    allocate(work(2*N))
+    allocate(rwork(N))
+    call ${f77}$('L', N, AP_rf, anorm, rcond, work, rwork, info)
+    if (allocated(work)) deallocate(work)
+    if (allocated(rwork)) deallocate(rwork)
+#:endif
+    rcond_rf = rcond
+    info_rf = info
+    call assert(info_rf == 0, "f77 ${f77}$ failed (lower)")
+
+    AP_mfi = AP
+    call ${pfxs[0]}$pptrf('L', N, AP_mfi, info)
+    call mfi_${f77}$(AP_mfi, anorm, rcond_mfi, uplo='L', info=info_mfi)
+    call assert(info_mfi == info_rf .and. abs(rcond_mfi - rcond_rf) < 1e-3_wp, &
+                "different results for mfi_${f77}$ (lower)")
+
+    ! n=0 and invalid uplo
+    block
+        ${type(wp)}$ :: AP0(0)
+        integer :: info0
+        ${real(wp)}$ :: rcond0
+        call mfi_${f77}$(AP0, 0.0_wp, rcond0, info=info0)
+        call assert(info0 == 0 .and. abs(rcond0 - 1.0_wp) < 1e-6_wp, "n=0 should succeed for mfi_${f77}$")
+        AP_mfi = AP
+        call mfi_${f77}$(AP_mfi, anorm, rcond_mfi, uplo='X', info=info0)
+        call assert(info0 == -1001, "invalid uplo not rejected by mfi_${f77}$")
+    end block
+
+#:if suffix
+    call mfi_force_cpu()
+#:endif
+end subroutine
+#:enddef

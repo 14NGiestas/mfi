@@ -112,6 +112,7 @@
 #:include "src/mfi/lapack/potrs.fypp"
 #:include "src/mfi/lapack/porfs.fypp"
 #:include "src/mfi/lapack/pocon.fypp"
+#:include "src/mfi/lapack/ppcon.fypp"
 #:include "src/mfi/lapack/trtrs.fypp"
 #:include "src/mfi/lapack/trrfs.fypp"
 #:include "src/mfi/lapack/tptrs.fypp"
@@ -419,6 +420,7 @@
     ('?potrs',  DEFAULT_TYPES, potrs),       &
     ('?porfs',  DEFAULT_TYPES, porfs),       &
     ('?pocon',  DEFAULT_TYPES, pocon),       &
+    ('?ppcon',  DEFAULT_TYPES, ppcon),       &
     ('?trtrs',  DEFAULT_TYPES, trtrs),       &
     ('?trrfs',  DEFAULT_TYPES, trrfs),       &
     ('?tptrs',  DEFAULT_TYPES, tptrs),       &

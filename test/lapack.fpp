@@ -193,6 +193,7 @@
 #:include "test/lapack/macros/unm2r.fypp"
 #:include "test/lapack/macros/unmr2.fypp"
 #:include "test/lapack/macros/pocon.fypp"
+#:include "test/lapack/macros/ppcon.fypp"
 #:include "test/lapack/macros/potrf_potri.fypp"
 #:include "test/lapack/macros/pbtf2.fypp"
 #:include "test/lapack/macros/pbtrf.fypp"
@@ -468,6 +469,7 @@
      ('?orm2r', REAL_TYPES,       orm2r),                                   &
      ('?ormr2', REAL_TYPES,       ormr2),                                   &
      ('?pocon', DEFAULT_TYPES,    pocon),                                   &
+     ('?ppcon', DEFAULT_TYPES,    ppcon),                                   &
      ('?potrf', DEFAULT_TYPES,    potrf_potri),                             &
      ('?potrf2', DEFAULT_TYPES,    potrf_potri),                            &
      ('?pbtf2', DEFAULT_TYPES,    pbtf2),                                   &
