@@ -208,6 +208,7 @@ module f77_lapack
     use f77_lapack_tbtrs
     use f77_lapack_tprfs
     use f77_lapack_tbrfs
+    use f77_lapack_tbcon
     use f77_lapack_gtrfs
     use f77_lapack_trttp
     use f77_lapack_tpttr
