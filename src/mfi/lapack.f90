@@ -224,6 +224,7 @@ module mfi_lapack
     use mfi_lapack_laswp
     use mfi_lapack_geequ
     use mfi_lapack_geequb
+    use mfi_lapack_laqge
     use mfi_lapack_gbequ
     use mfi_lapack_gbequb
     use mfi_lapack_poequ
